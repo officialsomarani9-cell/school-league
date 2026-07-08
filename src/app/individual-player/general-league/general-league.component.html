@@ -1,0 +1,527 @@
+<div class="dashb-main">
+  <div class="container-fluid container-xxl">
+    <main class="bg-surface-secondary dashboard-outer">
+      <div class="container-fluid">
+        <div>
+          <div class="bck-top mb-3" style="margin-bottom: 40px">
+            <a class="dashb-btn" (click)="goBack()">
+              <i aria-hidden="true"><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+              <span>{{ "LOGIN.BACK" | translate }}</span>
+            </a>
+          </div>
+          <nav aria-label="breadcrumb" class="bg-transparent">
+            <ol class="breadcrumb bg-transparent px-0 pb-4">
+              <li class="breadcrumb-item">
+                <a class="text-primary" routerLink="/individual-player/home">{{ "COMMON.HOME" | translate }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{ "LEAGUE.SCHOOL_TOURNAMENT" | translate }}</a>
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page">
+                {{
+                  pageLeagueType === 'ELITE'
+                    ? ("LEAGUE.ELITE" | translate)
+                    : ("LEAGUE.GENERAL" | translate)
+                }}
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="homebox">
+          <!-- Loading State -->
+          <div *ngIf="isLoading" class="text-center p-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="sr-only">{{ "COMMON.LOADING" | translate }}...</span>
+            </div>
+          </div>
+
+          <div class="row justify-content-center gap-5 no-gutters" *ngIf="!isLoading && leagueData">
+            <!-- Left Column: League Banner and Content -->
+            <div class="col-lg-9 col-12 px-0">
+              <div class="homeedu">
+                <!-- League Banner -->
+                <app-individual-player-league-banner [leagueData]="leagueData"></app-individual-player-league-banner>
+
+                <!-- Stage Selection Tabs -->
+                <div class="homeedu_tabs pt-2 mt-2 app_league_top_tab" *ngIf="leagueData?._id">
+                  <ul class="nav nav-pills mb-0 px-0" id="pills-tab" role="tablist">
+                    <!-- Athletic:
+                         - GENERAL: show Preliminary + Final qualifiers grouping stages
+                         - ELITE: show only Final qualifiers grouping stage in one row -->
+                    <ng-container *ngIf="isAthleticSport() && (pageLeagueType === 'GENERAL' || pageLeagueType === 'ELITE'); else nonAthleticStages">
+                      <!-- Requirement: Athletic should always use FINAL_QUALIFIERS_GROUPING_STAGE.
+                           Keep one stage button and vary label by leagueType. -->
+                      <li class="nav-item col-12 tournament_knockout" role="presentation"
+                        *ngIf="isStageEnabledForIndividualGeneralLeagueUI(pageLeagueType,'FINAL_QUALIFIERS_GROUPING_STAGE')">
+                        <button
+                          class="nav-link text-22 active"
+                          id="pills-profile-tab"
+                          type="button"
+                          role="tab"
+                        >
+                          {{
+                            pageLeagueType === 'ELITE'
+                              ? ('LEAGUE.ATHLETICS_ELITE_LEAGUE_FINAL_QUALIFIERS' | translate)
+                              : ('LEAGUE.ATHLETICS_GENERAL_LEAGUE_PRELIMINARY_QUALIFIERS' | translate)
+                          }}
+                        </button>
+                      </li>
+                    </ng-container>
+
+                    <!-- Non-athletic / others sports -->
+                    <ng-template #nonAthleticStages>
+                      <!-- Taekwondo + General/Elite league: single Knockout stage -->
+                      <ng-container *ngIf="isTaekwondoSport() && (pageLeagueType === 'GENERAL' || pageLeagueType === 'ELITE'); else defaultStages">
+                        <li class="nav-item col-12 tournament_knockout" role="presentation">
+                          <button class="nav-link text-22 active" id="pills-home-tab" type="button" role="tab">
+                            {{
+                              pageLeagueType === 'ELITE'
+                                ? ('LEAGUE.ELITE_KNOCKOUT_STAGE' | translate)
+                                : ('LEAGUE.KNOCKOUT_STAGE' | translate)
+                            }}
+                          </button>
+                        </li>
+                      </ng-container>
+
+                      <!-- Default: original two-stage labels -->
+                      <ng-template #defaultStages>
+                        <li class="nav-item col-6" role="presentation">
+                          <button class="nav-link text-22 active" id="pills-home-tab" type="button" role="tab">
+                            {{ "LEAGUE.Office_tournament_grouping_stage_OTHER_SPORT" | translate }}
+                          </button>
+                        </li>
+                        <!-- [disabled]="true"  -->
+                        <li class="nav-item col-6 tournament_knockout" role="presentation">
+                          <button class="nav-link text-22" id="pills-profile-tab" type="button" role="tab">
+                            {{ "LEAGUE.Final_offices_tournament_knockout" | translate }}
+                          </button>
+                        </li>
+                      </ng-template>
+                    </ng-template>
+                  </ul>
+                </div>
+
+                <!-- Secondary Navigation Buttons -->
+                <div class="homeedu_tabs pt-3 mt-4 gap-0">
+                  <ul class="nav nav-pills mb-3 px-0 regional_league" id="pills-tab" role="tablist">
+                    <li class="nav-item col-sm-4 col-6" role="presentation">
+                      <button class="nav-link" [class.active]="activeTab === 'participants'" 
+                        (click)="onTabChange('participants')" type="button" role="tab">
+                        {{ "LEAGUE.PARTICIPANTS_PLAYERS" | translate }}
+                      </button>
+                    </li>
+                    <li class="nav-item col-sm-4 col-6" role="presentation">
+                      <button [disabled]="shouldDisableScheduleButton()"
+                      class="nav-link" 
+                      [class.active]="activeTab === 'schedule'" 
+                      (click)="onTabChange('schedule')"
+                      type="button" role="tab">
+                        {{ "LEAGUE.GAMES_SCHEDULE" | translate }}
+                      </button>
+                      <div class="timer text-center">
+                        <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="leagueData?.status === 'Ongoing'">
+                          {{ "LEAGUE.ONGOING_GROUPPING" | translate }}
+                        </span>
+                      </div>
+                    </li>
+                    <!-- [disabled]="disableWinnerButton == true" -->
+                    <li class="nav-item col-sm-4 col-6" role="presentation">
+                      <button  
+                      class="nav-link" 
+                      [disabled]="disableWinnerButton === true"
+                      [class.active]="activeTab === 'winners'" 
+                      (click)="onTabChange('winners')"
+                      type="button" role="tab">
+                        {{ "LEAGUE.WINNERS" | translate }}
+                      </button>
+                    </li>
+                    <!-- <li class="nav-item col-sm-3 col-6" role="presentation">
+                      <button class="nav-link" [class.active]="activeTab === 'ranking'" 
+                        (click)="onTabChange('ranking')" type="button" role="tab">
+                        {{ "LEAGUE.TOP_RANKING_PLAYERS" | translate }}
+                      </button>
+                    </li> -->
+                  </ul>
+                </div>
+
+              </div>
+              <!-- Tab Content -->
+              <div class="tab-content">
+                <!-- Participants Tab -->
+                <div class="tab-pane" [class.active]="activeTab === 'participants'" *ngIf="activeTab === 'participants'">
+                  <!-- Taekwondo: Participants table - # | Player's profile image | League name | Player's name (same on mobile) -->
+                  <div class="card-table overflow-hidden mt-2 participants-table-wrap" *ngIf="sportType === 'taekwondo' && paginatedParticipantRows && paginatedParticipantRows.length > 0">
+                    <div class="table-responsive-sm">
+                      <table class="table Participantsteam participants-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" style="text-align: center;">#</th>
+                            <th scope="col" style="text-align: center;">{{ "LEAGUE.PLAYER_PROFILE_IMAGE" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "LEAGUE.PLAYER_NAME" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "REGISTER.SCHOOL_NAME" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "REGISTER.COACH_NAME" | translate }}</th>
+                            <th scope="col" style="text-align: center;" *ngIf="shouldShowByePlayerColumn()">
+                              {{ "LEAGUE.BYE_PLAYER" | translate }}
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let row of paginatedParticipantRows; let i = index">
+                            <td>{{ (myModel.currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                            <td style="text-align: center; vertical-align: middle;">
+                              <div style="display: flex; justify-content: center; align-items: center;">
+                                <img [src]="getParticipantImageSrc(row.player)" alt="" class="object-fit-contain rounded-circle" width="40" height="40" style="display: block;" />
+                              </div>
+                            </td>
+                            <td>
+                              <h6 class="mb-0 clamp clamp1 text-center"
+                                [ngClass]="{ 'first-taekwondo-coach-player': shouldHighlightAssignedCoachPlayer(row.player) }">
+                                {{ getPlayerDisplayName(row.player) }}
+                              </h6>
+                            </td>
+                            <td class="text-center">{{ getParticipantSchoolName(row.player) }}</td>
+                            <td class="text-center"
+                              [ngClass]="{ 'first-taekwondo-coach-player': shouldHighlightAssignedCoachPlayer(row.player) }">
+                              {{ getParticipantCoachName(row.player) }}
+                            </td>
+                            <td class="text-center" *ngIf="shouldShowByePlayerColumn()">
+                              {{ row?.player?.isByePlayer === true ? ("LEAGUE.DIRECT_QUALIFIED" | translate) : '--' }}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="text-center p-4" *ngIf="sportType === 'taekwondo' && (!participantRows || participantRows.length === 0)">
+                    <p class="text-muted">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                  </div>
+                  <!-- Pagination for Taekwondo -->
+                  <div class="container-fluid" *ngIf="sportType === 'taekwondo' && participantRows && participantRows.length > 0">
+                    <div class="row pagi-position report">
+                      <div class="col-lg-4 showing-text">
+                        {{ "LEAGUE.SHOWING" | translate }} {{ (myModel.currentPage - 1) * itemsPerPage + 1 }} {{ "LEAGUE.TO" | translate }}
+                        {{ (myModel.currentPage - 1) * itemsPerPage + paginatedParticipantRows.length }} {{ "LEAGUE.OF" | translate }}
+                        {{ myModel.totalItems }} {{ "LEAGUE.RECORDS" | translate }}
+                      </div>
+                      <div class="col-lg-8">
+                        <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)" [boundaryLinks]="true"
+                          [maxSize]="5" [rotate]="true" [itemsPerPage]="itemsPerPage">
+                        </pagination>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Other Sports: Participants table - # | Player's profile image | League name | Player's name (same on mobile) -->
+                  <div class="card-table overflow-hidden mt-4 participants-table-wrap" *ngIf="sportType !== 'taekwondo' && paginatedParticipants && paginatedParticipants.length > 0">
+                    <div class="table-responsive-sm">
+                      <table class="table Participantsteam participants-table">
+                        <thead>
+                          <tr>
+                            <th scope="col" style="text-align: center;">#</th>
+                            <th scope="col" style="text-align: center;">{{ "LEAGUE.PLAYER_PROFILE_IMAGE" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "LEAGUE.PLAYER_NAME" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "REGISTER.SCHOOL_NAME" | translate }}</th>
+                            <th scope="col" style="text-align: center;">{{ "REGISTER.COACH_NAME" | translate }}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let participant of paginatedParticipants; let i = index">
+                            <td>{{ (myModel.currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+                            <td style="text-align: center; vertical-align: middle;">
+                              <div style="display: flex; justify-content: center; align-items: center;">
+                                <img [src]="getParticipantImageSrc(participant)" alt="" class="object-fit-contain rounded-circle" width="40" height="40" style="display: block;" />
+                              </div>
+                            </td>
+                            <td>
+                              <h6 class="mb-0 clamp clamp1 text-center"
+                                [ngClass]="{ 'first-taekwondo-coach-player': shouldHighlightAssignedCoachPlayer(participant) }">
+                                {{ getPlayerDisplayName(participant) }}
+                              </h6>
+                            </td>
+                            <td class="text-center">{{ getParticipantSchoolName(participant) }}</td>
+                            <td class="text-center"
+                              [ngClass]="{ 'first-taekwondo-coach-player': shouldHighlightAssignedCoachPlayer(participant) }">
+                              {{ getParticipantCoachName(participant) }}
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="text-center p-4" *ngIf="sportType !== 'taekwondo' && (!participantsDetail || participantsDetail.length === 0)">
+                    <p class="text-muted">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                  </div>
+                  <!-- Pagination for Other Sports -->
+                  <div class="container-fluid" *ngIf="sportType !== 'taekwondo' && participantsDetail && participantsDetail.length > 0">
+                    <div class="row pagi-position report">
+                      <div class="col-lg-4 showing-text">
+                        {{ "LEAGUE.SHOWING" | translate }} {{ (myModel.currentPage - 1) * itemsPerPage + 1 }} {{ "LEAGUE.TO" | translate }}
+                        {{ (myModel.currentPage - 1) * itemsPerPage + paginatedParticipants.length }} {{ "LEAGUE.OF" | translate }}
+                        {{ myModel.totalItems }} {{ "LEAGUE.RECORDS" | translate }}
+                      </div>
+                      <div class="col-lg-8">
+                        <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)" [boundaryLinks]="true"
+                          [maxSize]="5" [rotate]="true" [itemsPerPage]="itemsPerPage">
+                        </pagination>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Games Schedule Tab -->
+                <div class="tab-pane" [class.active]="activeTab === 'schedule'" *ngIf="activeTab === 'schedule'">
+                  <!-- Taekwondo: Game Cards (Upcoming and Ongoing) -->
+                  <ng-container *ngIf="sportType === 'taekwondo'">
+                    <!-- Ongoing Games -->
+                    <div class="col-lg-12 col-12 mb-4 ongoingcards-api" *ngIf="apiOngoingMatches && apiOngoingMatches.length > 0">
+                      <div class="new-heading">
+                        <h4>{{ "LEAGUE.ONGOING_GAMES" | translate }}</h4>
+                      </div>
+                      <div class="ongoingcards-cards slider">
+                        <div class="card mb-3" *ngFor="let item of apiOngoingMatches">
+                          <div class="card-head">
+                            <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                              <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                              <span class="location-text">
+                                {{ api.currentLanguage == "en" ? (item?.subEducationAdminDetail?.en ||
+                                item?.educationAdminDetail?.en || 'Riyadh') : (item?.subEducationAdminDetail?.ar ||
+                                item?.educationAdminDetail?.ar || 'الرياض') }}
+                                | {{ item?.formattedStartTime }}
+                              </span>
+                            </p>
+                          </div>
+                          <div class="card-body d-flex align-items-center">
+                            <div class="col-4 text-left px-0">
+                              <h5>{{ getPlayerName(item, 'A') }}</h5>
+                              <p>{{ getPlayerSchool(item, 'A') }}</p>
+                            </div>
+                            <div class="col-4 px-0 text-center">
+                              <h3 class="text-primary font-circular-bold mb-0">VS</h3>
+                            </div>
+                            <div class="col-4 text-right px-0">
+                              <h5>{{ getPlayerName(item, 'B') }}</h5>
+                              <p>{{ getPlayerSchool(item, 'B') }}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-center p-3" *ngIf="!apiOngoingMatches || apiOngoingMatches.length === 0">
+                      <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                    </div>
+
+                    <!-- Upcoming Games -->
+                    <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                      <div class="new-heading">
+                        <h4>{{ "LEAGUE.UPCOMING_GAMES" | translate }}</h4>
+                      </div>
+                      <div class="ongoingcards-cards slider" *ngIf="apiUpcomingMatches && apiUpcomingMatches.length > 0">
+                        <div class="card mb-3" *ngFor="let item of apiUpcomingMatches">
+                          <div class="card-head">
+                            <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                              <i class="mx-2"><img src="assets/images/{{ sportType }}/ic_post_location_blue.svg" alt="" /></i>
+                              <span class="location-text">
+                                {{ api.currentLanguage == "en" ? (item?.subEducationAdminDetail?.en ||
+                                item?.educationAdminDetail?.en || 'Riyadh') : (item?.subEducationAdminDetail?.ar ||
+                                item?.educationAdminDetail?.ar || 'الرياض') }}
+                                | {{ item?.formattedStartTime }}
+                              </span>
+                            </p>
+                          </div>
+                          <div class="card-body d-flex align-items-center">
+                            <div class="col-4 text-left px-0">
+                              <h5>{{ getPlayerName(item, 'A') }}</h5>
+                              <p>{{ getPlayerSchool(item, 'A') }}</p>
+                            </div>
+                            <div class="col-4 px-0 text-center">
+                              <h3 class="text-primary font-circular-bold mb-0">VS</h3>
+                            </div>
+                            <div class="col-4 text-right px-0">
+                              <h5>{{ getPlayerName(item, 'B') }}</h5>
+                              <p>{{ getPlayerSchool(item, 'B') }}</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="text-center p-3" *ngIf="!apiUpcomingMatches || apiUpcomingMatches.length === 0">
+                        <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                      </div>
+                    </div>
+                  </ng-container>
+
+                  <!-- Other Sports: Group Tabs -->
+                  <ul class="nav nav-tabs groupstagegroups mb-4" id="myTab" role="tablist" *ngIf="sportType !== 'taekwondo' && allGroups && allGroups.length > 0">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" [ngClass]="{ active: selectedGroupIndex === null }" 
+                        (click)="selectGroup(null)" type="button" role="tab">
+                        {{'COMMON.ALL' | translate}}
+                      </button>
+                    </li>
+                    <li role="presentation" class="nav-item" *ngFor="let group of allGroups; let i = index"
+                      (click)="selectGroup(i)">
+                      <button [ngClass]="{ active: selectedGroupIndex === i }" 
+                        class="nav-link" type="button" role="tab">
+                        {{ "REGISTER.GROUP" | translate }} {{ i + 1 }}
+                      </button>
+                    </li>
+                  </ul>
+
+                  <!-- Summary Statistics Section -->
+                  <div class="groupstage py-lg-5 py-4 mt-lg-3 position-relative" *ngIf="leagueData">
+                    <div class="bg-gradient py-3">
+                      <div class="position-absolute mx-auto text-center groupstage_football d-xl-block d-none">
+                        <div class="notregistered">
+                          <figure class="mb-0">
+                            <img src="assets/images/{{sportType}}/ball.svg" alt="" />
+                          </figure>
+                        </div>
+                      </div>
+                      <div class="col-lg-11 col-12 mx-auto">
+                        <div class="row align-items-center justify-content-between">
+                          <div class="col-xl-5 col-6">
+                            <ul class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around">
+                              <li>
+                                <div>
+                                  <label>{{'LEAGUE.PARTICIPATED_PLAYERS' | translate}}</label>
+                                  <p class="mb-0">
+                                    {{ allInfo?.partcipated_Players || leagueData?.participantsCount || 0 }} 
+                                    <span class="d-xl-block d-none">{{'LEAGUE.PLAYERS' | translate}}</span>
+                                  </p>
+                                </div>
+                              </li>
+                              <li>
+                                <div>
+                                  <label>{{'LEAGUE.PARTICIPATED_TEAMS' | translate}}</label>
+                                  <p class="mb-0">
+                                    <!-- {{ allInfo?.partcipated_Teams || allGroups?.length || 0 }}  -->
+                                    <span class="d-xl-block d-none">{{'LEAGUE.TEAMS' | translate}}</span>
+                                  </p>
+                                </div>
+                              </li>
+                              <li>
+                                <div>
+                                  <label>{{'LEAGUE.AGE_GROUP' | translate}}</label>
+                                  <p class="mb-0">
+                                    {{ api.currentLanguage === 'en' 
+                                      ? (leagueData?.educationLevelDetail?.en_year || '') 
+                                      : (leagueData?.educationLevelDetail?.ar_year || '') }}
+                                    <span class="d-xl-block d-none"></span>
+                                  </p>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                          <div class="col-xl-5 col-6">
+                            <ul class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around">
+                              <li>
+                                <div>
+                                  <label>{{'LEAGUE.LOCATION' | translate}}</label>
+                                  <p class="mb-0">
+                                    {{ api.currentLanguage == 'en' 
+                                      ? (leagueData?.subEducationAdminDetail?.en || leagueData?.educationAdminDetail?.en || '') 
+                                      : (leagueData?.subEducationAdminDetail?.ar || leagueData?.educationAdminDetail?.ar || '') }}
+                                  </p>
+                                </div>
+                              </li>
+                              <li>
+                                <div>
+                                  <label>{{'COMMON.CREATED' | translate}} {{allInfo?.match_count ? ("LEAGUE.MEMBER_GAMES" | translate) : ("REGISTER.Groups" | translate)}}</label>
+                                  <p class="mb-0">
+                                    {{ allInfo?.match_count || 0 }}
+                                    <span class="d-xl-block d-none">{{allInfo?.match_count ? ("LEAGUE.MEMBER_GAMES" | translate) : ("REGISTER.Groups" | translate)}}</span>
+                                  </p>
+                                </div>
+                              </li>
+                              <li>
+                                <div>
+                                  <label>{{'ADMIN_SETTINGS.EDUCATION_LEVEL' | translate}}</label>
+                                  <p class="mb-0">
+                                    {{ api.currentLanguage === 'en' 
+                                      ? (leagueData?.educationLevelDetail?.admin_en || '') 
+                                      : (leagueData?.educationLevelDetail?.admin_ar || '') }}
+                                  </p>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Group Cards (for non-taekwondo sports) -->
+                  <div class="mt-5" *ngIf="sportType !== 'taekwondo'">
+                    <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample"
+                      *ngIf="allGroups && allGroups.length > 0">
+                      <li class="col-lg-4 col-12 mb-4" 
+                        *ngFor="let group of (selectedGroupIndex === null ? allGroups : (allGroups[selectedGroupIndex] ? [allGroups[selectedGroupIndex]] : [])); let i = index">
+                        <div class="card">
+                          <div class="card-header" id="heading{{ i }}">
+                            <h2 class="mb-0">
+                              <div class="d-flex align-items-center justify-content-between">
+                                <button class="btn btn-link btn-block text-left w-auto">
+                                  <i>
+                                    <img src="assets/images/{{sportType}}/group_a_boy.svg" alt="" *ngIf="leagueData?.gender == 'boy'" />
+                                    <img src="assets/images/{{sportType}}/group_a_girl.svg" alt="" *ngIf="leagueData?.gender == 'girl'" />
+                                  </i>
+                                  {{ "REGISTER.GROUP" | translate }} {{ group.groupNumber }}
+                                </button>
+                                <i data-toggle="collapse" [attr.data-target]="'#collapse' + i" aria-expanded="true"
+                                  [attr.aria-controls]="'collapse' + i">
+                                  <img src="assets/images/arrow_accrodian.svg" alt="" />
+                                </i>
+                              </div>
+                            </h2>
+                          </div>
+                          <div [id]="'collapse' + i" class="collapse show">
+                            <div class="card-body winner_collapse" *ngIf="group?.teams?.length > 0"
+                              style="height: 200px; overflow: auto">
+                              <ul>
+                                <li *ngFor="let team of group?.teams; let j = index">
+                                  <label class="d-flex mb-0">
+                                    <span>{{ j + 1 }}.</span>&nbsp;
+                                    <h6 class="mb-0" [title]="getFullTeamName(team?.teamInfo?.name)"
+                                      [dir]="getTeamNameDirection(team?.teamInfo?.name)">
+                                      {{ team?.teamInfo?.name || team?.playerInfo?.fullName || team?.playerInfo?.arabicFullName || "--" }}
+                                    </h6>
+                                  </label>
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                    </ul>
+                    <div class="text-center p-4" *ngIf="!allGroups || allGroups.length === 0">
+                      <p class="text-muted">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Other Tabs Placeholder -->
+                <div class="tab-pane" [class.active]="activeTab !== 'participants' && activeTab !== 'schedule'" *ngIf="activeTab !== 'participants' && activeTab !== 'schedule'">
+                  <div class="text-center p-5">
+                    <p class="text-muted">{{ "COMMON.COMING_SOON" | translate }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sidebar: My Team -->
+            <!-- <div class="col-lg-4 col-12 games_type mt-lg-0 mt-5">
+              <div class="rightpanel">
+              
+              </div>
+            </div> -->
+          </div>
+
+          <!-- No League Data Message -->
+          <div *ngIf="!isLoading && !leagueData" class="text-center p-5">
+            <p class="text-muted">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+

@@ -1,0 +1,84 @@
+<div class="option-modal location_field bg-white">
+    <div class="modal-header flex-column align-items-center">
+        <h5 class="modal-title mb-0">
+            {{playerReportData[0]?.teamInfo?.name || '--'}}
+        </h5>
+        <p class="text-14">
+            {{ api.currentLanguage == "en"
+            ? playerReportData?.schoolDetail?.en
+            : playerReportData?.schoolDetail?.ar
+            }}
+        </p>
+        <button type="button" class=" border-0 cross_icon_img" (click)="api.hideModal()">
+            <i>
+                <img src="assets/images/cross_icon_img.svg" alt="" />
+            </i>
+        </button>
+    </div>
+    <div class="modal-body">
+        <h6>
+            {{'REGISTER.PLAYERS' | translate}}
+        </h6>
+        <div class="playerlisting pb-4 col-xl-11 col-12 mx-auto team_player_popup mt-4">
+            <div class="row align-items-center">
+                <div class="col-12">
+                    <ul class="player_list list-style-none px-0 borderright column-2">
+                        <li class="w-100" style="display:inline-block"
+                            *ngFor=" let data of playerReportData;let i = index;">
+                            <div class="d-flex align-items-center">
+                                <i>
+                                    <img [src]="
+                                  (data?.profileImage?.thumbnail ? data?.profileImage?.thumbnail : data?.gender == 'boy'? api.malePlaceholder:  api.femalePlaceholder)"
+                                        alt="" width="43px" height="43px">
+                                </i>
+                                <span class="mx-2 text-left w-100 d-flex align-items-center justify-content-between">
+                                    <h5 class="mb-0 text-14 " style="gap: 10px;"
+                                        title="{{ api.currentLanguage == 'en' ? data?.fullName: data?.arabicFullName}}">
+                                        {{ api.currentLanguage == "en"? data?.fullName : data?.arabicFullName }}
+
+                                        <h5 class="mb-0 text-14" style="color: #01ab9e !important;"
+                                            title='{{ api.currentLanguage == "en" ? data?.positionInfo[0]?.en : data?.positionInfo[0]?.ar}}'>
+                                            {{ api.currentLanguage == "en" ? data?.positionInfo[0]?.en :
+                                            data?.positionInfo[0]?.ar}}
+                                        </h5>
+
+                                    </h5>
+
+                                    <div href="">
+                                        <!-- File input for uploading an image -->
+                                        <div class="report_attch_jpg" *ngIf="!data?.playerreportsInfo">
+                                            <input #file1 type="file" accept=".png,.jpg,.jpeg"
+                                                (change)="uploadImg($event,data._id)" hidden />
+                                            <button (click)="triggerFileInput('ADD',data)">Attach Report</button>
+                                        </div>
+
+                                        <!-- Display uploaded image -->
+                                        <div class="position-relative" *ngIf="data?.playerreportsInfo">
+                                            <!-- DYNAMIC IMAGE -->
+                                            <img class="delet_img" [src]="data?.playerreportsInfo?.report?.original"
+                                                *ngIf="data?.playerreportsInfo?.report?.fileType !=='pdf'" />
+                                            <!-- STATIC PDF IMG -->
+                                            <img class="delet_img" src="../../../../assets/images/static_pdf.svg"
+                                                *ngIf="data?.playerreportsInfo?.report?.fileType ==='pdf'" />
+                                            <div class="position-absolute delete_edit">
+                                                <i class="icon_delete" (click)="triggerFileInput('EDIT',data)">
+                                                    <img src="assets/images/{{ sportType }}/edit.svg" alt="" width="15"
+                                                        height="15" />
+                                                </i>
+                                                <i class="icon_edit" (click)="deleteImage(data)">
+                                                    <img src="assets/images/cross_img.svg" alt="" width="18"
+                                                        height="18" />
+                                                </i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

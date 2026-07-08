@@ -1,0 +1,45 @@
+<div class="sports-contracts-popup">
+  <div class="popup-overlay">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+      <div class="popup-header">
+        <h3 class="popup-title">{{ "SPORTS_CONTRACTS.TITLE" | translate }}</h3>
+        <button type="button" class="close-btn" (click)="onClose()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="popup-body">
+        <div class="contract-content">
+          <p class="welcome-message">
+            {{ "SPORTS_CONTRACTS.WELCOME_MESSAGE" | translate }}
+          </p>
+          
+          <div class="contract-details">
+            <h4>{{ "SPORTS_CONTRACTS.CONTRACT_DETAILS" | translate }}</h4>
+            <div class="contract-info">
+              <p>{{ "SPORTS_CONTRACTS.CONTRACT_INFO_TEXT" | translate }}</p>
+            </div>
+          </div>
+          
+          <div class="terms-section">
+            <h4>{{ "SPORTS_CONTRACTS.TERMS_AND_CONDITIONS" | translate }}</h4>
+            <ul class="terms-list">
+              <li>{{ "SPORTS_CONTRACTS.TERM_1" | translate }}</li>
+              <li>{{ "SPORTS_CONTRACTS.TERM_2" | translate }}</li>
+              <li>{{ "SPORTS_CONTRACTS.TERM_3" | translate }}</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="popup-footer">
+        <button type="button" class="btn btn-secondary" (click)="onAction('decline')">
+          {{ "SPORTS_CONTRACTS.DECLINE" | translate }}
+        </button>
+        <button type="button" class="btn btn-primary" (click)="onAction('accept')">
+          {{ "SPORTS_CONTRACTS.ACCEPT" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

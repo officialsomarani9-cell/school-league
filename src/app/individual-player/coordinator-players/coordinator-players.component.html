@@ -1,0 +1,225 @@
+<div class="dashb-main dashb-players create_myteam" id="myActivites">
+  <div class="container-fluid">
+    <div class="bck-top mb-3">
+      <a class="dashb-btn" routerLink="/individual-player/home">
+        <i aria-hidden="true"><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+        <span>{{ "LOGIN.BACK" | translate }}</span>
+      </a>
+    </div>
+    <div class="bck-top headerNav">
+      <nav aria-label="breadcrumb" class="bg-transparent">
+        <ol class="breadcrumb bg-transparent px-0 pb-2 mb-0">
+          <li class="breadcrumb-item">
+            <a routerLink="/individual-player/home" class="text-primary">{{ "COMMON.HOME" | translate }}</a>
+          </li>
+          <li aria-current="page" class="breadcrumb-item active text-secondary">
+            {{ "INDIVIDUAL_PLAYER_REGISTRATION.PLAYERS" | translate }}
+          </li>
+        </ol>
+      </nav>
+    </div>
+ 
+    <div class="filter-set select-qual-filt" [ngStyle]="{ display: isFilterOpen == true ? 'none' : 'block' }">
+      <div class="row align-items-end align-items-lg-center">
+        <div class="col-6 col-lg-3 col-xl-6 justify-content-start">
+          <div class="filter-btn filter-btn-small">
+            <button class="btn btn-primary" (click)="filterBtnClicked()">
+              <img class="mr-2 ml-2" src="assets/images/filter.svg" alt="" />
+              {{ "LEAGUE.FILTER" | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filterBox" [ngClass]="{ filterBoxOpen: isFilterOpen == true }">
+      <form [formGroup]="form" (ngSubmit)="applyFilters()">
+        <div class="filter-set">
+          <div class="row align-items-center">
+            <div class="col-4">
+              <div class="filter-btn">
+                <button class="btn btn-primary" (click)="filterBtnClicked()">
+                  <img class="mr-2 ml-2" src="assets/images/filter.svg" alt="" />
+                  {{ "LEAGUE.Close" | translate }}
+                </button>
+                <i class="bi bi-caret-down-fill" *ngIf="isFilterOpen == true"></i>
+              </div>
+            </div>
+            <div class="col-8"></div>
+          </div>
+        </div>
+
+        <div class="filterOuter filterTryout">
+          <div class="filterInside">
+            <div class="filterClose d-md-none" (click)="filterBtnClicked()">
+              <i class="bi bi-x"></i>
+            </div>
+
+            <div class="row reset-apply">
+              <div class="col-12 ml-auto">
+                <div class="rightButtons">
+                  <button class="btn-outline-primary mr-1 mr-sm-2" type="reset" (click)="resetForm()">
+                    {{ "LEAGUE.RESET" | translate }}
+                  </button>
+                  <button class="btn-outline-primary m-0" type="submit">
+                    {{ "LEAGUE.APPLY_FILTER" | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filterList">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="row myactivityform">
+                    <div class="col-md-12 col-lg-4 form-group">
+                      <label>{{ "REGISTER.PLAYER_NAME" | translate }}</label>
+                      <input type="text" class="form-control" formControlName="playerName"
+                        [placeholder]="'REGISTER.PLAYER_NAME' | translate" />
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'athletic'">
+                      <label>{{ "REGISTER.ATHLETIC_CATEGORY" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        [settings]="sportNameDropdownSetting"
+                        [data]="athleticSportNames"
+                        formControlName="athleticEvent"
+                        placeholder="{{ 'REGISTER.ATHLETIC_CATEGORY' | translate }}">
+                      </ng-multiselect-dropdown>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'athletic' && hasRunningSelected()">
+                      <label>{{ "REGISTER.TRACK_CATEGORY" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        [settings]="trackCategoryDropdownSetting"
+                        [data]="trackCategoryList"
+                        formControlName="trackCategory"
+                        placeholder="{{ 'REGISTER.SELECT_TRACK_CATEGORY' | translate }}">
+                      </ng-multiselect-dropdown>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="shouldShowWeightCategoryFilter()">
+                      <label>{{ "REGISTER.WEIGHT_CATEGORY" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        [settings]="weightCategoryDropdownSetting"
+                        [data]="weightCategoryList"
+                        formControlName="weightCategory"
+                        placeholder="{{ 'REGISTER.SELECT_WEIGHT_CATEGORY' | translate }}">
+                      </ng-multiselect-dropdown>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="shouldShowBeltFilter()">
+                      <label>{{ "REGISTER.COLOR_BELT" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100">
+                        <!-- <mat-label>{{ "REGISTER.COLOR_BELT_PH" | translate }}</mat-label> -->
+                        <mat-select formControlName="beltColor"
+                          placeholder="{{ 'REGISTER.SELECT_COLOR_BELT' | translate }}">
+                          <mat-option *ngFor="let item of (filtersData?.beltColors) || []" [value]="item.id ?? item._id">
+                            {{ api.currentLanguage === 'en' ? (item.en ?? item.name) : (item.ar ?? item.nameArabic) }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group">
+                      <label>{{ "REGISTER.EDU_LEVEL" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        [settings]="educationLevelSetting"
+                        [data]="educationLevelList"
+                        formControlName="educationLevel"
+                        placeholder="{{ 'REGISTER.SELECT_EDUCATION_LEVEL' | translate }}">
+                      </ng-multiselect-dropdown>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group outline_players">
+                      <label>{{ "REGISTER.SCHOOL_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select #schoolSelect formControlName="schoolId"
+                          [compareWith]="compareById"
+                          placeholder="{{ 'REGISTER.SCHOOL_NAME_PH' | translate }}"
+                          (openedChange)="onSchoolSelectOpened($event)">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="schoolIdSearch"
+                              placeholderLabel="{{ 'REGISTER.EDU_ADMIN_SEARCH' | translate }}"
+                              noEntriesFoundLabel="{{ 'COMMON.NO_RECORD_FOUND' | translate }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let school of schoolOptions$ | async" [value]="school">
+                            {{ api.currentLanguage === 'en' ? (school.en || school.name) : (school.ar || school.nameArabic) }}
+                          </mat-option>
+                          <mat-option *ngIf="!(schoolOptions$ | async)?.length">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-md-12 col-lg-4 form-group">
+                      <label>{{ "REGISTER.COACH_NAME" | translate }}</label>
+                      <input type="text" class="form-control" formControlName="coachName"
+                        [placeholder]="'REGISTER.COACH_NAME' | translate" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="container-fluid btm-line my-team player_teams">
+      <div class="table-responsive">
+        <table class="table">
+          <thead class="bg-gradient">
+            <tr>
+              <th class="text-center">#</th>
+              <th class="text-center">{{ "REGISTER.PLAYER_NAME" | translate }}</th>
+              <th class="text-center">{{ "REGISTER.SPORT_NAME" | translate }}</th>
+              <th class="text-center">{{ "REGISTER.TRACK_CATEGORY" | translate }}</th>
+              <th class="text-center">{{ "COMPETITION.BELT_LEVEL" | translate }}</th>
+              <th class="text-center">{{ "LEAGUE.EDUCATION_LEVEL" | translate }}</th>
+              <!-- <th class="text-center">{{ "REGISTER.GENDER" | translate }}</th> -->
+              <th class="text-center">{{ "REGISTER.EDU_ADMIN" | translate }}</th>
+              <th class="text-center">{{ "REGISTER.SCHOOL_NAME" | translate }}</th>
+              <th class="text-center">{{ "REGISTER.COACH_NAME" | translate }}</th>
+              <th class="text-center">{{ "LEAGUE.JOIN_DATE" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let player of playerDataList; let i = index">
+              <td class="text-center">{{ (currentPage - 1) * itemsPerPage + i + 1 }}.</td>
+              <td class="text-black opacity-100 player-name-cell">
+                <div class="d-flex align-items-center justify-content-center">
+                  <a class="player-name-link mb-0 text-primary cursor-pointer text-decoration-underline"
+                    (click)="openPlayerDetail(player)" [title]="getPlayerName(player)">
+                    {{ getPlayerName(player) }}
+                  </a>
+                </div>
+              </td>
+              <td class="text-center">
+                <span class="sport-name-display">{{ getSportNameDisplay(player) }}</span>
+              </td>
+              <td class="text-center">{{ getTrackCategoryDisplay(player) }}</td>
+              <td class="text-center">{{ getBeltDisplay(player) }}</td>
+              <td class="text-center">{{ getEducationLevelDisplay(player) }}</td>
+              <!-- <td class="text-center">{{ player?.gender === 'boy' ? ('REGISTER.BOY' | translate) : (player?.gender === 'girl' ? ('REGISTER.GIRL' | translate) : '–') }}</td> -->
+              <td class="text-center">{{ getEduAdminDisplay(player) }}</td>
+              <td class="text-center">{{ getSchoolDisplay(player) }}</td>
+              <td class="text-center">{{ getCoachDisplay(player) }}</td>
+              <td class="text-center">{{ player?.createdAt ? (player.createdAt | date: 'MMM d, y') : '–' }}</td>
+            </tr>
+            <tr *ngIf="!loadingPlayers && !playerDataList?.length">
+              <td colspan="11" class="text-center">{{ "LEAGUE.NO_PLAYERS" | translate }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row pagi-position report" *ngIf="playerDataList?.length">
+        <div class="col-lg-4 showing-text">
+          {{ "LEAGUE.SHOWING" | translate }} {{ (currentPage - 1) * itemsPerPage + 1 }} {{ "LEAGUE.TO" | translate }}
+          {{ (currentPage - 1) * itemsPerPage + playerDataList.length }} {{ "LEAGUE.OF" | translate }}
+          {{ totalItems }} {{ "LEAGUE.RECORDS" | translate }}
+        </div>
+        <div class="col-lg-8">
+          <pagination [totalItems]="totalItems" (pageChanged)="onPageChange($event.page)" [boundaryLinks]="true"
+            [maxSize]="5" [rotate]="true" [itemsPerPage]="itemsPerPage">
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

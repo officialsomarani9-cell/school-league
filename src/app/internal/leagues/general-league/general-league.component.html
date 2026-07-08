@@ -1,0 +1,933 @@
+<div class="dashb-main">
+  <div class="container-fluid container-xxl">
+    <!-- Header -->
+    <!-- <header class="page-top-images">
+              <div class="userInfo mb-5 playerInfo">
+  
+              </div>
+          </header> -->
+    <!-- Main -->
+
+    <main class="bg-surface-secondary dashboard-outer">
+      <div class="container-fluid">
+        <div>
+          <div class="bck-top mb-3" style="margin-bottom: 40px">
+            <a class="dashb-btn" routerLink="/home">
+              <i aria-hidden="true" class=""><img src="assets/images/arrow-left.svg" alt="" width="15"
+                  height="15" /></i>
+              <span>{{ "LOGIN.BACK" | translate }}</span></a>
+          </div>
+          <nav aria-label="breadcrumb" class="bg-transparent">
+            <ol class="breadcrumb bg-transparent px-0 pb-4">
+              <li class="breadcrumb-item">
+                <a class="text-primary" routerLink="/home">{{
+                  "COMMON.HOME" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "LEAGUE.SCHOOL_TOURNAMENT" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page"
+                *ngIf="leagueType == 'generalLeague'">
+                {{ "LEAGUE.GENERAL" | translate }}
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page"
+                *ngIf="leagueType == 'regionalLeague'">
+                {{ "LEAGUE.CITY" | translate }}
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page" *ngIf="leagueType == 'eliteLeague'">
+                {{ "LEAGUE.ELITE" | translate }}
+              </li>
+            </ol>
+          </nav>
+        </div>
+        <div class="homebox">
+          <div class="row justify-content-center gap-5 no-gutters">
+            <div class="col-12 px-0" [ngClass]="
+                leagueData?.status && this.myTeams?.length == 0
+                  ? 'col-lg-8'
+                  : 'col-lg-12'
+              " *ngIf="myTeams?.length > 0">
+              <div class="userInfo mb-2 playerInfo filter_selection">
+                <div class="btn_style">
+                  <button class="btn">
+                    <i class="mr-2"><img src="assets/images/{{ sportType }}/filter_blue.svg" alt="" /></i>{{
+                    "LEAGUE.FILTER" | translate }}
+                  </button>
+                </div>
+
+                <mat-select placeholder="{{
+                    'REGISTER.SELECT_YOUR_TEAM_NAME' | translate
+                  }}" [(ngModel)]="selectedTeam" (ngModelChange)="onChangeTeam($event)">
+                  <mat-option>
+                    <ngx-mat-select-search [formControl]="teamSearch" placeholderLabel="{{
+                        'REGISTER.SELECT_YOUR_TEAM_NAME' | translate
+                      }}" noEntriesFoundLabel="{{
+                        'COMMON.NO_RECORD_FOUND' | translate
+                      }}">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let team of myTeams" [value]="team?.teamDetails?._id">
+                    {{ team?.teamDetails?.name }}
+                  </mat-option>
+                  <mat-option *ngIf="!myTeams">
+                    {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                  </mat-option>
+                </mat-select>
+              </div>
+            </div>
+            <div class="col-lg-8 col-12 px-0">
+              <div class="homeedu">
+                <!-- Call Banner Component -->
+                <!-- <app-league-banner></app-league-banner> -->
+                <!-- [ngClass]="leagueData?.subLeagueType == 'GROUPING_STAGE' ? 'active' : ''" -->
+                <app-league-banner
+                  [leagueData]="leagueData"
+                  (fieldLocationClick)="openViewMapLocation(mapLocation, $event)">
+                </app-league-banner>
+                <div class="homeedu_tabs pt-2 mt-2 app_league_top_tab" *ngIf="leagueData?._id">
+                  <ul class="nav nav-pills mb-0 px-0" id="pills-tab" role="tablist">
+
+                    <!-- GENERAL LEAGUE GROUPING STAGE -->
+                    <li [class]="getButtonColumnClass()" role="presentation"
+                      *ngIf="(leagueType == 'generalLeague' || leagueType == 'eliteLeague') && showGroupingStageButton">
+                      <button 
+                              class="nav-link text-22"
+                              [class.active]="!isEffectiveKnockoutStage()" 
+                              id="pills-home-tab" 
+                              data-toggle="pill"
+                              [disabled]="leagueType === 'regionalLeague'" 
+                              (click)="setLeague('general')"
+                              data-target="#pills-home" 
+                              type="button" 
+                              role="tab" 
+                              aria-controls="pills-home"
+                              [attr.aria-selected]="!isEffectiveKnockoutStage()" 
+                              title="{{ leagueType === 'eliteLeague' ? ('LEAGUE.Elite_tournament_grouping_stage'| translate) 
+                                      : sportType == 'football' ? ('LEAGUE.Office_tournament_grouping_stage'| translate) 
+                                      : ('LEAGUE.Office_tournament_grouping_stage_OTHER_SPORT'| translate)}}">
+                                    {{
+                                        leagueType === "eliteLeague"
+                                        ? ("LEAGUE.Elite_tournament_grouping_stage" | translate)
+                                        : sportType == 'football' ? ("LEAGUE.Office_tournament_grouping_stage" | translate) 
+                                        : ("LEAGUE.Office_tournament_grouping_stage_OTHER_SPORT" | translate)
+                                    }}
+                      </button>
+                    </li>
+
+                    <!-- GENERAL/ELITE KNOCKOUT -->
+                    <li [class]="getButtonColumnClass() + ' tournament_knockout'" role="presentation" *ngIf="
+                        ((leagueType === 'generalLeague') ||
+                        leagueType === 'eliteLeague') && showKnockoutStageButton
+                      ">
+                      <button [class.active]="isEffectiveKnockoutStage()" class="nav-link text-22" 
+                        id="pills-profile-tab" *ngIf="
+                          leagueType === 'generalLeague'
+                        " (click)="setLeague('FINAL_KNOCKOUT')" data-toggle="pill" data-target="#pills-profile" type="button"
+                        role="tab" aria-controls="pills-profile" [attr.aria-selected]="isEffectiveKnockoutStage()" title="{{
+                          leagueType === 'generalLeague'
+                            ? ('LEAGUE.Office_tournament_knockout' | translate)
+                            : ('LEAGUE.Elite_tournament_knockout' | translate)
+                        }}">
+                        {{
+                        leagueType === "generalLeague"
+                        ? ("LEAGUE.Office_tournament_knockout" | translate)
+                        : ("LEAGUE.Elite_tournament_knockout" | translate)
+                        }}
+                      </button>
+                      <button class="nav-link text-22" id="pills-profile-tab" *ngIf="leagueType === 'eliteLeague'"
+                        [class.active]="isEffectiveKnockoutStage()"
+                        (click)="setLeague('KNOCKOUT')" data-toggle="pill" data-target="#pills-profile" type="button"
+                        role="tab" aria-controls="pills-profile" [attr.aria-selected]="isEffectiveKnockoutStage()" title="{{
+                          'LEAGUE.Elite_tournament_knockout' | translate
+                        }}">
+                        {{ "LEAGUE.Elite_tournament_knockout" | translate }}
+                      </button>
+                    </li>
+
+                    <!-- REGIONAL KNOCKOUT (same as guest label) -->
+                    <li class="col-12 nav-item w-100 tournament_knockout" role="presentation" *ngIf="
+                        leagueType === 'regionalLeague' && showKnockoutStageButton
+                      ">
+                      <button
+                        [class.active]="isEffectiveKnockoutStage()"
+                        class="nav-link text-22 w-100 text-center"
+                        id="pills-regional-knockout-tab"
+                        (click)="setLeague('FINAL_KNOCKOUT')"
+                        data-toggle="pill"
+                        data-target="#pills-profile"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-profile"
+                        [attr.aria-selected]="isEffectiveKnockoutStage()"
+                        title="{{ 'LEAGUE.City_league_knockout_stage' | translate }}">
+                        {{ "LEAGUE.City_league_knockout_stage" | translate }}
+                      </button>
+                    </li>
+
+                    <!-- CITY LEAGUE FINAL KNOCKOUT -->
+                    <li [class]="getButtonColumnClass()" role="presentation" *ngIf="
+                        leagueType === 'generalLeague' &&
+                        showFinalKnockoutButton
+                      ">
+                 
+                      <button 
+                          class="nav-link text-22" 
+                          [class.active]="getEffectiveSubLeagueType() === 'FINAL_KNOCKOUT' || active === 'finalKnockout'" 
+                          id="pills-contact-tab" 
+                          (click)="setLeague('finalKnockout')"
+                          [disabled]="leagueType === 'regionalLeague' || leagueType === 'eliteLeague'"
+                            data-toggle="pill" data-target="#pills-contact" 
+                            type="button" 
+                            role="tab"
+                            aria-controls="pills-contact" 
+                            [attr.aria-selected]="getEffectiveSubLeagueType() === 'FINAL_KNOCKOUT'" title="{{
+                            sportType == 'football'
+                              ? ('LEAGUE.Final_offices_tournament_knockout'| translate)
+                              : ('LEAGUE.Final_offices_tournament_knockout'| translate)}}">
+                          {{ 
+                          sportType == "football"
+                            ? ("LEAGUE.Final_offices_tournament_knockout"| translate)
+                            : ("LEAGUE.Final_offices_tournament_knockout"| translate)
+                          }}
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="timer text-center d-lg-none d-block mt-lg-5 mt-3">
+                    <span class="badge bg-yellow text-primary rounded-pill px-2 py-1 w-100"
+                      *ngIf="leagueData?.status == 'Ongoing' &&  !isEffectiveKnockoutStage()">
+                      <ul class="list-style-none d-flex align-items-center justify-content-center d-flex mb-0">
+                        <li class="bg-transparent text-primary border-right w-100">
+                          {{ "LEAGUE.ONGOING_GROUPPING" | translate }}
+                        </li>
+                      </ul>
+                    </span>
+                    <!-- <span class="badge bg-yellow text-primary rounded-pill px-2 py-1 w-100"
+                      *ngIf="leagueData?.status == 'Ongoing' && getEffectiveSubLeagueType() === 'FINAL_KNOCKOUT'">
+                      <ul class="list-style-none d-flex align-items-center justify-content-center d-flex mb-0">
+                        <li class="bg-transparent text-primary border-right w-100">
+                          {{ "LEAGUE.ONGOING_KNOCKOUT" | translate }}
+                        </li>
+                      </ul>
+                    </span> -->
+                    <span class="badge bg-yellow text-primary rounded-pill px-2 py-1 w-100"
+                      *ngIf="leagueData?.status == 'Ongoing' && isEffectiveKnockoutStage()">
+                      <ul class="list-style-none d-flex align-items-center justify-content-center d-flex mb-0">
+                        <li class="bg-transparent text-primary border-right w-100">
+                          {{ ((leagueType === 'regionalLeague' || leagueType === 'eliteLeague') ? 'LEAGUE.ONGOING_KNOCKOUT' : 'LEAGUE.ONGOING_KNOCKOUT_FINAL') | translate }}
+                        </li>
+                      </ul>
+                    </span>
+                  </div>
+                  <!-- <div class="tab-content" id="pills-tabContent">
+                                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">...</div>
+                                        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">...</div>
+                                        <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">...</div>
+                                      </div> -->
+                </div>
+              </div>
+              <div class="homeedu_tabs pt-3 mt-4 gap-0">
+                <ul class="nav nav-pills mb-3 px-0 regional_league" id="pills-tab" role="tablist">
+                  <li class="nav-item col-sm-3 col-6" role="presentation">
+                    <button class="nav-link"  [class.active]="myModel?.allData && myModel.allData.length > 0" id="pills-home-tab" data-toggle="pill" data-target="#pills-home"
+                      type="button" role="tab" aria-controls="pills-home" aria-selected="true" [disabled]="!myModel?.allData || myModel.allData.length === 0"
+                      >
+                      {{ "LEAGUE.PARTICIPANTS_TEAMS" | translate }}
+                    </button>
+                  </li>
+
+                  <li class="nav-item col-sm-3 col-6" role="presentation">
+                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact" [disabled]="
+                        leagueData?.isGameScheduled == true ? false : true"
+                      type="button" role="tab" aria-controls="pills-contact" aria-selected="false"
+                      (click)="active ? navigateToRoute() : ''">
+                      {{ "LEAGUE.GAMES_SCHEDULE" | translate }}
+                    </button>
+                    <div class="timer text-center">
+                      <!-- Yellow badge reflects current button selection: Grouping stage vs Final knockout -->
+                      <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                        leagueData?.status == 'Ongoing' &&
+                        !isEffectiveKnockoutStage() &&
+                          ((playType == 'generalLeague' && leagueData?.leagueType == 'GENERAL') ||
+                            (playType == 'eliteLeague' && leagueData?.leagueType == 'ELITE'))
+                        ">
+                        {{ "LEAGUE.ONGOING_GROUPPING" | translate }}
+                      </span>
+                      <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                        leagueData?.status == 'Ongoing' &&
+                        isEffectiveKnockoutStage() &&
+                          ((playType == 'generalLeague' && leagueData?.leagueType == 'GENERAL') ||
+                            (playType == 'regionalLeague' && leagueData?.leagueType == 'REGIONAL') ||
+                            (playType == 'eliteLeague' && leagueData?.leagueType == 'ELITE'))
+                        ">
+                        {{ ((leagueType === 'regionalLeague' || leagueType === 'eliteLeague') ? 'LEAGUE.ONGOING_KNOCKOUT' : 'LEAGUE.ONGOING_KNOCKOUT_FINAL') | translate }}
+                      </span>
+                    </div>
+                  </li>
+                  <li class="nav-item col-sm-3 col-6" role="presentation">
+                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill" [disabled]="
+                        leagueData?.isSubLeagueTypeWinner == true ? false : true
+                      " data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact"
+                      aria-selected="false" (click)="active ? goToWinnersPage(leagueId) : ''">
+                      {{ "LEAGUE.WINNERS" | translate }}
+                    </button>
+                  </li>
+                  <li class="nav-item col-sm-3 col-6" role="presentation">
+                    <button class="nav-link" id="pills-contact-tab" data-toggle="pill" data-target="#pills-contact"
+                      type="button" role="tab" aria-controls="pills-contact" aria-selected="false" [disabled]="
+                        leagueData?.isSubLeagueTypeWinner == true ? false : true
+                      " (click)="active ? navigateToRoute() : ''">
+                      {{ "LEAGUE.TOP_RANKING_PLAYERS" | translate }}
+                    </button>
+                  </li>
+                </ul>
+                <!-- <div class="tab-content" id="pills-tabContent">
+                                      <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">...</div>
+                                      <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">...</div>
+                                      <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab">...</div>
+                                  </div> -->
+              </div>
+              <div class="mt-5 card-table overflow-hidden" *ngIf="myModel?.allData && myModel.allData.length > 0">
+                <div class="table-responsive-sm generalLeaguetable">
+                  <ul class="general_title_leaguetable">
+                    <li>{{ "LEAGUE.TEAMS" | translate }}</li>
+                    <li>{{ "COMMON.PLAYERS" | translate }}</li>
+                  </ul>
+                  <mat-accordion>
+                    <mat-expansion-panel hideToggle [expanded]="data.isOpen" *ngFor="let data of myModel.allData; let i = index">
+                      <mat-expansion-panel-header (click)="data.isOpen = !data.isOpen; data.isOpen && getLeagueTeamPlayers(data?.teamId || data?.teamDetails?._id); $event.stopPropagation(); $event.preventDefault()">
+                        <mat-panel-title>
+                          {{ (myModel.currentPage - 1) * 10 + i + 1 }}.
+                        </mat-panel-title>
+                        <mat-panel-title [ngClass]="data?.isMyTeam ? 'myTeamColor' : ''">
+                          <h6 
+                            class="mb-0 clamp clamp1" 
+                            [title]="getFullTeamName(data?.teamDetails?.name)"
+                            [dir]="getTeamNameDirection(data?.teamDetails?.name, data?.schoolDetail)">
+                            {{ api.fixTeamName(data?.teamDetails?.name) || "-" }}
+                          </h6>
+                          <span class="clamp clamp1" title="{{
+                              this.api.currentLanguage == 'en'
+                                ? data?.schoolDetail?.en
+                                : data?.schoolDetail?.ar
+                            }}">{{
+                            this.api.currentLanguage == "en"
+                            ? data?.schoolDetail?.en
+                            : data?.schoolDetail?.ar
+                            }}</span>
+                        </mat-panel-title>
+                        <mat-panel-title *ngIf="data?.playerCount > 0">
+                          <p>{{ data?.playerCount }}</p>
+                          <p class="d-md-block d-none">
+                            {{ "COMMON.PLAYERS" | translate }} |
+                          </p>
+                          <span class="profile_thumb">
+                            <i><img alt="" [src]="
+                                  player?.isReplacedFrom == false
+                                    ? player?.profileImage?.thumbnail
+                                      ? player?.profileImage?.thumbnail
+                                      : player?.gender == 'boy'
+                                      ? api.malePlaceholder
+                                      : api.femalePlaceholder
+                                    : player?.replacePlayerInfo?.[0]
+                                        ?.newPlayerDetails?.profileImage
+                                        ?.thumbnail
+                                    ? player?.replacePlayerInfo?.[0]
+                                        ?.newPlayerDetails?.profileImage
+                                        ?.thumbnail
+                                    : player?.gender == 'boy'
+                                    ? api.malePlaceholder
+                                    : api.femalePlaceholder
+                                " *ngFor="
+                                  let player of data?.playerDetails.slice(0, 5);
+                                  let i = index
+                                " class="" /></i>
+
+                            <p *ngIf="data?.playerCount > 5">
+                              +{{ data?.playerCount - 5 }}
+                            </p>
+                          </span>
+                        </mat-panel-title>
+                        <mat-panel-title>
+                          <div class="arrow">
+                            <i><img src="assets/images/arrow_top.svg" alt="" /></i>
+                          </div>
+                        </mat-panel-title>
+                      </mat-expansion-panel-header>
+                      <div class="bg-gradient">
+                        <h4 class="text-18 text-secondary text-center pt-4">
+                          {{ "COMMON.PLAYERS" | translate }}
+                        </h4>
+                        <div class="playerlisting pb-4">
+                          <div class="col-lg-9 col-12 mx-auto">
+                            <div class="row align-items-start player_list mx-0">
+                              <div class="col-12">
+                                <ul class="list-style-none" *ngIf="leagueTeamPlayers?.length > 0">
+                                  <li class="" *ngFor="
+                                      let player of leagueTeamPlayers;
+                                      let j = index
+                                    ">
+                                    <div class="d-flex align-items-center justify-content-between profile_thumb">
+                                      <span class="d-flex align-items-center"><i class="px-2"><img [src]="
+                                              player?.isReplacedFrom == false
+                                                ? player?.profileImage
+                                                    ?.thumbnail
+                                                  ? player?.profileImage
+                                                      ?.thumbnail
+                                                  : player?.gender == 'boy'
+                                                  ? api.malePlaceholder
+                                                  : api.femalePlaceholder
+                                                : player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails
+                                                    ?.profileImage?.thumbnail
+                                                ? player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails
+                                                    ?.profileImage?.thumbnail
+                                                : player?.gender == 'boy'
+                                                ? api.malePlaceholder
+                                                : api.femalePlaceholder
+                                            " alt="" /></i>
+                                        <span>
+                                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                                              player?.isReplacedFrom == true
+                                                ? 'line-over'
+                                                : ''
+                                            " title="{{
+                                              api.currentLanguage == 'en'
+                                                ? player?.fullName
+                                                : player?.arabicFullName
+                                            }}">
+                                            {{
+                                            api.currentLanguage == "en"
+                                            ? player?.fullName
+                                            : player?.arabicFullName
+                                            }}
+                                          </h5>
+                                          <h5 *ngIf="
+                                              player?.isReplacedFrom == true
+                                            " class="mb-0 text-14 clamp clamp1" title="{{
+                                              api.currentLanguage == 'en'
+                                                ? player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails?.fullName
+                                                : player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails
+                                                    ?.arabicFullName
+                                            }}">
+                                            {{
+                                            api.currentLanguage == "en"
+                                            ? player?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                            : player?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails
+                                            ?.arabicFullName
+                                            }}
+                                          </h5>
+                                          <p class="mb-0 clamp clamp1 text-secondary" *ngIf="player?.positionInfo"
+                                            title="{{
+                                              player?.isReplacedFrom == false
+                                                ? this.api.currentLanguage ==
+                                                  'en'
+                                                  ? player?.positionInfo?.en
+                                                  : player?.positionInfo?.ar
+                                                : this.api.currentLanguage ==
+                                                  'en'
+                                                ? player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails
+                                                    ?.positionInfo?.en
+                                                : player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails
+                                                    ?.positionInfo?.ar
+                                            }}">
+                                            {{
+                                            player?.isReplacedFrom == false
+                                            ? this.api.currentLanguage ==
+                                            "en"
+                                            ? player?.positionInfo?.en
+                                            : player?.positionInfo?.ar
+                                            : this.api.currentLanguage ==
+                                            "en"
+                                            ? player?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails
+                                            ?.positionInfo?.en
+                                            : player?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails
+                                            ?.positionInfo?.ar
+                                            }}
+                                          </p>
+                                          <p class="mb-0" *ngIf="!player?.positionInfo">
+                                            -
+                                          </p>
+                                          <app-parent-approvals-info [parentApproval]="player?.parentApproval"
+                                            [photographeyQuestions]="player?.playerphotographerquestionsInfo"
+                                            [sportType]="sportType"></app-parent-approvals-info>
+                                        </span>
+                                      </span>
+
+                                      <i class="position-relative">
+                                        <img src="../../../../assets/images/{{
+                                            sportType
+                                          }}/info_icon.svg" alt="" style="
+                                            width: 15px;
+                                            height: 15px;
+                                            margin: 0 10px;
+                                          " (click)="
+                                            showHideTopRankPlayerInfo(
+                                              leagueTeamPlayers,
+                                              j,
+                                              player?.isReplacedFrom == false
+                                                ? player?._id
+                                                : player?.replacePlayerInfo?.[0]
+                                                    ?.newPlayerDetails?._id,
+                                              'open'
+                                            )
+                                          " />
+                                      </i>
+                                    </div>
+                                    <!-- info popup -->
+                                    <app-top-ranking-player-info-popup [infoData]="infoData?.matchesDetails"
+                                      (onClosePopup)="
+                                        showHideTopRankPlayerInfo(
+                                          leagueTeamPlayers,
+                                          i,
+                                          player?.isReplacedFrom == false
+                                            ? player?._id
+                                            : player?.replacePlayerInfo?.[0]
+                                                ?.newPlayerDetails?._id,
+                                          'close'
+                                        )
+                                      " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </mat-expansion-panel>
+                  </mat-accordion>
+                </div>
+              </div>
+              <div class="container-fluid">
+                <div class="row pagi-position report" *ngIf="myModel?.allData?.length">
+                  <div class="col-5 showing-text">
+                    {{ "LEAGUE.SHOWING" | translate }}
+                    {{ (myModel.currentPage - 1) * 10 + 1 }}
+                    {{ "LEAGUE.TO" | translate }}
+                    {{
+                    (myModel.currentPage - 1) * 10 + myModel.allData.length
+                    }}
+                    {{ "LEAGUE.OF" | translate }} {{ myModel.totalItems }}
+                    {{ "LEAGUE.RECORDS" | translate }}
+                  </div>
+                  <div class="col-7">
+                    <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)"
+                      [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+                    </pagination>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side My Team Listing start -->
+            <div class="col-lg-4 col-12 games_type mt-lg-0 mt-5" *ngIf="myTeam?._id">
+              <div class="rightpanel">
+                <div class="row align-items-start mx-0 pl-lg-4 pl-0">
+                  <div class="col-lg-12 col-12 mb-4">
+                    <div class="new-heading d-flex align-items-center justify-content-between mb-4">
+                      <h4 class="mb-0">{{ "LEAGUE.MY_TEAM" | translate }}</h4>
+                      <!--  (click)="openModelSide(teamAndPlayer,'add',null,null)" -->
+                      <!-- <button class="border-0 bg-transparent text-primary p-0"><i
+                                                      class="mr-2"><img src="assets/images/plus.svg"
+                                                          alt="" /></i>{{'REGISTER.ADD_NEW_TEAM' | translate}}</button> -->
+                    </div>
+                    <span *ngIf="checkIsTeamLoosed" class="bg-lightorange text-white p-2 d-block mb-3 borderradius8">
+                      {{ "LEAGUE.LOOSED_TEAM_MSG" | translate }}
+                      {{
+                      teamLoosedMsg
+                      ? api.currentLanguage == "en"
+                      ? teamLoosedMsg.en
+                      : teamLoosedMsg.ar
+                      : ""
+                      }}
+                    </span>
+                    <div class="card mb-3 my_team">
+                      <div class="card-body row no-gutters align-items-start border-bottom bg-gradient">
+                        <div class="col-lg-5 col-6">
+                          <h6 
+                            class="mb-0"
+                            style="cursor: pointer">
+                            <label 
+                              class="clamp"
+                              [ngClass]="{'clamp1': !isTeamNameExpanded(myTeam?._id), 'mb-2': isTeamNameExpanded(myTeam?._id)}"
+                              [title]="getFullTeamName(myTeam?.name)"
+                              [innerHTML]="getTeamNameDisplay(myTeam?.name, myTeam?._id, 20)"
+                              [dir]="getTeamNameDirection(myTeam?.name, myTeam?.schoolDetail)"
+                              (click)="toggleTeamNameExpansion(myTeam?._id, $event)">
+                            </label>
+                          </h6>
+                          <p class="mb-0 clamp clamp1" title="{{
+                              this.api.currentLanguage == 'en'
+                                ? myTeam?.schoolDetail?.en
+                                : myTeam?.schoolDetail?.ar
+                            }}">
+                            {{
+                            this.api.currentLanguage == "en"
+                            ? myTeam?.schoolDetail?.en
+                            : myTeam?.schoolDetail?.ar
+                            }}
+                          </p>
+                        </div>
+                        <div class="col-lg-7 col-6 text-right">
+                          <a (click)="
+                              openModelSide(
+                                teams,
+                                'addNewPlayer',
+                                myTeam?._id,
+                                null
+                              )
+                            " *ngIf="
+                              leagueType == 'generalLeague' && checkPermissions?.isPlayerCanAdd == true &&
+                              !checkIsTeamLoosed
+                            "
+                            class="font-CircularStd font-weight-normal text-14 bg-gradient border-0 bg-light text-primary p-2"
+                            style="border-radius: 4px"><i class="mr-2"><img src="assets/images/{{
+                                  sportType
+                                }}/add_new_team.svg" alt="" width="14" height="14" /></i>{{ "REGISTER.ADD_NEW_PLAYER" |
+                            translate }}</a>
+                          <a *ngIf="
+                              !checkIsTeamLoosed &&
+                              leagueType != 'generalLeague' &&
+                              leagueData?.status == 'Upcoming' &&
+                              ((leagueType == 'regionalLeague' &&
+                                leagueData?.leagueType == 'REGIONAL') ||
+                                (leagueType == 'eliteLeague' &&
+                                  leagueData?.leagueType == 'ELITE'))
+                            " (click)="goToCustomizeMyTeam()" routerLink=""
+                            class="font-CircularStd font-weight-normal text-14 bg-gradient border-0 bg-light text-primary p-2"
+                            style="border-radius: 4px"><i class="mr-2"><img src="assets/images/{{
+                                  sportType
+                                }}/add_new_team.svg" alt="" width="14" height="14" /></i>{{ "LEAGUE.CUSTOMIZE_TEAM" |
+                            translate }}
+                          </a>
+                        </div>
+                      </div>
+
+                      <div class="">
+                        <div class="bg-white">
+                          <div class="col-12 mx-auto listing-rightpanel">
+                            <div class="row align-items-start player_list no-gutters">
+                              <div class="col-12">
+                                <ul class="list-style-none" *ngIf="myTeamList?.length > 0">
+                                  <li class="" *ngFor="
+                                      let player of myTeamList;
+                                      let i = index
+                                    ">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                      <div class="d-flex align-items-center justify-content-start">
+                                        <span>{{ i + 1 }}.</span>
+                                        <div class="profile_thumb">
+                                          <i class="px-2"><img [src]="
+                                                player?.isReplacedFrom == false
+                                                  ? player?.profileImage
+                                                      ?.thumbnail
+                                                    ? player?.profileImage
+                                                        ?.thumbnail
+                                                    : player?.gender == 'boy'
+                                                    ? api.malePlaceholder
+                                                    : api.femalePlaceholder
+                                                  : player?.replacePlayerInfo[0]
+                                                      ?.newPlayerDetails
+                                                      ?.profileImage?.thumbnail
+                                                  ? player?.replacePlayerInfo[0]
+                                                      ?.newPlayerDetails
+                                                      ?.profileImage?.thumbnail
+                                                  : player?.gender == 'boy'
+                                                  ? api.malePlaceholder
+                                                  : api.femalePlaceholder
+                                              " alt="" /></i>
+                                        </div>
+
+                                        <span>
+                                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                                              player?.isReplacedFrom == true
+                                                ? 'line-over'
+                                                : ''
+                                            " title="{{
+                                              api.currentLanguage == 'en'
+                                                ? player?.fullName
+                                                : player?.arabicFullName
+                                            }}">
+                                            {{
+                                            api.currentLanguage == "en"
+                                            ? player?.fullName
+                                            : player?.arabicFullName
+                                            }}
+                                          </h5>
+                                          <h5 *ngIf="
+                                              player?.isReplacedFrom == true
+                                            " class="mb-0 text-14 clamp clamp1" title="{{
+                                              api.currentLanguage == 'en'
+                                                ? player?.replacePlayerInfo[0]
+                                                    ?.newPlayerDetails?.fullName
+                                                : player?.replacePlayerInfo[0]
+                                                    ?.newPlayerDetails
+                                                    ?.arabicFullName
+                                            }}">
+                                            {{
+                                            api.currentLanguage == "en"
+                                            ? player?.replacePlayerInfo[0]
+                                            ?.newPlayerDetails?.fullName
+                                            : player?.replacePlayerInfo[0]
+                                            ?.newPlayerDetails
+                                            ?.arabicFullName
+                                            }}
+                                          </h5>
+                                          <p class="mb-0 text-secondary clamp clamp1" *ngIf="player?.positionInfo"
+                                            title="{{
+                                              player?.isReplacedFrom == false
+                                                ? this.api.currentLanguage ==
+                                                  'en'
+                                                  ? player?.positionInfo?.en
+                                                  : player?.positionInfo?.ar
+                                                : this.api.currentLanguage ==
+                                                  'en'
+                                                ? player?.replacePlayerInfo[0]
+                                                    ?.newPlayerDetails
+                                                    ?.positionInfo?.en
+                                                : player?.replacePlayerInfo[0]
+                                                    ?.newPlayerDetails
+                                                    ?.positionInfo?.ar
+                                            }}">
+                                            {{
+                                            player?.isReplacedFrom == false
+                                            ? this.api.currentLanguage ==
+                                            "en"
+                                            ? player?.positionInfo?.en
+                                            : player?.positionInfo?.ar
+                                            : this.api.currentLanguage ==
+                                            "en"
+                                            ? player?.replacePlayerInfo[0]
+                                            ?.newPlayerDetails
+                                            ?.positionInfo?.en
+                                            : player?.replacePlayerInfo[0]
+                                            ?.newPlayerDetails
+                                            ?.positionInfo?.ar
+                                            }}
+                                          </p>
+                                          <p class="mb-0 text-secondary" *ngIf="!player?.positionInfo">
+                                            -
+                                          </p>
+                                          <app-parent-approvals-info [parentApproval]="player?.parentApproval"
+                                            [photographeyQuestions]="player?.playerphotographerquestionsInfo"
+                                            [sportType]="sportType"></app-parent-approvals-info>
+                                        </span>
+                                        <i class="position-relative" style="
+                                            top: -12px;
+                                            left: 10px;
+                                            right: 10px;
+                                          ">
+                                          <img src="../../../../assets/images/{{
+                                              sportType
+                                            }}/info_icon.svg" alt="" style="width: 15px; height: 15px" (click)="
+                                              showHideTopRankPlayerInfo(
+                                                myTeamList,
+                                                i,
+                                                player?.isReplacedFrom == false
+                                                  ? player?._id
+                                                  : player?.replacePlayerInfo[0]
+                                                      ?.newPlayerDetails?._id,
+                                                'open'
+                                              )
+                                            " />
+                                        </i>
+                                      </div>
+                                      <ng-container
+                                        *ngIf="(player?.isTeamCanEdit && player?.isTeamCanDelete) ||player?.isTeamCanDelete || player?.isTeamCanEdit || player?.isPlayerCanEdit || player?.isPlayerCanDelete">
+                                        <span class="justify-self-end d-flex align-items-center">
+                                          <i (click)="openModelSide(teams,'editPlayer',teamId,
+                                            player?.isReplacedFrom == false ? player?._id : player?.replacePlayerInfo[0] ?.newPlayerDetails?._id) "
+                                            class="px-2" *ngIf="player?.isPlayerCanEdit">
+                                            <img src="assets/images/{{sportType}}/edit.svg" width="15px" height="15px"
+                                              alt="" />
+                                          </i>
+                                          <i (click)="confirmToDelete(player,'player',teamId,confirmation)" class="px-2"
+                                            *ngIf="player?.isPlayerCanDelete">
+                                            <img src="assets/images/{{sportType}}/delete.svg" width="15px" height="15px"
+                                              alt="" />
+                                          </i>
+                                        </span>
+                                      </ng-container>
+                                    </div>
+                                    <!-- info popup -->
+                                    <app-top-ranking-player-info-popup [infoData]="infoData?.matchesDetails"
+                                      (onClosePopup)="
+                                        showHideTopRankPlayerInfo(
+                                          myTeamList,
+                                          i,
+                                          player?.isReplacedFrom == false
+                                            ? player?._id
+                                            : player?.replacePlayerInfo[0]
+                                                ?.newPlayerDetails?._id,
+                                          'close'
+                                        )
+                                      " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 edit_widthdraw" *ngIf="
+                              !checkIsTeamLoosed && myTeamList?.length > 0
+                            ">
+                            <div class="row align-items-center no-gutters">
+                              <div class="col" *ngIf="
+                                  leagueType == 'generalLeague' &&
+                                  !checkIsTeamLoosed && checkPermissions?.isTeamCanEdit
+                                ">
+                                <button class="btn btn-secondary w-100 py-2" (click)="
+                                    openModelSide(
+                                      teams,
+                                      'editTeam',
+                                      teamId,
+                                      null
+                                    )
+                                  ">
+                                  {{ "LEAGUE.EDIT_TEAM" | translate }}
+                                </button>
+                              </div> 
+                              <div class="col" [ngClass]="
+                                  leagueData?.status == 'Upcoming'
+                                    ? 'no-border'
+                                    : 'replace-border'
+                                " *ngIf="leagueData?.leagueType != 'GENERAL'">
+                                <button [disabled]="
+                                    leagueData?.leagueType ==
+                                      currentStages?.leagueType &&
+                                    leagueData?.subLeagueType ==
+                                      currentStages?.subLeagueType &&
+                                    leagueData?.isGameStarted == false
+                                      ? false
+                                      : true
+                                  " class="btn btn-outline-secondary w-100 py-2" (click)="goToReplacePlayers()">
+                                  {{ "LEAGUE.REPLACE_PLAYER" | translate }}
+                                </button>
+                              </div>
+
+                              <!-- Withdraw button hide - as per Nour on Oct 27, 2025 -->
+
+                              <!-- <div class="col" *ngIf="
+                                  leagueData?.status == 'Upcoming' &&
+                                  leagueType == 'generalLeague'
+                                ">
+                                <button class="btn btn-outline-secondary w-100 py-2"
+                                  (click)="openModal(withdrawConfirmation)" *ngIf="myTeam?.isWithdraw == false">
+                                  {{ "LEAGUE.WITHDRAW" | translate }}
+                                </button>
+
+                                <button class="btn btn-outline-secondary w-100 py-2" (click)="openModal(rejoinConf)"
+                                  *ngIf="myTeam?.isWithdraw == true">
+                                  {{ "LEAGUE.REJOIN" | translate }}
+                                </button>
+                              </div> -->
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Right Side My Team Listing ends -->
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<ng-template #teams>
+  <app-teams-and-players [role]="role" [recievedTeamId]="teamId" [recievedPlayerId]="playerId"
+    (playerAddedOrEdited)="refreshPlayerListing($event)" (finalSubmit)="getResponse($event)"></app-teams-and-players>
+</ng-template>
+
+<ng-template #withdrawConfirmation>
+  <div class="option-modal thank_account bg-white overflow-hidden" style="border-radius: 12px">
+    <div class="modal-header text-center justify-content-center"
+      style="padding-top: 5px !important; padding-bottom: 5px !important">
+      <h5 class="mb-0 p-3 font-weight-bold">
+        {{ "LEAGUE.ARE_YOU_SURE_WD" | translate }}
+      </h5>
+      <!-- <button type="button" class=" border-0 cross_icon_img" (click)="api.hideModal()"><i><img
+                  src="assets/images/cross_icon_img.svg" alt="" /></i></button> -->
+    </div>
+    <form [formGroup]="form" (ngSubmit)="widthdrawSubmit()">
+      <div class="modal-body">
+        <textarea placeholder="{{ 'LEAGUE.WD_PLACEHOLDER' | translate }}" class="" style="min-height: 200px"
+          formControlName="reason"></textarea>
+        <div class="text-danger text-left" *ngIf="
+            form.controls['reason'].hasError('required') &&
+            form.controls['reason'].touched
+          ">
+          {{ "LEAGUE.WITHDRAW_REASON" | translate }}
+        </div>
+        <div class="d-flex align-items-center pt-3 footer_buttons" style="gap: 12px">
+          <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+            {{ "COMMON.CANCEL" | translate }}
+          </button>
+          <button [disabled]="btnDisabled" type="submit" class="btn btn-primary bg-lightgrey w-50">
+            {{ "LEAGUE.WITHDRAW" | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #confirmation>
+  <div class="option-modal">
+    <div class="modal-header 12 my-4">
+      <h5 class="modal-title mb-0" *ngIf="itemToDelete == 'player'">
+        {{ "REGISTER.ARE_YOU_SURE_DELETE_PLAYER" | translate }}
+      </h5>
+    </div>
+    <div class="modal-body d-flex align-items-center justify-content-center"
+      style="padding-bottom: 20px !important; gap: 12px">
+      <!-- <p>{{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</p>  -->
+      <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+        {{ "REGISTER.NO" | translate }}
+      </button>
+      <button type="button" class="btn btn-primary w-50" (click)="confirmYes()">
+        {{ "REGISTER.YES" | translate }}
+      </button>
+    </div>
+    <div class="modal-footer"></div>
+  </div>
+</ng-template>
+
+<ng-template #mapLocation>
+  <app-view-field-location-map [data]="groupArrangementData" [centerOnField]="true"></app-view-field-location-map>
+</ng-template>
+
+<ng-template #rejoinConf>
+  <div class="option-modal">
+    <div class="modal-header 12 my-4">
+      <h5 class="modal-title mb-0">
+        {{ "LEAGUE.REJOIN_CONFIRM" | translate }}
+      </h5>
+    </div>
+    <div class="modal-body d-flex align-items-center justify-content-center"
+      style="padding-bottom: 20px !important; gap: 12px">
+      <!-- <p>{{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</p>  -->
+      <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+        {{ "REGISTER.NO" | translate }}
+      </button>
+      <button type="button" class="btn btn-primary w-50" (click)="confirmYesRejoin()">
+        {{ "REGISTER.YES" | translate }}
+      </button>
+    </div>
+    <div class="modal-footer"></div>
+  </div>
+</ng-template>

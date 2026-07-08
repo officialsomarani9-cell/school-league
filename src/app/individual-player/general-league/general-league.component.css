@@ -1,0 +1,691 @@
+/* League Banner Styles - Matching existing structure */
+.home_edu_level {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.home_edu_level::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('../../../assets/images/athletic_bg.png') no-repeat center center;
+  background-size: cover;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.home_edu_level > * {
+  /* position: relative;
+  z-index: 1; */
+}
+
+
+.footer_onboard {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  z-index: 2;
+}
+
+.footer_onboard footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer_onboard footer img {
+  height: 40px;
+  opacity: 0.9;
+}
+
+/* Stage Selection Tabs */
+.app_league_top_tab .nav-pills {
+  display: flex;
+  gap: 0;
+}
+
+.app_league_top_tab .nav-pills .nav-item {
+  flex: 1;
+}
+
+.app_league_top_tab .nav-link {
+  border-radius: 8px;
+  padding: 15px 20px;
+  font-size: 18px;
+  font-weight: 600;
+  border: 2px solid rgba(var(--primarycolor));
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(var(--primarycolor));
+  transition: all 0.3s ease;
+}
+
+.app_league_top_tab .nav-link.active {
+  background: rgba(var(--primarycolor));
+  color: white;
+  border-color: rgba(var(--primarycolor));
+}
+
+.app_league_top_tab .nav-link:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(var(--primarycolor)) !important;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* Secondary Navigation Buttons */
+.regional_league .nav-pills {
+  display: flex;
+  gap: 0;
+}
+
+.regional_league .nav-item {
+  flex: 1;
+}
+
+
+.regional_league .nav-link {
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  background: white;
+  color: #333;
+  border: 2px solid rgba(var(--primarycolor)) !important;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.regional_league .nav-link.active {
+  background: rgba(var(--primarycolor));
+  color: rgba(var(--white));
+  border-color: rgba(var(--primarycolor));
+  font-weight: 600;
+}
+
+.regional_league .nav-link:disabled {
+  background: #f8f9fa;
+  color: #adb5bd;
+  cursor: not-allowed;
+}
+
+.timer {
+  margin-top: 8px;
+}
+
+.timer .badge {
+  font-size: 11px;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+
+/* Table Styles */
+.card-table {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.table.Participantsteam {
+  margin-bottom: 0;
+}
+
+.table.Participantsteam thead {
+  background: #f8f9fa;
+}
+
+.table.Participantsteam thead td:nth-child(1),
+.table.Participantsteam tbody th:nth-of-type(1) {
+  width: 10px;
+    min-width: 20px;
+    max-width: 20px;
+}
+
+/* Serial number font size to match internal component - matching mat-panel-title default */
+.table.Participantsteam tbody th {
+  font-size: 28px !important;
+  font-weight: 400 !important;
+  color: rgba(var(--black));
+  font-family: inherit;
+}
+.table.Participantsteam thead th {
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  padding: 15px;
+  text-align: left !important;
+}
+
+.table.Participantsteam tbody td,
+.table.Participantsteam thead th {
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+  /* vertical-align: middle; */
+}
+
+.table.Participantsteam tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.table.Participantsteam tbody tr:last-child td,
+.table.Participantsteam tbody tr:last-child th {
+  border-bottom: none;
+}
+
+.table.Participantsteam tbody td{
+  font-family: CircularStd-bold!important;
+  font-size: 16px !important;
+  font-weight: normal !important;
+}
+/* .table.Participantsteam tbody td{
+  text-align: left !important;
+}  */
+
+/* Tab Content */
+.tab-content {
+  margin-top: 20px;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+.league-header h2 {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.league-location p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.league-category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.league-category .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.league-dates {
+  margin-top: 15px;
+}
+
+.league-dates p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.league-status {
+  margin-top: 15px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.status-upcoming {
+  background: rgba(255, 193, 7, 0.3);
+  color: #ffc107;
+  border: 1px solid #ffc107;
+}
+
+.status-badge.status-ongoing {
+  background: rgba(40, 167, 69, 0.3);
+  color: #28a745;
+  border: 1px solid #28a745;
+}
+
+.status-badge.status-completed {
+  background: rgba(108, 117, 125, 0.3);
+  color: #6c757d;
+  border: 1px solid #6c757d;
+}
+
+.league-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 36px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.league-logos {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.league-logos img {
+  height: 40px;
+  opacity: 0.8;
+}
+
+/* Participants Table Styles */
+.card-table {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  padding: 20px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+  border-radius: 12px 12px 0 0;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.table.Participantsteam {
+  margin-bottom: 0;
+}
+
+.table.Participantsteam thead {
+  background: #f8f9fa;
+}
+
+.table.Participantsteam thead th {
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  padding: 15px;
+  text-align: left;
+}
+
+.table.Participantsteam tbody td,
+.table.Participantsteam tbody th {
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.table.Participantsteam tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.table.Participantsteam tbody tr:last-child td,
+.table.Participantsteam tbody tr:last-child th {
+  border-bottom: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .league-overview-card {
+    padding: 20px;
+  }
+
+  .league-header h2 {
+    font-size: 22px;
+  }
+
+  .league-stats {
+    margin-top: 20px;
+  }
+
+  .stat-value {
+    font-size: 28px;
+  }
+
+  .league-logos {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .league-logos img {
+    height: 30px;
+  }
+
+  .table.Participantsteam thead th,
+  .table.Participantsteam tbody td {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  /* Serial number font size on mobile - matching internal component */
+  .table.Participantsteam tbody th {
+    font-size: 18px !important;
+    padding: 10px;
+  }
+}
+
+/* Group Stage Styles */
+.groupstagegroups.nav-tabs {
+  border-bottom: 1px solid rgba(var(--primarycolor), 0.102);
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.groupstagegroups.nav-tabs button {
+  padding-left: 25px;
+  padding-right: 25px;
+  min-width: 120px;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.groupstagegroups.nav-tabs li .active {
+  border-width: 2px 2px 0px 2px;
+  border-style: solid;
+  border-color: rgba(var(--primarycolor));
+  background: white;
+  color: rgba(var(--primarycolor));
+  font-weight: 600;
+}
+
+.groupstagegroups.nav-tabs li button {
+  background: #f8f9fa;
+  color: #495057;
+  border: 1px solid #e9ecef;
+  font-weight: 500;
+}
+
+.groupstage {
+  position: relative;
+}
+
+.groupstage .bg-gradient {
+  border-radius: 8px;
+  border: 1px solid rgba(var(--primarycolor), 0.102);
+  background: white;
+  padding: 20px;
+}
+
+.groupstage ul.player_info {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.groupstage ul.player_info li {
+  margin-bottom: 15px;
+}
+
+.groupstage ul.player_info li label {
+  font-size: 12px !important;
+  font-weight: 450;
+  display: block;
+  color: rgba(var(--primarycolor), 0.55);
+  margin-bottom: 5px;
+}
+
+.groupstage ul.player_info li p {
+  margin-bottom: 0;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 20px;
+  color: rgba(var(--primarycolor), 1);
+}
+
+.groupstage .notregistered {
+  position: relative;
+  width: 100px;
+  margin: auto;
+  top: -2px;
+}
+
+.groupstage .notregistered figure {
+  background: rgba(var(--primarycolor), 0.03);
+  padding: 30px;
+  border-radius: 50%;
+  position: relative;
+  margin: 0;
+}
+
+.groupstage .notregistered figure::before {
+  position: absolute;
+  content: "";
+  background: rgba(var(--primarycolor), 0.05);
+  padding: 10px;
+  width: 80%;
+  height: 80%;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.groupstage .notregistered figure img {
+  opacity: 0.4;
+  width: 40px;
+  height: 40px;
+}
+
+.groupstage_football {
+  left: 0;
+  right: 0;
+  top: -23px;
+  transform: translateY(23px);
+}
+
+/* Group Cards */
+.accordion .card {
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.accordion .card-header {
+  background: rgba(var(--primarycolor));
+  border-bottom: none;
+  padding: 15px 20px;
+}
+
+.accordion .card-header h2 {
+  margin: 0;
+}
+
+.accordion .card-header .btn-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.accordion .card-header .btn-link i {
+  display: flex;
+  align-items: center;
+}
+
+.accordion .card-header .btn-link i img {
+  width: 24px;
+  height: 24px;
+}
+
+.accordion .card-header i img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+}
+
+.accordion .card-body {
+  padding: 15px 20px;
+}
+
+.accordion .card-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.accordion .card-body ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.accordion .card-body ul li:last-child {
+  border-bottom: none;
+}
+
+.accordion .card-body ul li label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 500;
+  color: #333;
+}
+
+.accordion .card-body ul li label span {
+  color: rgba(var(--primarycolor));
+  font-weight: 600;
+  min-width: 20px;
+}
+
+.accordion .card-body ul li label h6 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Right Sidebar: My Team Styles */
+.rightpanel {
+  position: sticky;
+  top: 20px;
+}
+
+.games_type {
+  margin-top: 0;
+}
+
+.my_team.card {
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.my_team .card-body {
+  padding: 20px;
+}
+
+.my_team .card-body h6 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.my_team .card-body p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 0;
+}
+
+.listing-rightpanel {
+  padding: 15px;
+}
+
+.player_list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.new-heading h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .rightpanel {
+    position: relative;
+    top: 0;
+  }
+  
+  .games_type {
+    margin-top: 25px;
+  }
+}
+
+/* Force participants table: all column headers (th) and profile image cells centered - overrides global styles */
+.participants-table-wrap .participants-table thead th {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.participants-table-wrap .participants-table tbody td:nth-child(2),
+.participants-table-wrap .participants-table tbody th:nth-child(1) {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.participants-table-wrap .participants-table tbody td:nth-child(2) > div {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Taekwondo: highlight player + coach names when participant is assigned to current coach (isMyPlayer). */
+.first-taekwondo-coach-player {
+  color: #8b0000 !important;
+}

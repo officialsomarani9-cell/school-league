@@ -1,0 +1,429 @@
+<div class="report creat_teamnew" *ngIf="playerInfo == false">
+    <div class="not-head d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">{{ "LEAGUE.EDIT_TEAM" | translate }}</h3>
+      <small class="shut" aria-label="Close" (click)="closePlayerInfo()">
+        <img src="assets/images/close.svg" alt="" />
+        <img src="assets/images/details_cross.png" alt="" />
+      </small>
+    </div>
+
+    <div class="modal-body">
+        <div class="tabs_players">
+            <a [ngClass]="{'active': editTeam == true}" (click)="onTabClick('team')">{{ "LEAGUE.TEAM" | translate }}</a>
+            <a [ngClass]="{'active': editPlayers == true}" (click)="onTabClick('players')">{{ "LEAGUE.PLAYERS" | translate }}</a>
+        </div> 
+
+        <div class="active" *ngIf="editTeam == true">
+            <form name="form" (ngSubmit)="editMyTeam()" [formGroup]="form" novalidate>
+                <div class="participants_list participants_popup_list">
+                    <img alt="pic" src="{{ thumbnailBgUrl ? thumbnailBgUrl : api.teamBG }}" class="w-100 list_edit_347">
+                    <!-- <input
+                      type="file"
+                      accept=".png,.jpg,.jpeg"
+                      (change)="uploadImg($event, 'bg')"
+                    /> -->
+                    <img alt="pic" src="/assets/images/edit_team.png" class="edit_team" (click)="imgAction(img, 'bg')">
+                    <div class="text-danger" *ngIf="imgBgError == true">
+                        {{ "REGISTER.IMG_ONLY" | translate }}
+                    </div>
+                    
+                    <div class="title_logo">
+                        <img alt="pic" src="{{ thumbnailUrl ? thumbnailUrl : 'assets/images/team_info.png' }}">
+                        <!-- <input
+                          type="file"
+                          accept=".png,.jpg,.jpeg"
+                          (change)="uploadImg($event, 'logo')"
+                        /> -->
+                        <img class="edit_team" alt="pic" style="cursor: pointer;" src="/assets/images/edit_team.png" (click)="imgAction(img, 'logo')">
+                        <div class="text-danger" *ngIf="imgError == true">
+                          {{ "REGISTER.IMG_ONLY" | translate }}
+                        </div>
+                    </div>
+                </div>
+
+                <span class="input_teamdetails">
+
+                <label>{{ "LEAGUE.TEAM_NAME" | translate }}
+                    <span
+                        [ngClass]="{
+                          'text-danger':
+                            form.controls['name'].hasError('required') &&
+                            form.controls['name'].touched
+                        }"
+                        >*</span>
+                </label>
+                <input type="text" class="form-control" placeholder='{{ "LEAGUE.ENTER_TEAM_NAME" | translate }}'formControlName="name">
+                <div
+                    class="text-danger"
+                    *ngIf="
+                      form.controls['name'].hasError('required') &&
+                      form.controls['name'].touched
+                    "
+                  >
+                    {{ "LEAGUE.ENTER_TEAM_NAME" | translate }}
+                  </div>
+
+                <label>{{ "LEAGUE.TOTAL_NO_PLAYERS" | translate }}
+                    <span
+                        [ngClass]="{
+                          'text-danger':
+                            form.controls['noOfPlayers'].hasError('required') &&
+                            form.controls['noOfPlayers'].touched
+                        }"
+                        >*</span>
+                </label>
+                <input type="text" class="form-control" placeholder='{{ "LEAGUE.ENTER_TOTAL_NO" | translate }}'formControlName="noOfPlayers" appAllownumbersonly>
+                <div
+                    class="text-danger"
+                    *ngIf="
+                      form.controls['noOfPlayers'].hasError('required') &&
+                      form.controls['noOfPlayers'].touched
+                    "
+                  >
+                    {{ "LEAGUE.ENTER_TOTAL_NO" | translate }}
+                </div>
+
+                <button class="team_remove" *ngIf="groupsManaged == false" (click)="removeTeamBtnClick()" type="button"><img src="/assets/images/remove_team.png">{{ "LEAGUE.REMOVE_THIS_TEAM" | translate }}</button>
+
+                </span>
+
+                <div class="join_player">
+                    <button class="join_player_transparent" type="button" (click)="cancelEditTeam()">{{ "COMMON.CANCEL" | translate }}</button>
+                    <button type="submit">{{ "COMMON.SAVE" | translate }}</button>
+                </div>
+            </form>
+            <!-- Remove Team confirmation popup -->
+            <div class="option-modal joinNow_team_popup" *ngIf="removeTeamConfirmationPopup == true">
+                <div class="custom-joinNow-class">
+                  <small class="shut" aria-label="Close" style="cursor: pointer;" (click)="removeTeamCancel()">
+                    <img src="assets/images/details_cross.png" alt="" />
+                  </small>
+                  <div class="modal-body">
+                    <p>{{ "LEAGUE.REMOVE_TEAM_CONFIRM" | translate }}</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-light"
+                      (click)="removeTeamCancel()"
+                    >
+                      {{ "LEAGUE.NO" | translate }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-light"
+                      (click)="removeTeamSubmit()"
+                    >
+                      {{ "LEAGUE.YES" | translate }}
+                    </button>
+                  </div>
+                </div>
+            </div>
+        </div>  
+
+        <div class="active report" *ngIf="editPlayers == true">
+
+            <button class="team_new" (click)="openTeamsDialog(teams)">{{ "LEAGUE.ADD_NEW_PLAYER" | translate }}</button>
+
+
+            <div class="participants_name">
+
+                <span (click)="viewPlayerInfo((((myModel?.currentPage*10)-10) + (i+1)), player?._id)" *ngFor="let player of myModel?.allData; let i = index">
+                    <img alt="pic" style="width:50px; height:50px; border-radius: 50%;" src="{{player?.profileImage?.thumbnail ? player?.profileImage?.thumbnail : ((player?.gender == 'Male' || !player?.gender) ? api.malePlaceholder : api.femalePlaceholder)}}">
+
+                    <label>
+                        <h5>{{player?.playerName ? player?.playerName : '-'}}</h5>
+                    </label>
+
+                    <img alt="pic" src="/assets/images/team_rightgrp.png">
+
+                </span>
+
+            </div>  
+            
+            <!-- <div class="join_player">
+                <button>Save</button>
+            </div> -->
+            <div class="col-lg-12 pagination_participants" *ngIf="myModel?.totalItems > 0">
+                <pagination
+                [totalItems]="myModel?.totalItems"
+                (pageChanged)="pageChanged($event)"
+                [boundaryLinks]="true"
+                [maxSize]="5"
+                [rotate]="true"
+                [itemsPerPage]="10"
+              >
+              </pagination>
+            </div>
+        </div>      
+    </div>
+</div>
+<!-- View Player Information -->
+<div class="report creat_teamnew Players_information" *ngIf="playerInfo == true">
+    <div class="not-head d-flex justify-content-between align-items-center">
+      <h3 class="mb-0"><img src="assets/images/back_details.png" alt="" style="cursor: pointer;" (click)="backBtnClick()" *ngIf="playerDetail.viewPlayerInfo == false">{{ "REGISTER.PLAYER_INFORMATION" | translate }}</h3>
+      <small class="shut" aria-label="Close" (click)="closePlayerInfo()">
+        <img src="assets/images/close.svg" alt="" />
+        <img src="assets/images/details_cross.png" alt="" />
+      </small>
+    </div>
+
+    <div class="modal-body" *ngIf="!myModel?.allData?.length"> 
+        <div class="playerInfoForm">
+            <div class="text-center">{{ "COMMON.NO_RECORD_FOUND" | translate }}</div>
+        </div>
+    </div>
+    <div class="modal-body" *ngIf="myModel?.allData?.length"> 
+      <div class="playerInfoForm" *ngFor="let player of myModel?.allData; let i = index">
+        <span class="editdelete_mobile d-flex justify-content-between align-items-start">
+           <img class="large-image" src="{{player?.profileImage?.thumbnail ? player?.profileImage?.thumbnail : ((player?.gender == 'Male' || !player?.gender) ? api.malePlaceholder : api.femalePlaceholder)}}">
+           <!-- <img _ngcontent-uhx-c260="" alt="pic" src="/assets/images/edit_team.png" class="edit_team" style="cursor: pointer;"> -->
+           <div class="d-flex" *ngIf="leagueDetail?.status == 'Upcoming' || !leagueDetail">
+                <div class="mobile">
+                    <img src="/assets/images/edit_mobile_img.png" (click)="editPlayer(player?._id, teams)">
+                    <img src="/assets/images/delete_mobile_img.png" (click)="removePlayerBtnClick(player?._id)" *ngIf="groupsManaged == false">
+                </div>
+           </div> 
+        </span>
+        <span class="editdelete_player d-flex align-items-center justify-content-between">
+            <h4>{{player?.playerName ? player?.playerName : '-'}}</h4>
+             <div class="d-flex" *ngIf="leagueDetail?.status == 'Upcoming' || !leagueDetail">
+                <div class="desktop">
+                    <button class="edit_play" (click)="editPlayer(player?._id, teams)"><img src="/assets/images/edit_play.png">{{ "COMMON.EDIT" | translate }}</button>
+                    <button class="delete_play" (click)="removePlayerBtnClick(player?._id)"><img src="/assets/images/delete_play.png" *ngIf="groupsManaged == false">{{ "COMMON.DELETE" | translate }}</button>
+                </div>
+             </div>
+        </span>
+        <p>{{getYrsOldValue(player?.convertedDOB)}} {{ "COMMON.YEARS" | translate }}</p>
+
+        <div class="player_name_information modify_details13">
+
+            <span class="d-flex justify-content-between align-items-center" *ngIf="playerDetail?.jerseyNumber > 0 || playerDetail?.teamColor?.code">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Calendar_t-shirt.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.TSHIRT_NO" | translate }}</h5>
+                        <h6 class="t-shirt_no">
+                            <i class="fas fa-tshirt" [style.color]="playerDetail?.teamColor?.code ? playerDetail?.teamColor?.code : '#6610f2'"></i>
+                            <h6 [ngClass]="playerDetail?.teamColor?.name != 'Black' ? 'text-black' : 'text-white'">{{playerDetail?.jerseyNumber ? playerDetail?.jerseyNumber : ''}}</h6>
+                        </h6>
+                    </div>
+                </label>
+                <h6 class="t-shirt_no right_playerpoint">
+                    <i class="fas fa-tshirt" [style.color]="playerDetail?.teamColor?.code && playerDetail?.isPresent == true ? playerDetail?.teamColor?.code : playerDetail?.isPresent == false ? '#A9A9A9' : '#6610f2'"></i>
+                    <h6 [ngClass]="playerDetail?.teamColor?.name != 'Black' ? 'text-black' : 'text-white'">{{playerDetail?.jerseyNumber && playerDetail?.isPresent == true ? playerDetail?.jerseyNumber : '-'}}</h6>
+                </h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/DateofBirth.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.DOB" | translate }}</h5>
+                        <h6 class="mb-0">{{player?.dob?.day+'/'+player?.dob?.month+'/'+player?.dob?.year}}</h6>
+                    </div>
+                </label>
+                    <h6 class="mb-0 right_playerpoint">{{player?.dob?.day+'/'+player?.dob?.month+'/'+player?.dob?.year}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Player Gender.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{"REGISTER.GENDER" | translate}}</h5>
+                        <h6 class="mb-0">{{player?.gender == 'Male' ? ("REGISTER.MALE" | translate) : ("REGISTER.FEMALE" | translate)}}</h6>
+                    </div>
+                </label>
+                <h6 class="mb-0 right_playerpoint">{{player?.gender == 'Male' ? ("REGISTER.MALE" | translate) : ("REGISTER.FEMALE" | translate)}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Country.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.COUNTRY" | translate }}</h5>
+                        <h6 class="mb-0">{{api.currentLanguage == 'en' ? player?.country?.name : player?.country?.nameAr}}</h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint">{{api.currentLanguage == 'en' ? player?.country?.name : player?.country?.nameAr}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-50 mb-0">
+                    <img alt="pic" src="/assets/images/City.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.CITY" | translate }}</h5>
+                        <h6 class="mb-0">{{api.currentLanguage == 'en' ? player?.city?.name : player?.city?.nameAr}}</h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint">{{api.currentLanguage == 'en' ? player?.city?.name : player?.city?.nameAr}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Nationalitys.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.NATIONALITY" | translate }}</h5>
+                        <h6 class="mb-0">{{api.currentLanguage == 'en' ? player?.nationality?.name : player?.nationality?.nameAr}}</h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint"><img class="pl-1 pr-1" alt="pic" src="https://flagcdn.com/w40/{{
+                            player?.nationality?.code ? (player?.nationality?.code | lowercase) : ''
+                          }}.png">{{api.currentLanguage == 'en' ? player?.nationality?.name : player?.nationality?.nameAr}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/PlayerPhonenumber.png">
+                    <div class="desktop_player_name">
+                         <h5 class="mb-0"> {{ "REGISTER.MOBILE_NO" | translate }}</h5>
+                         <h6 class="mb-0">{{player?.phoneNumber ? player?.phoneNumber : '-'}} <img alt="pic" src="/assets/images/no_verfy.png"></h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint"><span dir="ltr" ng-reflect-dir="ltr">{{player?.phoneNumber ? player?.phoneNumber : '-'}} </span><img alt="pic" src="/assets/images/no_verfy.png"></h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/EmailID.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{ "REGISTER.EMAIL" | translate }}</h5>
+                        <h6 class="mb-0">{{player?.email ? player?.email : '-'}}</h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint">{{player?.email ? player?.email : '-'}}</h6>
+            </span>
+            
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/PlayerPhonenumber.png">
+                    <div class="desktop_player_name">
+                         <h5 class="mb-0"> {{ "REGISTER.PARENT_PHONE_NO" | translate }}</h5>
+                         <h6 class="mb-0">{{player?.parentPhone ? player?.parentPhone : '-'}} </h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint"><span dir="ltr" ng-reflect-dir="ltr">{{player?.parentPhone ? player?.parentPhone : '-'}}</span></h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Schoolname.png">
+                    <div class="desktop_player_name">
+                        <h5 class="mb-0">{{
+                      "REGISTER.SCHOOL_REG_INFO" | translate
+                    }}</h5>
+                        <h6 class="mb-0">{{player?.school_registration_info ? player?.school_registration_info : '-'}}</h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint">{{player?.school_registration_info ? player?.school_registration_info : '-'}}</h6>
+            </span>
+
+            <span class="d-flex justify-content-between align-items-center">
+                <label class="d-flex w-75 mb-0">
+                    <img alt="pic" src="/assets/images/Medical situation.png">
+                    <div class="desktop_player_name">
+                         <h5 class="mb-0">{{ "REGISTER.MEDICAL_CHECKBOX" | translate }}</h5>
+                         <h6 class="mb-0" *ngIf="!player.isMedicalllyFit">
+                          {{'LEAGUE.NO' | translate }}</h6>
+                          <h6 class="mb-0" *ngIf="player.isMedicalllyFit == true">
+                          {{'LEAGUE.YES' | translate }}
+                          <a class="ml-2" (click)="viewInfo(player.medicalSituationDesc)">{{'LEAGUE.VIEW' | translate }}</a
+                          ></h6>
+                    </div>
+                </label>
+                 <h6 class="mb-0 right_playerpoint" *ngIf="!player.isMedicalllyFit">
+                          {{'LEAGUE.NO' | translate }}</h6>
+                <h6 class="mb-0 right_playerpoint" *ngIf="player.isMedicalllyFit == true">
+                          {{'LEAGUE.YES' | translate }}
+                    <a class="ml-2" (click)="viewInfo(player.medicalSituationDesc)">{{'LEAGUE.VIEW' | translate }}</a>
+                </h6>
+            </span>
+        </div>
+        <div *ngIf="myModel?.allData?.length" style="margin-top: 10px;">
+          <div class="text-center">
+            {{'LEAGUE.SHOWING' | translate }} {{ (myModel.currentPage - 1) + 1 }} {{'LEAGUE.OUT' | translate }} {{'LEAGUE.OF' | translate }}
+            {{ myModel.totalItems }} {{'LEAGUE.RECORDS' | translate }}
+          </div>
+            <div class="join_player">
+                <button class="no_yes" style="cursor: not-allowed;" *ngIf="disablePrevBtn">{{ "COMMON.PREV" | translate }}</button>
+                <button class="no_yes" (click)="pageChangedCustom('prev')" *ngIf="!disablePrevBtn">{{ "COMMON.PREV" | translate }}</button>
+
+                <button  style="cursor: not-allowed;" *ngIf="disableNextBtn">{{ "COMMON.NEXT" | translate }}</button>
+                <button (click)="pageChangedCustom('next')" *ngIf="!disableNextBtn">{{ "COMMON.NEXT" | translate }}</button>
+            </div>
+        </div>
+
+    </div>
+        <!-- Medical Desc. popup -->
+            <div class="medical_team_popup only-profile" *ngIf="medicalDisc">
+                <div class="custom-joinNow-class">
+                    <small _ngcontent-nqj-c258="" aria-label="Close" class="shut" style="cursor: pointer;" (click)="hideMedicalDesc()">
+                        <img _ngcontent-nqj-c258="" src="assets/images/details_cross.png" alt="">
+                    </small>
+
+                    <div class="modal-body">
+                        <h4 class="modal-title">{{ "REGISTER.MEDICAL_DESC" | translate }}</h4>
+                        <p>{{ text }}</p>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <!-- Remove Player confirmation popup -->
+        <div class="option-modal joinNow_team_popup" *ngIf="removePlayerConfirmationPopup == true">
+            <div class="custom-joinNow-class">
+              <small class="shut" aria-label="Close" style="cursor: pointer;" (click)="removePlayerCancel()">
+                <img src="assets/images/details_cross.png" alt="" />
+              </small>
+              <div class="modal-body">
+                <p>{{ "LEAGUE.REMOVE_PLAYER_CONFIRM" | translate }}</p>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-light"
+                  (click)="removePlayerCancel()"
+                >
+                  {{ "LEAGUE.NO" | translate }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-light"
+                  (click)="removePlayerSubmit()"
+                >
+                  {{ "LEAGUE.YES" | translate }}
+                </button>
+              </div>
+            </div>
+        </div>
+</div>    
+
+<ng-template #teams>
+  <app-teams-and-players (finalSubmit)="getResponse($event)"></app-teams-and-players>
+</ng-template>
+<ng-template #img>
+  <div class="medical-edit">
+    <button
+    type="button"
+    class="close pull-right"
+    aria-label="Close"
+    (click)="hideImgModal()"
+  >
+    <span aria-hidden="true">&times;</span>
+  </button>
+
+    <div class="modal-header">
+        <h4 class="modal-title">{{ "REGISTER.SELECT_OPTIONS" | translate }}</h4>
+    </div>
+
+    <div class="modal-body">
+      <ul class="col-12 px-4">
+        <li class="li_action" >
+          <input type="file" accept=".png,.jpg,.jpeg" (change)="uploadImg($event)"/>
+          {{ "REGISTER.CHOOSE_GALRY" | translate }}
+        </li>
+        <li class="li_action" (click)="removeImage()" *ngIf="(imgType == 'bg' && thumbnailBgUrl) || (imgType == 'logo' && thumbnailUrl)">{{ "REGISTER.REMOVE_IMAGE" | translate }}</li>
+        <li class="li_action" (click)="hideImgModal()">{{ "COMMON.CANCEL" | translate }}</li>
+      </ul>
+    </div>
+  </div>
+</ng-template>

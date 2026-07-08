@@ -1,0 +1,10 @@
+<div class="box-shadow p-5 rounded text-center w-50 mt-5 profile-view" style="margin: 0 auto;">
+        <h3 class="m-3">{{'DELETE_ACCOUNT.DELETE_ACC_CONFIRMATION' | translate}}</h3>
+        <h5 class="m-3">{{'DELETE_ACCOUNT.WARNING' | translate}}</h5>
+        <h6 class="m-3">{{'DELETE_ACCOUNT.DELETE_DESCRIPTION' | translate}}</h6>
+        <button class="btn btn-primary btn-block" (click)="openDeleteTypeModel(deletePopup)">{{'DELETE_ACCOUNT.DELETE_ACCOUNT' | translate}}</button>
+</div>
+
+<ng-template #deletePopup>
+    <app-delete-popup></app-delete-popup>
+  </ng-template>

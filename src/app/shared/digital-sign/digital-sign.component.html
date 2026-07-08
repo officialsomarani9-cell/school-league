@@ -1,0 +1,23 @@
+    <div class="option-modal signature_canvas">        
+      <div class="modal-header">
+        <h6>{{ "REGISTER.SIGN_CONTRACT_BELOW" | translate }}</h6>
+        <img class="object-fit-contain" src="assets/images/cross_icon.svg" alt="" (click)="api.hideModal()" />
+      </div>
+      <div class="modal-body">
+        <canvas #canvas
+            (touchstart)="startDrawing($event)"
+            (touchmove)="moved($event)"
+            height="300"
+            ></canvas>
+            
+
+            <div class="buttons flex justify-between">
+              <button style="background: transparent;"></button>
+              <button style="background: #01AB9E;" class="w-50 position-relative" (click)="savePad()">
+                <p class="error-message" *ngIf="signatureNeeded">{{ "REGISTER.SIGN_REQ" | translate }}</p>
+                {{ "REGISTER.CONF_SIGN" | translate }}
+              </button>
+              <button style="background: transparent;" (click)="clearPad()">{{ "REGISTER.CLEAR" | translate }}</button>
+            </div>
+      </div>
+    </div> 

@@ -1,0 +1,86 @@
+.on_date li {
+    border: 1px solid #01AB9E;
+    background: #fff;
+    margin-bottom: 0;
+}
+
+.on_date .cross_img {
+    position: absolute;
+    right: -9px;
+    top: -7px;
+    cursor: pointer;
+    z-index: 999999;
+}
+.team_details h6 {
+    color: black !important;
+}
+
+
+.on_date li .locationblock {
+    background: #F2FBFA;
+    border-radius: 15px 15px 0 0 !important;
+    width: 100%;
+    border: none;
+    text-align: center;
+    display: flex;
+}
+
+/* .on_date .team_details h6 {
+    color: #000;
+} */
+
+.on_date .locationblock p {
+    color: #01AB9E;
+}
+
+.on_date .location-details {
+    margin: 0;
+}
+
+.on_date p {
+    color: #222C89;
+}
+
+.date_on {
+    width: 410px;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #01AB9E;
+    max-height: 394px;
+    overflow-y: auto;
+    z-index: 9999;
+    position: relative;
+}
+
+.on_date ul {
+    max-height: 394px;
+    overflow-y: auto;
+    z-index: 9999;
+    position: relative;
+}
+
+.on_date ul:last-child {
+    margin-bottom: 0;
+}
+
+.on_date .eng_arb {
+    text-align: right;
+}
+
+.on_date span img {
+    cursor: pointer;
+    position: relative;
+    top: -11px;
+    right: -12px;
+}
+
+/* Combined popup: section labels when multiple statuses (Ongoing, Upcoming, Completed) */
+.match-status-section:not(:first-child) {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(1, 171, 158, 0.3);
+}
+.match-status-label {
+    font-weight: 600;
+    color: #01AB9E;
+    font-size: 0.9rem;
+}

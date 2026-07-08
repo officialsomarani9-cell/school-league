@@ -1,0 +1,76 @@
+.groupstage_football {
+  left: 0;
+  right: 0;
+  top: -23px;
+  transform: translateY(23px);
+}
+
+.gameSchedule .nav-tabs .nav-items button {
+  font-size: 18px;
+  font-weight: 700;
+  color: #495057;
+}
+
+.groupstage ul li label {
+  font-size: 12px !important;
+  font-weight: 450;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+
+  text-align: left;
+  color: rgba(var(--primarycolor), 0.55);
+  margin-bottom: 0;
+}
+
+.groupstage ul li p {
+  margin-bottom: 0;
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+  color: rgba(var(--primarycolor), 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.groupstage .bg-gradient {
+  border-radius: 8px;
+  border: 1px solid rgba(var(--primarycolor), 0.102);
+}
+
+.groupstage .notregistered figure::before {
+  position: absolute;
+  content: '';
+  background: rgba(var(--primarycolor), 0.05);
+  padding: 10px;
+  width: 80%;
+  height: 80%;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.groupstage .notregistered figure img {
+  opacity: 0.4;
+  width: 40px;
+  height: 40px;
+}
+
+.groupstage .notregistered {
+  position: relative;
+  width: 100px;
+  margin: auto;
+  top: -2px;
+}
+
+.groupstage .notregistered figure {
+  background: rgba(var(--primarycolor), 0.03);
+  padding: 30px;
+  border-radius: 50%;
+  position: relative;
+}

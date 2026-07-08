@@ -1,0 +1,223 @@
+.tootltip_alert {
+    position: absolute;
+    z-index: 999;
+    left: 0;
+    overflow: visible;
+}
+
+.tootltip_alert .popup-card {
+    position: relative;
+    overflow: visible;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Close: icon only, no extra white space, pinned to top-right corner */
+.tootltip_alert .popup-card .cross_img {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    left: auto;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.tootltip_alert .popup-card .cross_img img {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+
+body[dir="rtl"] .tootltip_alert .popup-card .cross_img {
+    right: auto;
+    left: -10px;
+}
+
+.tootlip_tabs li {
+    list-style: none;
+    border-radius: 4px;
+    text-align: center;
+    padding: 6px;
+    cursor: pointer;
+}
+
+.tootlip_tabs li.active {
+    background: #01AB9E !important;
+    color: #fff;
+}
+
+.tootltip_alert label {
+    padding: 10px 0;
+    margin-bottom: 0;
+}
+
+.alert_tootltip ul:last-child {
+    margin-bottom: 25px;
+}
+
+.tootltip_alert p {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Allow expanded school paragraphs to wrap and show full content */
+.tootltip_alert p.expandable-school {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tootltip_alert p.expandable-school.expanded {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+}
+
+/* Ensure ellipsis toggle looks interactive inside tooltip */
+.tootltip_alert .expand-ellipsis {
+    color: rgba(34, 44, 137, 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline;
+    margin-left: 4px;
+}
+
+.tootltip_alert .expand-ellipsis:hover {
+    color: rgba(34, 44, 137, 1) !important;
+}
+
+.game_schedule_info h6 {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Team name expandable styles - matching guest-user component pattern */
+.game_schedule_info h6.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 16px;
+}
+
+.game_schedule_info h6.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.game_schedule_info h6.clamp.mb-2 {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+    margin-bottom: 8px;
+}
+
+.game_schedule_info h6.clamp .expand-ellipsis {
+    color: rgba(34, 44, 137, 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline;
+    margin-left: 2px;
+}
+
+.game_schedule_info h6.clamp .expand-ellipsis:hover {
+    color: rgba(34, 44, 137, 1) !important;
+    text-decoration: underline !important;
+}
+
+/* Ensure h6 is clickable when it contains truncated text */
+.game_schedule_info h6.clamp:has(.expand-ellipsis) {
+    cursor: pointer;
+}
+
+.alert_tootltip {
+    max-height: 309px;
+    overflow-y: auto;
+    z-index: 9999;
+    position: relative;
+    overflow-x: hidden;
+    /* padding: 0 20px; */
+    padding: 0 15px;
+    height: auto;
+    min-height: 240px;
+}
+
+.tootltip_alert i {
+    font-style: normal;
+}
+
+.alert_tootltip li:nth-child(4) .tootltip_alert {
+    right: 0;
+}
+
+.tootltip_alert li {
+    background: #E6F7F5;
+    border: 1px solid #01AB9E;
+}
+
+.tootltip_alert .location-details {
+    margin: 0;
+}
+
+.tootltip_alert .location-details .locationblock {
+    background: transparent;
+    border: none;
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #D2E3EB;
+    border-radius: 0;
+}
+
+.tootltip_alert .ongoing-field span {
+    /* width: 107px;
+    overflow: hidden;
+    display: inline-block;
+    text-overflow: ellipsis;
+    top: 6px; */
+    white-space: normal;
+    position: relative;
+}
+
+.tootltip_alert .gamescheduleinfo p,
+.tootltip_alert .gamescheduleinfo p span,
+.tootltip_alert .gamescheduleinfo h6 {
+    color: #222C89;
+}
+
+.tootltip_alert .gamescheduleinfo h6 {
+    margin-bottom: 0;
+}
+
+.tootltip_alert .ongoing-field .row {
+    border-top: 1px solid #D2E3EB;
+    border-bottom: unset;
+}
+
+.tootltip_alert .team_details h5 {
+    color: #222c89;
+}

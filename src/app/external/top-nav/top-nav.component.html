@@ -1,0 +1,14 @@
+<div id="app">
+  <nav class="navbar navbar-expand navbar-dark bg-dark">
+    <div class="lang-input">
+      <div class="row pt-0 pull-right t-dirctions">
+        <div class="left-radius-1 px-2">
+          <a (click)="switchLang('en')" [ngClass]="{'active': api.currentLanguage === 'en'}"><span class="d-md-none">{{ "SCHOOL.EN" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ENGLISH" | translate }}</span></a>
+        </div>
+        <div class="left-radius-1 px-2 lang-color-selected-1">
+          <a (click)="switchLang('ar')" [ngClass]="{'active': api.currentLanguage === 'ar'}"><span class="d-md-none">{{ "SCHOOL.AR" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ARABIC" | translate }}</span></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>

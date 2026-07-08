@@ -1,0 +1,643 @@
+<div class="d-flex flex-row bg-surface-secondary">
+    <app-sidebar class="page-side-bar" [sportType]="sportType"></app-sidebar>
+    <div class="right-sidebar">
+        <app-top-nav [sportType]="sportType"></app-top-nav>
+        <div class="container-md target-contain">
+
+            <mat-stepper #stepper class="dashb-form-outer">
+                <mat-step>
+                    <form class="dashb-form" [formGroup]="scouterInfo" (ngSubmit)="nextSubmit()">
+                        <ng-template matStepLabel>
+                            <div class="try-in" [ngClass]="stepper.selectedIndex == 0 ? 'activeStep' : ''">
+                                <span>1</span>{{"REGISTER.SCOUTER_DETAILS" | translate}}
+                            </div>
+                        </ng-template>
+
+                        <div class="dashb-form-inner">
+                            <div class="row gx-lg-8">
+
+                                <div class="col-lg-6">
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.FIRST_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger': scouterInfo.controls['firstNameArabic'].hasError('required') && scouterInfo.controls['firstNameArabic'].touched }">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="firstNameArabic" id="firstNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.FIRST_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['firstNameArabic'].hasError('required') && scouterInfo.controls['firstNameArabic'].touched">
+                                            {{ "REGISTER.FIRST_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.MIDDLE_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['middleNameArabic'].hasError('required') && scouterInfo.controls['middleNameArabic'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="middleNameArabic" id="middleNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.MIDDLE_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['middleNameArabic'].hasError('required') && scouterInfo.controls['middleNameArabic'].touched">
+                                            {{ "REGISTER.MIDDLE_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.LAST_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['lastNameArabic'].hasError('required') && scouterInfo.controls['lastNameArabic'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="lastNameArabic" id="lastNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.LAST_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['lastNameArabic'].hasError('required') &&  scouterInfo.controls['lastNameArabic'].touched">
+                                            {{ "REGISTER.LAST_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.CLUB" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['lastName'].hasError('required') && scouterInfo.controls['lastName'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="club" id="club" type="text"
+                                            class="form-control" placeholder="{{ 'REGISTER.CLUB_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['club'].hasError('required') && scouterInfo.controls['club'].touched">
+                                            {{ "REGISTER.CLUB_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="p-0 form-group">
+                                        <label>{{ "REGISTER.EMAIL" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['email'].hasError('required') && scouterInfo.controls['email'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+                                        <input type="email" formControlName="email"
+                                            placeholder="{{'REGISTER.SCOUTER_EMAIL_PH' | translate}}"
+                                            class="form-control">
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['email'].hasError('required') && scouterInfo.controls['email'].touched">
+                                            {{ "REGISTER.EMAIL_REQUIRED" | translate }}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['email'].hasError('pattern') ">
+                                            {{'REGISTER.VALID_EMAIL' | translate}}
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-lg-6">
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.FIRST_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['firstName'].hasError('required') && scouterInfo.controls['firstName'].touched }">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="firstName" id="firstName" type="text"
+                                            class="form-control"
+                                            placeholder="{{ 'REGISTER.FIRST_NAME_PH' | translate }}" autocomplete="off"
+                                            appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['firstName'].hasError('required') && scouterInfo.controls['firstName'].touched">
+                                            {{ "REGISTER.FIRST_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.MIDDLE_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['middleName'].hasError('required') && scouterInfo.controls['middleName'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="middleName" id="middleName" type="text"
+                                            class="form-control"
+                                            placeholder="{{ 'REGISTER.MIDDLE_NAME_PH' | translate }}" autocomplete="off"
+                                            appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['middleName'].hasError('required') && scouterInfo.controls['middleName'].touched">
+                                            {{ "REGISTER.MIDDLE_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.LAST_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':scouterInfo.controls['lastName'].hasError('required') && scouterInfo.controls['lastName'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="lastName" id="lastName" type="text"
+                                            class="form-control" placeholder="{{ 'REGISTER.LAST_NAME_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['lastName'].hasError('required') && scouterInfo.controls['lastName'].touched">
+                                            {{ "REGISTER.LAST_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="p-0 form-group">
+                                        <label>{{ "REGISTER.MOBILE_NO" | translate }}
+                                            <span
+                                                [ngClass]="{ 'text-danger': scouterInfo.controls['phoneObj'].hasError('required') && scouterInfo.controls['phoneObj'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+                                        <ngx-intl-tel-input [cssClass]="'custom'"
+                                            customPlaceholder="{{ 'COMMON.ENTER_PHONE_NO' | translate }}"
+                                            [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                                            [enablePlaceholder]="true" [searchCountryFlag]="true"
+                                            searchCountryPlaceholder="{{'COMMON.SEARCH_COUNTRY_CODE' | translate}}"
+                                            [searchCountryField]="[SearchCountryField.Iso2,SearchCountryField.Name]"
+                                            [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia"
+                                            [maxLength]="15" [phoneValidation]="true"
+                                            [separateDialCode]="separateDialCode"
+                                            [numberFormat]="PhoneNumberFormat.National" name="phone"
+                                            formControlName="phoneObj">
+                                        </ngx-intl-tel-input>
+                                        <div class="text-danger"
+                                            *ngIf="scouterInfo.controls['phoneObj'].hasError('required') && scouterInfo.controls['phoneObj'].touched">
+                                            {{ "REGISTER.PHONE_NO_REQUIRED" | translate }}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="!scouterInfo.controls['phoneObj'].hasError('required') && scouterInfo.controls['phoneObj'].invalid">
+                                            {{ "LOGIN.VALID_NO" | translate }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="form-top">
+                            <div class="previos_league w-50"></div>
+                            <div class="rightButtons">
+                                <button class="btn btn-secondary ml-2 mr-2 mr-sm-3" type="reset">
+                                    {{"COMMON.RESET" | translate}}
+                                </button>
+                                <button class="btn btn-primary" type="submit">
+                                    {{"REQUEST_SCOUTER.CONTINUE_TO_PLAYER_DETAILS" | translate}}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </mat-step>
+
+                <!-- PLAYER DETAILS -->
+                <mat-step>
+                    <form class="dashb-form" [formGroup]="playerInfo" (ngSubmit)="finalSubmit()">
+                        <ng-template matStepLabel>
+                            <div class="try-in" [ngClass]="stepper.selectedIndex == 1 ? 'activeStep' : ''">
+                                <span>2</span> {{"REGISTER.PLAYER_DETAILS" | translate}}
+                            </div>
+                        </ng-template>
+
+                        <div class="dashb-form-inner">
+                            <div class="row gx-lg-8">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.FIRST_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger': playerInfo.controls['firstNameArabic'].hasError('required') && playerInfo.controls['firstNameArabic'].touched }">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="firstNameArabic" id="firstNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.FIRST_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="playerInfo.controls['firstNameArabic'].hasError('required') && playerInfo.controls['firstNameArabic'].touched">
+                                            {{ "REGISTER.FIRST_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.MIDDLE_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['middleNameArabic'].hasError('required') && playerInfo.controls['middleNameArabic'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="middleNameArabic" id="middleNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.MIDDLE_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="playerInfo.controls['middleNameArabic'].hasError('required') && playerInfo.controls['middleNameArabic'].touched">
+                                            {{ "REGISTER.MIDDLE_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.LAST_NAME_AR" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['lastNameArabic'].hasError('required') && playerInfo.controls['lastNameArabic'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+
+                                        <input maxlength="15" formControlName="lastNameArabic" id="lastNameArabic"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REGISTER.LAST_NAME_AR_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyArabic />
+                                        <!-- <div class="text-danger"
+                                            *ngIf="playerInfo.controls['lastNameArabic'].hasError('required') &&  playerInfo.controls['lastNameArabic'].touched">
+                                            {{ "REGISTER.LAST_NAME_AR_PH" | translate }}
+                                        </div> -->
+                                    </div>
+
+                                    <div class="form-group ">
+                                        <label>{{ "REGISTER.SUB_EDUCATION_ADMIN" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['subEducationAdminId'].hasError('required') && playerInfo.controls['subEducationAdminId'].touched }">
+                                                *
+                                            </span>
+                                        </label>
+                                        <mat-select [formControlName]="'subEducationAdminId'"
+                                            placeholder="{{'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate}}"
+                                            [ngClass]="!subEduArray.length ? 'disableList' : ''"
+                                            (selectionChange)="setSchoolType()">
+                                            <mat-option class="mat-mdc-option">
+                                                <ngx-mat-select-search [formControl]="subEducationAdminIdSearch"
+                                                    placeholderLabel="{{'REGISTER.EDU_ADMIN_SEARCH' | translate}}"
+                                                    noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                                </ngx-mat-select-search>
+                                            </mat-option>
+                                            <mat-option class="mat-mdc-option" *ngFor="let subEdu of subEduArray"
+                                                [value]="subEdu._id">
+                                                {{
+                                                api.currentLanguage == "en" ? subEdu.en : subEdu.ar
+                                                }}</mat-option>
+                                            <mat-option class="mat-mdc-option" *ngIf="!subEduArray">
+                                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                                            </mat-option>
+                                        </mat-select>
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['subEducationAdminId'].hasError('required') && playerInfo.controls['subEducationAdminId'].touched">
+                                            {{ "REGISTER.SUB_EDUCATION_ADMIN_PH" | translate }}
+                                        </div>
+                                    </div>
+                                    <div class="form-group ">
+                                        <label>{{ "REGISTER.SCHOOL_TYPE" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger': playerInfo.controls['schoolType'].hasError('required') && playerInfo.controls['schoolType'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+                                        <mat-select [formControlName]="'schoolType'"
+                                            placeholder="{{'REGISTER.SCHOOL_TYPE_PH' | translate}}"
+                                            [ngClass]="!schoolTypeArray.length ? 'disableList' : ''"
+                                            (selectionChange)="getOfficeId($event)">
+                                            <mat-option class="mat-mdc-option">
+                                                <ngx-mat-select-search [formControl]="schoolTypeSearch"
+                                                    placeholderLabel="{{'REGISTER.EDU_ADMIN_SEARCH' | translate}}"
+                                                    noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                                </ngx-mat-select-search>
+                                            </mat-option>
+                                            <mat-option class="mat-mdc-option" *ngFor="let school of schoolTypeArray"
+                                                [value]="school.name">
+                                                {{
+                                                api.currentLanguage == "en" ? school.en : school.ar
+                                                }}</mat-option>
+                                            <mat-option class="mat-mdc-option" *ngIf="!schoolTypeArray">
+                                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                                            </mat-option>
+                                        </mat-select>
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['schoolType'].hasError('required') && playerInfo.controls['schoolType'].touched">
+                                            {{ "REGISTER.SCHOOL_TYPE_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.SCHOOL_NAME" | translate }}
+                                            <!-- <span
+                                                [ngClass]="{'text-danger': playerInfo.controls['schoolId'].hasError('required') && playerInfo.controls['schoolId'].touched}">
+                                                *
+                                            </span> -->
+                                        </label>
+                                        <mat-select [formControlName]="'schoolId'"
+                                            placeholder="{{'REGISTER.SCHOOL_NAME_PH' | translate}}"
+                                            [ngClass]="!schoolArray.length ? 'disableList' : ''">
+                                            <mat-option class="mat-mdc-option">
+                                                <ngx-mat-select-search [formControl]="schoolIdSearch"
+                                                    placeholderLabel="{{'REGISTER.EDU_ADMIN_SEARCH' | translate}}"
+                                                    noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                                </ngx-mat-select-search>
+                                            </mat-option>
+                                            <mat-option class="mat-mdc-option" *ngFor="let school of schoolArray"
+                                                [value]="school._id">
+                                                {{api.currentLanguage == "en" ? school.en : school.ar }}
+                                            </mat-option>
+                                            <mat-option class="mat-mdc-option" *ngIf="!schoolArray">
+                                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                                            </mat-option>
+                                        </mat-select>
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['schoolId'].hasError('required') && playerInfo.controls['schoolId'].touched">
+                                            {{ "REGISTER.SCHOOL_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.MOBILE_NO" | translate }}
+                                            <span
+                                                [ngClass]="{ 'text-danger': playerInfo.controls['phoneObj'].hasError('required') && playerInfo.controls['phoneObj'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+                                        <ngx-intl-tel-input [cssClass]="'custom'"
+                                            customPlaceholder="{{ 'COMMON.ENTER_PHONE_NO' | translate }}"
+                                            [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                                            [enablePlaceholder]="true" [searchCountryFlag]="true"
+                                            searchCountryPlaceholder="{{'COMMON.SEARCH_COUNTRY_CODE' | translate}}"
+                                            [searchCountryField]="[SearchCountryField.Iso2,SearchCountryField.Name]"
+                                            [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia"
+                                            [maxLength]="15" [phoneValidation]="true"
+                                            [separateDialCode]="separateDialCode"
+                                            [numberFormat]="PhoneNumberFormat.National" name="phone"
+                                            formControlName="phoneObj">
+                                        </ngx-intl-tel-input>
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['phoneObj'].hasError('required') && playerInfo.controls['phoneObj'].touched">
+                                            {{ "REGISTER.PHONE_NO_REQUIRED" | translate }}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="!playerInfo.controls['phoneObj'].hasError('required') && playerInfo.controls['phoneObj'].invalid">
+                                            {{ "LOGIN.VALID_NO" | translate }}
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.FIRST_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['firstName'].hasError('required') && playerInfo.controls['firstName'].touched }">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="firstName" id="firstName" type="text"
+                                            class="form-control"
+                                            placeholder="{{ 'REGISTER.FIRST_NAME_PH' | translate }}" autocomplete="off"
+                                            appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['firstName'].hasError('required') && playerInfo.controls['firstName'].touched">
+                                            {{ "REGISTER.FIRST_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.MIDDLE_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['middleName'].hasError('required') && playerInfo.controls['middleName'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="middleName" id="middleName" type="text"
+                                            class="form-control"
+                                            placeholder="{{ 'REGISTER.MIDDLE_NAME_PH' | translate }}" autocomplete="off"
+                                            appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['middleName'].hasError('required') && playerInfo.controls['middleName'].touched">
+                                            {{ "REGISTER.MIDDLE_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.LAST_NAME" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['lastName'].hasError('required') && playerInfo.controls['lastName'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="lastName" id="lastName" type="text"
+                                            class="form-control" placeholder="{{ 'REGISTER.LAST_NAME_PH' | translate }}"
+                                            autocomplete="off" appAllowOnlyEnglish />
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['lastName'].hasError('required') && playerInfo.controls['lastName'].touched">
+                                            {{ "REGISTER.LAST_NAME_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REQUEST_SCOUTER.T_SHIRT_COLOR" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['tshirtColor'].hasError('required') && playerInfo.controls['tshirtColor'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="tshirtColor" id="tshirtColor" type="text"
+                                            class="form-control"
+                                            placeholder="{{ 'REQUEST_SCOUTER.T_SHIRT_COLOR_PH' | translate }}"
+                                            autocomplete="off" />
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['tshirtColor'].hasError('required') && playerInfo.controls['tshirtColor'].touched">
+                                            {{ "REQUEST_SCOUTER.T_SHIRT_COLOR_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REQUEST_SCOUTER.T_SHIRT_NO" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['tshirtNumber'].hasError('required') && playerInfo.controls['tshirtNumber'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+
+                                        <input maxlength="15" formControlName="tshirtNumber" id="tshirtNumber"
+                                            type="text" class="form-control"
+                                            placeholder="{{ 'REQUEST_SCOUTER.T_SHIRT_NO_PH' | translate }}"
+                                            autocomplete="off" />
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['tshirtNumber'].hasError('required') && playerInfo.controls['tshirtNumber'].touched">
+                                            {{ "REQUEST_SCOUTER.T_SHIRT_NO_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>{{ "REGISTER.PLAYER_POSITION" | translate }}
+                                            <span
+                                                [ngClass]="{'text-danger':playerInfo.controls['position'].hasError('required') && playerInfo.controls['position'].touched}">
+                                                *
+                                            </span>
+                                        </label>
+                                        <mat-select [formControlName]="'position'"
+                                            placeholder="{{ 'REGISTER.POSITION_PH' | translate }}">
+                                            <mat-option *ngFor="let position of playerPositionsList"
+                                                [value]="position._id">
+                                                {{
+                                                api.currentLanguage == "en" ? position.en : position.ar
+                                                }}
+                                            </mat-option>
+                                        </mat-select>
+                                        <div class="text-danger"
+                                            *ngIf="playerInfo.controls['position'].hasError('required') && playerInfo.controls['position'].touched">
+                                            {{ "REGISTER.POSITION_PH" | translate }}
+                                        </div>
+                                    </div>
+
+                                    <!-- NATIONALITY -->
+                                    <ng-container>
+                                        <!-- NATIONALITY RADIO BUTTON -->
+                                        <div class="form-group radiobutton_register d-flex align-items-center">
+
+                                            <label class="register_cont ">
+                                                <input type="radio" checked name="language" value="id"
+                                                    (change)="selectedChoice($event)">
+                                                <span for="language1" class="checkmark">
+                                                    <h6 class="mb-0">{{ "REGISTER.SAUDI" | translate }}
+                                                    </h6>
+                                                </span>
+                                            </label>
+
+                                            <label class="register_cont">
+                                                <input type="radio" name="language" value="muqeemId"
+                                                    (change)="selectedChoice($event)">
+                                                <span for="language2" class="checkmark">
+                                                    <h6 class="mb-0">{{ "REGISTER.NON_SAUDI" | translate
+                                                        }}</h6>
+                                                </span>
+                                            </label>
+                                        </div>
+
+                                        <!-- ID NUMBER  -->
+                                        <div class="" [style.display]="selectedChoiceValue=='id'?'block':'none'">
+                                            <div class="form-group">
+
+                                                <label>
+                                                    {{ "REGISTER.NATIONAL_ID" | translate }}
+                                                    <span
+                                                        [ngClass]="{'text-danger': playerInfo.controls['iqamaId'].hasError('required') && playerInfo.controls['iqamaId'].touched }">
+                                                        *
+                                                    </span>
+                                                </label>
+                                                <input formControlName="iqamaId" id="iqamaId" type="text"
+                                                    class="form-control"
+                                                    placeholder='{{ "REGISTER.NATIONAL_ID_PH" | translate }}'
+                                                    autocomplete="off" appAllownumbersonly maxlength="10" />
+                                                <div class="text-danger"
+                                                    *ngIf="playerInfo.controls['iqamaId'].hasError('required') && playerInfo.controls['iqamaId'].touched">
+                                                    {{ "REGISTER.NATIONAL_ID_PH" | translate }}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf=" playerInfo.controls['iqamaId'].hasError('pattern')">
+                                                    {{ "REGISTER.VALID_ID_NO" | translate }}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="!playerInfo.controls['iqamaId'].hasError('pattern') && (playerInfo.controls['iqamaId'].hasError('minlength') || playerInfo.controls['iqamaId'].hasError('maxlength'))">
+                                                    {{ "REGISTER.ID_NO_LEN" | translate }}
+                                                </div>
+                                                <div class="text-danger" *ngIf="iqamaIdAlreadyExist &&  
+                                                             playerInfo.controls['iqamaId'].touched && 
+                                                            !playerInfo.controls['iqamaId'].hasError('pattern') && 
+                                                            !playerInfo.controls['iqamaId'].hasError('minlength') && 
+                                                            !playerInfo.controls['iqamaId'].hasError('maxlength')">
+                                                    {{ "REGISTER.ID_NO_EXIST" | translate }}
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <!-- IQAMA ID -->
+                                        <div class="no-gutters px-0"
+                                            [style.display]="selectedChoiceValue=='muqeemId' ?'block':'none'">
+
+                                            <div class="col-md-12 form-group mt-2 px-0">
+                                                <label>
+                                                    {{ "REGISTER.MUQEEM_ID" | translate }}
+                                                    <span
+                                                        [ngClass]="{'text-danger':playerInfo.controls['muqeemId'].hasError('required') && playerInfo.controls['muqeemId'].touched}">
+                                                        *
+                                                    </span>
+                                                </label>
+                                                <input formControlName="muqeemId" id="muqeemId" type="text"
+                                                    class="form-control"
+                                                    placeholder='{{ "REGISTER.MUQEEM_ID_PH" | translate }}'
+                                                    autocomplete="off" appAllownumbersonly maxlength="10" />
+                                                <div class="text-danger"
+                                                    *ngIf="playerInfo.controls['muqeemId'].hasError('required') && playerInfo.controls['muqeemId'].touched ">
+                                                    {{ "REGISTER.VALID_IQAMA_NO" | translate }}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="playerInfo.controls['muqeemId'].hasError('pattern')">
+                                                    {{ "REGISTER.VALID_IQAMA_NO" | translate }}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="!playerInfo.controls['muqeemId'].hasError('pattern') && (playerInfo.controls['muqeemId'].hasError('minlength') || playerInfo.controls['muqeemId'].hasError('maxlength'))">
+                                                    {{ "REGISTER.IQAMA_NO_LEN" | translate }}
+                                                </div>
+                                                <div class="text-danger" *ngIf="muqeemIdAlreadyExist &&  
+                                                            playerInfo.controls['muqeemId'].touched && 
+                                                            !playerInfo.controls['muqeemId'].hasError('pattern') && 
+                                                            !playerInfo.controls['muqeemId'].hasError('minlength') && 
+                                                            !playerInfo.controls['muqeemId'].hasError('maxlength')">
+                                                    {{ "REGISTER.IQAMA_NO_EXIST" | translate }}
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </ng-container>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-top">
+                            <div class="previos_league w-50"></div>
+                            <div class="rightButtons">
+                                <button class="btn btn-secondary ml-2 mr-2 mr-sm-3" type="button"
+                                    (click)="stepper.previous()">
+                                    {{"COMMON.BACK" | translate}}
+                                </button>
+                                <button class="btn btn-primary" type="submit">
+                                    {{"COMMON.SUBMIT" | translate}}
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </mat-step>
+
+            </mat-stepper>
+        </div>
+    </div>
+</div>

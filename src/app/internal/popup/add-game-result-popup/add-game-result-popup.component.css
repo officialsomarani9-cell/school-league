@@ -1,0 +1,633 @@
+.multiselect-item-checkbox input[type="checkbox"]:disabled+div::before {
+    cursor: not-allowed !important;
+}
+
+/* Disabled dropdown items - show not-allowed cursor */
+.multiselect-item-checkbox[style*="pointer-events: none"],
+.multiselect-item-checkbox.disabled-item {
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    opacity: 0.6;
+}
+
+.multiselect-item-checkbox input[type="checkbox"]:disabled {
+    cursor: not-allowed !important;
+}
+
+.multiselect-item-checkbox input[type="checkbox"]:disabled + div {
+    cursor: not-allowed !important;
+    opacity: 0.6;
+}
+
+/* Disabled item styling */
+.dropdown-list .multiselect-item-checkbox:has(input[type="checkbox"]:disabled) {
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    opacity: 0.6;
+}
+
+.dropdown-list .multiselect-item-checkbox:has(input[type="checkbox"]:disabled) * {
+    cursor: not-allowed !important;
+}
+.team_details.expand_title h6{
+      text-overflow: unset !important;
+}
+
+.text-14 {
+    font-size: 14px !important;
+}
+
+.border-radius-12 {
+    border-radius: 12px !important;
+}
+
+.location_field.viewDetail_profile li {
+    background: #fff;
+}
+
+.viewDetail_profile.location_field .modal-header {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    font-family: CircularStd !important;
+}
+
+.modal-header.game_schedule_info {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+.location_field.viewDetail_profile {
+    border-radius: 12px;
+}
+
+.viewDetail_profile {
+    /* background: url(../../../../assets/images/player_bg.png) no-repeat center; */
+    background-size: cover;
+    border: 2px solid #a0a0a0;
+}
+
+.viewDetail_profile .Goal_maker {
+    max-height: 490px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.view_directions_btn img {
+    height: 16px;
+    display: inline-flex;
+}
+
+.location_field .team_details .teamdetails p {
+    color: rgba(var(255, 255, 255), .5);
+}
+
+.viewDetail_profile .game_schedule_info li {
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 10px;
+    background: #fff !important;
+    width: 98%;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Team name expandable styles */
+.game_schedule_info .team_details h6.clamp,
+.team_details h6.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 16px;
+    color: rgba(var(--white)) !important;
+}
+
+.game_schedule_info .team_details h6.clamp.clamp1,
+.team_details h6.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.game_schedule_info .team_details h6.clamp.expanded,
+.team_details h6.clamp.expanded {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: break-word;
+    display: block;
+    margin-bottom: 4px;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+}
+
+.game_schedule_info .team_details h6.clamp .expand-ellipsis,
+.team_details h6.clamp .expand-ellipsis {
+    color: rgba(255, 255, 255, 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline-block !important;
+    margin-left: 2px;
+}
+
+.game_schedule_info .team_details h6.clamp .expand-ellipsis:hover,
+.team_details h6.clamp .expand-ellipsis:hover {
+    color: rgba(255, 255, 255, 1) !important;
+    text-decoration: underline !important;
+}
+
+/* Ensure elements are clickable when they contain truncated text */
+.game_schedule_info .team_details h6.clamp:has(.expand-ellipsis),
+.team_details h6.clamp:has(.expand-ellipsis) {
+    cursor: pointer;
+}
+
+.borderright {
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.player_list li:last-child {
+    margin-bottom: 0 !important;
+}
+
+.viewDetail_profile .game_schedule_info li span h5 {
+    color: #1C1C1C !important;
+    font-size: 14px !important;
+}
+
+.viewDetail_profile .game_schedule_info li span p {
+    color: #808080 !important;
+    font-size: 12px !important;
+}
+
+.view_directions_btn {
+    background: #6F7AB7;
+    padding: 4px 6px;
+    gap: 6px;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+}
+
+.field_header_name {
+    margin-top: -10px;
+}
+
+.game_schedule_info .field_header_name {
+    margin-top: 10px;
+}
+
+
+.timeline {
+    position: relative;
+    width: 100%;
+    padding: 30px 0;
+}
+
+.timeline .timeline-container {
+    position: relative;
+    width: 100%;
+}
+
+.timeline .timeline-year {
+    margin: 30px 0;
+}
+
+.timeline .timeline-continue {
+    position: relative;
+    width: 100%;
+}
+
+.timeline-date,
+.timeline-manOfMatch,
+.timeline-topPlayer,
+.timeline-goalKeeper,
+.timeline-bestSetter,
+.timeline-bestSetter_teamb,
+.timeline-bestSetter-left {
+    color: #fff;
+    font-family: "CircularStd" !important;
+    font-weight: 400 !important;
+}
+
+.timeline .timeline-continue::after {
+    position: absolute;
+    content: "";
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    margin-left: -1px;
+    border: 1px solid rgb(1 171 157 / 69%);
+}
+
+
+.timeline .timeline-date,
+.timeline .timeline-manOfMatch,
+.timeline .timeline-topPlayer,
+.timeline .timeline-goalKeeper,
+.timeline .timeline-bestSetter,
+.timeline .timeline-bestSetter_teamb,
+.timeline .timeline-bestSetter-left {
+    margin: 44px 0 0 0;
+    font-size: 14px !important;
+}
+
+.timeline .timeline-date p,
+.timeline .timeline-manOfMatch p,
+.timeline .timeline-topPlayer p,
+.timeline .timeline-goalKeeper p,
+.timeline .timeline-bestSetter p,
+.timeline .timeline-bestSetter_teamb p,
+.timeline .timeline-bestSetter-left p {
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 17.71px;
+
+}
+
+/* styles.css or app.component.css */
+.disabled-dropdown {
+    pointer-events: none;
+    opacity: 0.5;
+    /* Optional: visually indicates that the dropdown is disabled */
+}
+
+
+
+.timeline .timeline-date::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.football::after {
+    background: url(/assets/images/football/register_football.svg) no-repeat center;
+}
+
+.basketball::after {
+    background: url(/assets/images/basketball/register.svg) no-repeat center;
+}
+
+.handball::after {
+    background: url(/assets/images/handball/register.svg) no-repeat center;
+}
+
+.volleyball::after {
+    background: url(/assets/images/volleyball/register.svg) no-repeat center;
+    background-size: cover;
+}
+
+
+.timeline .timeline-manOfMatch::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/trofy.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.timeline .timeline-topPlayer::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/crown_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.timeline .timeline-goalKeeper::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/goal_keeper_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.timeline .timeline-bestSetter::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/goal_keeper_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.timeline .timeline-bestSetter-left::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/goal_keeper_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+
+.timeline .timeline-bestSetter_teamb::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/goal_keeper_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+
+.timeline .row .timeline-date.timeline-red p,
+.timeline .row .timeline-date.timeline-yellow p {
+    color: #fff;
+}
+
+.timeline .row .timeline-date.timeline-yellow::after {
+    background: #FDD63C;
+    border: 2px solid #fff;
+    background-image: none;
+    width: 20px;
+    height: 23px;
+    border-radius: 0;
+}
+
+.timeline .row .timeline-date.timeline-red::after {
+    background: #FF0020;
+    border: 2px solid #fff;
+    background-image: none;
+    width: 20px;
+    height: 23px;
+    border-radius: 0;
+}
+
+.timeline .row.timeline-left .timeline-date::after,
+.timeline .row.timeline-left .timeline-manOfMatch::after,
+.timeline .row.timeline-left .timeline-topPlayer::after,
+.timeline .row.timeline-left .timeline-goalKeeper::after,
+.timeline .row.timeline-left .timeline-bestSetter-left::after {
+    right: -10px;
+}
+
+.timeline .row.timeline-right .timeline-date::after,
+.timeline .row.timeline-right .timeline-manOfMatch::after,
+.timeline .row.timeline-right .timeline-topPlayer::after,
+.timeline .row.timeline-right .timeline-goalKeeper::after,
+.timeline .row.timeline-right .timeline-bestSetter_teamb::after,
+.timeline .row.timeline-right .timeline-bestSetter::after {
+    left: -10px;
+}
+
+
+.timeline .timeline-icon i {
+    font-size: 25px;
+    color: #fff;
+}
+
+
+.timeline .timeline-text p {
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+
+@media (max-width: 991px) {
+    .field_header_name {
+        margin-top: 20px;
+    }
+   
+}
+@media (max-width: 600px) {
+.modal-content {
+    min-width: auto;
+}
+}
+
+/* Goal maker count input fields styling */
+.goal-maker-with-count {
+    position: relative;
+}
+
+.goal-count-inputs-container {
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.goal-count-item {
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    background: rgba(var(--primarycolor), 0.15);
+    border: 1px solid rgba(var(--primarycolor), 0.3);
+    border-radius: 6px;
+}
+
+.goal-count-item:last-child {
+    margin-bottom: 0;
+}
+
+.player-name-goal-count {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-name-text {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+    word-break: break-word;
+    white-space: normal;
+}
+
+.goal-count-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.goal-count-input {
+    width: 70px !important;
+    min-width: 70px;
+    height: 32px;
+    padding: 4px 8px;
+    background: #fff;
+    border: 1px solid #7f7f7f5c;
+    border-radius: 4px;
+    color: #1C1C1C;
+    font-size: 13px;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+.goal-count-input::-webkit-outer-spin-button,
+.goal-count-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.goal-count-input:focus {
+    outline: none;
+    border-color: rgba(var(--primarycolor));
+    box-shadow: 0 0 0 2px rgba(var(--primarycolor), 0.2);
+}
+
+.remaining-goals-text {
+    color: #fff;
+    font-size: 12px;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+/* Style to make it look like part of dropdown selected items */
+.goal-maker-with-count .multiselect-dropdown {
+    margin-bottom: 0;
+}
+
+.goal-maker-with-count .goal-count-inputs-container {
+    margin-top: 4px;
+}
+
+/* RTL support */
+body[dir="rtl"] .goal-count-input-wrapper {
+    flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .player-name-goal-count {
+    text-align: right;
+}
+
+body[dir="rtl"] .goal-count-item {
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .goal-count-input-wrapper {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .goal-count-input {
+        width: 80px !important;
+        max-width: 80px;
+    }
+    
+    .player-name-text {
+        font-size: 12px;
+    }
+}
+
+/* Input fields inside dropdown list */
+.goal-count-input-inline-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding-left: 30px;
+    padding-right: 10px;
+}
+
+.goal-count-input-inline {
+    width: 70px !important;
+    min-width: 70px;
+    height: 28px;
+    padding: 2px 6px;
+    background: #fff !important;
+    border: 1px solid #7f7f7f5c !important;
+    border-radius: 4px;
+    color: #1C1C1C !important;
+    font-size: 12px;
+    text-align: center;
+}
+
+.goal-count-input-inline:focus {
+    outline: none;
+    border-color: rgba(var(--primarycolor)) !important;
+    box-shadow: 0 0 0 2px rgba(var(--primarycolor), 0.2);
+}
+
+.remaining-goals-inline {
+    color: #fff;
+    font-size: 11px;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+/* Make sure input doesn't interfere with checkbox */
+.multiselect-item-checkbox {
+    position: relative;
+}
+
+.multiselect-item-checkbox .goal-count-input-inline-container {
+    pointer-events: auto;
+}
+
+.multiselect-item-checkbox .goal-count-input-inline {
+    pointer-events: auto;
+    z-index: 10;
+}
+
+/* RTL support for inline inputs */
+body[dir="rtl"] .goal-count-input-inline-container {
+    padding-left: 10px;
+    padding-right: 30px;
+    flex-direction: row-reverse;
+}

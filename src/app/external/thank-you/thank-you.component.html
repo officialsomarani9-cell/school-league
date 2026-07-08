@@ -1,0 +1,32 @@
+
+<div class="home-top sign-up-top">
+  <div class="row regist">
+    <div class="col-md-4 p-0">
+        <h5 class="reg-heading">{{'REGISTER.ACADEMY_REG' | translate}}</h5>
+        <div class="home-right login-right thankyou">
+          <div class="inner">
+              <div class="check"><img src="assets/images/done.svg" alt="" /></div>
+              <h2>{{'COMMON.THANKYOU' | translate}}</h2>
+              <h3>{{'COMMON.REG_COMPLETED' | translate}}</h3>
+<!-- 
+              <h5 class="reg-id">{{'COMMON.REG_ID' | translate}}</h5>
+              <h5 class="reg-uid">{{uid}}</h5> -->
+
+              <button (click)="nextClick()" class="btn btn-primary btn-block">{{'COMMON.NEXT' | translate}}</button>
+              <span class="reg-create">{{'COMMON.ACC_CREATED' | translate}}</span>
+
+              <app-top-nav></app-top-nav>
+          </div>
+        </div>
+    </div>
+    <div class="col-md-8 p-0">
+        <div class="home-left trial3">
+          <img src="assets/images/{{sportType}}/home-bk.jpg" alt="" />
+          <div class="overlay-text">
+            <h3>{{'COMMON.MAHD_SPORTS_ACADEMY' | translate}}</h3>
+            <p>{{'COMMON.INFO' | translate}}</p>
+          </div>
+        </div>
+    </div>
+  </div>
+</div>

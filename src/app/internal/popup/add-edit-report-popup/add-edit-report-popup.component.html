@@ -1,0 +1,1142 @@
+<div class="option-modal location_field  mobile_locationfiels report-popup">
+    <div class="modal-header game_schedule_info report-header profile_header_pop">
+        <h4 class="text-left">
+            <i (click)="closeModal()"><img src="../../../assets/images/arrow_left.svg" alt="" width="16px"
+                    height="16px" /></i>
+            {{ 'MATCH_REPORT.MATCH_REPORT' | translate }}
+        </h4>
+        <ng-container *ngIf="isViewMode; else singleDownloadBtn"></ng-container>
+        <ng-template #singleDownloadBtn>
+            <!-- <button *ngIf="canDownloadReport" (click)="downloadReport()" [disabled]="isDownloadDisabled" class="d-flex align-items-center">
+                <i class="mr-2 fas fa-download"></i>
+                {{ 'MATCH_REPORT.DOWNLOAD_REPORT' | translate }}
+            </button> -->
+        </ng-template>
+    </div>
+
+    <div class="modal-body">
+        <div class="report-wrapper">
+            <!-- Match Summary -->
+            <div class="summary-card">
+                <div class="team-header-row"
+                    [title]="(getFullTeamName(matchData?.teamId_a_Info?.name) + ' VS ' + getFullTeamName(matchData?.teamId_b_Info?.name))">
+                    <div class="team-header-side left">
+                        <h6 class="team-header-name" [title]="getFullTeamName(matchData?.teamId_a_Info?.name)"
+                            [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                            <label>{{ api.fixTeamName(matchData?.teamId_a_Info?.name) || '--' }}</label>
+                        </h6>
+                    </div>
+                    <div class="vs-sep">VS</div>
+                    <div class="team-header-side right">
+                        <h6 class="team-header-name" [title]="getFullTeamName(matchData?.teamId_b_Info?.name)"
+                            [dir]="getTeamNameDirection({ name: matchData?.teamId_b_Info?.name, school_b_Info: matchData?.school_b_Info })">
+                            <label>{{ api.fixTeamName(matchData?.teamId_b_Info?.name) || '--' }}</label>
+                        </h6>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- FTC/RC Match Report Section -->
+            <div class="section-card">
+                <h5 class="section-heading">{{ reportHeading }}</h5>
+
+                <div class="details-grid">
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.NAME" | translate}}:</div>
+                        <div class="value text-right">{{ api.currentLanguage == 'en' ? profileData?.fullName: profileData?.fullNameArabic }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.NATIONAL_ID" | translate}}:</div>
+                        <div class="value text-right">
+                            {{profileData?.idType == 'Iqama' ? profileData?.iqamaId :
+                            profileData?.saudiId }}
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.EDUCATION_ADMINISTRATION" | translate}}:</div>
+                        <div class="value text-right">
+                            {{ api.currentLanguage == 'en' ? profileData?.educationAdminId?.en :
+                            profileData?.educationAdminId?.ar }}
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.FIELD_NAME" | translate}}:</div>
+                        <div class="value text-right">{{ api.currentLanguage == 'en' ? matchData?.fieldInfo?.en : matchData?.fieldInfo?.ar }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.SPORT_TYPE" | translate}}:</div>
+                        <div class="value text-right">{{  matchData?.leagueInfo?.sportType | uppercase}}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.CATEGORY" | translate}}:</div>
+                        <div class="value text-right">{{ api.currentLanguage == 'en' ? matchData?.education_level_male_Info?.en : matchData?.education_level_male_Info?.ar }}</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.GENDER" | translate}}:</div>
+                        <div class="value text-right">
+                            {{ matchData?.leagueInfo?.gender == 'boy' ? ("MATCH_REPORT.BOY" | translate) : ("MATCH_REPORT.GIRL" | translate) }}
+                        </div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="label text-left">{{"MATCH_REPORT.MATCH_DATE_TIME" | translate}}:</div>
+                        <div class="value text-right">{{ matchData?.startTime | date:'MMMM d, y, h:mm:ss a' }}</div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+            </div>
+
+            <!-- Question -->
+            <div class="question-block">
+                <label class="question-label">
+                  {{"MATCH_REPORT.WAS_THE_MATCH_PLAYED" | translate}}
+                    <span class="required">*</span>
+                </label>
+                <div class="btn-group-yesno">
+                    <button type="button" class="yesno-btn yes" [class.active]="selectedPlayed === true"
+                        [disabled]="isViewMode" (click)="onMatchPlayed(true)">{{"MATCH_REPORT.YES" | translate}}</button>
+                    <button type="button" class="yesno-btn no" [class.active]="selectedPlayed === false"
+                        [disabled]="isViewMode" (click)="onMatchPlayed(false)">{{"MATCH_REPORT.NO" | translate}}</button>
+                </div>
+            </div>
+
+            <!-- Not Played Details (No case) -->
+            <div class="not-played text-left" *ngIf="selectedPlayed === false">
+                <form [formGroup]="addEditReportForm">
+                    <h6 class="np-title">{{"MATCH_REPORT.NOT_PLAYED_DETAILS" | translate}}</h6>
+                    <div class="np-divider"></div>
+                    <label class="question-label mt-2">
+                        {{"MATCH_REPORT.REASON_FOR_NOT_PLAYING_THE_MATCH" | translate}}
+                        <span class="required">*</span>
+                    </label>
+                    <div class="reason-list">
+                        <label class="reason-item"
+                            *ngIf="!isViewMode || addEditReportForm.get('notPlayedReason')?.value==='teamAWithdraw'"
+                            [class.selected]="addEditReportForm.get('notPlayedReason')?.value==='A'">
+                            <input type="radio" name="notPlayedReason" formControlName="notPlayedReason"
+                                [value]="'teamAWithdraw'" [disabled]="isViewMode" />
+                            <span class="reason-text" [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                <!-- {{"MATCH_REPORT.TEAM_A_WITHDRAWAL" | translate}} -->
+                                {{ api.fixTeamName(matchData?.teamId_a_Info?.name) || '--' }} {{"MATCH_REPORT.WITHDRAWAL" | translate}}
+
+                            </span>
+                        </label>
+                        <label class="reason-item"
+                            *ngIf="!isViewMode || addEditReportForm.get('notPlayedReason')?.value==='teamBWithdraw'"
+                            [class.selected]="addEditReportForm.get('notPlayedReason')?.value==='B'">
+                            <input type="radio" name="notPlayedReason" formControlName="notPlayedReason"
+                                [value]="'teamBWithdraw'" [disabled]="isViewMode" />
+                            <span class="reason-text" [dir]="getTeamNameDirection({ name: matchData?.teamId_b_Info?.name, school_b_Info: matchData?.school_b_Info })">
+                               <!-- {{"MATCH_REPORT.TEAM_B_WITHDRAWAL" | translate}} -->
+                               {{ api.fixTeamName(matchData?.teamId_b_Info?.name) || '--' }}  {{"MATCH_REPORT.WITHDRAWAL" | translate}}
+
+                            </span>
+                        </label>
+                        <label class="reason-item"
+                            *ngIf="!isViewMode || addEditReportForm.get('notPlayedReason')?.value==='withdrawBoth'"
+                            [class.selected]="addEditReportForm.get('notPlayedReason')?.value==='Both'">
+                            <input type="radio" name="notPlayedReason" formControlName="notPlayedReason"
+                                [value]="'withdrawBoth'" [disabled]="isViewMode" />
+                            <span class="reason-text">
+                                {{"MATCH_REPORT.BOTH_TEAMS_WITHDRAWAL" | translate}}
+                            </span>
+                        </label>
+                        <label class="reason-item"
+                            *ngIf="!isViewMode || addEditReportForm.get('notPlayedReason')?.value==='other'"
+                            [class.selected]="addEditReportForm.get('notPlayedReason')?.value==='ther'">
+                            <input type="radio" name="notPlayedReason" formControlName="notPlayedReason"
+                                [value]="'other'" [disabled]="isViewMode" />
+                            <span class="reason-text">
+                                {{"MATCH_REPORT.OTHER" | translate}}
+                            </span>
+                        </label>
+                    </div>
+                    <!-- Other reason input -->
+                    <div class="other-reason-wrap" *ngIf="addEditReportForm.get('notPlayedReason')?.value==='other'">
+                        <label class="field-label required-label">
+                           {{"MATCH_REPORT.PLEASE_SPECIFY_THE_REASON" | translate}}
+                            <span class="required">*</span>
+                        </label>
+                        <input class="text-input" type="text" formControlName="otherReason" [readonly]="isViewMode"
+                            placeholder="{{'MATCH_REPORT.TYPE_REASON_HERE' | translate}}" />
+                    </div>
+
+                    <div class="submit-wrap" *ngIf="!isViewMode && !isSelaCoRole">
+                        <button type="button" class="submit-btn" [disabled]="isSubmittingNotPlayed || !addEditReportForm.get('notPlayedReason')?.value ||
+                      (addEditReportForm.get('notPlayedReason')?.value==='other' && !(addEditReportForm.get('otherReason')?.value
+                      && addEditReportForm.get('otherReason')?.value.trim()))" (click)="onSubmitNotPlayed()">
+                            {{"MATCH_REPORT.SUBMIT_REPORT" | translate}}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- RC (sela_co) - Show Personnel & Names even when match NOT played -->
+            <div class="played text-left mt-3" *ngIf="selectedPlayed === false && isSelaCoRole">
+                <form [formGroup]="addEditReportRCFormStep3">
+                    <h6 class="np-title">
+                        {{"MATCH_REPORT.STAFF_NAME" | translate}}
+                    </h6>
+                    <div class="np-divider"></div>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.fieldCoordinator)">
+                        <label class="field-label">
+                            {{"MATCH_REPORT.FIELD_COORDINATOR" | translate}}
+                            <span class="required">*</span>
+                        </label>
+                        <div class="btn-group-yesno">
+                            <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                [class.active]="prFieldCoordinatorPresent===true"
+                                (click)="prFieldCoordinatorPresent=true; addEditReportRCFormStep3.get('fieldCoordinator')?.setValue(true)">
+                                {{"MATCH_REPORT.PRESENT" | translate}}
+                            </button>
+                            <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                [class.active]="prFieldCoordinatorPresent===false"
+                                (click)="prFieldCoordinatorPresent=false; addEditReportRCFormStep3.get('fieldCoordinator')?.setValue(false)">
+                                {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                            </button>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.fieldTechnicalCoordinator)">
+                        <label class="field-label mt-12">
+                            {{"MATCH_REPORT.FIELD_TECHNICAL_COORDINATOR" | translate}}
+                            <span class="required">*</span>
+                        </label>
+                        <div class="btn-group-yesno">
+                            <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                [class.active]="prTechnicalCoordinatorPresent===true"
+                                (click)="prTechnicalCoordinatorPresent=true; addEditReportRCFormStep3.get('fieldTechnicalCoordinator')?.setValue(true)">
+                                {{"MATCH_REPORT.PRESENT" | translate}}
+                            </button>
+                            <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                [class.active]="prTechnicalCoordinatorPresent===false"
+                                (click)="prTechnicalCoordinatorPresent=false; addEditReportRCFormStep3.get('fieldTechnicalCoordinator')?.setValue(false)">
+                                {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                            </button>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.guard)">
+                        <label class="field-label mt-12">
+                            {{"MATCH_REPORT.GUARD" | translate}}
+                            <span class="required">*</span>
+                        </label>
+                        <div class="btn-group-yesno">
+                            <button type="button" class="yesno-btn yes" [class.active]="prGuardPresent===true" [disabled]="isViewMode"
+                                (click)="prGuardPresent=true; addEditReportRCFormStep3.get('guard')?.setValue(true)">
+                                {{"MATCH_REPORT.PRESENT" | translate}}
+                            </button>
+                            <button type="button" class="yesno-btn no" [class.active]="prGuardPresent===false" [disabled]="isViewMode"
+                                (click)="prGuardPresent=false; addEditReportRCFormStep3.get('guard')?.setValue(false)">
+                                {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                            </button>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.worker)">
+                        <label class="field-label mt-12">
+                            {{"MATCH_REPORT.WORKER" | translate}}
+                            <span class="required">*</span>
+                        </label>
+                        <div class="btn-group-yesno">
+                            <button type="button" class="yesno-btn yes" [class.active]="prWorkerPresent===true" [disabled]="isViewMode"
+                                (click)="prWorkerPresent=true; addEditReportRCFormStep3.get('worker')?.setValue(true)">
+                                {{"MATCH_REPORT.PRESENT" | translate}}
+                            </button>
+                            <button type="button" class="yesno-btn no" [class.active]="prWorkerPresent===false" [disabled]="isViewMode"
+                                (click)="prWorkerPresent=false; addEditReportRCFormStep3.get('worker')?.setValue(false)">
+                                {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                            </button>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.scoutName)">
+                        <label class="field-label mt-20">
+                            {{"MATCH_REPORT.NAME_OF_THE_SCOUT" | translate}}
+                        </label>
+                        <input class="text-input" type="text"
+                            formControlName="scoutName"
+                            placeholder="{{'MATCH_REPORT.ENTER_NAME' | translate}}" />
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.medicName)">
+                        <label class="field-label mt-12 required-label">
+                            {{"MATCH_REPORT.NAME_OF_THE_MEDIC" | translate}}
+                        </label>
+                        <input class="text-input" type="text" 
+                            formControlName="medicName"
+                            placeholder="{{'MATCH_REPORT.ENTER_NAME' | translate}}" />
+                    </ng-container>
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.referees)">
+                        <label class="field-label mt-12 required-label">
+                            {{"MATCH_REPORT.NAME_OF_THE_REFEREE" | translate}}
+                        </label>
+                        <ng-multiselect-dropdown formControlName="referees" [disabled]="isViewMode"
+                            [attr.tabindex]="isViewMode ? -1 : null"
+                            [style.pointer-events]="isViewMode ? 'none' : null"
+                            [settings]="refereeDropdownSettings"
+                            class="input-sm"
+                            placeholder="{{'MATCH_REPORT.SELECT' | translate}}"
+                            [data]="refereesOptions">
+                        </ng-multiselect-dropdown>
+                    </ng-container>
+
+                    <!-- <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.crowdCount)">
+                        <label class="field-label mt-12 required-label">
+                            {{"MATCH_REPORT.APPROXIMATE_CROWD_COUNT" | translate}}
+                        </label>
+                        <input class="text-input" type="text" appAllownumbersonly="0" 
+                            formControlName="crowdCount"
+                            placeholder="0" />
+                    </ng-container> -->
+
+                    <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.otherNotes)">
+                        <label class="field-label mt-12 required-label">
+                            {{"MATCH_REPORT.OTHER_NOTES" | translate}}
+                        </label>
+                        <textarea class="text-area" rows="3" formControlName="otherNotes"
+                            placeholder="{{'MATCH_REPORT.ADDITTIONAL_NOTES' | translate}}"></textarea>
+                    </ng-container>
+                    <input type="hidden" formControlName="otherNotes" />
+                </form>
+                <div class="submit-wrap mt-20" *ngIf="!isViewMode">
+                    <button type="button" class="submit-btn" [disabled]="isSubmittingNotPlayed || !addEditReportForm.get('notPlayedReason')?.value ||
+                    (addEditReportForm.get('notPlayedReason')?.value==='other' && !(addEditReportForm.get('otherReason')?.value
+                    && addEditReportForm.get('otherReason')?.value.trim()))" (click)="onSubmitNotPlayed()">
+                        {{"MATCH_REPORT.SUBMIT_REPORT" | translate}}
+                    </button>
+                </div>
+            </div>
+
+            <!-- Played Details (Yes case) -->
+            <div class="played text-left mt-3" *ngIf="selectedPlayed === true">
+
+                <!-- RC (sela_co) multi-step flow -->
+                <ng-container *ngIf="isSelaCoRole; else ftcPlayedBlock">
+                    
+                    <!-- Step 1: Match Result -->
+                    <div *ngIf="rcStep === 1 || (isViewMode && isSelaCoRole)">
+                        <form [formGroup]="addEditReportRCFormStep1">
+                        <h6 class="np-title">
+                            {{"MATCH_REPORT.MATCH_RESULT" | translate}}
+                        </h6>
+                        <div class="np-divider"></div>
+                        <div class="rc-vs-row">
+                            <div class="rc-team-card">
+                                <div class="rc-team-name" [title]="getFullTeamName(matchData?.teamId_a_Info?.name)"
+                                    [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                    {{ api.fixTeamName(matchData?.teamId_a_Info?.name) || teamAName }}
+                                </div>
+                                <input class="rc-score-input" type="text" appAllownumbersonly="0"
+                                    formControlName="teamA" placeholder="-" />
+                            </div>
+                            <div class="rc-vs-text">VS</div>
+                            <div class="rc-team-card">
+                                <div class="rc-team-name" [title]="getFullTeamName(matchData?.teamId_b_Info?.name)"
+                                    [dir]="getTeamNameDirection({ name: matchData?.teamId_b_Info?.name, school_b_Info: matchData?.school_b_Info })">
+                                    {{ api.fixTeamName(matchData?.teamId_b_Info?.name) || teamBName }}
+                                </div>
+                                <input class="rc-score-input" type="text" appAllownumbersonly="0"
+                               placeholder="-" formControlName="teamB" />
+                            </div>
+                        </div>
+                        <label class="field-label mt-12">
+                            {{"MATCH_REPORT.SELECT_REASON" | translate}}
+                        </label>
+                        <ng-multiselect-dropdown formControlName="matchResultType" [disabled]="isViewMode"
+                                        [settings]="teamMatchDataSettings" class="input-sm"
+                                        placeholder="{{'MATCH_REPORT.SELECT' | translate}}"
+                                        [data]="teamMatchData">
+                        </ng-multiselect-dropdown>
+                      
+                        <div class="submit-wrap mt-20" *ngIf="!isViewMode">
+                            <button type="button" class="submit-btn" 
+                                (click)="goNextRcStep()">
+                                {{"MATCH_REPORT.NEXT" | translate}}
+                            </button>
+                        </div>
+                    </form>
+                    </div>
+
+                    <!-- Step 2: Field Readiness -->
+                    <div *ngIf="rcStep === 2 || (isViewMode && isSelaCoRole)">
+                        <form [formGroup]="addEditReportRCFormStep2">
+                        <ng-container *ngIf="showRcFieldReadinessSection">
+                            <h6 class="np-title">
+                                {{"MATCH_REPORT.FIELD_READINESS" | translate}}
+                            </h6>
+                            <div class="np-divider"></div>
+                        </ng-container>
+
+                        <!--  OFFICIAL TOURNAMENT BALL 1 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.officialBall)">
+                            <label class="field-label">
+                                {{"MATCH_REPORT.WAS_THE_OFFICAIL_TOURNAMENT_BALL_USED" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frOfficialBallUsed===true" [disabled]="isViewMode"
+                                    (click)="frOfficialBallUsed=true; addEditReportRCFormStep2.get('officialBall')?.setValue(true)">{{"MATCH_REPORT.YES" | translate}}</button>
+                                <button type="button" class="yesno-btn no" [class.active]="frOfficialBallUsed===false" [disabled]="isViewMode"
+                                    (click)="frOfficialBallUsed=false; addEditReportRCFormStep2.get('officialBall')?.setValue(false)">{{"MATCH_REPORT.NO" | translate}}</button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="officialBall" /> -->
+
+                        <!-- OFFICIAL TOURNAMENT UNIFORM 2 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.officialUniform)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.WAS_THE_OFFICIAL_TOURNAMENT_UNIFORM_USED" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frOfficialUniformUsed===true" [disabled]="isViewMode"
+                                    (click)="frOfficialUniformUsed=true; addEditReportRCFormStep2.get('officialUniform')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="frOfficialUniformUsed===false" [disabled]="isViewMode"
+                                    (click)="frOfficialUniformUsed=false; addEditReportRCFormStep2.get('officialUniform')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="officialUniform" /> -->
+
+                        <!-- WATER AVAILABLE 3 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.waterAvailable)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.IS_WATER_AVAILABLE_IN_THE_FIELD" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frWaterAvailable===true" [disabled]="isViewMode"
+                                    (click)="frWaterAvailable=true; addEditReportRCFormStep2.get('waterAvailable')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="frWaterAvailable===false" [disabled]="isViewMode"
+                                    (click)="frWaterAvailable=false; addEditReportRCFormStep2.get('waterAvailable')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="waterAvailable" /> -->
+
+                        <!-- BOARD AND FLAGS AVAILABLE 4 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.boardAndFlags)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.ARE_THE_BOARD_AND_FLAGS_AVAILABLE_IN_THE_FIELD" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frBoardFlagsAvailable===true" [disabled]="isViewMode"
+                                    (click)="frBoardFlagsAvailable=true; addEditReportRCFormStep2.get('boardAndFlags')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="frBoardFlagsAvailable===false" [disabled]="isViewMode"
+                                    (click)="frBoardFlagsAvailable=false; addEditReportRCFormStep2.get('boardAndFlags')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="boardAndFlags" /> -->
+
+                        <!-- REFEREES COMMITTED TO THE SCHOOL LEAGUE UNIFORM 5 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.refereesUniform)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.ARE_REFEREES_COMMITTED_TO_THE_SCHOOL_LEAGUE_UNIFORM" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                    [class.active]="frRefereesCommittedUniform===true"
+                                    (click)="frRefereesCommittedUniform=true; addEditReportRCFormStep2.get('refereesUniform')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                    [class.active]="frRefereesCommittedUniform===false"
+                                    (click)="frRefereesCommittedUniform=false; addEditReportRCFormStep2.get('refereesUniform')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="refereesUniform" /> -->
+
+                        <!-- MEDIC PRESENT 6 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.medicPresent)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.IS_THE_MEDIC_PRESENT" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frMedicPresent===true" [disabled]="isViewMode"
+                                    (click)="frMedicPresent=true; addEditReportRCFormStep2.get('medicPresent')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="frMedicPresent===false" [disabled]="isViewMode"
+                                    (click)="frMedicPresent=false; addEditReportRCFormStep2.get('medicPresent')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="medicPresent" /> -->
+
+                        <!-- MEDIA COORDINATOR PRESENT 7 -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.mediaCoordinatorPresent)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.IS_THE_MEDIC_COORDINATOR_PRESENT" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                    [class.active]="frMediaCoordinatorPresent===true"
+                                    (click)="frMediaCoordinatorPresent=true; addEditReportRCFormStep2.get('mediaCoordinatorPresent')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                    [class.active]="frMediaCoordinatorPresent===false"
+                                    (click)="frMediaCoordinatorPresent=false; addEditReportRCFormStep2.get('mediaCoordinatorPresent')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="mediaCoordinatorPresent" /> -->
+
+                        <!-- SCOUT PRESENT -->
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.scoutPresent)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.IS_THE_SCOUT_PRESENT" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="frScoutPresent===true" [disabled]="isViewMode"
+                                    (click)="frScoutPresent=true; addEditReportRCFormStep2.get('scoutPresent')?.setValue(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="frScoutPresent===false" [disabled]="isViewMode"
+                                    (click)="frScoutPresent=false; addEditReportRCFormStep2.get('scoutPresent')?.setValue(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="scoutPresent" /> -->
+
+                        <!-- Next BUTTON for Step 2 -->
+                        <div class="submit-wrap mt-20" *ngIf="!isViewMode">
+                            <button type="button" class="dashed-action" (click)="goPrevRcStep()" style="margin-bottom: 10px;">
+                                {{"MATCH_REPORT.BACK" | translate}}
+                            </button>
+                            <button type="button" class="submit-btn"
+                                [disabled]="!allFieldReadinessAnswered()"
+                                
+                                (click)="goNextRcStep()">
+                                {{"MATCH_REPORT.NEXT" | translate}}
+                            </button>
+                        </div>
+                    </form>
+                    </div>
+
+                    <!-- Step 3: Personnel & Names -->
+                    <div *ngIf="rcStep === 3 || (isViewMode && isSelaCoRole)">
+                        <form [formGroup]="addEditReportRCFormStep3">
+                        <h6 class="np-title">
+                            {{"MATCH_REPORT.PREPARING_THE_PERSONAL_FOR_THE_MATCH" | translate}}
+                        </h6>
+                        <div class="np-divider"></div>
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.fieldCoordinator)">
+                            <label class="field-label">
+                                {{"MATCH_REPORT.FIELD_COORDINATOR" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                    [class.active]="prFieldCoordinatorPresent===true"
+                                    (click)="prFieldCoordinatorPresent=true; addEditReportRCFormStep3.get('fieldCoordinator')?.setValue(true)">
+                                    {{"MATCH_REPORT.PRESENT" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                    [class.active]="prFieldCoordinatorPresent===false"
+                                    (click)="prFieldCoordinatorPresent=false; addEditReportRCFormStep3.get('fieldCoordinator')?.setValue(false)">
+                                    {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="fieldCoordinator" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.fieldTechnicalCoordinator)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.FIELD_TECHNICAL_COORDINATOR" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [disabled]="isViewMode"
+                                    [class.active]="prTechnicalCoordinatorPresent===true"
+                                    (click)="prTechnicalCoordinatorPresent=true; addEditReportRCFormStep3.get('fieldTechnicalCoordinator')?.setValue(true)">
+                                    {{"MATCH_REPORT.PRESENT" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [disabled]="isViewMode"
+                                    [class.active]="prTechnicalCoordinatorPresent===false"
+                                    (click)="prTechnicalCoordinatorPresent=false; addEditReportRCFormStep3.get('fieldTechnicalCoordinator')?.setValue(false)">
+                                    {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="fieldTechnicalCoordinator" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.guard)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.GUARD" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="prGuardPresent===true" [disabled]="isViewMode"
+                                    (click)="prGuardPresent=true; addEditReportRCFormStep3.get('guard')?.setValue(true)">
+                                    {{"MATCH_REPORT.PRESENT" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="prGuardPresent===false" [disabled]="isViewMode"
+                                    (click)="prGuardPresent=false; addEditReportRCFormStep3.get('guard')?.setValue(false)">
+                                    {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="guard" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.worker)">
+                            <label class="field-label mt-12">
+                                {{"MATCH_REPORT.WORKER" | translate}}
+                                <span class="required">*</span>
+                            </label>
+                            <div class="btn-group-yesno">
+                                <button type="button" class="yesno-btn yes" [class.active]="prWorkerPresent===true" [disabled]="isViewMode"
+                                    (click)="prWorkerPresent=true; addEditReportRCFormStep3.get('worker')?.setValue(true)">
+                                    {{"MATCH_REPORT.PRESENT" | translate}}
+                                </button>
+                                <button type="button" class="yesno-btn no" [class.active]="prWorkerPresent===false" [disabled]="isViewMode"
+                                    (click)="prWorkerPresent=false; addEditReportRCFormStep3.get('worker')?.setValue(false)">
+                                    {{"MATCH_REPORT.NOT_PRESENT" | translate}}
+                                </button>
+                            </div>
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="worker" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.scoutName)">
+                            <label class="field-label mt-20">
+                                {{"MATCH_REPORT.NAME_OF_THE_SCOUT" | translate}}
+                            </label>
+                            <input class="text-input" type="text"
+                            formControlName="scoutName"
+                            placeholder="{{'MATCH_REPORT.ENTER_NAME' | translate}}" />
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="scoutName" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.medicName)">
+                            <label class="field-label mt-12 required-label">
+                                {{"MATCH_REPORT.NAME_OF_THE_MEDIC" | translate}}
+                            </label>
+                            <input class="text-input" type="text" 
+                            formControlName="medicName"
+                             placeholder="{{'MATCH_REPORT.ENTER_NAME' | translate}}" />
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="medicName" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.referees)">
+                            <label class="field-label mt-12 required-label">
+                                {{"MATCH_REPORT.NAME_OF_THE_REFEREE" | translate}}
+                            </label>
+                            <ng-multiselect-dropdown formControlName="referees" [disabled]="isViewMode"
+                                            [attr.tabindex]="isViewMode ? -1 : null"
+                                            [style.pointer-events]="isViewMode ? 'none' : null"
+                                            [settings]="refereeDropdownSettings"
+                                            class="input-sm"
+                                            placeholder="{{'MATCH_REPORT.SELECT' | translate}}"
+                                            [data]="refereesOptions">
+                            </ng-multiselect-dropdown>
+                        </ng-container>
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.crowdCount)">
+                            <label class="field-label mt-12 required-label">
+                                {{"MATCH_REPORT.APPROXIMATE_CROWD_COUNT" | translate}}
+                            </label>
+                            <input class="text-input" type="text" appAllownumbersonly="0" 
+                                formControlName="crowdCount"
+                                placeholder="0" />
+                        </ng-container>
+                        <!-- <input type="hidden" formControlName="crowdCount" /> -->
+
+                        <ng-container *ngIf="showRc(viewMatchReportResultData?.sela_co_report?.otherNotes)">
+                            <label class="field-label mt-12 required-label">
+                                {{"MATCH_REPORT.OTHER_NOTES" | translate}}
+                                <!-- <span class="required">*</span> -->
+                            </label>
+                            <textarea class="text-area" rows="3" formControlName="otherNotes"
+                                placeholder="{{'MATCH_REPORT.ADDITTIONAL_NOTES' | translate}}"></textarea>
+                        </ng-container>
+                        <input type="hidden" formControlName="otherNotes" />
+
+                        <div class="submit-wrap mt-20">
+                            <button type="button" class="dashed-action" (click)="goPrevRcStep()" style="margin-bottom: 10px;" *ngIf="!isViewMode">
+                                {{"MATCH_REPORT.BACK" | translate}}
+                            </button>
+                            <button type="button" class="submit-btn"  [disabled]="isSubmittingRc || !this.addEditReportRCFormStep3.valid"
+                                (click)="submitYesReportRC()"  *ngIf="!isViewMode">
+                                {{"MATCH_REPORT.SUBMIT" | translate}}
+                            </button>
+                        </div>
+                    </form>
+                    </div>
+                    
+                </ng-container>
+
+                <!-- FTC (technical_co) flow -->
+                <ng-template #ftcPlayedBlock>
+                    <ng-container *ngIf="isTechnicalCoRole || isRtcRole; else ftcSimple">
+                        <form [formGroup]="addEditReportForm">
+                            <!-- Match Details -->
+                            <h6 class="np-title">
+                                {{"MATCH_REPORT.MATCH_DETAILS" | translate}}
+                            </h6>
+                            <div class="np-divider"></div>
+                            <label class="field-label required-label">
+                                {{"MATCH_REPORT.ACTUAL_MATCH_START_TIME" | translate}}
+                            </label>
+                            <input class="text-input" type="time" formControlName="actualStartTime"
+                                placeholder="HH:MM" />
+
+                            <!-- Team A Scoring -->
+                            <ng-container class="for-team-A">
+                                <h6 class="np-title mt-20">
+                                  <span [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                      <!-- {{"MATCH_REPORT.TEAM_A_SCORING" | translate}} -->
+                                     {{ api.fixTeamName(matchData?.teamId_a_Info?.name) || '--' }}
+                                  </span>
+                                    <span class="required">*</span>
+                                </h6>
+                                <input class="text-input" type="text" appAllownumbersonly="0"
+                                    formControlName="teamId_a_goal_score" placeholder="0" />
+
+                                <!-- Team A Goal Scorers -->
+                                <div class="mt-12" *ngFor="let sc of teamAScorers; let i = index">
+                                    <div class="hint-label">{{"MATCH_REPORT.GOAL" | translate}} #{{ i + 1 }}</div>
+                                    <!-- First row uses reactive form controls to preserve existing validations -->
+                                    <ng-container *ngIf="i === 0; else extraAGoalRow">
+                                        <ng-multiselect-dropdown formControlName="teamId_a_goalMaker" [disabled]="isViewMode"
+                                            [settings]="playerAScoreSettings" class="input-sm"
+                                            placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamAPlayers">
+                                        </ng-multiselect-dropdown>
+
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.JERSEY_NUMBER" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            formControlName="teamId_a_jersey_number" appAllownumbersonly />
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.GOAL_MINUTE" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" appAllownumbersonly="0"
+                                            placeholder="{{'MATCH_REPORT.PLEASE_ENTER_GOAL_MINUTE' | translate}}" formControlName="teamId_a_goal_minute" />
+                                    </ng-container>
+                                    <!-- Additional rows use local model bindings to capture distinct values -->
+                                    <ng-template #extraAGoalRow>
+                                        <ng-multiselect-dropdown [(ngModel)]="teamAScorers[i].playerSel" name="a_goal_player_{{i}}"
+                                            [ngModelOptions]="{standalone:true}"
+                                            [disabled]="isViewMode" [settings]="playerAScoreSettings" class="input-sm"
+                                            placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamAPlayers">
+                                        </ng-multiselect-dropdown>
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.JERSEY_NUMBER" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            [(ngModel)]="teamAScorers[i].jerseyNo" name="a_goal_jersey_{{i}}" [ngModelOptions]="{standalone:true}" [disabled]="isViewMode" appAllownumbersonly />
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.GOAL_MINUTE" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" appAllownumbersonly="0"
+                                            placeholder="{{'MATCH_REPORT.PLEASE_ENTER_GOAL_MINUTE' | translate}}"
+                                            [(ngModel)]="teamAScorers[i].minute" name="a_goal_minute_{{i}}" [ngModelOptions]="{standalone:true}" [disabled]="isViewMode" />
+                                    </ng-template>
+                                </div>
+                            </ng-container>
+
+                            <!-- Team B Scoring -->
+                            <ng-container class="for-team-B">
+                                <h6 class="np-title mt-20" >
+                                    <!-- {{"MATCH_REPORT.TEAM_B_SCORING" | translate}} -->
+                                    <span [dir]="getTeamNameDirection({ name: matchData?.teamId_b_Info?.name, school_b_Info: matchData?.school_b_Info })">
+
+                                        {{ api.fixTeamName(matchData?.teamId_b_Info?.name) || '--' }}
+                                    </span>
+                                    <span class="required">*</span>
+                                </h6>
+                                <input class="text-input" type="text" appAllownumbersonly="0"
+                                    formControlName="teamId_b_goal_score" placeholder="0" />
+                                <!-- Team B Goal Scorers -->
+                                <div class="mt-12" *ngFor="let sc of teamBScorers; let i = index">
+                                    <div class="hint-label">{{"MATCH_REPORT.GOAL" | translate}} #{{ i + 1 }}</div>
+                                    <!-- First row keeps existing reactive bindings -->
+                                    <ng-container *ngIf="i === 0; else extraBGoalRow">
+                                        <ng-multiselect-dropdown formControlName="teamId_b_goalMaker" [disabled]="isViewMode"
+                                            [settings]="playerBScoreSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamBPlayers">
+                                        </ng-multiselect-dropdown>
+
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.JERSEY_NUMBER" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            appAllownumbersonly formControlName="teamId_b_jersey_number" />
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.GOAL_MINUTE" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" appAllownumbersonly="0"
+                                            placeholder="{{'MATCH_REPORT.PLEASE_ENTER_GOAL_MINUTE' | translate}}" formControlName="teamId_b_goal_minute" />
+                                    </ng-container>
+                                    <!-- Additional rows capture distinct values -->
+                                    <ng-template #extraBGoalRow>
+                                        <ng-multiselect-dropdown [(ngModel)]="teamBScorers[i].playerSel" name="b_goal_player_{{i}}"
+                                            [ngModelOptions]="{standalone:true}"
+                                            [disabled]="isViewMode" [settings]="playerBScoreSettings" class="input-sm"
+                                            placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamBPlayers">
+                                        </ng-multiselect-dropdown>
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.JERSEY_NUMBER" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            [(ngModel)]="teamBScorers[i].jerseyNo" name="b_goal_jersey_{{i}}" [ngModelOptions]="{standalone:true}" [disabled]="isViewMode" appAllownumbersonly />
+                                        <label class="field-label mt-10">
+                                            {{"MATCH_REPORT.GOAL_MINUTE" | translate}}
+                                            <span class="required">*</span>
+                                        </label>
+                                        <input class="text-input" type="text" appAllownumbersonly="0"
+                                            placeholder="{{'MATCH_REPORT.PLEASE_ENTER_GOAL_MINUTE' | translate}}"
+                                            [(ngModel)]="teamBScorers[i].minute" name="b_goal_minute_{{i}}" [ngModelOptions]="{standalone:true}" [disabled]="isViewMode" />
+                                    </ng-template>
+                                </div>
+                            </ng-container>
+
+                            <!-- Warnings & Cards -->
+                            <h6 class="np-title mt-20">
+                             {{"MATCH_REPORT.WARNINGS_CARDS" | translate}}
+                            </h6>
+                            <div class="np-divider"></div>
+                            <div class="hint-label" *ngIf="!isViewMode || (teamACards && teamACards.length > 0)">
+                                {{ "MATCH_REPORT.CARD" | translate }}
+                                <span    [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                    <!-- {{"MATCH_REPORT.TEAM_A" | translate}} -->
+                                    {{ api.fixTeamName(matchData?.teamId_a_Info?.name) || '--' }}
+                                </span>
+                                <!-- <span class="required">*</span> -->
+                            </div>
+                            <div *ngFor="let c of teamACards; let i = index" class="mt-10">
+                                <ng-container *ngIf="!isViewMode || (teamACards && teamACards.length > 0)">
+                                <ng-container *ngIf="i === 0; else aExtraCardRow">
+                                    <ng-multiselect-dropdown formControlName="teamId_a_player_card" [disabled]="isViewMode"
+                                        [settings]="playerACardSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                        [data]="teamAPlayers">
+                                    </ng-multiselect-dropdown>
+                                    <label class="field-label mt-10">
+                                      {{"MATCH_REPORT.JERSEY_NUMBER" | translate}}
+                                    </label>
+                                    <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                        formControlName="teamId_a_jersey_number_card" appAllownumbersonly [disabled]="isViewMode" />
+                                    <label class="field-label mt-10">
+                                     {{"MATCH_REPORT.CARD_TYPE" | translate}}
+                                    </label>
+                                    <ng-multiselect-dropdown formControlName="teamId_a_card_type" [disabled]="isViewMode"
+                                        [settings]="playerACardTypeSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_CARD' | translate}}"
+                                        [data]="cardTypeOptions">
+                                    </ng-multiselect-dropdown>
+                                </ng-container>
+                                <ng-template #aExtraCardRow>
+                                    <div [formGroup]="getTeamAExtraCardGroup(i-1)">
+                                        <ng-multiselect-dropdown formControlName="player" [disabled]="isViewMode"
+                                            [settings]="playerACardSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamAPlayers">
+                                        </ng-multiselect-dropdown>
+                                        <label class="field-label mt-10">{{"MATCH_REPORT.JERSEY_NUMBER" | translate}}</label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            appAllownumbersonly formControlName="jersey" [disabled]="isViewMode" />
+                                        <label class="field-label mt-10">{{"MATCH_REPORT.CARD_TYPE" | translate}}</label>
+                                        <ng-multiselect-dropdown formControlName="type" [disabled]="isViewMode"
+                                            [settings]="playerACardTypeSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_CARD' | translate}}"
+                                            [data]="cardTypeOptions">
+                                        </ng-multiselect-dropdown>
+                                    </div>
+                                </ng-template>
+                                <button *ngIf="!isViewMode" type="button" class="dashed-action mt-10"
+                                    (click)="removeCardRow('A', i)">
+                                {{"MATCH_REPORT.REMOVE" | translate}}
+                                </button>
+                                </ng-container>
+                            </div>
+                            <button *ngIf="!isViewMode" type="button" class="dashed-action mt-10" (click)="addCardRow('A')">
+                                + {{"MATCH_REPORT.ADD_CARD" | translate}}
+                            </button>
+
+                            <div class="hint-label mt-20" *ngIf="!isViewMode || (teamBCards && teamBCards.length > 0)">
+                             {{"MATCH_REPORT.CARD" | translate}}
+                                <span    [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                    <!-- {{"MATCH_REPORT.TEAM_B" | translate}} -->
+                                    {{ api.fixTeamName(matchData?.teamId_b_Info?.name) || '--' }}
+                                </span>
+                                <!-- <span class="required">*</span> -->
+                            </div>
+                            <div *ngFor="let c of teamBCards; let i = index" class="mt-10">
+                                <ng-container *ngIf="!isViewMode || (teamBCards && teamBCards.length > 0)">
+                                <ng-container *ngIf="i === 0; else bExtraCardRow">
+                                    <ng-multiselect-dropdown formControlName="teamId_b_player_card" [disabled]="isViewMode"
+                                        [settings]="playerBCardSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                        [data]="teamBPlayers">
+                                    </ng-multiselect-dropdown>
+                                    <label class="field-label mt-10">{{"MATCH_REPORT.JERSEY_NUMBER" | translate}}</label>
+                                    <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                        formControlName="teamId_b_jersey_number_card" appAllownumbersonly [disabled]="isViewMode" />
+                                    <label class="field-label mt-10">{{"MATCH_REPORT.CARD_TYPE" | translate}}</label>
+                                    <ng-multiselect-dropdown formControlName="teamId_b_card_type" [disabled]="isViewMode"
+                                        [settings]="playerBCardTypeSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_CARD' | translate}}"
+                                        [data]="cardTypeOptions">
+                                    </ng-multiselect-dropdown>
+                                </ng-container>
+                                <ng-template #bExtraCardRow>
+                                    <div [formGroup]="getTeamBExtraCardGroup(i-1)">
+                                        <ng-multiselect-dropdown formControlName="player" [disabled]="isViewMode"
+                                            [settings]="playerBCardSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                            [data]="teamBPlayers">
+                                        </ng-multiselect-dropdown>
+                                        <label class="field-label mt-10">{{"MATCH_REPORT.JERSEY_NUMBER" | translate}}</label>
+                                        <input class="text-input" type="text" placeholder="{{'MATCH_REPORT.PLEASE_ENTER_JERSEY_NUMBER' | translate}}"
+                                            formControlName="jersey" appAllownumbersonly [disabled]="isViewMode" />
+                                        <label class="field-label mt-10">{{"MATCH_REPORT.CARD_TYPE" | translate}}</label>
+                                        <ng-multiselect-dropdown formControlName="type" [disabled]="isViewMode"
+                                            [settings]="playerBCardTypeSettings" class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_CARD' | translate}}"
+                                            [data]="cardTypeOptions">
+                                        </ng-multiselect-dropdown>
+                                    </div>
+                                </ng-template>
+                                <button *ngIf="!isViewMode" type="button" class="dashed-action mt-10"
+                                    (click)="removeCardRow('B', i)">{{"MATCH_REPORT.REMOVE" | translate}}</button>
+                                </ng-container>
+                            </div>
+                            <button *ngIf="!isViewMode" type="button" class="dashed-action mt-10" (click)="addCardRow('B')">
+                                + {{"MATCH_REPORT.ADD_CARD" | translate}}
+                            </button>
+
+                            <!-- Referees -->
+                            <h6 class="np-title mt-20">
+                                {{"MATCH_REPORT.REFREES" | translate}}
+                            </h6>
+                            <div class="np-divider"></div>
+                            <label class="field-label required-label">
+                                {{"MATCH_REPORT.REFREES" | translate}}
+                            </label>
+                            <ng-multiselect-dropdown formControlName="referees" [settings]="refereeDropdownSettingsFtc" [disabled]="isViewMode"
+                                [attr.tabindex]="isViewMode ? -1 : null"
+                                [style.pointer-events]="isViewMode ? 'none' : null"
+                                class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_REFREE' | translate}}" [data]="refereesOptions">
+                            </ng-multiselect-dropdown>
+
+                            <!-- Additional Information -->
+                            <h6 class="np-title mt-20">
+                               {{"MATCH_REPORT.ADDITIONAL_INFORMATION" | translate}}
+                            </h6>
+                            <div class="np-divider"></div>
+                            <ng-container *ngIf="showFtcMomSection">
+                                <label class="field-label">
+                                    {{"MATCH_REPORT.MAN_OF_THE_MATCH" | translate}}
+                                    <span class="required" *ngIf="isMomRequired">*</span>
+                                </label>
+
+                                <!-- Team selector for MOM -->
+                                <ng-container class="for-MOM">
+                                    <div class="reason-list mt-6" style="display: flex; gap: 12px;">
+                                        <label class="reason-item" [class.selected]="selectedMomTeam==='A'"
+                                            style="flex: 1;">
+                                            <input type="radio" name="momTeam" [checked]="selectedMomTeam==='A'"
+                                                [disabled]="isViewMode" [attr.tabindex]="isViewMode ? -1 : null"
+                                                [style.pointer-events]="isViewMode ? 'none' : null"
+                                                (change)="onSelectMomTeam('A')" />
+                                            <!-- <span class="reason-text">{{"MATCH_REPORT.TEAM_A" | translate}}</span> -->
+                                            <span [dir]="getTeamNameDirection({ name: matchData?.teamId_a_Info?.name, school_a_Info: matchData?.school_a_Info })">
+                                                {{ api.fixTeamName(matchData?.teamId_a_Info?.name) || '--' }}
+                                            </span>
+                                        </label>
+                                        <label class="reason-item" [class.selected]="selectedMomTeam==='B'"
+                                            style="flex: 1;">
+                                            <input type="radio" name="momTeam" [checked]="selectedMomTeam==='B'"
+                                                [disabled]="isViewMode" [attr.tabindex]="isViewMode ? -1 : null"
+                                                [style.pointer-events]="isViewMode ? 'none' : null"
+                                                (change)="onSelectMomTeam('B')" />
+                                            <!-- <span class="reason-text">
+                                                {{"MATCH_REPORT.TEAM_B" | translate}}
+                                            </span> -->
+                                            <span [dir]="getTeamNameDirection({ name: matchData?.teamId_b_Info?.name, school_b_Info: matchData?.school_b_Info })">
+                                                {{ api.fixTeamName(matchData?.teamId_b_Info?.name) || '--' }}
+                                            </span>
+                                        </label>
+                                    </div>
+                                    <!-- MOM Dropdown: appears after team selection -->
+                                    <ng-multiselect-dropdown *ngIf="selectedMomTeam" formControlName="manOfTheMatch" [disabled]="isViewMode"
+                                        [settings]="selectedMomTeam==='A' ? playerAScoreSettings : playerBScoreSettings"
+                                        class="input-sm" placeholder="{{'MATCH_REPORT.SELECT_PLAYER' | translate}}"
+                                        [data]="selectedMomTeam==='A' ? teamAPlayers : teamBPlayers">
+                                    </ng-multiselect-dropdown>
+                                </ng-container>
+                            </ng-container>
+
+                            <!-- Supplementary Report -->
+                            <ng-container class="for-supplementary">
+                                <label class="field-label mt-12">
+                                    {{"MATCH_REPORT.IS_THERE_A_SUPPLEMENTARY_REPORT_FOR_THE_MATCH" | translate}}
+                                    <span class="required">*</span>
+                                </label>
+                                <div class="btn-group-yesno">
+                                    <button type="button" class="yesno-btn yes"
+                                        [class.active]="supplementaryReport === true"
+                                        [disabled]="isViewMode"
+                                        [attr.tabindex]="isViewMode ? -1 : null"
+                                        [style.pointer-events]="isViewMode ? 'none' : null"
+                                        (click)="onSelectSupplementary(true)">
+                                    {{"MATCH_REPORT.YES" | translate}}
+                                    </button>
+                                    <button type="button" class="yesno-btn no"
+                                        [class.active]="supplementaryReport === false"
+                                        [disabled]="isViewMode"
+                                        [attr.tabindex]="isViewMode ? -1 : null"
+                                        [style.pointer-events]="isViewMode ? 'none' : null"
+                                        (click)="onSelectSupplementary(false)">
+                                    {{"MATCH_REPORT.NO" | translate}}
+                                    </button>
+                                </div>
+                            </ng-container>
+
+                            <!-- Other Notes -->
+                            <ng-container class="for-other-notes">
+                                <label class="field-label mt-12">
+                                    {{"MATCH_REPORT.OTHER_NOTES" | translate}}
+                                    <span class="required">*</span>
+                                </label>
+                                <textarea class="text-area" rows="3"
+                                    placeholder="{{'MATCH_REPORT.ENTER_ANY_ADDITIONAL_NOTES' | translate}}"
+                                    formControlName="otherNotes">
+                                </textarea>
+                            </ng-container>
+                            <!-- Submit Button for FTC Form if We Select YES -->
+                            <div class="submit-wrap mt-20" *ngIf="!isViewMode">
+                                <button type="button" class="submit-btn" [disabled]="isSubmittingFtc || !this.addEditReportForm.valid"
+                                    (click)="onSubmitYesPlayedFTC()">
+                                  {{"MATCH_REPORT.SUBMIT_REPORT" | translate}}
+                                </button>
+                            </div>
+                        </form>
+                    </ng-container>
+
+                    <ng-template #ftcSimple>
+                        <!-- Fallback to previous simple FTC layout -->
+                        <!-- <h6 class="np-title">Match Details</h6>
+                        <div class="np-divider"></div>
+                        <label class="field-label required-label">Actual match start time</label>
+                        <input class="text-input" type="time" [(ngModel)]="actualStartTime" placeholder="HH:MM" />
+
+                        <h6 class="np-title mt-20">Team A Scoring</h6>
+                        <div class="np-divider"></div>
+                        <label class="field-label required-label">Number of goals scored by Team A</label>
+                        <input class="text-input" type="text" appAllownumbersonly="0" [(ngModel)]="teamAGoals"
+                            placeholder="0" />
+                        <div class="hint-label">Scorers - Team A</div>
+                        <button type="button" class="dashed-action" (click)="onClickAddScorer('A')">+ Add
+                            Scorer</button>
+                        <h6 class="np-title mt-20">Team B Scoring</h6>
+                        <div class="np-divider"></div>
+                        <label class="field-label required-label">Number of goals scored by Team B</label>
+                        <input class="text-input" type="text" appAllownumbersonly="0" [(ngModel)]="teamBGoals"
+                            placeholder="0" />
+                        <div class="hint-label">Scorers - Team B</div>
+                        <button type="button" class="dashed-action" (click)="onClickAddScorer('B')">+ Add
+                            Scorer</button>
+                        <h6 class="np-title mt-20">Warnings &amp; Cards</h6>
+                        <div class="np-divider"></div>
+                        <div class="hint-label">Cards - {{ teamAName }}</div>
+                        <button type="button" class="dashed-action" (click)="onClickAddCard('A')">+ Add Card</button>
+                        <div class="hint-label mt-10">Cards - {{ teamBName }}</div>
+                        <button type="button" class="dashed-action" (click)="onClickAddCard('B')">+ Add Card</button>
+                        <h6 class="np-title mt-20">Referees</h6>
+                        <div class="np-divider"></div>
+                        <label class="field-label required-label">Referee 1</label>
+                        <input class="text-input" type="text" [(ngModel)]="referee1" placeholder="Enter referee name" />
+                        <label class="field-label">Referee 2</label>
+                        <input class="text-input" type="text" [(ngModel)]="referee2" placeholder="Enter referee name" />
+                        <label class="field-label">Referee 3</label>
+                        <input class="text-input" type="text" [(ngModel)]="referee3" placeholder="Enter referee name" />
+                        <h6 class="np-title mt-20">Additional Information</h6>
+                        <div class="np-divider"></div>
+                        <label class="field-label">Man of the Match</label>
+                        <input class="text-input" type="text" [(ngModel)]="manOfTheMatch"
+                            placeholder="Enter player name" />
+                        <label class="field-label mt-12">Is there a supplementary report for the match?
+                            <span class="required">*</span>
+                        </label>
+                        <div class="btn-group-yesno">
+                            <button type="button" class="yesno-btn yes" [class.active]="supplementaryReport === true"
+                                (click)="onSelectSupplementary(true)">Yes</button>
+                            <button type="button" class="yesno-btn no" [class.active]="supplementaryReport === false"
+                                (click)="onSelectSupplementary(false)">No</button>
+                        </div>
+                        <label class="field-label mt-12">Other Notes
+                            <span class="required">*</span>
+                        </label>
+                        <textarea class="text-area" rows="3" [(ngModel)]="otherNotes"
+                            placeholder="Enter any additional notes..."></textarea>
+                        <div class="submit-wrap mt-20">
+                            <button type="button" class="submit-btn" (click)="onSubmitPlayed()">
+                                Submit Reportwwww
+                            </button>
+                        </div> -->
+                    </ng-template>
+                    
+                </ng-template>
+
+            </div>
+
+                        <!-- Bottom action buttons in view mode (role + submit flag gated) -->
+                        <div class="view-actions mt-20" *ngIf="showViewActions">
+                            <!-- <button type="button" class="action-btn edit" (click)="enterEditMode()">
+                                {{ api.currentLanguage == 'en' ? 'Edit' : 'تعديل' }}
+                            </button> -->
+                            <span
+                            *ngIf="(profileData?.role || userData?.role) !== 'sela_reg_tech_co'"
+                            [attr.title]="isEditDisabledByServer ? editDisabledTooltip : null"
+                            [style.cursor]="isEditDisabledByServer ? 'pointer' : null">
+                                <button type="button" class="action-btn download" 
+                                [disabled]="isEditDisabledByServer"
+                                (click)="enterEditMode()">
+                                    {{ api.currentLanguage == 'en' ? 'Edit' : 'تعديل' }}
+                                </button>
+                            </span>
+                            <button type="button" class="action-btn download" [disabled]="isDownloadDisabled || !canDownloadReport" (click)="downloadReport()">
+                                {{ 'MATCH_REPORT.DOWNLOAD_REPORT' | translate }}
+                            </button>
+                            <button type="button" class="action-btn delete" 
+                            *ngIf="(profileData?.role || userData?.role) !== 'sela_reg_tech_co'"
+                            [disabled]="isEditDisabledByServer"
+                            [style.cursor]="isEditDisabledByServer ? 'pointer' : null"
+                            (click)="deleteReport(profileData?.role)">
+                                {{ api.currentLanguage == 'en' ? 'Delete' : 'حذف' }}
+                            </button>
+                        </div>
+
+        </div>
+    </div>
+</div>

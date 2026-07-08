@@ -1,0 +1,15 @@
+.football-for li img{
+    opacity: 0.5;
+    margin-top: -2px;
+}
+.football-for li.active img{
+    opacity: 1;
+}
+.football-for li{
+    color: rgba(var(--primarycolor), 0.4);
+    font-size: 14px;
+}
+.football-for li.active{
+ color: rgba(var(--primarycolor));
+}
+

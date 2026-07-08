@@ -1,0 +1,101 @@
+<div class="option-modal location_field bg-white">
+  <div class="modal-header flex-column align-items-center">
+    <h5 class="modal-title mb-0" [title]="getFullTeamName(inputFromParent?.name)"
+      [dir]="getTeamNameDirection({ name: inputFromParent?.name, schoolDetail: inputFromParent?.schoolDetail })">
+      {{ api.fixTeamName(inputFromParent?.name) || '--' }}
+    </h5>
+    <p class="text-14" [title]="getFullSchoolName(inputFromParent?.schoolDetail)"
+      [dir]="getSchoolNameDirection(inputFromParent?.schoolDetail)">
+      {{
+      api.currentLanguage == "en"
+      ? inputFromParent?.schoolDetail?.en
+      : inputFromParent?.schoolDetail?.ar
+      }}
+    </p>
+    <button type="button" class=" border-0 cross_icon_img" (click)="api.hideModal()"><i><img
+          src="assets/images/cross_icon_img.svg" alt="" /></i></button>
+  </div>
+  <div class="modal-body">
+    <h6>
+      {{'REGISTER.PLAYERS' | translate}}
+    </h6>
+    <div class="playerlisting pb-4 col-xl-11 col-12 mx-auto team_player_popup mt-4">
+      <div class="row align-items-center">
+        <div class="col-12">
+          <ul class="player_list list-style-none px-0 borderright column-2">
+            <li *ngFor=" let data of inputFromParent?.players;let i = index;">
+              <div class="d-flex align-items-center">
+                <i>
+                  <img [src]="data?.isReplacedFrom == false ? 
+                  (data?.profileImage?.thumbnail? data?.profileImage?.thumbnail: data?.gender == 'boy'? api.malePlaceholder : api.femalePlaceholder):
+                  (data?.replacePlayerInfo[0]?.newPlayerDetails?.profileImage?.thumbnail ? data?.replacePlayerInfo[0]?.newPlayerDetails?.profileImage?.thumbnail :
+                  data?.gender == 'boy'? api.malePlaceholder : api.femalePlaceholder)" 
+                  alt="" 
+                  width="43px"
+                  height="43px">
+                </i>
+                <span class="mx-2 text-left">
+                  <h5 class="mb-0 text-14" [ngClass]="data?.isReplacedFrom == true ? 'line-over' : ''" 
+                  title="{{ api.currentLanguage == 'en'? data?.fullName: data?.arabicFullName}}">
+                    {{ api.currentLanguage == "en" ? data?.fullName : data?.arabicFullName }}
+                  </h5>
+                  <h5 *ngIf="data?.isReplacedFrom == true" class="mb-0 text-14" 
+                  title='{{ api.currentLanguage == "en" ? data?.replacePlayerInfo[0]?.newPlayerDetails?.fullName: data?.replacePlayerInfo[0]?.newPlayerDetails?.arabicFullName }}'>
+                    {{ api.currentLanguage == "en" ? data?.replacePlayerInfo[0]?.newPlayerDetails?.fullName : data?.replacePlayerInfo[0]?.newPlayerDetails?.arabicFullName }}
+                  </h5>
+                  <p class="mb-0 text-secondary font-weight-bold" *ngIf="sportType=='football'"> {{data?.isReplacedFrom == false ?
+                    (this.api.currentLanguage == 'en' ? data?.positionInfo?.en : data?.positionInfo?.ar)
+                    : (this.api.currentLanguage == 'en' ? data?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.en
+                    : data?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.ar)
+                    }}</p>
+
+                  <!-- Parent approvals + photography icons (only for FC in General league Final Knockout) -->
+                  <app-parent-approvals-info
+                    *ngIf="userRole === 'play_ground_co' && (subLeagueType === 'FINAL_KNOCKOUT' || subLeagueType === 'finalKnockout') && LeagueType === 'generalLeague'"
+                    [parentApproval]="data?.parentApproval"
+                    [photographeyQuestions]="data?.playerphotographerquestionsInfo"
+                    [sportType]="sportType">
+                  </app-parent-approvals-info>
+                </span>
+                <i
+                  class="position-relative"
+                  style="top: -12px; left: 10px; right: 10px;"
+                  *ngIf="userRole === 'play_ground_co' && (subLeagueType === 'FINAL_KNOCKOUT' || subLeagueType === 'finalKnockout') && LeagueType === 'generalLeague'">
+                  <img
+                    src="../../../../assets/images/football/info_icon.svg"
+                    alt=""
+                    style="width: 15px; height: 15px;"
+                    (click)="showHideTopRankPlayerInfo(
+                      inputFromParent?.players,
+                      i,
+                      data?.isReplacedFrom == false
+                        ? data?._id
+                        : data?.replacePlayerInfo[0]?.newPlayerDetails?._id,
+                      'open'
+                    )"
+                  />
+                </i>
+              </div>
+              <!-- info popup -->
+              <app-top-ranking-player-info-popup
+                [infoData]="infoData?.matchesDetails"
+                (onClosePopup)="showHideTopRankPlayerInfo(
+                  inputFromParent?.players,
+                  i,
+                  data?.isReplacedFrom == false
+                    ? data?._id
+                    : data?.replacePlayerInfo[0]?.newPlayerDetails?._id,
+                  'close'
+                )"
+                *ngIf="data?.showMatchDetails == true"
+              ></app-top-ranking-player-info-popup>
+            </li>
+
+
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="d-flex flex-row bg-surface-secondary">
+  <app-individual-player-sidebar class="page-side-bar"></app-individual-player-sidebar>
+  <div class="right-sidebar">
+    <app-individual-player-top-nav></app-individual-player-top-nav>
+    <router-outlet class="page-routs"></router-outlet>
+    <ngx-loading [show]="loading" style="z-index: 99999999999999"></ngx-loading>
+  </div>
+</div>
+

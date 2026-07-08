@@ -1,0 +1,103 @@
+.not-registered p{
+    color: rgba(var(--primarycolor), 0.5);
+    font-size: 20px !important;
+    font-weight: 450;
+    line-height: 25.3px;
+    text-align: center;
+    
+}
+.trofy_top{
+    position: relative;
+    margin-bottom: 0;
+}
+.trofy_top:before{
+    clip-path: polygon(0 44%, 100% 44%, 84% 100%, 15% 100%);
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background: rgba(var(--white));
+    height: 20px;
+    width: 60px;
+    z-index: 99;
+    margin: auto;
+    top: -10px;
+}
+.trofy_top i img{
+    position: absolute;
+    top: -45px;
+    left: 0;
+    right: 0;
+    margin: auto;
+    text-align: center;
+    z-index: 999;
+    height: 60px;
+}
+
+/* Yellow league status badge (Taekwondo/Athletics - UPCOMING) */
+.league-status-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  z-index: 10;
+}
+.league-status-upcoming {
+  background-color: #f0b429;
+  color: #fff;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+}
+
+/* Prevent banner cutting - ensure content is fully visible */
+.home_edu_level {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+    min-height: fit-content;
+}
+
+/* Ensure content inside banner is not cut */
+.home_edu_level > .row {
+    position: relative;
+    z-index: 1;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.notregistered figure::before{
+    position: absolute;
+    content: "";
+    background: rgba(var(--primarycolor), 0.05);
+    padding: 10px;
+    width: 80%;
+    height: 80%;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+.notregistered figure img{
+    opacity: 0.4;
+    width: 60px;
+    height: 60px;
+}
+.notregistered figure{
+    background: rgba(var(--primarycolor), 0.03);
+    padding: 30px;
+    border-radius: 50%;
+    position: relative;
+}
+
+@media (max-width: 767px) {
+    .homebox .homeedu_tabs .nav-link, .homebox .homeedu_tabs .nav-link.disable{
+        font-size: 12px;
+    }
+
+}
+

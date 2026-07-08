@@ -1,0 +1,19 @@
+<ul class="nav groupstagegroups nav-tabs taekwondo-rounds-nav mb-4" role="tablist" *ngIf="totalRounds > 0">
+  <li role="presentation" class="nav-item" *ngFor="let round of allData; let i = index" (click)="getroundDetail(round._id, i)">
+    <button
+      class="nav-link"
+      [ngClass]="{ active: round?._id == isActiveTabId, '': round?._id == isActiveTabId }"
+      type="button"
+      role="tab"
+      [attr.tabindex]="i"
+    >
+      <ng-container [ngSwitch]="getRoundDisplayName(round, i)">
+        <span *ngSwitchCase="'LEAGUE.Q_FINAL'">{{ 'LEAGUE.Q_FINAL' | translate }}</span>
+        <span *ngSwitchCase="'LEAGUE.S_FINAL'">{{ 'LEAGUE.S_FINAL' | translate }}</span>
+        <span *ngSwitchCase="'LEAGUE.FINAL'">{{ 'LEAGUE.FINAL' | translate }}</span>
+        <span *ngSwitchDefault>{{ getRoundDisplayName(round, i) || (('LEAGUE.ROUND' | translate) + ' ' + (round?.roundNumber || (i + 1))) }}</span>
+      </ng-container>
+    </button>
+  </li>
+</ul>
+

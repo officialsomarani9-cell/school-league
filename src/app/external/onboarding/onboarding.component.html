@@ -1,0 +1,279 @@
+<div class="dashb-cmn position-relative ">
+    <div class="onboarding" id="onboardingId" dataId='football'>
+        <div class="container-fluid h-100 position-relative">
+            <div class="d-flex justify-content-end pt-3 pb-3 position-absolute" style="right: 15px;">
+                <app-top-nav></app-top-nav>
+            </div>
+            <div class="school_tour text-center">
+                <img class="mb-4 logo img-fluid" src="assets/images/welcome_logo.png" alt="" width="270px"
+                    height="270px" />
+                <div class="onboarding_login">
+                    <h5 class="mb-0 text-white">{{ "SCHOOL.SCHOOL_TOURNAMENT" | translate }}</h5>
+                    <p class="text-white mb-0">{{ "SCHOOL.TODAY_GEN" | translate }}</p>
+                    <hr>
+                    <h5 class="mb-0 text-white d-flex align-items-center justify-content-center">{{ "SCHOOL.LEAGUE_REG"
+                        | translate }}
+                        <span class="open ">
+                            <p *ngIf="checkSportStatus(sportType) == true" class="green mb-0 px-2 text-20 pt-0 "> {{
+                                "SCHOOL.OPEN" | translate }}</p>
+                            <p *ngIf="checkSportStatus(sportType) == false" class="danger mb-0 px-2 text-20 pt-0"
+                                style="color: rgb(220, 53, 69);">{{ "SCHOOL.CLOSED" | translate }}</p>
+                        </span>
+                    </h5>
+                    <p class="text-white mb-0 footballSec" style="display: block;">{{ "SCHOOL.PARTICIPATE_IN_MORE" |
+                        translate }}</p>
+                    <!-- <p class="text-white mb-0 commingSoon" style="display: none;">{{ "HOME.COMMING_SOON" | translate }}
+                    </p> -->
+                    <div class="text-center p-2" *ngIf="api.constants.version == 'v2'">
+                        <div class="image football_bg">
+                            <img src="assets/images/football.png" alt="">
+                        </div>
+                        <div class="info-text-label p-2 text-white"><strong>{{ "SCHOOL.FOOTBALL" | translate }}</strong>
+                        </div>
+                    </div>
+                    <div class="sliderBlock my-1 mx-sm-5 px-sm-5 px-4 mx-4" *ngIf="api.constants.version != 'v2'">
+                        <div class="slider">
+
+                            <div class="item">
+                                <div class="image football_bg">
+                                    <img src="assets/images/football.png" alt="" data-slick-index="football">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.FOOTBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/volleyball.png" alt="" data-slick-index="volleyball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.VOLLEYBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/athletics.png" alt="" data-slick-index="athletic">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.STRENGTH_GAMES" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/handball.png" alt="" data-slick-index="handball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.HANDBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/basketball.png" alt="" data-slick-index="basketball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.BASKETBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/taekwondo.png" alt="" data-slick-index="taekwondo">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.TAEKWONDO" | translate }}</div>
+                            </div>
+
+                            <!-- repeat same images -->
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/football.png" alt="" data-slick-index="football">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.FOOTBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/volleyball.png" alt="" data-slick-index="volleyball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.VOLLEYBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/athletics.png" alt="" data-slick-index="athletic">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.STRENGTH_GAMES" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/handball.png" alt="" data-slick-index="handball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.HANDBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/basketball.png" alt="" data-slick-index="basketball">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.BASKETBALL" | translate }}</div>
+                            </div>
+                            <div class="item">
+                                <div class="image">
+                                    <img src="assets/images/taekwondo.png" alt="" data-slick-index="taekwondo">
+                                </div>
+                                <div class="info-text-label">{{ "SCHOOL.TAEKWONDO" | translate }}</div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="button_login mt-5 text-center" *ngIf="leagueStatus?.length > 0">
+                        <a class="partti_logo footballSec"
+                            *ngIf="(currentDataId=='0' || currentDataId=='6' || !currentDataId)"
+                            (click)='checkSportStatus("football") == true ? goTo("competition","football") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('football') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+                        <a class="partti_logo footballSec" *ngIf="(currentDataId=='1' || currentDataId=='7' )"
+                            (click)='checkSportStatus("volleyball") == true ? goTo("competition","volleyball") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('volleyball') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+                        <a class="partti_logo footballSec" *ngIf="(currentDataId=='2' || currentDataId=='8' )"
+                            (click)='checkSportStatus("athletic") == true ? goTo("competition","athletic") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('athletic') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+
+                        <a class="partti_logo footballSec" *ngIf="(currentDataId=='3' || currentDataId=='9' )"
+                            (click)='checkSportStatus("handball") == true ? goTo("competition","handball") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('handball') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+                        <a class="partti_logo footballSec" *ngIf="(currentDataId=='4' || currentDataId=='10' )"
+                            (click)='checkSportStatus("basketball") == true ? goTo("competition","basketball") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('basketball') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+                        <a class="partti_logo footballSec" *ngIf="(currentDataId=='5' || currentDataId=='11' )"
+                            (click)='checkSportStatus("taekwondo") == true ? goTo("competition","taekwondo") : ""'
+                            style="display: block;"
+                            [ngStyle]="{'cursor': (checkSportStatus('taekwondo') == false ? 'not-allowed' : 'pointer')}">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a>
+
+
+                        <!-- <a class="partti_logo commingSoon">
+                            {{ "SCHOOL.PARTICIPATE_NOW" | translate }}
+                        </a> -->
+                        <h6 class="text-white mt-2 mb-2">{{ "REGISTER.OR" | translate }}</h6>
+
+                        <div class="d-flex" style="gap: 10px;">
+                            <a (click)="goTo('login', sportType)" class="par_logo">{{
+                                "LOGIN.LOGIN" | translate }}</a>
+                            <a
+                              (click)="openAccountActivationModal()"
+                              class="par_logo">
+                              {{ "REGISTER.CONTINUE_GUEST" | translate }}
+                            </a>
+                            <a
+                              *ngIf="showWatchCoursesButton"
+                              (click)="openAccountActivationModal()"
+                              class="par_logo">
+                              {{ "REGISTER.CONTINUE_WATCH" | translate }}
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer_onboard">
+        <app-footer [sportType]="sportType"></app-footer>
+    </div>
+</div>
+
+<!-- Account Activation Modal -->
+<div class="account-activation-modal-overlay" *ngIf="showAccountActivationModal" (click)="closeAccountActivationModal()">
+  <div class="account-activation-modal" [class.rtl-mode]="(api.currentLanguage || translate.currentLang || 'en') === 'ar'" [attr.dir]="(api.currentLanguage || translate.currentLang || 'en') === 'ar' ? 'rtl' : 'ltr'" (click)="$event.stopPropagation()">
+    <div class="modal-header-section">
+      <h2 class="modal-title">{{ "REGISTER.ACCOUNT_ACTIVATION" | translate }}</h2>
+      <button class="modal-close-btn" (click)="closeAccountActivationModal()" type="button">
+        <span>&times;</span>
+      </button>
+    </div>
+    
+    <div class="modal-info-banner" [class.success]="showVerificationMessage">
+      <span *ngIf="!showVerificationMessage">{{ "REGISTER.VERIFY_ID" | translate }}</span>
+      <span *ngIf="showVerificationMessage">✓ {{ "REGISTER.VERIFY_ID" | translate }}</span>
+    </div>
+
+    <form [formGroup]="loginForm" class="modal-form">
+      <div class="modal-form-group">
+        <label for="loginId" class="modal-label">{{ "GUEST_REGISTRATION.IDNATIONAL" | translate }}</label>
+        <input
+          id="loginId"
+          type="text"
+          class="modal-input"
+          formControlName="id"
+          [placeholder]="'GUEST_REGISTRATION.IDNATIONAL' | translate"
+          maxlength="10"
+          (input)="onIdInput($event)"
+          [class.error]="loginForm.get('id')?.invalid && (loginForm.get('id')?.dirty || loginForm.get('id')?.touched)">
+        <div class="modal-error" *ngIf="
+          loginForm.get('id')?.hasError('required') &&
+          loginForm.get('id')?.touched &&
+          !(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))
+        ">
+          {{ "REGISTER.IQAMA_REQUIRED" | translate }}
+        </div>
+        <div class="modal-error" *ngIf="(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))">
+          {{ "REGISTER.ID_NO_LEN" | translate }}
+        </div>
+        <div class="modal-error" *ngIf="loginForm.get('id')?.hasError('pattern') &&
+          !(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))">
+          {{ "LOGIN.VALID_LOGIN_ID" | translate }}
+        </div>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="loginPassword" class="modal-label">{{ "REGISTER.PASS" | translate }}</label>
+        <div class="password-input-wrapper">
+          <input
+            id="loginPassword"
+            [type]="showPassword ? 'text' : 'password'"
+            class="modal-input"
+            formControlName="password"
+            [placeholder]="'REGISTER.PASS_PH' | translate"
+            maxlength="10"
+            [class.error]="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)">
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="togglePasswordVisibility()"
+            tabindex="-1">
+            <svg *ngIf="!showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg *ngIf="showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-error" *ngIf="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)">
+            {{ "REGISTER.PASS_REQUIRED" | translate }}
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-outline" (click)="onLogin()" [disabled]="isLoggingIn || !loginForm.valid">
+          <span *ngIf="!isLoggingIn">{{ "REGISTER.LOGIN_HERE" | translate }}</span>
+          <span *ngIf="isLoggingIn">Loading...</span>
+        </button>
+        <button type="button" class="modal-btn modal-btn-primary" (click)="onSignup()">
+            {{ "REGISTER.SIGNUP" | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

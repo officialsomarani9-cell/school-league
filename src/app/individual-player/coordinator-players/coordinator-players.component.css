@@ -1,0 +1,208 @@
+/* Coordinator players – filter and table (matching players component design) */
+
+/* Spacing between Filter button and table */
+#myActivites .filter-set.select-qual-filt {
+  margin-bottom: 1.5rem;
+}
+
+/* Filter button styling - keep existing filter design */
+#coordinatorPlayers .filter-set .btn.btn-primary,
+#myActivites .filter-set .btn.btn-primary {
+  background: rgba(var(--primarycolor)) !important;
+  border: none !important;
+}
+
+#coordinatorPlayers .filter-btn .bi-caret-down-fill {
+  color: rgba(var(--primarycolor)) !important;
+}
+
+/* Mat form field and school/coach dropdown - keep filter design */
+#coordinatorPlayers .outline_players .mat-form-field-appearance-outline .mat-form-field-wrapper {
+  padding-bottom: 0 !important;
+}
+
+#coordinatorPlayers .school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  height: 38px !important;
+  top: 0 !important;
+}
+
+/* Breadcrumb styling - matching players component */
+#myActivites .breadcrumb-item a.text-primary {
+  color: rgba(var(--primarycolor)) !important;
+}
+
+#myActivites .breadcrumb-item.active {
+  color: rgba(var(--textsecondary, 1, 171, 158)) !important;
+}
+
+/* Back button styling - matching players component */
+#myActivites .dashb-btn {
+  color: rgba(var(--primarycolor));
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+#myActivites .dashb-btn:hover {
+  color: rgba(var(--primarycolor), 0.8);
+  text-decoration: none;
+}
+
+/* My team container styling - matching players component */
+#myActivites .my-team .table-responsive {
+  border-radius: 12px;
+  border: 0.5px solid #979797;
+  min-height: 100px;
+}
+
+/* Table styles - matching players component exactly */
+#myActivites .player_teams table thead th,
+#coordinatorPlayers .player_teams table thead th {
+  padding: 20px 10px !important;
+  font-family: "CircularStd" !important;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: rgba(var(--black));
+}
+
+#myActivites .player_teams .table-responsive table,
+#coordinatorPlayers .player_teams .table-responsive table {
+  margin-bottom: 0;
+}
+
+#myActivites .player_teams .table-responsive,
+#coordinatorPlayers .player_teams .table-responsive {
+  border-radius: 12px;
+  border: 0.5px solid #979797;
+  width: 100%;
+  overflow-x: auto;
+}
+
+#myActivites .player_teams .table-responsive table,
+#coordinatorPlayers .player_teams .table-responsive table {
+  width: 100%;
+  table-layout: auto;
+}
+
+#myActivites .player_teams table thead,
+#coordinatorPlayers .player_teams table thead {
+  padding: 20px !important;
+}
+
+#myActivites .player_teams table td p,
+#coordinatorPlayers .player_teams table td p {
+  margin-bottom: 0;
+}
+
+#myActivites .player_teams table td,
+#myActivites .player_teams table th,
+#coordinatorPlayers .player_teams table td,
+#coordinatorPlayers .player_teams table th {
+  min-width: 110px;
+  font-size: 14px;
+  padding: 14px 10px;
+  vertical-align: middle;
+}
+
+#myActivites .player_teams table td:nth-child(1),
+#myActivites .player_teams table th:nth-child(1),
+#coordinatorPlayers .player_teams table td:nth-child(1),
+#coordinatorPlayers .player_teams table th:nth-child(1) {
+  min-width: 70px;
+  width: 70px;
+}
+
+/* Player name cell – matching players component */
+#myActivites .player_teams .player-name-cell,
+#coordinatorPlayers .player_teams .player-name-cell {
+  max-width: 200px;
+  min-width: 120px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  vertical-align: top;
+}
+
+#myActivites .player_teams .player-name-link,
+#coordinatorPlayers .player_teams .player-name-link {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: inline;
+}
+
+/* Arabic (RTL): table covers full space and text aligns right - matching players component */
+body[dir="rtl"] #myActivites .player_teams .table-responsive,
+body[dir="rtl"] #coordinatorPlayers .player_teams .table-responsive {
+  width: 100%;
+}
+
+body[dir="rtl"] #myActivites .player_teams .table-responsive table,
+body[dir="rtl"] #coordinatorPlayers .player_teams .table-responsive table {
+  width: 100%;
+}
+
+body[dir="rtl"] #myActivites .player_teams table th,
+body[dir="rtl"] #myActivites .player_teams table td,
+body[dir="rtl"] #coordinatorPlayers .player_teams table th,
+body[dir="rtl"] #coordinatorPlayers .player_teams table td {
+  text-align: right;
+}
+
+body[dir="rtl"] #myActivites .player_teams table th.text-center,
+body[dir="rtl"] #myActivites .player_teams table td.text-center,
+body[dir="rtl"] #coordinatorPlayers .player_teams table th.text-center,
+body[dir="rtl"] #coordinatorPlayers .player_teams table td.text-center {
+  text-align: center;
+}
+
+body[dir="rtl"] #myActivites .player_teams .player-name-cell .d-flex,
+body[dir="rtl"] #coordinatorPlayers .player_teams .player-name-cell .d-flex {
+  justify-content: flex-end;
+}
+
+/* Remove extra spacing below player table - matching players component */
+#myActivites .btm-line.my-team,
+#myActivites .btm-line.player_teams,
+#coordinatorPlayers .btm-line.my-team,
+#coordinatorPlayers .btm-line.player_teams {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+#myActivites .btm-line.my-team .pagi-position.report,
+#myActivites .btm-line.player_teams .pagi-position.report,
+#coordinatorPlayers .btm-line.my-team .pagi-position.report,
+#coordinatorPlayers .btm-line.player_teams .pagi-position.report {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Clamp utility - matching players component */
+.clamp1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Cursor pointer utility */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Sport Name column alignment fix */
+#myActivites .player_teams table td .sport-name-display,
+#coordinatorPlayers .player_teams table td .sport-name-display {
+  display: inline-block;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  max-width: 100%;
+}

@@ -1,0 +1,86 @@
+<!-- Toggler -->
+<button class="navbar-toggler desktop-togle ms-n2" type="button" (click)="expandSidebar($event)"
+  [ngClass]="{ open: expanded === true }">
+  <i class="" *ngIf="expanded === true"><img src="assets/images/arrow-left.svg" alt="" /></i>
+  <i class="" *ngIf="expanded === false"><img src="assets/images/arrow-right.svg" alt="" /></i>
+</button>
+
+<nav
+  class="navbar show navbar-vertical navbar-expand-lg px-0 py-3 navbar-light bg-white border-bottom border-bottom-lg-0 border-end-l gsidebar active"
+  @slidein id="navbarVertical">
+  <button class="navbar-toggler mobile-togle ms-n2" type="button" (click)="expandSidebar($event)"
+    [ngClass]="{ open: expanded === true }">
+    <i aria-hidden="true">
+      <img src="assets/images/cross.svg" alt="" />
+    </i>
+  </button>
+  <div class="fluid">
+    <div class="avatar-parent-child" style="text-align: center">
+      <img class="tag-image avatar avatar- bg-transparent d-block mx-auto" style="object-fit: contain;"
+        src="assets/images/{{sportType}}/logo.svg" alt="" />
+      <span class="avatar-child avatar-badge bg-success"></span>
+    </div>
+    <!-- Brand -->
+    <div class="profile-detal">
+      <a class="navbar-brand py-lg-2 logo">
+        <!-- {{ fullName | titlecase }} -->
+      </a>
+    </div>
+
+    <div class="collapse navbar-collapse show" id="sidebarCollapse">
+      <!-- Navigation -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/individual-player/home']"
+            [ngClass]="{active: (router.url == '/individual-player/home' || router.url == '/individual-player')}">
+            <img src="assets/images/side-home.svg" alt="" />
+            <span>{{ "COMMON.HOME" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/individual-player/profile']"
+            [ngClass]="{active: (router.url == '/individual-player/profile')}">
+            <img src="assets/images/Subtract.svg" alt="" />
+            <span>{{ "COMMON.MY_PROFILE" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAthleticOrTaekwondo()">
+          <a class="nav-link" [routerLink]="['/individual-player/activities']"
+            [ngClass]="{active: (router.url == '/individual-player/activities')}">
+            <img src="assets/images/activities-icon.svg" alt="" />
+            <span>{{ "COMMON.MY_ACTIVITIES" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item"
+          *ngIf="userRole !== 'individual_player' && (userRole === 'team_manager' || !isAthleticOrTaekwondo())">
+          <a class="nav-link" [routerLink]="['/individual-player/players']"
+            [ngClass]="{active: (router.url == '/individual-player/players')}">
+            <img src="assets/images/playersside.svg" alt="" />
+            <span>{{ ("INDIVIDUAL_PLAYER_REGISTRATION.PLAYERS" | translate) }}</span>
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="isAthleticOrTaekwondo() && userRole === 'play_ground_co'">
+          <a class="nav-link" [routerLink]="['/individual-player/members']"
+            [ngClass]="{active: (router.url == '/individual-player/members')}">
+            <img src="assets/images/playersside.svg" alt="" />
+            <span>{{ "REGISTER.MEMBERS" | translate }}</span>
+          </a>
+        </li>
+        <!-- <li class="nav-item" *ngIf="canSeeCoordinatorPlayers()">
+          <a class="nav-link" [routerLink]="['/individual-player/coordinator-players']"
+            [ngClass]="{active: (router.url == '/individual-player/coordinator-players')}">
+            <img src="assets/images/playersside.svg" alt="" />
+            <span>{{ ("INDIVIDUAL_PLAYER_REGISTRATION.PLAYERS" | translate) }}</span>
+          </a>
+        </li> -->
+        <!-- (click)="openDeleteAccountDialog()" *ngIf="isAthleticOrTaekwondo()"-->
+        <li class="nav-item">
+          <a class="nav-link" style="cursor: pointer;">
+            <img src="assets/images/delete_my_acc.svg" alt="" />
+            <span>{{ "DELETE_ACCOUNT.DELETE_MY_ACCOUNT" | translate }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

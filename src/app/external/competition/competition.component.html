@@ -1,0 +1,628 @@
+<div class="dashb-main dashb-cmn dashboard-cards competition_cards" id="compId" dataId='football'>
+
+    <div class="container-fluid ">
+
+        <div class="header_back">
+            <a class="dashb-btn w-25 text-white" routerLink="/welcome">
+                <i><img src="../../../assets/images/arrow_left.svg" alt="" width="16px" height="16px" /></i>
+                <span>{{ "LOGIN.BACK" | translate }}</span>
+            </a>
+            <div class="d-none d-sm-block w-50">
+                <h4 class="text-white text-center mb-2">{{ "COMPETITION.PARTICIPATE_IN_COMPI" | translate }}</h4>
+                <p class="text-white text-center mb-0 text-14">{{ "COMPETITION.FOR_TEACHERS" | translate }}</p>
+            </div>
+
+            <div class="language_login d-flex justify-content-end w-25">
+                <app-top-nav></app-top-nav>
+                <button class="text-white border-0 rounded"
+                    style="background: rgb(var(--white), .133); padding: 6px 23px;" (click)="navigateToLogin()">{{ "LOGIN.LOGIN"
+                    | translate }}</button>
+            </div>
+        </div>
+
+
+        <div class="mt-3 d-block d-sm-none text-center">
+            <h4 style="font-size: 20px;" class="text-white text-center mb-2">{{ "COMPETITION.PARTICIPATE_IN_COMPI" |
+                translate }}</h4>
+            <h6 style="font-size: 14px;" class="text-white text-center mb-4">{{ "COMPETITION.FOR_TEACHERS" | translate
+                }}</h6>
+        </div>
+
+    </div>
+
+
+    <div class="container-fluid">
+        <div class="col-lg-11 col-12 mx-auto">
+            <div class="home-box competition pb-5">
+
+                <div class="">
+                    <div id="carouselExampleCaptions" class="carousel slide carousel-fade" data-ride="carousel" (slide.bs.carousel)="onSportTypeChange()">
+
+                        <div class="row row-flexible-center">
+
+                            <div class="col-xl-4 col-lg-6 col-md-6 col-sm-10 col-12 mx-auto px-xl-0">
+                                <button class="carousel-control-prev" type="button" *ngIf="!api.constants.footballOnlyMode"
+                                    data-target="#carouselExampleCaptions" data-slide="prev">
+                                    <span class="" aria-hidden="true"></span>
+                                    <span class=""><img src="../../../assets/images/right_arrow.svg" alt="" /></span>
+                                </button>
+                                <button class="carousel-control-next" type="button" *ngIf="!api.constants.footballOnlyMode"
+                                    data-target="#carouselExampleCaptions" data-slide="next">
+                                    <span class="" aria-hidden="true"></span>
+                                    <span class=""><img src="../../../assets/images/left_arrow.svg" alt="" /></span>
+                                </button>
+                                <div class="carousel-inner">
+                                    <div class="carousel-item" type="football" [ngClass]="{'active': sportType == 'football'}">
+                                        <div class="card-body football">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon"
+                                                    style="background: rgba(var(--primarycolor), 0.05);">
+                                                    <span>
+                                                        <img src="assets/images/football.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> --></span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/football/logo.svg"
+                                                    alt="" height="80">
+                                            </div>
+                                            <h4>{{ "COMPETITION.FOOTBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.FOOTBALL_DESC" | translate }}</p>
+
+                                            <div class="football card_football"
+                                                [ngClass]="selectedSportType.sportType != 'football' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (( selectedSportType.sportType == 'football' && selectedSportType.boy == true) ?  'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'football' &&  selectedSportType.boy == true )? registerUser('boy', 'football') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (( selectedSportType.sportType == 'football' && selectedSportType.girl == true )? 'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'football' && selectedSportType.girl == true )? registerUser('girl', 'football') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate }}</a>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item" type="basketball" [ngClass]="{'active': sportType == 'basketball'}">
+                                        <div class="card-body basketball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F7F4F8;">
+                                                    <span>
+                                                        <img src="assets/images/Basketball.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/basketball/logo.svg"
+                                                    alt="" height="80">
+                                            </div>
+                                            <h4>{{ "COMPETITION.BASKETBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.BASKETBALL_DESC" | translate }}</p>
+
+                                            <div class="Basketball card_football "
+                                                [ngClass]="selectedSportType.sportType != 'basketball' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( ( selectedSportType.sportType == 'basketball' &&  selectedSportType.boy == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'basketball' &&  selectedSportType.boy == true ) ? registerUser('boy', 'basketball') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (( selectedSportType.sportType == 'basketball' &&  selectedSportType.girl == true )? 'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'basketball' &&  selectedSportType.girl == true) ? registerUser('girl', 'basketball') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item" type="volleyball" [ngClass]="{'active': sportType == 'volleyball'}" *ngIf="!api.constants.footballOnlyMode">
+                                        <div class="card-body volleyball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F3FAF6;">
+                                                    <span>
+                                                        <img src="assets/images/Volleyball.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/volleyball/logo.svg"
+                                                    alt="" height="80">
+                                            </div>
+                                            <h4>{{ "COMPETITION.VOLLEYBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.VOLLEYBALL_DESC" | translate }}</p>
+
+                                            <div class="Volleyball card_football "
+                                                [ngClass]="selectedSportType.sportType != 'volleyball' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( ( selectedSportType.sportType == 'volleyball' && selectedSportType.boy == true )? 'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'volleyball' &&  selectedSportType.boy) == true ? registerUser('boy', 'volleyball') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (( selectedSportType.sportType == 'volleyball' && selectedSportType.girl == true )? 'pointer' : 'not-allowed')}"
+                                                    (click)="( selectedSportType.sportType == 'volleyball' &&  selectedSportType.girl == true )? registerUser('girl', 'volleyball') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="carousel-item">
+                                    <div class="card-body strength_game">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="card-icon" style="background: #FCF7F4;">
+                                                <span>
+                                                    <img src="assets/images/strength.svg" alt="" class="without-hover">
+                                                </span>
+                                            </div>
+                                            <img class="object-fit-contain" src="assets/images/Strength_logo.png" alt="">
+                                        </div>
+                                        <h4>{{ "COMPETITION.STRENGTH_GAMES" | translate }}</h4>
+                                        <p>{{ "HOME.ATHLETIC_DESC" | translate }}</p>
+            
+                                        <div class="Strength_game card_football not-allowed">
+                                            <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                    src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                                }}</a>
+                                            <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                    src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                                }}</a>
+                                        </div>
+                                    </div>
+                                </div> -->
+                                    <div class="carousel-item" type="handball" [ngClass]="{'active': sportType == 'handball'}" *ngIf="!api.constants.footballOnlyMode">
+                                        <div class="card-body handball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #8c83321c;">
+                                                    <span>
+                                                        <img src="assets/images/Handball.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/handball/logo.svg"
+                                                    alt="" height="80"/>
+                                            </div>
+                                            <h4>{{ "COMPETITION.HANDBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.HANDBALL_DESC" | translate }}</p>
+
+                                            <div class="Handball card_football "
+                                                [ngClass]="selectedSportType.sportType != 'handball' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'handball' && selectedSportType.boy == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)=" (selectedSportType.sportType == 'handball' && selectedSportType.boy == true )? registerUser('boy', 'handball') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'handball' && selectedSportType.girl == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)="(selectedSportType.sportType == 'handball' && selectedSportType.girl) == true ? registerUser('girl', 'handball') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item" type="athletic" [ngClass]="{'active': sportType == 'athletic'}" *ngIf="!api.constants.footballOnlyMode">
+                                        <div class="card-body athletic">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #FCF7F4;">
+                                                    <span>
+                                                        <img src="assets/images/athletic/athletic.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/athletic/logo.svg"
+                                                    alt="" height="80"/>
+                                            </div>
+                                            <h4>{{ "COMPETITION.STRENGTH_GAMES" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.ATHLETIC_DESC" | translate }}</p>
+
+                                            <div class="Athletic card_football "
+                                                [ngClass]="selectedSportType.sportType != 'athletic' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'athletic' && selectedSportType.boy == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)=" (selectedSportType.sportType == 'athletic' && selectedSportType.boy == true )? registerUser('boy', 'athletic') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'athletic' && selectedSportType.girl == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)="(selectedSportType.sportType == 'athletic' && selectedSportType.girl) == true ? registerUser('girl', 'athletic') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item" type="taekwondo" [ngClass]="{'active': sportType == 'taekwondo'}" *ngIf="!api.constants.footballOnlyMode">
+                                        <div class="card-body taekwondo">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F3F4F6;">
+                                                    <span>
+                                                        <img src="assets/images/taekwondo/taekwondo.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/taekwondo/logo.svg"
+                                                    alt="" height="80"/>
+                                            </div>
+                                            <h4>{{ "COMPETITION.TAEKWONDO" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p>{{ "HOME.TAEKWONDO_DESC" | translate }}</p>
+
+                                            <div class="Taekwondo card_football "
+                                                [ngClass]="selectedSportType.sportType != 'taekwondo' ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'taekwondo' && selectedSportType.boy == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)=" (selectedSportType.sportType == 'taekwondo' && selectedSportType.boy == true )? registerUser('boy', 'taekwondo') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': ( (selectedSportType.sportType == 'taekwondo' && selectedSportType.girl == true) ? 'pointer' : 'not-allowed')}"
+                                                    (click)="(selectedSportType.sportType == 'taekwondo' && selectedSportType.girl) == true ? registerUser('girl', 'taekwondo') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12" *ngIf="!api.constants.footballOnlyMode">
+                                <ol class="carousel-indicators">
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="0" class="active">
+                                        <div class="card-body football">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon"
+                                                    style="background: rgba(var(--primarycolor), 0.3);">
+                                                    <span>
+                                                        <img src="assets/images/football.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> --></span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/football/logo.svg"
+                                                    alt="">
+                                            </div>
+                                            <h4>{{ "COMPETITION.FOOTBALL" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.FOOTBALL_DESC" | translate }}</p>
+
+                                            <div class="football card_football"
+                                                [ngClass]="leagueStatus == false ? 'not-allowed' : ''">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (boyReg == false ? 'not-allowed' : 'pointer')}"
+                                                    (click)="boyReg == true ? registerUser('boy', 'football') : ''"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                                    [ngStyle]="{'cursor': (girlReg == false ? 'not-allowed' : 'pointer')}"
+                                                    (click)="girlReg == true ? registerUser('girl', 'football') : ''"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate }}</a>
+
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="1">
+                                        <div class="card-body basketball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F7F4F8;">
+                                                    <span>
+                                                        <img src="assets/images/Basketball.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/basketball/logo.svg"
+                                                    alt="">
+                                            </div>
+                                            <h4>{{ "COMPETITION.BASKETBALL" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.BASKETBALL_DESC" | translate }}</p>
+
+                                            <div class="Basketball card_football not-allowed">
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <!-- <li data-target="#carouselExampleCaptions" data-slide-to="2">
+                                        <div class="card-body strength_game">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #FCF7F4;">
+                                                    <span>
+                                                        <img src="assets/images/strength.svg" alt="" class="without-hover">
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/Strength_logo.png" alt="">
+                                            </div>
+                                            <h4>{{ "COMPETITION.STRENGTH_GAMES" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.ATHLETIC_DESC" | translate }}</p>
+                
+                                            <div class="Strength_game card_football not-allowed">
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li> -->
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="2">
+                                        <div class="card-body volleyball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F3FAF6;">
+                                                    <span>
+                                                        <img src="assets/images/Volleyball.svg" alt=""
+                                                            class="without-hover">
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/volleyball/logo.svg"
+                                                    alt="" height="80">
+                                            </div>
+                                            <h4>{{ "COMPETITION.VOLLEYBALL" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.VOLLEYBALL_DESC" | translate }}</p>
+
+                                            <div class="Volleyball card_football not-allowed">
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="3">
+                                        <div class="card-body handball">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #8c83321c;">
+                                                    <span>
+                                                        <img src="assets/images/Handball.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/handball/logo.svg"
+                                                    alt="">
+                                            </div>
+                                            <h4>{{ "COMPETITION.HANDBALL" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.HANDBALL_DESC" | translate }}</p>
+
+                                            <div class="Handball card_football not-allowed">
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="4">
+                                        <div class="card-body athletic">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #FCF7F4;">
+                                                    <span>
+                                                        <img src="assets/images/athletic/athletic.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/athletic/logo.svg"
+                                                    alt="" height="80"/>
+                                            </div>
+                                            <h4>{{ "COMPETITION.STRENGTH_GAMES" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.ATHLETIC_DESC" | translate }}</p>
+
+                                            <div class="athletic card_football not-allowed">
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                    <li data-target="#carouselExampleCaptions" data-slide-to="5">
+                                        <div class="card-body taekwondo">
+                                            <div class="d-flex justify-content-between">
+                                                <div class="card-icon" style="background: #F3F4F6;">
+                                                    <span>
+                                                        <img src="assets/images/taekwondo/taekwondo.svg" alt=""
+                                                            class="without-hover">
+                                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                                    </span>
+                                                </div>
+                                                <img class="object-fit-contain" src="assets/images/taekwondo/logo.svg"
+                                                    alt="" height="80"/>
+                                            </div>
+                                            <h4>{{ "COMPETITION.TAEKWONDO" | translate }} <br/> {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                                            <p class="clamp clamp2">{{ "HOME.TAEKWONDO_DESC" | translate }}</p>
+
+                                            <div class="Taekwondo card_football not-allowed">
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/man_user.svg" alt="">{{
+                                                    "COMPETITION.BOYS_REG" | translate
+                                                    }}</a>
+                                                <a
+                                                    class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                                        src="assets/images/girls_user.svg" alt="">{{
+                                                    "COMPETITION.GIRLS_REG" | translate
+                                                    }}</a>
+                                            </div>
+                                        </div>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <div class="row justify-content-center mb-5 d-none" *ngIf="!api.constants.footballOnlyMode">
+                    <div class="col-xl-4 col-md-6 col-12 ng-star-inserted">
+                        <div class="card-body football">
+                            <div class="d-flex justify-content-between">
+                                <div class="card-icon" style="background: rgba(var(--primarycolor), 0.3);">
+                                    <span>
+                                        <img src="assets/images/football.svg" alt="" class="without-hover">
+                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> --></span>
+                                </div>
+                                <img class="object-fit-contain" src="assets/images/football/logo.svg" alt="" height="80">
+                            </div>
+                            <h4>{{ "COMPETITION.FOOTBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                            <p>{{ "HOME.FOOTBALL_DESC" | translate }}</p>
+
+                            <div class="football card_football" [ngClass]="leagueStatus == false ? 'not-allowed' : ''">
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                    [ngStyle]="{'cursor': (boyReg == false ? 'not-allowed' : 'pointer')}"
+                                    (click)="boyReg == true ? registerUser('boy', 'football') : ''"><img
+                                        src="assets/images/man_user.svg" alt="">{{
+                                    "COMPETITION.BOYS_REG" | translate }}</a>
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"
+                                    [ngStyle]="{'cursor': (girlReg == false ? 'not-allowed' : 'pointer')}"
+                                    (click)="girlReg == true ? registerUser('girl', 'football') : ''"><img
+                                        src="assets/images/girls_user.svg" alt="">{{
+                                    "COMPETITION.GIRLS_REG" | translate }}</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6 col-12 ng-star-inserted">
+                        <div class="card-body basketball">
+                            <div class="d-flex justify-content-between">
+                                <div class="card-icon" style="background: #F7F4F8;">
+                                    <span>
+                                        <img src="assets/images/Basketball.svg" alt="" class="without-hover">
+                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                    </span>
+                                </div>
+                                <img class="object-fit-contain" src="assets/images/basketball/logo.svg" alt="" height="80">
+                            </div>
+                            <h4>{{ "COMPETITION.BASKETBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                            <p>{{ "HOME.BASKETBALL_DESC" | translate }}</p>
+
+                            <div class="Basketball card_football not-allowed">
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                    }}</a>
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                    }}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-md-6 col-12 ng-star-inserted">
+                        <div class="card-body volleyball">
+                            <div class="d-flex justify-content-between">
+                                <div class="card-icon" style="background: #F3FAF6;">
+                                    <span>
+                                        <img src="assets/images/Volleyball.svg" alt="" class="without-hover">
+                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                    </span>
+                                </div>
+                                <img class="object-fit-contain" src="assets/images/volleyball/logo.svg" alt="" height="80">
+                            </div>
+                            <h4>{{ "COMPETITION.VOLLEYBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                            <p>{{ "HOME.VOLLEYBALL_DESC" | translate }}</p>
+
+                            <div class="Volleyball card_football not-allowed">
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                    }}</a>
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                    }}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-xl-4 col-md-6 col-12 ng-star-inserted">
+                        <div class="card-body strength_game">
+                            <div class="d-flex justify-content-between">
+                                <div class="card-icon" style="background: #FCF7F4;">
+                                    <span>
+                                        <img src="assets/images/strength.svg" alt="" class="without-hover">
+                                    </span>
+                                </div>
+                                <img class="object-fit-contain" src="assets/images/Strength_logo.png" alt="">
+                            </div>
+                            <h4>{{ "COMPETITION.STRENGTH_GAMES" | translate }}</h4>
+                            <p>{{ "HOME.ATHLETIC_DESC" | translate }}</p>
+
+                            <div class="Strength_game card_football not-allowed">
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                    }}</a>
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                    }}</a>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="col-xl-4 col-md-6 col-12 ng-star-inserted">
+                        <div class="card-body handball">
+                            <div class="d-flex justify-content-between">
+                                <div class="card-icon" style="background: #8c83321c;">
+                                    <span>
+                                        <img src="assets/images/Handball.svg" alt="" class="without-hover">
+                                        <!-- <img src="assets/images/dashboard-ic-hover.svg" alt="" class="with-hover"> -->
+                                    </span>
+                                </div>
+                                <img class="object-fit-contain" src="assets/images/handball/logo.svg" height="80" alt="">
+                            </div>
+                            <h4>{{ "COMPETITION.HANDBALL" | translate }} {{ "COMPETITION.COMPETITIONS" | translate }}</h4>
+                            <p>{{ "HOME.HANDBALL_DESC" | translate }}</p>
+
+                            <div class="Handball card_football not-allowed">
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/man_user.svg" alt="">{{ "COMPETITION.BOYS_REG" | translate
+                                    }}</a>
+                                <a class="text-white w-50 d-flex justify-content-center align-items-center"><img
+                                        src="assets/images/girls_user.svg" alt="">{{ "COMPETITION.GIRLS_REG" | translate
+                                    }}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer_onboard">
+        <app-footer></app-footer>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+export class TableCommonModel {
+    totalItems: number = 0;
+    search = '';
+    title = '';
+    allData: any = [];
+    currentPage = 1;
+    selectedIndex: number = 0;
+    owners: any = [];
+    fieldTypes: any = [];
+    fieldSizes: any = [];
+    amenities: any = [];
+    nationalities: any = [];
+    statuses: any = [];
+    states: any = [];
+    cities: any = [];
+    fieldCount: any;
+    selectedField = '';
+    id: any;
+    showModal = false;
+    heading = 'Add';
+    myData: any;
+    status = '';
+    media = [];
+    imgURL: any;
+    bsValue: any;
+    to: any;
+    from: any;
+    profileData: any;
+    msg = 'Added';
+    dropdownSettings: any = {};
+    selectedOwner = '';
+    bsRangeValue: any = [];
+    dates: any = [];
+    startDate: any;
+    state: string = '';
+    city: string = '';
+    dob: string = '';
+    yob: any = '';
+}
+

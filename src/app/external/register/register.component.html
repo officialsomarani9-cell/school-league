@@ -1,0 +1,2298 @@
+<div class="home-top sign-up-top trial3" id="accamdey_restpassword">
+  <div class="row regist">
+    <div class="col-lg-5 col-xl-5 p-0">
+      <div class="reg-heading">
+        <span class="register_foot">
+          <a class="dashb-btn text-white" (click)="regGoBack()">
+            <i><img src="../../../assets/images/arrow_left.svg" alt="" width="16px" height="16px" /></i>
+            <span>{{ "REGISTER.REG" | translate }}</span>
+          </a>
+
+          <div class="d-none d-md-block">
+            <label>
+              <span><img class="object-fit-contain" src="assets/images/register_Participation.svg" alt="" />{{
+                "REGISTER.COMPI" | translate }}</span>
+              <span>
+                <img class="object-fit-contain" src="assets/images/{{ sportType }}/register_football.svg" alt=""
+                  style="width: 15px; height: 15px;" />
+                <p *ngIf="reg_steps.sports_type == 'football'" class="mb-0">
+                  {{ "SCHOOL.FOOTBALL" | translate }}
+                </p>
+                <p *ngIf="reg_steps.sports_type == 'handball'" class="mb-0">
+                  {{ "SCHOOL.HANDBALL" | translate }}
+                </p>
+                <p *ngIf="reg_steps.sports_type == 'volleyball'" class="mb-0">
+                  {{ "SCHOOL.VOLLEYBALL" | translate }}
+                </p>
+                <p *ngIf="reg_steps.sports_type == 'basketball'" class="mb-0">
+                  {{ "SCHOOL.BASKETBALL" | translate }}
+                </p>
+                <p *ngIf="reg_steps.sports_type == 'athletic'" class="mb-0">
+                  {{ "SCHOOL.STRENGTH_GAMES" | translate }}
+                </p>
+                <p *ngIf="reg_steps.sports_type == 'taekwondo'" class="mb-0">
+                  {{ "SCHOOL.TAEKWONDO" | translate }}
+                </p>
+              </span>
+              <span *ngIf="reg_steps.userType == 'boy'"><img class="object-fit-contain"
+                  src="assets/images/register_boy.svg" alt="" width="16px" height="16px" />
+                {{ "REGISTER.BOY_PLAYER" | translate }}
+              </span>
+              <span *ngIf="reg_steps.userType == 'girl'"><img class="object-fit-contain"
+                  src="assets/images/register_girl.svg" alt="" width="16px" height="16px" />
+                {{ "REGISTER.GIRL_PLAYER" | translate }}</span>
+            </label>
+          </div>
+        </span>
+
+        <span class="step_form">
+          <h6>{{ "REGISTER.STEP" | translate }}</h6>
+          <strong>{{ stepNo }}</strong>
+          <label>/{{ totalSteps }}</label>
+        </span>
+      </div>
+
+      <div class="d-block d-md-none">
+        <div class="reg-heading pt-0">
+          <span class="register_foot w-100 pt-0" style="display: unset !important; justify-content: unset">
+            <label>
+              <span><img class="object-fit-contain" src="assets/images/register_Participation.svg" alt="" />{{
+                "REGISTER.PARTICIPATION" | translate }}</span>
+              <span *ngIf="reg_steps.sports_type == 'football'"><img class="object-fit-contain"
+                  src="assets/images/{{ sportType }}/register_football.svg" alt="" />
+                {{ "COMPETITION.FOOTBALL" | translate }}</span>
+              <span *ngIf="reg_steps.userType == 'boy'"><img class="object-fit-contain"
+                  src="assets/images/register_boy.svg" alt="" width="16px" height="16px" />
+                {{ "REGISTER.BOY_PLAYER" | translate }}
+              </span>
+              <span *ngIf="reg_steps.userType == 'girl'"><img class="object-fit-contain"
+                  src="assets/images/register_girl.svg" alt="" width="16px" height="16px" />
+                {{ "REGISTER.GIRL_PLAYER" | translate }}</span>
+            </label>
+          </span>
+        </div>
+      </div>
+
+      <div class="Register_Football_1">
+        <div class="login-from">
+          <div class="select_role_heading" *ngIf="reg_steps.role && stepNo > 1">
+            <span class="first_role">
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'team_manager'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_Manger.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'referee'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_Referee.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'play_ground_co'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_playground_Coordinator.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'technical_co'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_Technical.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'sela_media_co'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_media_cordinator.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'sela_reg_tech_co'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_regional_tech.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="reg_steps.role == 'sela_reg_co'" src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_regional_cordinator.svg" alt="" />
+              <img class="object-fit-contain" *ngIf="
+                  reg_steps.role == 'sela_co' || reg_steps.role == 'scouter'
+                " src="assets/images/{{ sportType }}/{{
+                  reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                }}_Sela_Coordinator.svg" alt="" />
+              <span class="mb-0">
+                <label class="mb-0">{{
+                  "REGISTER.SELECTED_ROLE" | translate
+                  }}</label>
+                <h6 class="mb-0 text-black" *ngIf="reg_steps.role == 'team_manager'">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.TEAM_MANAGER_B" | translate)
+                  : ("REGISTER.TEAM_MANAGER_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'referee'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.REFEREE_B" | translate)
+                  : ("REGISTER.REFEREE_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'play_ground_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.PLAYGROUND_CO_B" | translate)
+                  : ("REGISTER.PLAYGROUND_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'technical_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.TECHNICAL_CO_B" | translate)
+                  : ("REGISTER.TECHNICAL_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'worker'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.WORKER_B" | translate)
+                  : ("REGISTER.WORKER_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'keeper'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.KEEPER_B" | translate)
+                  : ("REGISTER.KEEPER_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'sela_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.SELA_CO_B" | translate)
+                  : ("REGISTER.SELA_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'sela_media_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.MEDIA_CO_B" | translate)
+                  : ("REGISTER.MEDIA_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'sela_reg_tech_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.SELA_REG_TECH_CO_B" | translate)
+                  : ("REGISTER.SELA_REG_TECH_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'sela_reg_co'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.SELA_REG_CO_B" | translate)
+                  : ("REGISTER.SELA_REG_CO_G" | translate)
+                  }}
+                </h6>
+                <h6 *ngIf="reg_steps.role == 'scouter'" class="mb-0">
+                  {{
+                  reg_steps.userType == "boy"
+                  ? ("REGISTER.SCOUTER_B" | translate)
+                  : ("REGISTER.SCOUTER_G" | translate)
+                  }}
+                </h6>
+              </span>
+            </span>
+            <label class="mb-0"><a (click)="changeRole()"
+                class="font-CircularStd-bold font-weight-bold text-secondary">{{ "REGISTER.CHANGE_ROLE" | translate
+                }}</a></label>
+          </div>
+
+          <div class="col-12 px-0">
+            <mat-stepper orientation="vertical" [linear]="isLinear" #stepper>
+              <mat-step [stepControl]="firstFormGroup">
+                <form [formGroup]="firstFormGroup">
+                  <div class="register_steptwo pb-3">
+                    <div class="col-lg-10 col-12 mx-auto">
+                      <div class="select_role">
+                        <img class="object-fit-contain" src="assets/images/{{
+                            sportType
+                          }}/registra_selectr.svg" alt="" />
+                        <span>
+                          <h6 class="mb-0 font-CircularStd-bold">
+                            {{ "REGISTER.SELECT_ROLE" | translate }}
+                          </h6>
+                          <!-- <label>{{ "REGISTER.SIGNUP_AS_A" | translate }}</label> -->
+                        </span>
+                      </div>
+
+                      <div class="radio_register upload_register">
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['team_manager']">
+                          <input type="radio" name="radio" value="team_manager"
+                            [disabled]="!disableRoleStatus['team_manager']" (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_Manger.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.TEAM_MANAGER_B" | translate)
+                            : ("REGISTER.TEAM_MANAGER_G" | translate)
+                            }}</span>
+                        </label>
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['referee']">
+                          <input type="radio" name="radio" value="referee" [disabled]="!disableRoleStatus['referee']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_Referee.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.REFEREE_B" | translate)
+                            : ("REGISTER.REFEREE_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <!-- Athletic Individual Player Role -->
+                        <label class="register_cont"
+                          *ngIf="sportType === 'athletic' && hideShowRoleStatus['individual_player']">
+                          <input type="radio" name="radio" value="individual_player"
+                            [disabled]="!disableRoleStatus['individual_player']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark">
+                            <img class="ml-2 mr-2 object-fit-contain"
+                              src="assets/images/{{ sportType }}/{{ reg_steps.userType == 'boy' ? 'boy' : 'girl' }}_Technical.svg"
+                              alt=""
+                              *ngIf="athleticRoleData && athleticRoleData.roles && athleticRoleData.roles.length > 0" />
+                            <span
+                              *ngIf="athleticRoleData && athleticRoleData.roles && athleticRoleData.roles.length > 0">
+                              {{ reg_steps.userType == 'boy' ? ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC" | translate) : ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC_G" | translate) }}
+                            </span>
+                            <span
+                              *ngIf="!athleticRoleData || !athleticRoleData.roles || athleticRoleData.roles.length === 0">
+                              {{ reg_steps.userType == 'boy' ? ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC" | translate) : ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC_G" | translate) }}
+                            </span>
+                          </span>
+                        </label>
+
+                        <!-- Taekwondo Individual Player Role -->
+
+                        <label class="register_cont"
+                          *ngIf="sportType === 'taekwondo' && hideShowRoleStatus['individual_player']">
+                          <input type="radio" name="radio" value="individual_player"
+                            [disabled]="!disableRoleStatus['individual_player']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark">
+
+                            <img class="ml-2 mr-2 object-fit-contain"
+                              src="assets/images/{{ sportType }}/{{ reg_steps.userType == 'boy' ? 'boy' : 'girl' }}_player.svg"
+                              alt="" />
+                            <span>
+                              {{ reg_steps.userType == 'boy' ? ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC" | translate) : ("REGISTER.INDIVIDUAL_PLAYER_TAEKWONDO_ATHLETIC_G" | translate) }}
+                            </span>
+                          </span>
+                        </label>
+
+
+                        <h6 class="mt-2 mb-2">
+                          {{ "REGISTER.PLAYGROUND_MGMT" | translate }}
+                        </h6>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['play_ground_co']">
+                          <input type="radio" name="radio" value="play_ground_co"
+                            [disabled]="!disableRoleStatus['play_ground_co']" (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_playground_Coordinator.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.PLAYGROUND_CO_B" | translate)
+                            : ("REGISTER.PLAYGROUND_CO_G" | translate)
+                            }}</span>
+                        </label>
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['technical_co']">
+                          <input type="radio" name="radio" value="technical_co"
+                            [disabled]="!disableRoleStatus['technical_co']" (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_Technical.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.TECHNICAL_CO_B" | translate)
+                            : ("REGISTER.TECHNICAL_CO_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['worker']">
+                          <input type="radio" name="radio" value="worker" [disabled]="!disableRoleStatus['worker']"
+                            (click)="disableRoleStatus['worker'] ? goToLogin() : goToLogin()" />
+
+                          <span class="checkmark">
+                            <img class="ml-2 mr-2 object-fit-contain"
+                              src="assets/images/{{ sportType }}/{{ reg_steps.userType == 'boy' ? 'boy' : 'girl' }}_Worker.svg"
+                              alt="" />
+                            {{
+                            reg_steps.userType == 'boy'
+                            ? ('REGISTER.WORKER_B' | translate)
+                            : ('REGISTER.WORKER_G' | translate)
+                            }}
+                          </span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['keeper']">
+                          <input type="radio" name="radio" value="keeper" [disabled]="!disableRoleStatus['keeper']"
+                            (click)="disableRoleStatus['keeper'] ? goToLogin() : goToLogin()" />
+
+                          <span class="checkmark">
+                            <img class="ml-2 mr-2 object-fit-contain"
+                              src="assets/images/{{ sportType }}/{{ reg_steps.userType == 'boy' ? 'boy' : 'girl' }}_Keeper.svg"
+                              alt="" />
+                            {{
+                            reg_steps.userType == 'boy'
+                            ? ('REGISTER.KEEPER_B' | translate)
+                            : ('REGISTER.KEEPER_G' | translate)
+                            }}
+                          </span>
+                        </label>
+
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['sela_co']">
+                          <input type="radio" name="radio" value="sela_co" [disabled]="!disableRoleStatus['sela_co']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_Sela_Coordinator.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.SELA_CO_B" | translate)
+                            : ("REGISTER.SELA_CO_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['sela_media_co']">
+                          <input type="radio" name="radio" value="sela_media_co"
+                            [disabled]="!disableRoleStatus['sela_media_co']" (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_media_cordinator.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.MEDIA_CO_B" | translate)
+                            : ("REGISTER.MEDIA_CO_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['sela_reg_tech_co']">
+                          <input type="radio" name="radio" value="sela_reg_tech_co"
+                            [disabled]="!disableRoleStatus['sela_reg_tech_co']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_regional_tech.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.SELA_REG_TECH_CO_B" | translate)
+                            : ("REGISTER.SELA_REG_TECH_CO_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['sela_reg_co']">
+                          <input type="radio" name="radio" value="sela_reg_co"
+                            [disabled]="!disableRoleStatus['sela_reg_co']" (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_regional_cordinator.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.SELA_REG_CO_B" | translate)
+                            : ("REGISTER.SELA_REG_CO_G" | translate)
+                            }}</span>
+                        </label>
+
+                        <label class="register_cont" *ngIf="hideShowRoleStatus['scouter']">
+                          <input type="radio" name="radio" value="scouter" [disabled]="!disableRoleStatus['scouter']"
+                            (click)="roleSelect($event, rolePopup)" />
+                          <span class="checkmark"><img class="ml-2 mr-2 object-fit-contain" src="assets/images/{{ sportType }}/{{
+                                reg_steps.userType == 'boy' ? 'boy' : 'girl'
+                              }}_Sela_Coordinator.svg" alt="" />
+                            {{
+                            reg_steps.userType == "boy"
+                            ? ("REGISTER.SCOUTER_B" | translate)
+                            : ("REGISTER.SCOUTER_G" | translate)
+                            }}</span>
+                        </label>
+                      </div>
+
+                      <div>
+                        <!-- <button mat-button matStepperNext>Next</button> -->
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+              <!-- 2nd stepper -->
+              <mat-step [stepControl]="secondFormGroup">
+                <form [formGroup]="secondFormGroup" *ngIf="reg_steps.role">
+                  <div class="register_steptwo form_step">
+                    <div class="col-lg-11 col-12 mx-auto mb-5">
+                      <div class="select_role mb-3">
+                        <img class="object-fit-contain" src="assets/images/{{
+                            sportType
+                          }}/registra_selectr.svg" alt="" />
+                        <span>
+                          <h6 class="mb-0 font-CircularStd-bold">
+                            {{ "REGISTER.PERSONAL_INFO" | translate }}
+                          </h6>
+                          <label class="mb-0 pt-0">
+                            {{ "REGISTER.ALL_FIELDS_MANDATORY" | translate }}
+                          </label>
+                        </span>
+                      </div>
+
+                      <div class="form-group">
+                        <div class="my-profile-pic">
+                          <img src="{{
+                              thumbnailUrl
+                                ? thumbnailUrl
+                                : reg_steps.userType == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                            }}" class="large-image img-fluid" style="object-fit: cover" />
+                          <div class="upload-photo">
+                            <span class="font-CircularStd-bold text-primary text-capitalize">
+                              {{ "REGISTER.ADD_PROFILE_IMG" | translate }}
+                            </span>
+                            <input type="file" accept=".png,.jpg,.jpeg" (change)="uploadImg($event, 'profileImg')" />
+                          </div>
+                          <div class="text-danger" *ngIf="imgError == true">
+                            {{ "REGISTER.IMG_ONLY" | translate }}
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- EDUCATION ADMIN -->
+                      <div class="form-group">
+                        <label>{{ "REGISTER.EDU_ADMIN" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'educationAdminId'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['educationAdminId']
+                                  .touched
+                            }">
+                            *
+                          </span>
+                        </label>
+                        <mat-select [formControlName]="'educationAdminId'" placeholder="{{
+                            'REGISTER.EDU_ADMIN_PH' | translate
+                          }}" [disabled]="isEducationAdminDisabled()" [ngClass]="
+                            isEducationAdminDisabled() ? 'disableList' : ''
+                          " (click)="onEducationAdminClick($event)" (selectionChange)="onEducationAdminChange($event)">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="educationAdminIdSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let edu of eduArray" [value]="edu._id">
+                            {{ api.currentLanguage == "en" ? edu.en : edu.ar }}
+                          </mat-option>
+                          <mat-option *ngIf="!eduArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls[
+                              'educationAdminId'
+                            ].hasError('required') &&
+                            secondFormGroup.controls['educationAdminId'].touched
+                          ">
+                          {{ "REGISTER.EDU_ADMIN_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- SUB EDUCATION ADMIN -->
+                      <div class="form-group" *ngIf="shouldShowSubEducationAdmin()">
+                        <label>{{ "REGISTER.SUB_EDUCATION_ADMIN" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'subEducationAdminId'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['subEducationAdminId']
+                                  .touched
+                            }" *ngIf="isSubEducationAdminRequired()">*</span></label>
+                        <mat-select #subEducationAdminSelect [formControlName]="'subEducationAdminId'" placeholder="{{
+                            'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate
+                          }}" [disabled]="isSubEducationAdminDisabled()" [ngClass]="
+                            isSubEducationAdminDisabled() ||
+                            !shouldShowSubEducationAdmin() ||
+                            !subEduArray.length
+                              ? 'disableList'
+                              : ''
+                          " [class.sub-edu-admin-disabled]="isSubEducationAdminDisabled()"
+                          (click)="onSubEducationAdminClick($event)"
+                          (openedChange)="onSubEducationAdminOpenedChange($event)" (selectionChange)="setSchoolType()">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="subEducationAdminIdSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let subEdu of subEduArray" [value]="subEdu._id">
+                            {{
+                            api.currentLanguage == "en"
+                            ? subEdu.en
+                            : subEdu.ar
+                            }}
+                          </mat-option>
+                          <mat-option *ngIf="!subEduArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            isSubEducationAdminRequired() &&
+                            secondFormGroup.controls[
+                              'subEducationAdminId'
+                            ].hasError('required') &&
+                            secondFormGroup.controls['subEducationAdminId']
+                              .touched
+                          ">
+                          {{ "REGISTER.SUB_EDUCATION_ADMIN_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- Education Level -->
+                      <div class="form-group" *ngIf="
+                          reg_steps.role == 'play_ground_co' ||
+                          reg_steps.role == 'technical_co' ||
+                          reg_steps.role == 'sela_co' ||
+                          ( (reg_steps.role == 'sela_reg_tech_co' || reg_steps.role == 'sela_reg_co') && shouldShowAllAgeGroupOption() )
+                        ">
+                        <label>{{ "LEAGUE.AGE_GROUP" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'educationLevel'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['educationLevel']
+                                  .touched
+                            }">*</span>
+                        </label>
+                        <mat-select formControlName="educationLevel"
+                          placeholder="{{ 'REGISTER.AGEGROUP_PH' | translate }}" [disabled]="
+                            secondFormGroup.get('educationLevel')?.disabled ??
+                            false
+                          " [ngClass]="
+                            secondFormGroup.get('educationLevel')?.disabled ??
+                            false
+                              ? 'disableList'
+                              : ''
+                          ">
+                          <mat-option *ngFor="let ageGroup of ageGroupArray" [value]="ageGroup._id">
+                            {{
+                            api.currentLanguage == "en"
+                            ? ageGroup.itemName
+                            : ageGroup.itemName_ar
+                            }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['educationLevel'].hasError(
+                              'required'
+                            ) &&
+                            secondFormGroup.controls['educationLevel'].touched
+                          ">
+                          {{ "REGISTER.AGE_GROUP_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- School Type  -->
+                      <div class="form-group" *ngIf="
+                          !(
+                            reg_steps.role == 'referee' ||
+                            reg_steps.role == 'sela_media_co' ||
+                            reg_steps.role == 'sela_reg_tech_co' ||
+                            reg_steps.role == 'sela_reg_co' ||
+                            reg_steps.role == 'scouter'
+                          )
+                        ">
+                        <label>{{ "REGISTER.SCHOOL_TYPE" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'schoolTypeId'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['schoolTypeId'].touched
+                            }" *ngIf="
+                              permissionKeyList.isOffice ||
+                              api.constants.hideFields['office'] == false
+                            ">*</span></label>
+                        <!--  && !this.api?.selectSchoolOptionalFor.includes(reg_steps.role) -->
+                        <mat-select [formControlName]="'schoolTypeId'" placeholder="{{
+                            'REGISTER.SCHOOL_TYPE_PH' | translate
+                          }}" [ngClass]="
+                            !isSchoolTypeEnabled() ? 'disableList' : ''
+                          " (click)="
+                            isSchoolTypeEnabled()
+                              ? onSchoolTypeClick($event)
+                              : ''
+                          " (selectionChange)="
+                            isSchoolTypeEnabled() ? getOfficeId($event) : ''
+                          ">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="schoolTypeSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let school of schoolTypeArray" [value]="school.name">
+                            {{
+                            api.currentLanguage == "en"
+                            ? school.en
+                            : school.ar
+                            }}</mat-option>
+                          <mat-option *ngIf="!schoolTypeArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['schoolTypeId'].hasError(
+                              'required'
+                            ) &&
+                            secondFormGroup.controls['schoolTypeId'].touched
+                          ">
+                          {{ "REGISTER.SCHOOL_TYPE_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- OFFICE -->
+                      <div class="form-group" *ngIf="api.constants.hideFields['office'] == true">
+                        <label>{{ "REGISTER.OFFICES" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['officeId'].hasError(
+                                  'required'
+                                ) &&
+                                secondFormGroup.controls['officeId'].touched
+                            }" *ngIf="permissionKeyList.isOffice">*</span></label>
+                        <mat-select [formControlName]="'officeId'" placeholder="{{ 'REGISTER.OFFICES_PH' | translate }}"
+                          (selectionChange)="getSchoolId($event)" [ngClass]="
+                            !permissionKeyList.isOffice || !officArray.length
+                              ? 'disableList'
+                              : ''
+                          ">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="officeIdSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let office of officArray" [value]="office._id">
+                            {{
+                            api.currentLanguage == "en"
+                            ? office.en
+                            : office.ar
+                            }}</mat-option>
+                          <mat-option *ngIf="!officArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['officeId'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['officeId'].touched
+                          ">
+                          {{ "REGISTER.OFFICES_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- SCHOOL -->
+                      <div class="form-group" *ngIf="
+                          !(
+                            reg_steps.role == 'referee' ||
+                            reg_steps.role == 'sela_media_co' ||
+                            reg_steps.role == 'sela_reg_tech_co' ||
+                            reg_steps.role == 'sela_reg_co' ||
+                            reg_steps.role == 'scouter'
+                          )
+                        ">
+                        <label>{{ "REGISTER.SCHOOL_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['schoolId'].hasError(
+                                  'required'
+                                ) &&
+                                secondFormGroup.controls['schoolId'].touched
+                            }" *ngIf="
+                              permissionKeyList.isOffice ||
+                              api.constants.hideFields['office'] == false
+                            ">
+                            *
+                          </span>
+                        </label>
+                        <!-- (selectionChange)="getFieldList($event)" -->
+                        <mat-select #schoolSelect [formControlName]="'schoolId'" placeholder="{{
+                            'REGISTER.SCHOOL_NAME_PH' | translate
+                          }}" [ngClass]="
+                            !isSchoolNameEnabled() ? 'disableList' : ''
+                          " [disabled]="!isSchoolNameEnabled()" (openedChange)="onSelectOpened($event)">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="schoolIdSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let school of schoolArray" [value]="school._id">
+                            {{
+                            api.currentLanguage == "en"
+                            ? school.en
+                            : school.ar
+                            }}
+                          </mat-option>
+                          <mat-option *ngIf="!schoolArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['schoolId'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['schoolId'].touched
+                          ">
+                          {{ "REGISTER.SCHOOL_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- first name arabic -->
+                      <div class="form-group">
+                        <label>{{ "REGISTER.FIRST_NAME_AR" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'firstNameArabic'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['firstNameArabic']
+                                  .touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="firstNameArabic" id="firstNameArabic" type="text"
+                          class="form-control" placeholder="{{
+                            'REGISTER.FIRST_NAME_AR_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyArabic />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls[
+                              'firstNameArabic'
+                            ].hasError('required') &&
+                            secondFormGroup.controls['firstNameArabic'].touched
+                          ">
+                          {{ "REGISTER.FIRST_NAME_AR_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.MIDDLE_NAME_AR" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'middleNameArabic'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['middleNameArabic']
+                                  .touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="middleNameArabic" id="middleNameArabic" type="text"
+                          class="form-control" placeholder="{{
+                            'REGISTER.MIDDLE_NAME_AR_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyArabic />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls[
+                              'middleNameArabic'
+                            ].hasError('required') &&
+                            secondFormGroup.controls['middleNameArabic'].touched
+                          ">
+                          {{ "REGISTER.MIDDLE_NAME_AR_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.LAST_NAME_AR" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls[
+                                  'lastNameArabic'
+                                ].hasError('required') &&
+                                secondFormGroup.controls['lastNameArabic']
+                                  .touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="lastNameArabic" id="lastNameArabic" type="text"
+                          class="form-control" placeholder="{{
+                            'REGISTER.LAST_NAME_AR_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyArabic />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['lastNameArabic'].hasError(
+                              'required'
+                            ) &&
+                            secondFormGroup.controls['lastNameArabic'].touched
+                          ">
+                          {{ "REGISTER.LAST_NAME_AR_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.FIRST_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['firstName'].hasError(
+                                  'required'
+                                ) &&
+                                secondFormGroup.controls['firstName'].touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="firstName" id="firstName" type="text"
+                          class="form-control" placeholder="{{
+                            'REGISTER.FIRST_NAME_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyEnglish />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['firstName'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['firstName'].touched
+                          ">
+                          {{ "REGISTER.FIRST_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.MIDDLE_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['middleName'].hasError(
+                                  'required'
+                                ) &&
+                                secondFormGroup.controls['middleName'].touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="middleName" id="middleName" type="text"
+                          class="form-control" placeholder="{{
+                            'REGISTER.MIDDLE_NAME_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyEnglish />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['middleName'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['middleName'].touched
+                          ">
+                          {{ "REGISTER.MIDDLE_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.LAST_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['lastName'].hasError(
+                                  'required'
+                                ) &&
+                                secondFormGroup.controls['lastName'].touched
+                            }">*</span></label>
+
+                        <input maxlength="15" formControlName="lastName" id="lastName" type="text" class="form-control"
+                          placeholder="{{
+                            'REGISTER.LAST_NAME_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyEnglish />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['lastName'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['lastName'].touched
+                          ">
+                          {{ "REGISTER.LAST_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <!-- radio button for id number & iqama id start -->
+                      <div class="form-group radiobutton_register d-flex align-items-center">
+                        <label class="register_cont">
+                          <input type="radio" checked name="language" value="id" (change)="selectedChoice($event)"
+                            disabled [checked]="selectedIdType === 'id'" />
+                          <span for="language1" class="checkmark">
+                            <h6 class="mb-0">
+                              {{ "REGISTER.ID_NO" | translate }}<span>*</span>
+                            </h6>
+                          </span>
+                        </label>
+
+                        <label class="register_cont">
+                          <input type="radio" name="language" value="iqamaId" (change)="selectedChoice($event)" disabled
+                            [checked]="selectedIdType === 'iqamaId'" />
+                          <span for="language2" class="checkmark">
+                            <h6 class="mb-0">
+                              {{ "REGISTER.IQAMA_MUQEEM_ID" | translate
+                              }}<span>*</span>
+                            </h6>
+                          </span>
+                        </label>
+                      </div>
+                      <!-- radio button for id number & iqama id ends -->
+
+                      <!-- Id / Saudi Number start -->
+                      <div class="row" [style.display]="
+                          selectedIdType == 'id' ? 'block' : 'none'
+                        ">
+                        <div class="form-group">
+                          <label>{{ "REGISTER.ID_NO" | translate
+                            }}<span [ngClass]="{
+                                'text-danger':
+                                  secondFormGroup.controls['saudiId'].hasError(
+                                    'required'
+                                  ) &&
+                                  secondFormGroup.controls['saudiId'].touched
+                              }">*</span></label>
+                          <input formControlName="saudiId" id="saudiId" type="text" class="form-control"
+                            placeholder="{{ 'REGISTER.ID_NO_PH' | translate }}" autocomplete="off"
+                            appAllownumbersonly="id" (input)="onIdInput('saudi')" maxlength="10" readonly />
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls['saudiId'].hasError(
+                                'required'
+                              ) && secondFormGroup.controls['saudiId'].touched
+                            ">
+                            {{ "REGISTER.ID_NO_PH" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls['saudiId'].hasError(
+                                'pattern'
+                              )
+                            ">
+                            {{ "REGISTER.VALID_ID_NO" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              !secondFormGroup.controls['saudiId'].hasError(
+                                'pattern'
+                              ) &&
+                              (secondFormGroup.controls['saudiId'].hasError(
+                                'minlength'
+                              ) ||
+                                secondFormGroup.controls['saudiId'].hasError(
+                                  'maxlength'
+                                ))
+                            ">
+                            {{ "REGISTER.ID_NO_LEN" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              saudiIdAlreadyExist ||
+                              (saudiIdNotRecognized &&
+                                secondFormGroup.controls['saudiId'].touched &&
+                                !secondFormGroup.controls['saudiId'].hasError(
+                                  'pattern'
+                                ) &&
+                                !secondFormGroup.controls['saudiId'].hasError(
+                                  'minlength'
+                                ) &&
+                                !secondFormGroup.controls['saudiId'].hasError(
+                                  'maxlength'
+                                ))
+                            ">
+                            {{
+                            saudiIdAlreadyExist
+                            ? ("REGISTER.ID_NO_EXIST" | translate)
+                            : ("REGISTER.ID_NOT_ELIGIBLE" | translate)
+                            }}
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Id / Saudi Number end -->
+
+                      <!-- Iqama Number start -->
+                      <div class="row no-gutters px-0" [style.display]="
+                          selectedIdType == 'iqamaId' ? 'block' : 'none'
+                        ">
+                        <div class="col-md-12 form-group px-0">
+                          <label>{{ "REGISTER.NATIONALITY" | translate }}
+                            <span [ngClass]="{
+                                'text-danger':
+                                  secondFormGroup.controls[
+                                    'iqamaNationality'
+                                  ].hasError('required') &&
+                                  secondFormGroup.controls['iqamaNationality']
+                                    .touched
+                              }">*</span></label>
+                          <mat-select formControlName="iqamaNationality" placeholder="{{
+                              'REGISTER.NATIONALITY_PH' | translate
+                            }}">
+                            <mat-option>
+                              <ngx-mat-select-search [formControl]="nationalitySearch" placeholderLabel="{{
+                                  'REGISTER.EDU_ADMIN_SEARCH' | translate
+                                }}" noEntriesFoundLabel="{{
+                                  'COMMON.NO_RECORD_FOUND' | translate
+                                }}">
+                              </ngx-mat-select-search>
+                            </mat-option>
+                            <mat-option *ngFor="let nationality of nationalitiesArray" [value]="nationality?.code">
+                              {{
+                              api.currentLanguage == "en"
+                              ? nationality?.name
+                              : nationality?.name_ar
+                              }}</mat-option>
+                          </mat-select>
+                          <!-- <ng-multiselect-dropdown class="input-sm"
+                            placeholder='{{ "REGISTER.NATIONALITY_PH" | translate }}' [data]="nationalitiesArray"
+                            [settings]="dropdownSettings" formControlName="iqamaNationality">
+                          </ng-multiselect-dropdown> -->
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls[
+                                'iqamaNationality'
+                              ].hasError('required') &&
+                              secondFormGroup.controls['iqamaNationality']
+                                .touched
+                            ">
+                            {{ "REGISTER.NATIONALITY_PH" | translate }}
+                          </div>
+                        </div>
+                        <div class="col-md-12 form-group mt-2 px-0">
+                          <label>{{ "REGISTER.IQAMA_MUQEEM_ID" | translate }}
+                            <span [ngClass]="{
+                                'text-danger':
+                                  secondFormGroup.controls['iqamaId'].hasError(
+                                    'required'
+                                  ) &&
+                                  secondFormGroup.controls['iqamaId'].touched
+                              }">*</span>
+                          </label>
+                          <input formControlName="iqamaId" id="iqamaId" type="text" class="form-control"
+                            placeholder="{{ 'REGISTER.IQAMA_PH' | translate }}" autocomplete="off"
+                            appAllownumbersonly="iqama" (input)="onIdInput('iqama')" maxlength="10" readonly />
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls['iqamaId'].hasError(
+                                'required'
+                              ) && secondFormGroup.controls['iqamaId'].touched
+                            ">
+                            {{ "REGISTER.VALID_IQAMA_NO" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls['iqamaId'].hasError(
+                                'pattern'
+                              )
+                            ">
+                            {{ "REGISTER.VALID_IQAMA_NO" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              !secondFormGroup.controls['iqamaId'].hasError(
+                                'pattern'
+                              ) &&
+                              (secondFormGroup.controls['iqamaId'].hasError(
+                                'minlength'
+                              ) ||
+                                secondFormGroup.controls['iqamaId'].hasError(
+                                  'maxlength'
+                                ))
+                            ">
+                            {{ "REGISTER.IQAMA_NO_LEN" | translate }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              secondFormGroup.controls['iqamaId'].hasError(
+                                'alreadyExist'
+                              ) && secondFormGroup.controls['iqamaId'].touched
+                            ">
+                            {{ "Id number already exist " }}
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              iqamaIdAlreadyExist ||
+                              (iqamaIdNotRecognized &&
+                                secondFormGroup.controls['iqamaId'].touched &&
+                                !secondFormGroup.controls['iqamaId'].hasError(
+                                  'pattern'
+                                ) &&
+                                !secondFormGroup.controls['iqamaId'].hasError(
+                                  'minlength'
+                                ) &&
+                                !secondFormGroup.controls['iqamaId'].hasError(
+                                  'maxlength'
+                                ))
+                            ">
+                            {{
+                            iqamaIdAlreadyExist
+                            ? ("REGISTER.IQAMA_NO_EXIST" | translate)
+                            : ("REGISTER.ID_NOT_ELIGIBLE" | translate)
+                            }}
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Iqama Number ends -->
+
+                      <div class="form-group id_photo_pic" *ngIf="reg_steps.role != 'scouter'">
+                        <!-- <h6 class="mb-0">{{ selectedChoiceValue=='id' ? ("REGISTER.ID_NO_PHOTO" | translate) :
+                          ("REGISTER.IQAMA_PHOTO" | translate) }} </h6> -->
+                        <div class="upload-photo">
+                          <img src="assets/images/{{ sportType }}/img_thumb.svg" class="small-image img-fluid"
+                            width="15" height="15" />
+                          <h6 class="mb-0">
+                            {{
+                            selectedIdType == "id"
+                            ? ("REGISTER.ID_NO_PHOTO_PH" | translate)
+                            : ("REGISTER.IQAMA_PHOTO_PH" | translate)
+                            }}
+                          </h6>
+                          <input type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt,.xls,.xlsx" #file
+                            (change)="uploadImg($event, 'idNoImg')" class="img-fluid" />
+                        </div>
+                        <label class="pb-0" style="margin-top: 15px">{{
+                          "REGISTER.ATTACH_PHOTO_PH" | translate
+                          }}</label>
+                        <div class="attachment_preview mt-3 position-relative"
+                          *ngIf="thumbnailIdImgUrl || originalIdImgUrl">
+                          <img *ngIf="idFileType === 'image'" src="{{
+                              thumbnailIdImgUrl ? thumbnailIdImgUrl : ''
+                            }}" class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                            (click)="openAttachment('id')" [style.cursor]="
+                              originalIdImgUrl || thumbnailIdImgUrl
+                                ? 'pointer'
+                                : 'default'
+                            " />
+                          <img *ngIf="idFileType === 'pdf'" src="assets/images/pdf.svg"
+                            class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                            (click)="openAttachment('id')" [style.cursor]="
+                              originalIdImgUrl || thumbnailIdImgUrl
+                                ? 'pointer'
+                                : 'default'
+                            " />
+                          <img *ngIf="idFileType === 'document'" src="assets/images/document.svg"
+                            class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                            (click)="openAttachment('id')" [style.cursor]="
+                              originalIdImgUrl || thumbnailIdImgUrl
+                                ? 'pointer'
+                                : 'default'
+                            " />
+
+                          <div class="position-absolute edit_delete">
+                            <i class="icon_delete">
+                              <img src="assets/images/{{ sportType }}/edit.svg" alt="" width="15" height="15"
+                                (click)="file.click()" />
+                            </i>
+                            <i class="icon_edit">
+                              <img src="assets/images/cross_img.svg" alt="" width="18" height="18"
+                                (click)="deleteImage('idNoImg')" />
+                            </i>
+                          </div>
+                        </div>
+
+                        <div class="text-danger" *ngIf="imgError == true">
+                          {{ "REGISTER.IMG_ONLY" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="p-0 form-group date_time" *ngIf="reg_steps.role != 'scouter'">
+                        <label>{{ "REGISTER.DOB" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['dob'].hasError(
+                                  'required'
+                                ) && secondFormGroup.controls['dob'].touched
+                            }">*</span></label>
+                        <hijri-gregorian-datepicker [label]="''" [ngClass]="customDatePkr"
+                          [(selectedDate)]="selectedDate" [isRequired]="true"
+                          [GregLabel]="'REGISTER.GREGORIAN' | translate" [hijriLabel]="'REGISTER.HIJRI' | translate"
+                          [selectedDateType]="selectedDateType" (selectedDateChange)="getDate($event)"
+                          (click)="onClickDatepickerField()" [readonly]="true" [minGreg]="minGreg" [maxGreg]="maxGreg"
+                          [minHijri]="minHijri" [maxHijri]="maxHijri" #datePicker>
+                        </hijri-gregorian-datepicker>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['dob'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['dob'].touched
+                          ">
+                          {{ "REGISTER.DOB_REQUIRED" | translate }}
+                        </div>
+                      </div>
+                      <div class="p-0 form-group" *ngIf="reg_steps.role == 'scouter'">
+                        <label>{{ "REGISTER.CLUB" | translate }}</label>
+                        <input type="text" formControlName="club" placeholder="{{ 'REGISTER.CLUB_PH' | translate }}"
+                          class="form-control" />
+                      </div>
+
+                      <div class="p-0 form-group" *ngIf="reg_steps.role == 'scouter'">
+                        <label>{{ "REGISTER.EMAIL" | translate }}</label>
+                        <input type="email" formControlName="email" placeholder="{{
+                            'REGISTER.SCOUTER_EMAIL_PH' | translate
+                          }}" class="form-control" />
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.get('email')?.hasError('pattern') &&
+                            (secondFormGroup.get('email')?.touched ||
+                              secondFormGroup.get('email')?.dirty)
+                          ">
+                          {{ "REGISTER.VALID_EMAIL" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="p-0 form-group">
+                        <label>{{ "REGISTER.MOBILE_NO" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                secondFormGroup.controls['phone'].hasError(
+                                  'required'
+                                ) && secondFormGroup.controls['phone'].touched
+                            }">*</span></label>
+                        <ngx-intl-tel-input [cssClass]="'custom'" customPlaceholder="{{
+                            'COMMON.ENTER_PHONE_NO' | translate
+                          }}" [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                          [enablePlaceholder]="true" [searchCountryFlag]="true" searchCountryPlaceholder="{{
+                            'COMMON.SEARCH_COUNTRY_CODE' | translate
+                          }}" [searchCountryField]="[
+                            SearchCountryField.Iso2,
+                            SearchCountryField.Name
+                          ]" [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia"
+                          [maxLength]="15" [phoneValidation]="true" [separateDialCode]="separateDialCode"
+                          [numberFormat]="PhoneNumberFormat.National" name="phone" formControlName="phone">
+                        </ngx-intl-tel-input>
+                        <div class="text-danger" *ngIf="
+                            secondFormGroup.controls['phone'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['phone'].touched
+                          ">
+                          {{ "REGISTER.PHONE_NO_REQUIRED" | translate }}
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            !secondFormGroup.controls['phone'].hasError(
+                              'required'
+                            ) && secondFormGroup.controls['phone'].invalid
+                          ">
+                          {{ "LOGIN.VALID_NO" | translate }}
+                        </div>
+                      </div>
+                      <!-- Referee occupation question - visible only to referees -->
+                      <div class="p-0 form-group" *ngIf="reg_steps.role == 'referee'">
+                        <label>{{'REGISTER.REFEREE_OCCUPATION_QUESTION' | translate}}
+                          <span [ngClass]="{'text-danger':
+                                                          secondFormGroup.controls['refereeOccupation'].hasError(
+                                                            'required'
+                                                          ) && secondFormGroup.controls['refereeOccupation'].touched
+                                                      }">*</span>
+                        </label>
+                        <mat-radio-group formControlName="refereeOccupation" class="d-flex flex-column">
+                          <mat-radio-button value="certified_referee">{{'REGISTER.REFEREE_OCCUPATION_ANSWER_REFEREE' |
+                            translate}}</mat-radio-button>
+                          <mat-radio-button value="coach_education" style="margin-top: 10px !important;">
+                            {{ 'REGISTER.REFEREE_OCCUPATION_ANSWER_COACH' | translate }}
+                          </mat-radio-button>
+                        </mat-radio-group>
+                        <div class="text-danger"
+                          *ngIf="secondFormGroup.get('refereeOccupation')?.hasError('required') && secondFormGroup.get('refereeOccupation')?.touched">
+                          {{ 'REGISTER.REFREE_ERROR_PH' | translate }}
+                        </div>
+                      </div>
+
+                      <button class="w-100 btn btn-primary btn-block" (click)="submitStep2()">
+                        {{
+                        reg_steps.role != "scouter"
+                        ? ("REGISTER.CONTI_TO_BANK_DETAIL" | translate)
+                        : ("REGISTER.CONTI_TO_ACC_DETAIL" | translate)
+                        }}
+                      </button>
+                      <!-- <div>
+                    <button mat-button matStepperPrevious>Back</button>
+                    <button mat-button matStepperNext>Next</button>
+                  </div> -->
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+
+              <mat-step [stepControl]="thirdFormGroup" *ngIf="reg_steps.role != 'scouter'">
+                <form [formGroup]="thirdFormGroup">
+                  <div class="register_steptwo form_step">
+                    <div class="col-lg-11 col-12 mx-auto mb-5">
+                      <div class="select_role">
+                        <img class="object-fit-contain" src="assets/images/{{ sportType }}/bank_icon.svg" alt="" />
+                        <span>
+                          <h6 class="mb-0">
+                            {{ "REGISTER.BANK_INFO" | translate }}
+                          </h6>
+                          <label>{{
+                            "REGISTER.ALL_FIELDS_MANDATORY" | translate
+                            }}</label>
+                        </span>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.BANK_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                thirdFormGroup.controls['bankName'].hasError(
+                                  'required'
+                                ) && thirdFormGroup.controls['bankName'].touched
+                            }">*</span></label>
+                        <mat-select [formControlName]="'bankName'" placeholder="{{
+                            'REGISTER.BANK_NAME_PH' | translate
+                          }}" (valueChange)="onBankNameChange($event)">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="bankNameSearch" placeholderLabel="{{
+                                'REGISTER.BANK_NAME_PH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let bank of allBankList" [value]="bank._id">
+                            {{
+                            api.currentLanguage == "en" ? bank.en : bank.ar
+                            }}</mat-option>
+                          <mat-option *ngIf="!allBankList">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+
+                        <div class="text-danger" *ngIf="
+                            thirdFormGroup.controls['bankName'].hasError(
+                              'required'
+                            ) && thirdFormGroup.controls['bankName'].touched
+                          ">
+                          {{ "REGISTER.BANK_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.IBAN_NO" | translate
+                          }}<span [ngClass]="{
+                              'text-danger':
+                                thirdFormGroup.controls['ibanNo'].hasError(
+                                  'required'
+                                ) && thirdFormGroup.controls['ibanNo'].touched
+                            }">*</span></label>
+                        <label class="iban_copy position-relative">
+                          <input formControlName="ibanNo" id="ibanNo" type="text" class="form-control" placeholder="{{
+                              'REGISTER.IBAN_NO_PH' | translate
+                            }}" autocomplete="off" appAllownumbersonly (input)="onIbanInput($event)"
+                            (paste)="onIbanPaste($event)" (keyup)="verifyBankIDNumber()" maxlength="22" />
+                          <span>(SA)</span>
+                        </label>
+                        <div class="text-danger" *ngIf="
+                            thirdFormGroup.controls['ibanNo'].hasError(
+                              'required'
+                            ) && thirdFormGroup.controls['ibanNo'].touched
+                          ">
+                          {{ "REGISTER.IBAN_NO_PH" | translate }}
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            thirdFormGroup.controls['ibanNo'].hasError(
+                              'minlength'
+                            ) ||
+                            thirdFormGroup.controls['ibanNo'].hasError(
+                              'maxlength'
+                            )
+                          ">
+                          {{ "REGISTER.IBAN_NO_LEN" | translate }}
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            !isBankCodeValid &&
+                            thirdFormGroup.controls['ibanNo'].touched &&
+                            !thirdFormGroup.controls['ibanNo'].hasError(
+                              'minlength'
+                            ) &&
+                            !thirdFormGroup.controls['ibanNo'].hasError(
+                              'maxlength'
+                            )
+                          ">
+                          {{ "REGISTER.INVALID_IBAN_NO" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.ACC_OWNER_NAME" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                thirdFormGroup.controls[
+                                  'accountOwnerName'
+                                ].hasError('required') &&
+                                thirdFormGroup.controls['accountOwnerName']
+                                  .touched
+                            }">*</span></label>
+
+                        <input formControlName="accountOwnerName" id="accountOwnerName" type="text" class="form-control"
+                          placeholder="{{
+                            'REGISTER.ACC_OWNER_NAME_PH' | translate
+                          }}" autocomplete="off" appAllowOnlyEnglish />
+                        <div class="text-danger" *ngIf="
+                            thirdFormGroup.controls[
+                              'accountOwnerName'
+                            ].hasError('required') &&
+                            thirdFormGroup.controls['accountOwnerName'].touched
+                          ">
+                          {{ "REGISTER.ACC_OWNER_NAME_PH" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.IBAN_COPY" | translate
+                          }}<span [ngClass]="{
+                              'text-danger':
+                                thirdFormGroup.controls['ibanCopy'].hasError(
+                                  'required'
+                                ) && thirdFormGroup.controls['ibanCopy'].touched
+                            }">*</span></label>
+
+                        <div class="id_photo_pic">
+                          <div class="upload-photo">
+                            <img src="assets/images/{{ sportType }}/img_thumb.svg" class="small-image img-fluid"
+                              width="15" height="15" />
+                            <h6>{{ "REGISTER.IBAN_COPY" | translate }}</h6>
+
+                            <input type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt,.xls,.xlsx" #bankFile
+                              (change)="uploadImg($event, 'ibanCopy')" class="img-fluid" />
+                          </div>
+                          <label class="pb-0" style="margin-top: 15px">{{
+                            "REGISTER.ATTACH_PHOTO_PH" | translate
+                            }}</label>
+                          <div class="attachment_preview mt-3 position-relative"
+                            *ngIf="thumbnailIBANUrl || originalIBANUrl">
+                            <img *ngIf="ibanFileType === 'image'" src="{{
+                                thumbnailIBANUrl ? thumbnailIBANUrl : ''
+                              }}" class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('iban')" [style.cursor]="
+                                originalIBANUrl || thumbnailIBANUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+                            <img *ngIf="ibanFileType === 'pdf'" src="assets/images/pdf.svg"
+                              class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('iban')" [style.cursor]="
+                                originalIBANUrl || thumbnailIBANUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+                            <img *ngIf="ibanFileType === 'document'" src="assets/images/document.svg"
+                              class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('iban')" [style.cursor]="
+                                originalIBANUrl || thumbnailIBANUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+
+                            <div class="position-absolute edit_delete">
+                              <i class="icon_delete">
+                                <img src="assets/images/{{ sportType }}/edit.svg" alt="" width="15" height="15"
+                                  (click)="bankFile.click()" />
+                              </i>
+                              <i class="icon_edit">
+                                <img src="assets/images/cross_img.svg" alt="" width="18" height="18"
+                                  (click)="deleteImage('ibanCopy')" />
+                              </i>
+                            </div>
+                          </div>
+                          <div class="text-danger" *ngIf="
+                              thirdFormGroup.controls['ibanCopy'].hasError(
+                                'required'
+                              ) && thirdFormGroup.controls['ibanCopy'].touched
+                            ">
+                            {{ "REGISTER.IBAN_COPY_REQ" | translate }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label>{{ "REGISTER.LIC_NO" | translate }}</label>
+                        <input formControlName="freelanceNo" id="freelanceNo" type="text" class="form-control"
+                          placeholder="{{ 'REGISTER.LIC_NO_PH' | translate }}" autocomplete="off"
+                          appAcceptEnglishArabicNumberAndSpace />
+                        <div class="text-danger" *ngIf="
+                            thirdFormGroup.controls['freelanceNo'].hasError(
+                              'required'
+                            ) && thirdFormGroup.controls['freelanceNo'].touched
+                          ">
+                          {{ "REGISTER.LIC_NO_PH" | translate }}
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label style="color: rgba(var(--black)); width: 100%">{{
+                          "REGISTER.LIC_COPY" | translate
+                          }}</label>
+                        <div class="id_photo_pic">
+                          <div class="upload-photo">
+                            <img src="assets/images/{{ sportType }}/img_thumb.svg" class="small-image img-fluid"
+                              width="15" height="15" />
+                            <!-- <img src="{{ thumbnailLicUrl ? thumbnailLicUrl : '' }}" class="small-image img-fluid" /> -->
+                            <h6>{{ "REGISTER.LIC_COPY" | translate }}</h6>
+                            <input type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt,.xls,.xlsx" #frelanceFile
+                              (change)="uploadImg($event, 'licCopy')" class="img-fluid" />
+                          </div>
+                          <label style="margin-top: 15px">{{
+                            "REGISTER.ATTACH_PHOTO_PH" | translate
+                            }}</label>
+                          <label class="pb-0 pt-2 font-weight-normal text-black">{{
+                            "REGISTER.CREATE_FREELANCER_LICENSE" | translate
+                            }}
+                            <a target="_blank" href="https://freelance.sa/ " class="click_here position-relative">{{
+                              "REGISTER.CLICK_HERE" | translate }}</a></label>
+                          <div class="attachment_preview mt-3 position-relative"
+                            *ngIf="thumbnailLicUrl || originalLicUrl">
+                            <img *ngIf="licFileType === 'image'" src="{{ thumbnailLicUrl ? thumbnailLicUrl : '' }}"
+                              class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('lic')" [style.cursor]="
+                                originalLicUrl || thumbnailLicUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+                            <img *ngIf="licFileType === 'pdf'" src="assets/images/pdf.svg"
+                              class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('lic')" [style.cursor]="
+                                originalLicUrl || thumbnailLicUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+                            <img *ngIf="licFileType === 'document'" src="assets/images/document.svg"
+                              class="small-image img-fluid rounded-sm border overflow-hidden h-90"
+                              (click)="openAttachment('lic')" [style.cursor]="
+                                originalLicUrl || thumbnailLicUrl
+                                  ? 'pointer'
+                                  : 'default'
+                              " />
+
+                            <div class="position-absolute edit_delete">
+                              <i class="icon_delete">
+                                <img src="assets/images/{{ sportType }}/edit.svg" alt="" width="15" height="15"
+                                  (click)="frelanceFile.click()" />
+                              </i>
+                              <i class="icon_edit">
+                                <img src="assets/images/cross_img.svg" alt="" width="18" height="18"
+                                  (click)="deleteImage('licCopy')" />
+                              </i>
+                            </div>
+                          </div>
+                          <!-- <div class="text-danger" *ngIf="imgError == true">
+                      {{ "REGISTER.IMG_ONLY" | translate }}
+                    </div> -->
+                        </div>
+                      </div>
+
+                      <button class="w-100 btn btn-primary btn-block" (click)="submitStep3()">
+                        {{
+                        reg_steps.role == "play_ground_co" ||
+                        reg_steps.role == "technical_co" ||
+                        reg_steps.role == "sela_co"
+                        ? ("REGISTER.CONTI_TO_PLAYGROUND_DETAIL"
+                        | translate)
+                        : ("REGISTER.CONTI_TO_ACC_DETAIL" | translate)
+                        }}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+
+              <!-- Field Registration form is Optional and only visible to PlayGround Coordinator -->
+              <mat-step [stepControl]="fieldInformation" *ngIf="
+                  reg_steps.role == 'play_ground_co' ||
+                  reg_steps.role == 'technical_co' ||
+                  reg_steps.role == 'sela_co'
+                ">
+                <form [formGroup]="fieldInformation">
+                  <div class="register_steptwo form_step">
+                    <div class="col-lg-11 col-12 mx-auto mb-5">
+                      <div class="select_role">
+                        <img class="object-fit-contain" src="assets/images/{{ sportType }}/field_regis.svg" alt="" />
+                        <span>
+                          <h6 style="color: rgba(var(--primarycolor))" class="mb-0">
+                            {{ "REGISTER.FIELD_REG" | translate }}
+                          </h6>
+                          <label>{{
+                            "REGISTER.ALL_FIELDS_MANDATORY" | translate
+                            }}</label>
+                        </span>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.FIELDS_LIST" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                fieldInformation.controls['fieldName'].hasError(
+                                  'required'
+                                ) &&
+                                fieldInformation.controls['fieldName'].touched
+                            }">*</span></label>
+                        <mat-select [formControlName]="'fieldName'" placeholder="{{
+                            'REGISTER.SELECT_FIELD_PH' | translate
+                          }}">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="fieldNameSearch" placeholderLabel="{{
+                                'REGISTER.EDU_ADMIN_SEARCH' | translate
+                              }}" noEntriesFoundLabel="{{
+                                'COMMON.NO_RECORD_FOUND' | translate
+                              }}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let field of fieldsArray" [value]="field._id"
+                            (click)="onOptionClick(field)">
+                            {{
+                            api.currentLanguage == "en" ? field.en : field.ar
+                            }}</mat-option>
+                          <mat-option *ngIf="!fieldsArray">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+
+                        <div class="text-danger" *ngIf="
+                            fieldInformation.controls['fieldName'].hasError(
+                              'required'
+                            ) && fieldInformation.controls['fieldName'].touched
+                          ">
+                          {{ "REGISTER.SELECT_FIELD_PH" | translate }}
+                        </div>
+                      </div>
+                      <div class="form-group">
+                        <label>{{ "REGISTER.FIELD_LOC" | translate }}</label>
+                        <agm-map [latitude]="fieldLatitude" [longitude]="fieldLongitude" [zoom]="zoom">
+                          <agm-marker
+                            (markerClick)="api.openLocation(fieldLatitude, fieldLongitude)"
+                            [latitude]="fieldLatitude"
+                            [longitude]="fieldLongitude"
+                            [markerDraggable]="true"
+                            [iconUrl]="mapMarkerIcon || getMapMarkerIconUrl()">
+                          </agm-marker>
+                        </agm-map>
+                      </div>
+                      <button class="w-100 btn btn-primary btn-block" (click)="submitFieldInformation()">
+                        {{ "REGISTER.CONTI_TO_ACC_DETAIL" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+
+              <mat-step [stepControl]="fourthFormGroup">
+                <form [formGroup]="fourthFormGroup">
+                  <div class="register_steptwo form_step">
+                    <div class="col-lg-11 col-12 mx-auto mb-5">
+                      <div class="select_role">
+                        <img class="object-fit-contain" src="assets/images/{{ sportType }}/account_key.svg" alt="" />
+                        <span>
+                          <h6 class="mb-0">
+                            {{ "REGISTER.ACC_INFO" | translate }}
+                          </h6>
+                          <label>{{
+                            "REGISTER.ALLMOST_THERE" | translate
+                            }}</label>
+                        </span>
+                      </div>
+
+                      <div class="form-group">
+                        <label>{{ "REGISTER.MOBILE_NO" | translate }}
+                          <!-- <span [ngClass]="{
+                        'text-danger':
+                          fourthFormGroup.controls['phone'].hasError('required') &&
+                          fourthFormGroup.controls['phone'].touched
+                      }">*</span> -->
+                        </label>
+                        <div class="phone_not form-control d-flex align-items-center">
+                          {{ regObjData?.personalInformation?.countryCode }}
+                          {{ regObjData?.personalInformation?.phone }}
+                        </div>
+                        <!-- <ngx-intl-tel-input [cssClass]="'custom'"
+                          customPlaceholder="{{ 'COMMON.ENTER_PHONE_NO' | translate }}"
+                          [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true"
+                          [enablePlaceholder]="true" [searchCountryFlag]="true" searchCountryPlaceholder="{{
+                        'COMMON.SEARCH_COUNTRY_CODE' | translate
+                      }}" [searchCountryField]="[
+                        SearchCountryField.Iso2,
+                        SearchCountryField.Name
+                      ]" [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia" [maxLength]="15"
+                          [phoneValidation]="true" [separateDialCode]="separateDialCode"
+                          [numberFormat]="PhoneNumberFormat.National" name="phone" formControlName="phone">
+                        </ngx-intl-tel-input>
+                        <div class="text-danger" *ngIf="
+                        fourthFormGroup.controls['phone'].hasError('required') &&
+                        fourthFormGroup.controls['phone'].touched
+                      ">
+                          {{ "REGISTER.PHONE_NO_REQUIRED" | translate }}
+                        </div>
+                        <div class="text-danger" *ngIf="
+                        !fourthFormGroup.controls['phone'].hasError('required') &&
+                        fourthFormGroup.controls['phone'].invalid
+                      ">
+                          {{ "LOGIN.VALID_NO" | translate }}
+                        </div> -->
+                      </div>
+
+                      <div class="form-group">
+                        <label>
+                          {{ "REGISTER.PASS" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                fourthFormGroup.controls['password'].hasError('required') &&
+                                fourthFormGroup.controls['password'].touched
+                            }">*</span>
+                        </label>
+
+                        <div id="password_icon" class="fr-grop">
+                          <div class="account_infor_pass">
+                            <input formControlName="password" id="password" type="{{ passwordType }}"
+                              class="form-control" placeholder="{{ 'REGISTER.PASS_PH' | translate }}"
+                              autocomplete="new-password" />
+
+                            <span class="lc-img" (click)="viewIconClick('password')"
+                              *ngIf="fourthFormGroup.get('password')?.value?.length > 0">
+                              <img *ngIf="passwordType == 'text'" src="assets/images/eye.svg" />
+                              <img *ngIf="passwordType == 'password'" src="assets/images/eye_cross.svg" />
+                            </span>
+                          </div>
+
+                          <!-- Required Error -->
+                          <div class="text-danger" *ngIf="
+                              fourthFormGroup.controls['password'].hasError('required') &&
+                              fourthFormGroup.controls['password'].touched
+                            ">
+                            {{ "REGISTER.PASS_PH" | translate }}
+                          </div>
+
+                          <!-- Min Length Error -->
+                          <div class="text-danger" *ngIf="fourthFormGroup.controls['password'].hasError('minlength')">
+                            {{ "REGISTER.PASS_REQUIRED_LEN" | translate }}
+                          </div>
+
+                          <!-- No Space + No Arabic Error -->
+                          <div class="text-danger" *ngIf="fourthFormGroup.controls['password'].hasError('pattern')">
+                            {{"REGISTER.PASS_ARABIC" | translate}}
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <div class="form-group">
+                        <label>
+                          {{ "REGISTER.CONF_PASS" | translate }}
+                          <span [ngClass]="{
+                              'text-danger':
+                                fourthFormGroup.controls['confirmPassword'].hasError('required') &&
+                                fourthFormGroup.controls['confirmPassword'].touched
+                            }">*</span>
+                        </label>
+
+                        <div id="password_icon" class="fr-grop">
+                          <div class="account_infor_pass">
+                            <input formControlName="confirmPassword" id="confirmPassword" type="{{ confPasswordType }}"
+                              class="form-control" placeholder="{{ 'REGISTER.CONF_PH' | translate }}" />
+
+                            <span class="lc-img" (click)="viewIconClick('confPassword')"
+                              *ngIf="fourthFormGroup.get('confirmPassword')?.value?.length > 0">
+                              <img *ngIf="confPasswordType == 'text'" src="assets/images/eye.svg" />
+                              <img *ngIf="confPasswordType == 'password'" src="assets/images/eye_cross.svg" />
+                            </span>
+                          </div>
+
+                          <!-- Required Error -->
+                          <div class="text-danger" *ngIf="
+                              fourthFormGroup.controls['confirmPassword'].hasError('required') &&
+                              fourthFormGroup.controls['confirmPassword'].touched
+                            ">
+                            {{ "REGISTER.CONF_PH" | translate }}
+                          </div>
+
+                          <!-- Password Match Error -->
+                          <div class="text-danger" *ngIf="fourthFormGroup.hasError('notSame')">
+                            {{ "REGISTER.PASS_NOT_MATCHED" | translate }}
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <div class="form-group check-box-data">
+                        <div class="terms-input">
+                          <mat-checkbox class="example-margin" formControlName="termsApproved"><span>{{
+                              "REGISTER.I_READ" | translate
+                              }}<a href="/privacy-policy" target="_blank" class="text-blue">{{ "REGISTER.TERMS_COND" |
+                                translate }}</a><sup>*</sup></span>
+                          </mat-checkbox>
+                          <div></div>
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            fourthFormGroup.controls['termsApproved'].hasError(
+                              'required'
+                            ) &&
+                            fourthFormGroup.controls['termsApproved'].touched
+                          ">
+                          {{ "REGISTER.TERM_COND_REQUIRED" | translate }}
+                        </div>
+                      </div>
+
+                      <button class="w-100 btn btn-primary btn-block" (click)="submitStep4(verifyOTP)"
+                        [disabled]="btnDisabled">
+                        {{ "REGISTER.REGISTRATION" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+
+              <mat-step *ngIf="showContractStep()" [stepControl]="contractFormGroup">
+                <div class="acntInfo">
+                  <span></span>
+                </div>
+                <form [formGroup]="contractFormGroup">
+                  <div class="register_steptwo form_step">
+                    <div class="col-lg-11 col-12 mx-auto mb-5">
+                      <div class="select_role">
+                        <img class="object-fit-contain" src="assets/images/{{ sportType }}/contract_file.svg" alt="" />
+                        <span>
+                          <h6 class="mb-0">
+                            {{ "REGISTER.SIGN_CONTRACT" | translate }}
+                          </h6>
+                          <label style="color: #999999">{{
+                            "REGISTER.FINAL_STEP" | translate
+                            }}</label>
+                        </span>
+                      </div>
+
+                      <div class="contract_img">
+                        <h6>
+                          <img class="object-fit-contain mr-3 ml-3" src="assets/images/{{
+                              sportType
+                            }}//contract_img.svg" alt="" />{{ "REGISTER.CONTRACT" | translate }}
+                        </h6>
+                        <span>
+                          <img class="object-fit-cover w-100" src="{{ contractImg }}" alt="" />
+                          <div class="position-relative w-100" (click)="openModal(contractZoom)">
+                            <img class="zoom_img position-absolute object-fit-contain" src="assets/images/{{
+                                sportType
+                              }}/contract_zoom.svg" alt="" />
+                          </div>
+                        </span>
+                      </div>
+
+                      <div class="Parties_first mb-4">
+                        <h4>{{ "REGISTER.PARTIES" | translate }}</h4>
+
+                        <div class="sela_sign">
+                          <div class="party_Parties">
+                            <div class="header_party">
+                              <p class="mb-0">
+                                {{ "REGISTER.FIRST_PARTY" | translate }}
+                              </p>
+                            </div>
+                            <h6 class="clamp clamp1">
+                              {{ "REGISTER.SELA" | translate }}
+                            </h6>
+                            <h6 class="date_month">{{ currentDate | date }}</h6>
+                            <h6 class="sela_sign py-3 text-center">
+                              {{ "REGISTER.SELA_SIGN" | translate }}
+                              <!-- <img style="height: 42px;" class="object-fit-cover w-100" src="assets/images/sela_sign.jpeg" alt="" /> -->
+                            </h6>
+                          </div>
+                          <div class="party_Parties" [ngClass]="
+                              signBase64Img != '' ? 'sign_uploaded' : 'no_sign'
+                            ">
+                            <div class="header_party">
+                              <p class="mb-0">
+                                {{ "REGISTER.SECOND_PARTY" | translate }}
+                              </p>
+                              <img class="object-fit-contain mr-2 ml-2" *ngIf="signBase64Img"
+                                src="assets/images/green_edit_Pen.svg" alt=""
+                                (click)="openSignModal(digitalSignPopup)" />
+                            </div>
+
+                            <h6 class="clamp clamp1">
+                              {{
+                              regObjData
+                              ? api.currentLanguage == "en"
+                              ? regObjData?.personalInformation
+                              ?.firstName +
+                              "
+                              " +
+                              regObjData?.personalInformation
+                              ?.middleName +
+                              "
+                              " +
+                              regObjData?.personalInformation?.lastName
+                              : regObjData?.personalInformation
+                              ?.firstNameArabic +
+                              "
+                              " +
+                              regObjData?.personalInformation
+                              ?.lastNameArabic +
+                              "
+                              " +
+                              regObjData?.personalInformation
+                              ?.middleNameArabic
+                              : "-"
+                              }}
+                            </h6>
+                            <h6 class="date_month">{{ currentDate | date }}</h6>
+                            <h6 class="sela_sign">
+                              <img style="height: 42px" class="object-fit-contain w-100" src="{{ signBase64Img }}"
+                                alt="" *ngIf="signBase64Img" />
+
+                              <div class="here_sign">
+                                <img src="assets/images/{{
+                                    sportType
+                                  }}/here_sign.svg" alt="" (click)="openSignModal(digitalSignPopup)" />
+                                <label class="mb-0" *ngIf="!signBase64Img" (click)="openSignModal(digitalSignPopup)">{{
+                                  "REGISTER.CLICK_HERE_TO_SIGN" | translate
+                                  }}
+
+                                  <span [ngClass]="{
+                                      'text-danger':
+                                        contractFormGroup.controls[
+                                          'signImgUrl'
+                                        ].hasError('required') &&
+                                        contractFormGroup.controls['signImgUrl']
+                                          .touched
+                                    }">*</span>
+                                </label>
+                              </div>
+                            </h6>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="form-group check-box-data">
+                        <div class="terms-input">
+                          <mat-checkbox class="example-margin" formControlName="validInfoAgreement"><span>{{
+                              "REGISTER.VALID_INFO_AGREE" | translate
+                              }}<sup>*</sup></span></mat-checkbox>
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            contractFormGroup.controls[
+                              'validInfoAgreement'
+                            ].hasError('required') &&
+                            contractFormGroup.controls['validInfoAgreement']
+                              .touched
+                          ">
+                          {{ "REGISTER.CONF_VALID_INFO_AGREE" | translate }}
+                        </div>
+                      </div>
+
+                      <div class="form-group check-box-data">
+                        <div class="terms-input">
+                          <mat-checkbox class="example-margin" formControlName="toolsAssetsAgreement"><span>{{
+                              "REGISTER.TOOLS_&_ASSETS_AGREE" | translate
+                              }}<sup>*</sup></span></mat-checkbox>
+                        </div>
+                        <div class="text-danger" *ngIf="
+                            contractFormGroup.controls[
+                              'toolsAssetsAgreement'
+                            ].hasError('required') &&
+                            contractFormGroup.controls['toolsAssetsAgreement']
+                              .touched
+                          ">
+                          {{ "REGISTER.CONF_TOOLS_&_ASSETS_AGREE" | translate }}
+                        </div>
+                      </div>
+
+                      <button class="w-100 btn btn-block" (click)="contractFormSubmit(contractSignConfirm)"
+                        [ngClass]="!signBase64Img ? 'no-sign' : 'btn-primary'">
+                        {{ "REGISTER.CONF_SIGN" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </mat-step>
+            </mat-stepper>
+          </div>
+
+          <div class="log-sep pt-2 pb-2">
+            {{ "REGISTER.ALREADY_ACC" | translate }}
+            <a routerLink="/login">{{ "LOGIN.LOGIN" | translate }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-7 col-xl-7 p-0">
+      <div class="home-left">
+        <div class="color_language d-flex justify-content-end pt-4 pb-4 pr-4 pl-4 position-absolute w-100">
+          <app-top-nav></app-top-nav>
+        </div>
+        <img src="assets/images/{{ sportType }}/home-bk.jpg" alt="" />
+        <div class="col-lg-8 col-12 overlay-text">
+          <div class="overlay-text-logo">
+            <i><img src="assets/images/{{ sportType }}/logo.svg" alt="" /></i>
+          </div>
+          <h3 class="text-white">
+            {{ (sportType === 'athletic' ? "REGISTER.SCHOOL_TOURNAMENT_ATHLETIC" : "REGISTER.SCHOOL_TOURNAMENT") |
+            translate }}
+          </h3>
+          <p class="text-white" *ngIf="sportType !== 'taekwondo'">
+            {{ (sportType === 'athletic' ? "REGISTER.SCHOOL_TOURNAMENT_ATHLETIC_INFO" :
+            "REGISTER.SCHOOL_TOURNAMENT_INFO") | translate }}
+          </p>
+          <p class="text-white" *ngIf="sportType === 'taekwondo'">
+            {{ "REGISTER.SCHOOL_TOURNAMENT_INFO_TAEKWONDO" | translate }}
+          </p>
+        </div>
+
+        <div class="footer_logo">
+          <img src="assets/images/footer_logo.png" alt="" />
+          <img src="assets/images/footer_logo1.png" alt="" />
+          <img src="assets/images/footer_logo2.png" alt="" *ngIf="sportType === 'football'" />
+          <img src="assets/images/footer_logo3.png" alt=""
+            *ngIf="sportType !== 'football' && sportType !== 'athletic' && sportType !== 'taekwondo'" />
+        </div>
+      </div>
+    </div>
+    <!-- INDIVIDUAL PLAYER REGISTRATION POPUP -->
+    <ng-template #individualPlayerPopup>
+      <app-individual-player-registration></app-individual-player-registration>
+    </ng-template>
+
+    <!-- ROLE SELECTED POPUP -->
+    <ng-template #rolePopup>
+      <div class="otp-modal register_com">
+        <div class="modal-header">
+          <div class="col-md-12">
+            <span class="position-relative">
+              <img class="object-fit-contain" src="assets/images/register_logopop.png" alt="" />
+              <p>{{ "REGISTER.REG_IN_JUST" | translate }}</p>
+              <h4>
+                {{
+                reg_steps.role == "play_ground_co" ||
+                reg_steps.role == "technical_co" ||
+                reg_steps.role == "sela_co"
+                ? ("REGISTER.EASY_5STEPS" | translate)
+                : reg_steps.role == "scouter"
+                ? ("REGISTER.EASY_3STEPS" | translate)
+                : ("REGISTER.EASY_4STEPS" | translate)
+                }}
+              </h4>
+            </span>
+          </div>
+        </div>
+
+        <div class="modal-body">
+          <div class="col-md-12">
+            <ul>
+              <li>
+                <span class="addclass"><i aria-hidden="true" class="fa fa-check"></i></span><span
+                  class="no_remove">1</span>{{ "REGISTER.ROLE_SELCTION" | translate }}
+              </li>
+              <!-- 👇 Add input field below Role Selection -->
+              <li>
+                <div class="mt-2 d-flex align-items-center">
+                  <input type="text" class="form-control me-2" placeholder="{{ 'REGISTER.ID_NO_PH' | translate }}"
+                    [(ngModel)]="idNumber" name="idNumber" style="
+                      min-width: 230px;
+                      margin-right: 15px;
+                      margin-left: 15px;
+                    " (input)="onIdInputChange()" appAllownumbersonly="id" />
+                  <button type="button" class="btn btn-primary" style="
+                      background-color: #1a237e;
+                      border: none;
+                      white-space: nowrap;
+                      min-width: 30%;
+                    " (click)="verifyId()" [disabled]="
+                      !idNumber || idNumber.length !== 10 || isVerifying
+                    ">
+                    {{ "REGISTER.VERIFY" | translate }}
+                  </button>
+                </div>
+              </li>
+              <li><span>2</span>{{ "REGISTER.PERSONAL_INFO" | translate }}</li>
+              <li *ngIf="reg_steps.role != 'scouter'">
+                <span>3</span>{{ "REGISTER.BANK_DETAIL" | translate }}
+              </li>
+              <li *ngIf="
+                  reg_steps.role == 'play_ground_co' ||
+                  reg_steps.role == 'technical_co' ||
+                  reg_steps.role == 'sela_co'
+                ">
+                <span>4</span>{{ "REGISTER.PLAY_GROUND_DETAIL" | translate }}
+              </li>
+              <li>
+                <span>{{
+                  reg_steps.role == "play_ground_co" ||
+                  reg_steps.role == "technical_co" ||
+                  reg_steps.role == "sela_co"
+                  ? "5"
+                  : reg_steps.role == "scouter"
+                  ? "3"
+                  : "4"
+                  }}</span>{{ "REGISTER.ACC_INFO" | translate }}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary btn-block font-CircularStd-bold" (click)="continueBtn()"
+            [disabled]="!validMessage">
+            {{ "REGISTER.REGISTER" | translate }}
+          </button>
+        </div>
+      </div>
+    </ng-template>
+    <!-- VERIFY OTP AND RESEND OTP POPUP -->
+    <ng-template #verifyOTP>
+      <div class="otp-modal thank_you">
+        <div class="modal-header" style="padding-bottom: 0 !important">
+          <div class="col-md-12">
+            <!-- <img class="object-fit-contain" src="assets/images/thank_you.png" alt="" width="50" height="50" />
+            <h4 class="mt-1 mb-1">{{ "COMMON.THANKYOU" | translate }}</h4>
+            <p style="color: #31ad2e;">{{ "COMMON.REG_COMPLETED" | translate }}</p> -->
+            <p style="font-size: 16px !important">
+              <strong>{{ "COMMON.OTP_VERIFICATION" | translate }}</strong>
+            </p>
+            <p class="modal-title" *ngIf="editPhone_no == false">
+              {{ "COMMON.OTP_SENT_ON_PHONE_NO" | translate }}
+            </p>
+          </div>
+        </div>
+        <!-- enter OTP popup -->
+        <!-- (ngSubmit)="verifyMobileNoOtp(reg_steps.role == 'sela_reg_co' ? contractThankyou : '')" -->
+        <form [formGroup]="form" (ngSubmit)="verifyMobileNoOtp('', $event)" *ngIf="
+            (showOtpField == true || resendBtn == true) && editPhone_no == false
+          ">
+          <div class="modal-body">
+            <div class="col-12">
+              <div class="number_rightchnage d-flex position-relative my-3" *ngIf="editPhone_no == false">
+                <h6 class="otp-num my-0" dir="ltr" ng-reflect-dir="ltr">
+                  {{ mobNo }}
+                </h6>
+                <img class="object-fit-contain" src="assets/images/{{ sportType }}/edit.svg" alt=""
+                  (click)="editPhoneNoInOTP()" />
+              </div>
+            </div>
+            <div class="col-12 otp_thank_you">
+              <div class="">
+                <div class="input_pass d-flex align-items-center">
+                  <input placeholder="{{ 'COMMON.ENTER_OTP_HERE' | translate }}" type="text"
+                    class="form-control w-100 required custom_txtbox ml-0" formControlName="phoneOtp"
+                    appAllownumbersonly maxlength="4" />
+                  <h6 class="otp-time py-0" *ngIf="showOtpField == true && timeLeft > 0">
+                    {{ countDown }}
+                    <!--{{ "COMMON.DURATION" | translate }} -->
+                  </h6>
+                  <a *ngIf="timeLeft < 1" (click)="sendMobileNoOtp('')" class="ml-3">
+                    {{ "REGISTER.RESEND" | translate }}</a>
+                </div>
+                <div class="text-danger" *ngIf="
+                    form.controls['phoneOtp'].hasError('required') &&
+                    form.controls['phoneOtp'].touched
+                  ">
+                  {{ "REGISTER.OTP_REQUIRED" | translate }}
+                </div>
+              </div>
+            </div>
+            <div class="col-12 mt-3">
+              <button type="submit" class="btn btn-primary btn-block w-100 h-48" [disabled]="isVerifyingOtp">
+                <span *ngIf="!isVerifyingOtp">{{ "COMMON.VALIDATE" | translate }}</span>
+                <span *ngIf="isVerifyingOtp">
+                  <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                  {{ "COMMON.VALIDATE" | translate }}
+                </span>
+              </button>
+            </div>
+          </div>
+          <!-- <div class="modal-footer">
+           
+          </div> -->
+        </form>
+        <!-- show this form when user edit the phone no -->
+        <form [formGroup]="editPhoneNo" *ngIf="showOtpField == false && editPhone_no == true">
+          <div class="modal-body">
+            <div class="text-left mobile_number_otp">
+              <div class="col-12">
+                <label>{{ "REGISTER.MOBILE_NO" | translate }}
+                  <span [ngClass]="{
+                      'text-danger':
+                        editPhoneNo.controls['phone'].hasError('required') &&
+                        editPhoneNo.controls['phone'].touched
+                    }">*</span></label>
+              </div>
+
+              <div class="col-12">
+                <ngx-intl-tel-input [cssClass]="'custom'" customPlaceholder="{{ 'COMMON.ENTER_PHONE_NO' | translate }}"
+                  [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true" [enablePlaceholder]="true"
+                  [searchCountryFlag]="true" searchCountryPlaceholder="{{
+                    'COMMON.SEARCH_COUNTRY_CODE' | translate
+                  }}" [searchCountryField]="[
+                    SearchCountryField.Iso2,
+                    SearchCountryField.Name
+                  ]" [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia" [maxLength]="15"
+                  [phoneValidation]="true" [separateDialCode]="separateDialCode"
+                  [numberFormat]="PhoneNumberFormat.National" name="phone" formControlName="phone">
+                </ngx-intl-tel-input>
+              </div>
+              <div class="text-danger" *ngIf="
+                  editPhoneNo.controls['phone'].hasError('required') &&
+                  editPhoneNo.controls['phone'].touched
+                ">
+                {{ "REGISTER.PHONE_NO_REQUIRED" | translate }}
+              </div>
+              <div class="text-danger" *ngIf="
+                  !editPhoneNo.controls['phone'].hasError('required') &&
+                  editPhoneNo.controls['phone'].invalid
+                ">
+                {{ "LOGIN.VALID_NO" | translate }}
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary btn-block" (click)="editAndVerifyPhoneNo()">
+                {{ "REGISTER.RESEND" | translate }}
+              </button>
+            </div>
+          </div>
+
+          <!-- <div class="modal-footer">
+          
+          </div> -->
+        </form>
+      </div>
+    </ng-template>
+    <!-- contract sign confirm popup -->
+    <ng-template #contractSignConfirm>
+      <div class="option-modal contract_Signature">
+        <img style="margin: auto" class="mt-4 mb-3 d-flex object-fit-contain" src="assets/images/signature_alert.png"
+          alt="" />
+        <div class="modal-header">
+          <h6 class="text-center mb-4 w-100">
+            {{ "REGISTER.SURE_TO_SUBMIT_SIGN" | translate }}
+          </h6>
+        </div>
+        <div class="modal-body">
+          <strong class="text-center mb-4 w-100" style="color: rgb(6, 172, 160) !important">
+            {{ "REGISTER.SIGN_INFO" | translate }}</strong>
+        </div>
+        <div class="modal-footer mb-4 mx-4 rounded-0" style="gap: 25px">
+          <button type="button" class="btn btn-outline-primary w-50 rounded" (click)="editSignature(digitalSignPopup)">
+            {{ "REGISTER.EDIT_SIGN" | translate }}
+          </button>
+          <button type="button" class="btn btn-primary w-50 rounded" [disabled]="isConfirmBtnClicked"
+            (click)="confirmSignature(contractThankyou)">
+            {{ "REGISTER.CONFIRM" | translate }}
+          </button>
+        </div>
+      </div>
+    </ng-template>
+    <!-- contract Thankyou popup -->
+    <ng-template #contractThankyou>
+      <div class="option-modal thank_account bg-white">
+        <img class="object-fit-contain d-flex mt-4 mb-2" style="margin: auto" src="assets/images/thank_you.png"
+          alt="" />
+
+        <div class="modal-header">
+          <h4>{{ "COMMON.THANKYOU" | translate }}</h4>
+        </div>
+        <div class="modal-body" style="padding: 0 25px 30px !important">
+          <h6 class="px-3">{{ "REGISTER.REG_SUCCESS" | translate }}</h6>
+          <button type="button" class="btn btn-primary w-100 mt-2" (click)="goToLogin()">
+            {{ "LOGIN.LOGIN" | translate }}
+          </button>
+        </div>
+        <!-- <div class="modal-footer" style="padding: 0 26px 30px !important">
+          
+        </div> -->
+      </div>
+    </ng-template>
+    <!-- view contract sign popup -->
+    <ng-template #contractZoom>
+      <div class="option-modal contract_download">
+        <div class="modal-header">
+          <h6 class="mb-0">
+            <img class="object-fit-contain mr-2" src="assets/images/white_contract_img.svg" width="15px" height="15px"
+              alt="" />{{ "REGISTER.CONTRACT" | translate }}
+          </h6>
+          <h6 class="mb-0">
+            <a (click)="downloadContractPDF()">
+              <img style="cursor: pointer" class="object-fit-contain" src="assets/images/download.png" width="15px"
+                height="15px" alt="" />
+              {{ "REGISTER.DOWNLOAD" | translate }}
+            </a>
+            <img style="cursor: pointer" class="object-fit-contain ml-2"
+              src="assets/images/{{ sportType }}/cross_icon.svg" alt="" (click)="api.hideModal()" />
+          </h6>
+        </div>
+        <div class="modal-body">
+          <img src="{{ contractImg }}" />
+        </div>
+      </div>
+    </ng-template>
+    <!-- add digital sign popup -->
+    <ng-template #digitalSignPopup>
+      <app-digital-sign (finalSubmit)="getResponse($event)"></app-digital-sign>
+    </ng-template>
+  </div>
+</div>

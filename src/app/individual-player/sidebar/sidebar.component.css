@@ -1,0 +1,68 @@
+/* Individual Player Sidebar Styles - Matching Internal Sidebar */
+
+.desktop-togle i img {
+  background-color: rgba(var(--white));
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  padding: 5px;
+}
+
+.mobile-togle {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .desktop-togle {
+    display: none;
+  }
+  
+  .mobile-togle {
+    display: block;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1001;
+    background: transparent;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+  }
+  
+  .mobile-togle i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .mobile-togle i img {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.nav-link {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: rgba(var(--black));
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(var(--primarycolor), 0.1);
+}
+
+.nav-link.active {
+  background-color: rgba(var(--primarycolor));
+  color: rgba(var(--white));
+}
+
+.nav-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}

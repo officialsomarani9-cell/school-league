@@ -1,0 +1,145 @@
+.viewDetail_profile {
+  background: url(../../../../assets/images/player_bg.png) no-repeat center;
+  background-size: cover;
+  border: 2px solid rgba(var(--white));
+}
+
+.view_directions_btn img {
+  height: 16px;
+  display: inline-flex;
+}
+
+
+.view_directions_btn {  
+  background: rgba(var(--white), 0.25);
+  padding: 4px 6px;
+  gap: 6px;
+  border: 0;
+  border-radius: 4px;
+  color: rgba(var(--white));
+  display: flex;
+  align-items: center;
+  font-size: 10px;
+}
+
+.field_header_name{
+  margin-top: -10px;
+}
+.game_schedule_info .field_header_name{
+  margin-top: 10px;
+}
+.timeline {
+  position: relative;
+  width: 100%;
+  padding: 30px 0;
+}
+
+.timeline .timeline-container {
+  position: relative;
+  width: 100%;
+}
+
+.timeline .timeline-year {
+  margin: 30px 0;
+}
+
+.timeline .timeline-continue {
+  position: relative;
+  width: 100%;
+}
+
+.timeline-date {
+  color: rgba(var(--white));
+  font-family: "CircularStd" !important;
+  font-weight: 400 !important;
+}
+
+.timeline .timeline-continue::after {
+  position: absolute;
+  content: "";
+  width: 1px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  margin-left: -1px;
+  border: 1px solid rgb(1 171 157 / 69%);
+}
+
+
+.timeline .timeline-date {
+  margin: 41px 0 0 0;
+  font-size: 14px !important;
+}
+
+.timeline .timeline-date p {
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 17.71px;
+
+}
+
+
+.timeline .timeline-date::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 45px;
+  background: url(../../../../assets/images/ball_icon.svg) no-repeat center;
+  z-index: 1;
+  background-color: transparent;
+  border-radius: 15px;
+  border: 1px solid #00ACC1;
+}
+
+.timeline .row .timeline-date.timeline-red p,
+.timeline .row .timeline-date.timeline-yellow p {
+  color: rgba(var(--white));
+}
+
+.timeline .row .timeline-date.timeline-yellow::after {
+  background: #FDD63C;
+  border: 2px solid rgba(var(--white));
+  background-image: none;
+  width: 13px;
+  height: 16px;
+  border-radius: 0;
+}
+
+.timeline .row .timeline-date.timeline-red::after {
+  background: #FF0020;
+  border: 2px solid rgba(var(--white));
+  background-image: none;
+  width: 13px;
+  height: 16px;
+  border-radius: 0;
+}
+
+.timeline .row.timeline-left .timeline-date::after {
+  right: -7px;
+}
+
+.timeline .row.timeline-right .timeline-date::after {
+  left: -7px;
+}
+
+
+.timeline .timeline-icon i {
+  font-size: 25px;
+  color: rgba(var(--white));
+}
+
+
+.timeline .timeline-text p {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .field_header_name{
+    margin-top: 20px;
+  }
+  
+}

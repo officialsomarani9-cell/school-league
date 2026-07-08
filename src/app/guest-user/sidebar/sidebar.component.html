@@ -1,0 +1,76 @@
+<!-- Toggler -->
+<button class="navbar-toggler desktop-togle ms-n2" type="button" (click)="expandSidebar()"
+  [ngClass]="{ open: expanded === true }">
+  <i class="" *ngIf="expanded === true"><img src="assets/images/arrow-left.svg" alt="" /></i>
+  <i class="" *ngIf="expanded === false"><img src="assets/images/arrow-right.svg" alt="" /></i>
+</button>
+
+
+<nav
+  class="navbar show navbar-vertical navbar-expand-lg px-0 py-3 navbar-light bg-white border-bottom border-bottom-lg-0 border-end-l gsidebar active"
+  @slidein id="navbarVertical">
+  <button class="navbar-toggler mobile-togle ms-n2" type="button" (click)="expandSidebar()"
+    [ngClass]="{ open: expanded === true }">
+    <i aria-hidden="true">
+      <img src="assets/images/cross.svg" alt="" />
+    </i>
+  </button>
+  <div class="fluid">
+
+
+
+    <div class="avatar-parent-child" style="text-align: center">
+      <!-- <img
+        src="{{user?.profileImage?.thumbnail ? user?.profileImage?.thumbnail : (user?.gender == 'boy' ? api.malePlaceholder : api.femalePlaceholder)}}"
+        class="avatar avatar- rounded-circle" /> -->
+      <img class="tag-image avatar avatar- bg-transparent d-block mx-auto" style="object-fit: contain;"
+        src="assets/images/{{sportType}}/logo.svg" alt="" />
+      <span class="avatar-child avatar-badge bg-success"></span>
+    </div>
+    <!-- Brand -->
+    <div class="profile-detal">
+      <a class="navbar-brand py-lg-2 logo">
+        {{ fullName | titlecase }}
+      </a>
+      <!-- <span class="navbar-brand logo" *ngIf="user?.teamManagerName">@{{ user?.teamManagerName }}</span> -->
+    </div>
+
+    <div class="collapse navbar-collapse" id="sidebarCollapse">
+      <!-- Navigation -->
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <!-- routerLink="/guestUser" -->
+          <a class="nav-link" routerLink="/sportType" [ngClass]="{active: (router.url == '/sportType')}">
+            <img src="assets/images/side-home.svg" alt="" />
+            <span>{{ "COMMON.HOME" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/requestTalent" [ngClass]="{active: (router.url == '/requestTalent')}">
+            <img src="assets/images/talent_sidebar.svg" alt="" />
+            <span>{{ "REQUEST_SCOUTER.REQUEST_TALENT" | translate }}</span>
+          </a>
+        </li>
+        <li class="nav-item" *ngIf="showWatchCoursesButton">
+          <a class="nav-link" routerLink="/guestRegistration" [ngClass]="{active: (router.url == '/guestRegistration')}">
+            <img src="assets/images/activities-icon.svg" alt="" />
+            <span>{{ "COMMON.EDUCATIONAL_COURSES" | translate }}</span>
+          </a>
+        </li>
+        <!--<li class="nav-item">
+          <a class="nav-link" disabled="true" [ngClass]="{active: (router.url == '/players')}">
+            <img src="assets/images/playersside.svg" alt="" />
+            <span>{{ "COMMON.PLAYERS_TEAMS" | translate }}</span>
+          </a>
+        </li> -->
+        <!-- <li class="nav-item"> <a class="nav-link"> <i class="bi bi-chat"></i> {{'COMMON.LEAGUES' | translate}}  </a> </li> -->
+        <!-- <li class="nav-item" (click)="logout()">
+          <a class="nav-link">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>{{ "COMMON.LOGOUT" | translate }}</span>
+          </a>
+        </li> -->
+      </ul>
+    </div>
+  </div>
+</nav>

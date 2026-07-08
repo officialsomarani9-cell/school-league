@@ -1,0 +1,105 @@
+  .mat-mdc-form-field {
+    margin-top: 16px;
+  }
+
+  .click_here {
+    opacity: 0.7;
+  }
+
+  .click_here::before {
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background-color: rgba(var(--primarycolor));
+    height: 2px;
+    width: 100%;
+    bottom: -3px;
+  }
+
+  .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Prevent interaction with disabled sub education admin dropdown */
+  .sub-edu-admin-disabled {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+  }
+
+  .sub-edu-admin-disabled .mat-mdc-select-trigger {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+  }
+
+  .sub-edu-admin-disabled ::ng-deep .mat-mdc-select-trigger {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+  }
+
+
+  /* RTL Age Group Dropdown Styling - Based on body dir attribute */
+  [dir="rtl"] .mat-mdc-select-panel {
+    direction: rtl;
+  }
+
+  [dir="rtl"] .mat-mdc-option {
+    direction: rtl;
+    text-align: right;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 40px;
+    padding-left: 8px;
+  }
+
+  [dir="rtl"] .mat-mdc-option .mdc-checkbox {
+    order: 2;
+    margin-left: 8px;
+    margin-right: 0;
+    position: absolute;
+    right: 8px;
+    left: auto;
+  }
+
+  [dir="rtl"] .mat-mdc-option .mdc-checkbox__native-control {
+    margin-left: 8px;
+    margin-right: 0;
+  }
+
+  /* Override Material Design checkbox positioning for RTL */
+  [dir="rtl"] .mat-mdc-option .mdc-checkbox {
+    position: absolute;
+    right: 8px;
+    left: auto;
+  }
+
+  /* Ensure text is on the left side for RTL */
+  [dir="rtl"] .mat-mdc-option .mat-mdc-option-text {
+    order: 1;
+    text-align: right;
+    flex: 1;
+    margin-right: 8px;
+    margin-left: 0;
+  }
+
+  /* Additional RTL styling for mat-select options */
+  [dir="rtl"] .mat-mdc-option {
+    position: relative;
+  }
+
+  [dir="rtl"] .mat-mdc-option .mdc-checkbox {
+    position: absolute !important;
+    right: 8px !important;
+    left: auto !important;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Override any default checkbox positioning */
+  [dir="rtl"] .mat-mdc-option .mdc-checkbox__background {
+    right: 0;
+    left: auto;
+  }

@@ -1,0 +1,486 @@
+<div class="col-12 mx-auto ongoing-field" *ngIf="page == 'knockoutGames'">
+  <div
+    class="row justify-content-around no-gutters py-2 ongoing-field"
+    id="onglingfield"
+  >
+    <div class="col-lg-2 col-6 px-1 borderright">
+      <p class="text-white mb-0 text-14">
+        <label class="d-flex mb-0" style="gap: 8px">
+          <i><img src="assets/images/refree.svg" alt="" /></i>
+          <span> {{ "REGISTER.REFREE" | translate }}: </span>
+        </label>
+        <span
+          class=""
+          title="{{
+            otherRoles?.referee
+              ? otherRoles?.referee
+              : ('GAME.NO_ROLE' | translate)
+          }}"
+        >
+          {{
+            otherRoles?.referee
+              ? otherRoles?.referee
+              : ("GAME.NO_ROLE" | translate)
+          }}</span
+        >
+      </p>
+    </div>
+
+    <div class="col-lg-2 col-6 px-1 borderright">
+      <p class="text-white mb-0 text-14">
+        <label class="d-flex mb-0" style="gap: 8px">
+          <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+          <span> {{ "REGISTER.ASS_R1" | translate }}: </span>
+        </label>
+        <span
+          class=""
+          title="{{
+            otherRoles?.assReferee1
+              ? otherRoles?.assReferee1
+              : ('GAME.NO_ROLE' | translate)
+          }}"
+        >
+          {{
+            otherRoles?.assReferee1
+              ? otherRoles?.assReferee1
+              : ("GAME.NO_ROLE" | translate)
+          }}</span
+        >
+      </p>
+    </div>
+    <div class="col-lg-2 col-6 px-1 borderright">
+      <p class="text-white mb-0 text-14">
+        <label class="d-flex mb-0" style="gap: 8px">
+          <i><img src="assets/images/field_name.svg" alt="" /></i>
+          <span> {{ "REGISTER.ASS_R2" | translate }}:</span>
+        </label>
+        <span
+          class=""
+          title="{{
+            otherRoles?.assReferee2
+              ? otherRoles?.assReferee2
+              : ('GAME.NO_ROLE' | translate)
+          }}"
+        >
+          {{
+            otherRoles?.assReferee2
+              ? otherRoles?.assReferee2
+              : ("GAME.NO_ROLE" | translate)
+          }}</span
+        >
+      </p>
+    </div>
+    <div class="col-lg-2 col-6 px-2 borderright">
+      <p class="text-white mb-0 text-14">
+        <label class="d-flex mb-0" style="gap: 8px">
+          <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+          <span>{{ "REGISTER.OFFICIAL" | translate }}:</span>
+        </label>
+        <span class="" [title]=""
+          >{{
+            otherRoles?.officialReferee
+              ? otherRoles?.officialReferee
+              : ("GAME.NO_ROLE" | translate)
+          }}
+        </span>
+      </p>
+    </div>
+    <div
+      class="col-lg-2 col-6 px-1 borderright"
+      *ngIf="user?.isExternal == true"
+    >
+      <p class="text-white mb-0 text-14">
+        <label class="d-flex mb-0" style="gap: 8px">
+          <i><img src="assets/images/field_name.svg" alt="" /></i>
+          <span> {{ "REGISTER.MATCH_COMI" | translate }}: </span>
+        </label>
+        <span
+          class=""
+          [title]="
+        api.getFullNamesCommaSeprated(
+          matchComm?.match_commissioner_Id_Info,
+          api.currentLanguage
+        )
+      "
+        >
+          {{
+        matchComm?.match_commissioner_Id_Info[0]
+          ? api.currentLanguage == "en"
+            ? matchComm?.match_commissioner_Id_Info[0]?.fullName
+            : matchComm?.match_commissioner_Id_Info[0]?.fullNameArabic
+          : ("GAME.NO_ROLE" | translate)
+      }} {{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? "+" +
+                (matchComm?.match_commissioner_Id_Info?.length - 1) +
+                " "
+              : ""
+          }}{{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? ("COMMON.MORE" | translate)
+              : ""
+          }}</span
+        >
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- for Game result - Left section -->
+<div
+  class="d-flex align-items-center"
+  style="gap: 10px;"
+  *ngIf="page == 'result-left'"
+>
+  <div class="d-flex" style="flex-direction: column">
+    <p class="text-white d-flex" style="gap: 10px">
+      <i><img src="assets/images/reporterco.svg" alt="" /></i>
+      <span
+        title="{{
+          otherRoles?.referee
+            ? otherRoles?.referee
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+        >{{ "REGISTER.REFREE" | translate }} :
+        {{
+          otherRoles?.referee
+            ? otherRoles?.referee
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+    <p class="text-white d-flex" style="gap: 10px">
+      <i><img src="assets/images/reporterco.svg" alt="" /></i>
+      <span
+        title="{{
+          otherRoles?.assReferee1
+            ? otherRoles?.assReferee1
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+        >{{ "REGISTER.ASS_R1" | translate }} :
+        {{
+          otherRoles?.assReferee1
+            ? otherRoles?.assReferee1
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+    <p class="text-white d-flex" style="gap: 10px">
+      <i><img src="assets/images/reporterco.svg" alt="" /></i>
+      <span
+        title="{{
+          otherRoles?.assReferee2
+            ? otherRoles?.assReferee2
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+        >{{ "REGISTER.ASS_R2" | translate }} :
+        {{
+          otherRoles?.assReferee1
+            ? otherRoles?.assReferee1
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+    <p class="text-white d-flex" style="gap: 10px">
+      <i><img src="assets/images/reporterco.svg" alt="" /></i>
+      <span
+        title="{{
+          otherRoles?.officialReferee
+            ? otherRoles?.officialReferee
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+        >{{ "REGISTER.OFFICIAL" | translate }} :
+        {{
+          otherRoles?.officialReferee
+            ? otherRoles?.officialReferee
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+    <p
+      class="text-white d-flex"
+      style="gap: 10px"
+      *ngIf="user?.isExternal == true"
+    >
+      <i><img src="assets/images/reporterco.svg" alt="" /></i>
+      <span
+        [title]="
+        api.getFullNamesCommaSeprated(
+          matchComm?.match_commissioner_Id_Info,
+          api.currentLanguage
+        )
+      "
+        >{{ "REGISTER.MATCH_COMI" | translate }} :
+        {{
+        matchComm?.match_commissioner_Id_Info[0]
+          ? api.currentLanguage == "en"
+            ? matchComm?.match_commissioner_Id_Info[0]?.fullName
+            : matchComm?.match_commissioner_Id_Info[0]?.fullNameArabic
+          : ("GAME.NO_ROLE" | translate)
+      }} {{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? "+" +
+                (matchComm?.match_commissioner_Id_Info?.length - 1) +
+                " "
+              : ""
+          }}{{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? ("COMMON.MORE" | translate)
+              : ""
+          }}</span
+      >
+    </p>
+  </div>
+</div>
+
+<!-- for Player Info -->
+<div
+  class="row align-items-center justify-content-center no-gutters py-2 px-3"
+  *ngIf="page == 'playersInfo'"
+>
+  <div class="col-6">
+    <p class="text-14">
+      <label class="d-flex mb-0 pb-0" style="gap: 8px">
+        <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+        <span>{{ "REGISTER.REFREE" | translate }}:</span>
+      </label>
+      <span
+        title="{{
+          otherRoles?.referee
+            ? otherRoles?.referee
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+      >
+        {{
+          otherRoles?.referee
+            ? otherRoles?.referee
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+  </div>
+  <div class="col-6">
+    <p class="text-14">
+      <label class="d-flex mb-0 pb-0" style="gap: 8px">
+        <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+        <span>{{ "REGISTER.ASS_R1" | translate }}:</span>
+      </label>
+      <span
+        title="{{
+          otherRoles?.assReferee1
+            ? otherRoles?.assReferee1
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+      >
+        {{
+          otherRoles?.assReferee1
+            ? otherRoles?.assReferee1
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+  </div>
+  <div class="col-6">
+    <p class="text-14">
+      <label class="d-flex mb-0 pb-0" style="gap: 8px">
+        <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+        <span>{{ "REGISTER.ASS_R2" | translate }}:</span>
+      </label>
+      <span
+        title="{{
+          otherRoles?.assReferee2
+            ? otherRoles?.assReferee2
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+      >
+        {{
+          otherRoles?.assReferee2
+            ? otherRoles?.assReferee2
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+  </div>
+  <div class="col-6">
+    <p class="text-14">
+      <label class="d-flex mb-0 pb-0" style="gap: 8px">
+        <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+        <span>{{ "REGISTER.OFFICIAL" | translate }}:</span>
+      </label>
+      <span
+        title="{{
+          otherRoles?.officialReferee
+            ? otherRoles?.officialReferee
+            : ('GAME.NO_ROLE' | translate)
+        }}"
+      >
+        {{
+          otherRoles?.officialReferee
+            ? otherRoles?.officialReferee
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+  </div>
+  <div class="col-6">
+    <p class="text-14">
+      <label class="d-flex mb-0 pb-0" style="gap: 8px">
+        <i><img src="assets/images/football/report_rev.svg" alt="" /></i>
+        <span>{{ "REGISTER.MATCH_COMI" | translate }}:</span>
+      </label>
+      <span
+        [title]="
+        api.getFullNamesCommaSeprated(
+          matchComm?.match_commissioner_Id_Info,
+          api.currentLanguage
+        )
+      "
+      >
+        {{
+          matchComm?.match_commissioner_Id_Info[0]
+            ? api.currentLanguage == "en"
+              ? matchComm?.match_commissioner_Id_Info[0]?.fullName
+              : matchComm?.match_commissioner_Id_Info[0]?.fullNameArabic
+            : ("GAME.NO_ROLE" | translate)
+        }}</span
+      >
+    </p>
+  </div>
+</div>
+
+<!-- for My Activity -->
+<ul
+  class="listequal list list-style-none row px-2 border-top border-bottom py-2 mx-0"
+  style="border-color: rgba(255, 255, 255, 0.25) !important"
+  *ngIf="page == 'myActivity'"
+>
+  <li class="mb-1">
+    <p
+      class="mb-0"
+      title="{{
+        otherRoles?.referee ? otherRoles?.referee : ('GAME.NO_ROLE' | translate)
+      }}"
+    >
+      <i
+        ><img
+          src="assets/images/reporterco.svg"
+          alt=""
+          width="18px"
+          height="18px"
+      /></i>
+      {{ "REGISTER.REFREE" | translate }}:
+      {{
+        otherRoles?.referee ? otherRoles?.referee : ("GAME.NO_ROLE" | translate)
+      }}
+    </p>
+  </li>
+  <li class="mb-1">
+    <p
+      class="mb-0"
+      title="{{
+        otherRoles?.assReferee1
+          ? otherRoles?.assReferee1
+          : ('GAME.NO_ROLE' | translate)
+      }}"
+    >
+      <i
+        ><img
+          src="assets/images/reporterco.svg"
+          alt=""
+          width="18px"
+          height="18px"
+      /></i>
+      {{ "REGISTER.ASS_R1" | translate }}:
+      {{
+        otherRoles?.assReferee1
+          ? otherRoles?.assReferee1
+          : ("GAME.NO_ROLE" | translate)
+      }}
+    </p>
+  </li>
+  <li class="mb-1">
+    <p
+      class="mb-0"
+      title="{{
+        otherRoles?.assReferee2
+          ? otherRoles?.assReferee2
+          : ('GAME.NO_ROLE' | translate)
+      }}"
+    >
+      <i
+        ><img
+          src="assets/images/reporterco.svg"
+          alt=""
+          width="18px"
+          height="18px"
+      /></i>
+      {{ "REGISTER.ASS_R2" | translate }}:
+      {{
+        otherRoles?.assReferee1
+          ? otherRoles?.assReferee1
+          : ("GAME.NO_ROLE" | translate)
+      }}
+    </p>
+  </li>
+  <li class="mb-1">
+    <p
+      class="mb-0"
+      title="{{
+        otherRoles?.officialReferee
+          ? otherRoles?.officialReferee
+          : ('GAME.NO_ROLE' | translate)
+      }}"
+    >
+      <i
+        ><img
+          src="assets/images/reporterco.svg"
+          alt=""
+          width="18px"
+          height="18px"
+      /></i>
+      {{ "REGISTER.OFFICIAL" | translate }}:
+      {{
+        otherRoles?.officialReferee
+          ? otherRoles?.officialReferee
+          : ("GAME.NO_ROLE" | translate)
+      }}
+    </p>
+  </li>
+  <li class="mb-1">
+    <p
+      class="mb-0"
+      [title]="
+        api.getFullNamesCommaSeprated(
+          matchComm?.match_commissioner_Id_Info,
+          api.currentLanguage
+        )
+      "
+    >
+      <i
+        ><img
+          src="assets/images/reporterco.svg"
+          alt=""
+          width="18px"
+          height="18px"
+       /></i>
+      {{ "REGISTER.MATCH_COMI" | translate }}:
+      {{
+        matchComm?.match_commissioner_Id_Info[0]
+          ? api.currentLanguage == "en"
+            ? matchComm?.match_commissioner_Id_Info[0]?.fullName
+            : matchComm?.match_commissioner_Id_Info[0]?.fullNameArabic
+          : ("GAME.NO_ROLE" | translate)
+      }} {{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? "+" +
+                (matchComm?.match_commissioner_Id_Info?.length - 1) +
+                " "
+              : ""
+          }}{{
+            matchComm?.match_commissioner_Id_Info?.length > 1
+              ? ("COMMON.MORE" | translate)
+              : ""
+          }}
+    </p>
+  </li>
+</ul>

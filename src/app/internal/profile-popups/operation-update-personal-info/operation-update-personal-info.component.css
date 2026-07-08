@@ -1,0 +1,231 @@
+.update-personal-info-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.info-message {
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+}
+
+.info-message p {
+  font-size: 1rem;
+  color: #333;
+  margin: 0;
+}
+
+/* Personal Information Popup Wrapper */
+.personal-info-wrapper {
+  width: 100%;
+  height: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.personal-info-wrapper app-personal-information-popup {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.personal-info-wrapper app-contract-popup {
+  display: block;
+  width: 100%;
+}
+
+.personal-info-wrapper app-play-ground-details {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Override vh-100 class from personal-information-popup */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .medical-edit.vh-100 {
+  height: 100% !important;
+  max-height: 90vh;
+  min-height: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Override vh-100 class from contract-popup */
+:host ::ng-deep .personal-info-wrapper app-contract-popup .vh-100 {
+  height: auto !important;
+  max-height: 90vh;
+  min-height: auto;
+  overflow-y: auto;
+}
+
+/* Override vh-100 class from play-ground-details */
+:host ::ng-deep .personal-info-wrapper app-play-ground-details .medical-edit.vh-100 {
+  height: 100% !important;
+  max-height: 90vh;
+  min-height: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make header sticky - preserve original styling */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .modal-header.profile_header_pop {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  flex-shrink: 0 !important;
+  /* Don't override background - keep original rgba(var(--primarycolor)) */
+  /* Ensure visibility */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+/* Ensure edit button is visible */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .modal-header.profile_header_pop button {
+  /* Preserve original button styling */
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: flex !important;
+}
+
+/* Hide back arrow icon only when rendered inside app-operation-update-personal-info */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .modal-header.profile_header_pop h4 i {
+  display: none !important;
+}
+
+/* Make play-ground-details header sticky and hide back arrow */
+:host ::ng-deep .personal-info-wrapper app-play-ground-details .modal-header.profile_header_pop {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+:host ::ng-deep .personal-info-wrapper app-play-ground-details .modal-header.profile_header_pop h4 i {
+  display: none !important;
+}
+
+/* Make play-ground-details modal-body scrollable */
+:host ::ng-deep .personal-info-wrapper app-play-ground-details .modal-body.bg-white {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+/* Ensure header stays above content when scrolling */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .medical-edit.vh-100 {
+  position: relative;
+}
+
+/* Make modal-body scrollable */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .modal-body.bg-white {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+
+/* Ensure form content scrolls properly within modal-body */
+:host ::ng-deep .personal-info-wrapper app-personal-information-popup .modal-body .register_step_profile_popup {
+  height: auto;
+  min-height: 100%;
+}
+
+/* Remove full-width override - keep popup centered */
+.popup-content:has(.personal-info-wrapper) {
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  border-radius: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .popup-content {
+    width: 95%;
+    max-width: 95%;
+    margin: 20px;
+  }
+  
+  .popup-content:has(.personal-info-wrapper) {
+    width: 95%;
+    max-width: 95%;
+    margin: 20px;
+  }
+  
+  .personal-info-wrapper {
+    max-height: 85vh;
+  }
+}
+
+/* Ensure confirmation and other modals appear above this popup */
+/* Note: Bootstrap modals are appended to body, so these rules need global scope */
+::ng-deep .modal-backdrop {
+  z-index: 10000 !important;
+}
+
+::ng-deep .modal {
+  z-index: 10001 !important;
+}
+
+::ng-deep .modal.show {
+  z-index: 10001 !important;
+}
+
+::ng-deep .modal-dialog {
+  z-index: 10002 !important;
+}
+
+/* Ensure app-confirmation appears above */
+::ng-deep app-confirmation {
+  z-index: 10003 !important;
+  position: relative;
+}
+

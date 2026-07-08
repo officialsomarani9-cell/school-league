@@ -1,0 +1,24 @@
+
+<div class="option-modal bg-white" style="border-radius: 12px !important; overflow: hidden;">
+    <div class="modal-header my-3">
+      <h5 class="modal-title mb-0">{{
+        api.currentLanguage == "en"
+        ? data?.fieldInfo?.en
+        : data?.fieldInfo?.ar
+        }}</h5>
+      <button  type="button" class="border-0 cross_icon_img" (click)="api.hideModal()"><i ><img  src="assets/images/cross_icon_img.svg" alt=""></i></button>
+    </div>
+    <div class="">
+        <div class="form-group mb-0">
+            <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" (mapReady)="onMapReady($event)" style="height: 590px;">
+                <agm-marker (markerClick)="api.openLocation(currentLocationLat, currentLocationLng)" [latitude]="currentLocationLat" [longitude]="currentLocationLng"></agm-marker>
+                <agm-marker *ngIf="destinationLocationLat != null && destinationLocationLong != null"
+                  (markerClick)="api.openLocation(destinationLocationLat, destinationLocationLong)"
+                  [latitude]="destinationLocationLat"
+                  [longitude]="destinationLocationLong"
+                  [iconUrl]="fieldMarkerIconConfig || fieldMarkerIconUrlAbsolute"></agm-marker>
+            </agm-map>
+        </div>
+    </div>
+</div>
+

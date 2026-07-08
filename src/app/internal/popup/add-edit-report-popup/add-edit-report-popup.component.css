@@ -1,0 +1,574 @@
+/* Header */
+
+.report-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+/* Back arrow override (avoid global .cross_icon_img centering) */
+.report-header .cross_icon_img {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    transform: none;
+    margin: 0;
+    cursor: pointer;
+    z-index: 5;
+    background: transparent;
+    padding: 0;
+}
+
+.report-header .cross_icon_img img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+    /* ensure arrow is visible on dark header */
+}
+
+/* Body wrapper */
+.report-wrapper {
+    padding: 16px 20px;
+}
+
+/* Summary card */
+.summary-card {
+    background: #eef1ff;
+    border-radius: 14px;
+    padding: 18px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.match-title {
+    color: rgb(var(--primarycolor));
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.score-line {
+    color: rgb(var(--primarycolor));
+    font-weight: 800;
+    font-size: 26px;
+    margin-top: 8px;
+}
+
+/* Section card */
+.section-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    padding: 16px;
+}
+
+.section-heading {
+    text-align: center;
+    color: rgb(var(--primarycolor));
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+}
+
+.detail-row {
+    display: contents;
+}
+
+.label {
+    color: #6b7280;
+    font-weight: 500;
+    text-align: left;
+}
+
+.value {
+    color: #111827;
+    font-weight: 600;
+    text-align: right;
+}
+
+.divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 14px 0 10px;
+}
+
+.fixture-link {
+    color: rgb(var(--primarycolor));
+    text-decoration: underline;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* Question section */
+.question-block {
+    margin-top: 20px;
+}
+
+.team-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: nowrap;
+}
+
+.team-header-side .team-header-name {
+    margin: 0;
+    font-weight: 700;
+    color: rgb(var(--primarycolor));
+}
+
+.team-header-side .team-header-name label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.question-label {
+    display: block;
+    color: #111827;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.required {
+    color: #e11d48;
+}
+
+.btn-group-yesno {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.yesno-btn {
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+.yesno-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.yesno-btn:hover {
+    border-color: #c7cfe7;
+    box-shadow: 0 2px 6px rgba(36, 60, 159, 0.15);
+}
+
+.yesno-btn.active {
+    background: #e6fbf7;
+    border-color: #38b2ac;
+    color: #0f766e;
+}
+
+.yesno-btn.yes:active {
+    background: #e9f7ef;
+    border-color: #2ba84a;
+}
+
+.yesno-btn.no:active {
+    background: #fde8e8;
+    border-color: #ef4444;
+}
+
+/* Not played (No case) */
+.not-played {
+    margin-top: 22px;
+}
+
+.np-title {
+    color: rgb(var(--primarycolor));
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.np-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin-bottom: 12px;
+}
+
+.reason-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.reason-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.reason-item input[type="radio"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    /* Custom radio: ring color changes, interior stays white */
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.reason-item input[type="radio"]:checked {
+    border-color: #12b0a6;
+    background-color: #12b0a6;
+    /* keep interior white */
+}
+
+.reason-item input[type="radio"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(18, 176, 166, 0.15);
+}
+
+.reason-item.selected {
+    /* Keep the card appearance unchanged on selection; only the radio changes color */
+    border-color: #e5e7eb;
+    box-shadow: none;
+}
+
+.reason-text {
+    font-weight: 600;
+    color: #111827;
+}
+
+.other-reason-wrap {
+    margin-top: 12px;
+}
+
+.submit-wrap {
+    margin-top: 24px;
+}
+
+.submit-btn {
+    width: 100%;
+    background: #12b0a6;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: filter .15s ease;
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.submit-btn:not(:disabled):hover {
+    filter: brightness(0.95);
+}
+
+/* View-only bottom actions */
+.view-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+.action-btn {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 0;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    transition: filter .15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.action-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.action-btn:not(:disabled):hover {
+    filter: brightness(0.95);
+}
+.action-btn.edit,
+.action-btn.download {
+    background: #12b0a6; /* primary teal to match submit */
+}
+.action-btn.delete {
+    background: #ef4444; /* danger red */
+}
+
+/* Prevent bottom controls from being obscured by sticky widgets */
+.option-modal .modal-body {
+    padding-bottom: 120px;
+}
+
+/* Played (Yes case) */
+.played .field-label {
+    display: block;
+    color: #374151;
+    font-weight: 600;
+    margin: 8px 0 6px 0;
+}
+
+.played .required-label::after {
+    content: " *";
+    color: #e11d48;
+}
+
+.text-input {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+    font-size: 14px;
+}
+
+.text-input:focus {
+    border-color: #c7cfe7;
+    box-shadow: 0 2px 6px rgba(36, 60, 159, 0.12);
+}
+
+.text-area {
+    width: 100%;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    outline: none;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.hint-label {
+    color: #6b7280;
+    font-weight: 600;
+    margin: 10px 0 8px 0;
+}
+
+.dashed-action {
+    width: 100%;
+    border: 2px dashed #a7b1d6;
+    background: #f8fafc;
+    color: rgb(var(--primarycolor));
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.dashed-action:hover {
+    background: #f2f6ff;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-12 {
+    margin-top: 12px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .details-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .match-title {
+        font-size: 15px;
+    }
+
+    .score-line {
+        font-size: 24px;
+    }
+}
+
+/* Right-side drawer: ensure content is scrollable within viewport */
+.option-modal {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.option-modal .modal-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: calc(100vh - 56px);
+    /* 56px ~= header height including padding; keeps header fixed while body scrolls */
+}
+
+/* Header - clear Team A/Team B layout */
+.team-vs-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.team-side {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.team-pill.team-a {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.team-pill.team-b {
+    background: #fee2e2;
+    border-color: #fca5a5;
+}
+
+.team-name {
+    font-weight: 700;
+    color: rgb(var(--primarycolor));
+}
+
+.vs-sep {
+    font-weight: 900;
+    color: #111827;
+}
+
+/* RC Step 1 - Team vs layout */
+.rc-vs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.rc-team-card {
+    flex: 1 1 0%;
+    background: #f1f5f9;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+}
+
+.rc-team-name {
+    font-weight: 700;
+    color: #111827;
+    word-break: break-word;
+    cursor: pointer;
+}
+
+.rc-score-input {
+    margin-top: 8px;
+    width: 100%;
+    height: 48px;
+    border: 2px solid #ffffff;
+    background: #9aa14b; /* subtle olive to resemble screenshot */
+    color: #ffffff;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+    outline: none;
+}
+
+.rc-score-input::placeholder {
+    color: #ffffff;
+    opacity: 0.9;
+    text-align: center;
+}
+
+.rc-vs-text {
+    width: 72px;
+    text-align: center;
+    font-weight: 800;
+    color: #111827;
+}
+/* styles.css or app.component.css */
+.disabled-dropdown {
+    pointer-events: none;
+    opacity: 0.5;
+    /* Optional: visually indicates that the dropdown is disabled */
+}
+
+/* Make disabled options in ng-multiselect-dropdown show a blocked cursor and ignore clicks */
+:host ::ng-deep li.multiselect-item-checkbox.disabled,
+:host ::ng-deep li.multiselect-item-checkbox.disabled div,
+:host ::ng-deep .multiselect-item-checkbox input:disabled + div,
+:host ::ng-deep li.disabled {
+    cursor: not-allowed !important;
+}
+:host ::ng-deep li.multiselect-item-checkbox.disabled div,
+:host ::ng-deep .multiselect-item-checkbox input:disabled + div {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Stronger targeting for ng-multiselect-dropdown disabled items (RC/FTC) */
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox.disabled,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox.disabled:hover,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.disabled,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.disabled:hover {
+    cursor: not-allowed !important;
+    pointer-events: none;
+    opacity: 0.6;
+}
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox.disabled .form-check,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.disabled .form-check {
+    cursor: not-allowed !important;
+}
+
+/* Fallbacks when library doesn't add a disabled class; rely on disabled input, aria-disabled */
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li[aria-disabled="true"],
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li[aria-disabled="true"] * {
+    cursor: not-allowed !important;
+    pointer-events: none;
+    opacity: 0.6;
+}
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox input[disabled],
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox input[disabled] + div,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox input[disabled] ~ div,
+:host ::ng-deep .multiselect-dropdown .dropdown-list ul li.multiselect-item-checkbox input[disabled] ~ * {
+    cursor: not-allowed !important;
+    pointer-events: none;
+    opacity: 0.6;
+}

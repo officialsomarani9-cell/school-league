@@ -1,0 +1,19 @@
+.rounded-0 {
+    border-radius: 0 !important;
+}
+
+.text-18 {
+    font-size: 18px;
+}
+
+.choose-sport textarea {
+    padding: 0;
+    border: none;
+}
+/* 
+.choose-sport li:last-child {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid #a4a4a4;
+    border-radius: 8px;
+} */

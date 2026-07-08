@@ -1,0 +1,416 @@
+/**/
+.homebox #pills-games .card-body {
+    background: linear-gradient(0deg, rgba(var(--white), 0.2) 0.06%, rgba(111, 122, 222, 0.2) 157.32%);
+}
+
+.team_details .ongoing-field p {
+    font-size: 14px !important;
+
+}
+.school_date-team p {
+    padding-left: 20px;
+  }
+.team_details p {
+    color: rgba(var(--white), 0.4);
+    font-size: 16px !important;
+    line-height: 25px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+.border-radius-8 {
+    border-radius: 8px;
+  }
+.team_details.expand_title h6{
+      text-overflow: none;
+}
+.team_details h6 {
+    position: relative;
+    font-size: 16px;
+    margin-bottom: 0;
+    line-height: 25px;
+    color: rgba(var(--white));
+    display: inline-block;
+    width: 200px;
+  white-space: nowrap;
+  overflow: hidden !important;
+  text-overflow: ellipsis;
+}
+.homebox .card-body h5 {
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+  }
+.view_details .btn.btn-primary {
+    border: none !important;
+  }
+
+.team_details h6::before {
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background: rgba(var(--white));
+    bottom: -1px;
+    width: 100%;
+    height: 1px;
+}
+
+.team_details .row {
+    border-bottom: 1px solid rgba(var(--white), 0.2);
+}
+
+/* Stable card header: Ongoing/Upcoming/Completed label + field name don't move when zooming */
+.game_schedule_info .game-card-header-row,
+.gamescheduleinfo .game-card-header-row {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+  padding-left: 0;
+  padding-right: 0;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  align-items: center;
+}
+.game_schedule_info .game-card-ongoing-pill,
+.gamescheduleinfo .game-card-ongoing-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.game_schedule_info .game-card-header-row .text-white,
+.gamescheduleinfo .game-card-header-row .text-white {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game-card-result-status {
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 10rem;
+}
+.game-card-header-right {
+  gap: 0.5rem;
+}
+.game-card-header-right p:first-child {
+  margin-bottom: 0.5rem;
+}
+.gamescheduleinfo > .position-relative,
+.game_schedule_info > .position-relative {
+  padding-top: 1.25rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  box-sizing: border-box;
+}
+
+/* Keep "1:10 Mins" stable when zooming: fixed-width center column, flex-centered content */
+.team_details .row.align-items-center.justify-content-center {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.team_details .row.align-items-center.justify-content-center > .col-4:first-child,
+.team_details .row.align-items-center.justify-content-center > .col-4:last-child {
+  min-width: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.team_details .row.align-items-center.justify-content-center > .col-4:first-child > div,
+.team_details .row.align-items-center.justify-content-center > .col-4:last-child > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.team_details .game-card-time-col {
+  flex: 0 0 7rem;
+  width: 7rem;
+  min-width: 7rem;
+  max-width: 7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  box-sizing: border-box;
+}
+.team_details .game-card-time-col .game-card-time-value {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Completed card: keep "0 - 20" score on one line when zooming */
+.team_details .game-card-score-col {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  box-sizing: border-box;
+}
+.team_details .game-card-score-col .game-card-score-value,
+.team_details .game-card-score-col h5 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Volleyball: stack set scores vertically, centered in score column (screenshot alignment) */
+.team_details .game-card-score-col .game-card-volleyball-scores {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 100%;
+}
+.team_details .game-card-score-col .game-card-volleyball-scores h5 {
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Ongoing volleyball: center column (duration) same width as completed score column for alignment */
+.team_details .game-card-ongoing-volleyball-center {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  box-sizing: border-box;
+}
+
+/* Team names stable when zooming: rem-based typography, no layout shift */
+.team_details .row.align-items-center.justify-content-center > .col-4 h6 {
+  width: 100%;
+  max-width: 100%;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 0.2rem;
+  box-sizing: border-box;
+}
+.team_details .row.align-items-center.justify-content-center > .col-4 p {
+  width: 100%;
+  max-width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.accordion .card-body {
+    padding-top: 24px;
+}
+
+.games_type_block ul {
+    position: relative;
+    margin-bottom: 80px;
+}
+
+.games_type_block ul li:first-child::after {
+    position: absolute;
+    content: "";
+    right: 0%;
+    background: linear-gradient(0deg, rgba(var(--white), 0.2) 0.06%, rgb(111 122 222 / 59%) 157.32%);
+    height: 2px;
+    width: 63px;
+    top: 50%;
+    margin: auto;
+    z-index: 11;
+}
+
+.games_type_block ul li:last-child::after {
+    position: absolute;
+    content: "";
+    left: 0%;
+    background: linear-gradient(0deg, rgba(var(--white), 0.2) 0.06%, rgb(111 122 222 / 59%) 157.32%);
+    height: 2px;
+    width: 63px;
+    top: 50%;
+    margin: auto;
+    z-index: 11;
+}
+
+.gamescheduleinfo {
+    z-index: 99;
+}
+
+.winner_tab .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.winner_tab .card p {
+    color: #B1B0B0;
+    font-weight: 700;
+}
+
+.winner_tab .card {
+    min-height: 200px;
+}
+
+
+.location-details {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    color: rgba(var(--white));
+    margin-top: -25px;
+
+}
+.font-CircularStd {
+    min-width: 100% !important;
+  }
+
+.locationblock {
+    padding: 10px 15px;
+    background: rgba(var(--textsecondary));
+    border-radius: 25px;
+}
+
+.winners {
+    background: rgb(var(--primarycolor));
+}
+
+.location-details p {
+    display: inline-block;
+}
+
+.homeedu_tabs #pills-winners .accordion .card-footer {
+    margin-bottom: -20px;
+}
+
+.homebox .completedwinner .card-body p {
+    font-size: 16px !important;
+}
+
+.team_details .ongoing-field p, .team_details .ongoing-field p label {
+    font-size: 12px !important;
+  }
+  .team_details .ongoing-field:not(.ongoing-roles-wrapper) p {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .team_details .ongoing-field p label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .team_details .ongoing-field:not(.ongoing-roles-wrapper) p span {
+    display: block;
+  }
+  .team_details p {
+    font-size: 13px !important;
+    line-height: unset !important;
+    white-space: unset !important;
+  }
+  /* Ongoing match roles: use same grid as other cards for consistent spacing and no cramping */
+  .team_details .ongoing-roles-wrapper .game-card-roles {
+    margin-top: 0.5rem;
+    margin-bottom: 0.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .team_details .ongoing-roles-wrapper .game-card-role-value {
+    font-size: 0.8125rem;
+  }
+  .team_details label:hover {
+    text-decoration: unset !important;
+  }
+.border-left {
+	border-left: 1px solid #dee2e6 !important;
+}
+.border-right {
+	border-right: 1px solid #dee2e6 !important;
+}
+/* Game card roles: proper alignment, spacing, no truncation, no scrollbar, responsive */
+.game-card-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(71, 82, 187, 0.6);
+  border-bottom: 1px solid rgba(71, 82, 187, 0.6);
+  width: 100%;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+.game-card-role-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.game-card-role-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  color: rgba(var(--white), 0.9);
+  white-space: nowrap;
+}
+
+.game-card-role-label img {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.game-card-role-value {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgba(var(--white), 0.95);
+  word-break: break-word;
+  overflow-wrap: break-word;
+  min-height: 1.4em;
+}
+
+.team_details .game-card-roles .game-card-role-value,
+.team_details .game-card-roles p.game-card-role-value {
+  white-space: normal !important;
+  text-overflow: unset !important;
+  overflow: visible !important;
+}
+
+[dir="rtl"] .game-card-roles {
+  text-align: right;
+}
+
+.ongoing-field .row {
+    border-top: 1px solid #4752BB;
+    border-bottom: 1px solid #4752BB;
+    min-height: 3rem;
+    overflow: visible;
+  }
+  .ongoing-roles-wrapper .row {
+    border: none;
+    min-height: 0;
+  }
+
+  .match-type {
+  display: block;
+  font-weight: bold;
+  margin-top: -40px;
+  margin-left: 20px;
+  margin-right: 65px;
+}

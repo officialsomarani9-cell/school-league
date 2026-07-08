@@ -1,0 +1,59 @@
+<h4 class="heading">{{ 'COMMON.PLAYER_VIEW' | translate }}</h4>
+    <div class="card user-profile edit-prof">
+      <!-- <div class="player">
+            <img class="vw" src="assets/images/profile_view.png" alt="" />
+          </div> -->
+      <div class="my-profile-pic">
+        <img [src]="userData && userData?.profileImage?.original ? userData?.profileImage?.original : (userData?.gender == 'boy' ? api.malePlaceholder : api.femalePlaceholder) " class="large-image" />
+         <a class="edit">
+          <img src="assets/images/{{sportType}}/edit.svg" alt="" class="img-fluid w-auto h-auto" (click)="imgAction(img)" />
+        </a> 
+        <div class="upload-photo">
+          <!-- <input
+                type="file"
+                accept=".png,.jpg,.jpeg"
+                (change)="uploadImg($event)"
+              /> -->
+        </div>
+
+      </div>
+      <h4>{{api.currentLanguage == 'en' ? userData?.fullName : userData?.fullNameArabic}}</h4>
+      <p>{{userData?.iqamaId ? userData?.iqamaId : userData?.saudiId}}</p>
+      <p class="mb-0" *ngIf="userData?.iqamaNationality?.length">
+        <img style="border-radius: 50%; width: 20px; height: 20px;" src="https://flagcdn.com/w40/{{
+        userData?.iqamaNationality[0].code ? (userData?.iqamaNationality[0].code  | lowercase) : 'sa'
+        }}.png" alt="" />
+        {{ api.currentLanguage == 'en' ? userData?.iqamaNationality[0]?.name : userData?.iqamaNationality[0]?.nameAr }}</p>
+        <p class="mb-0" *ngIf="!userData?.iqamaNationality?.length">
+          <img style="border-radius: 50%; width: 20px; height: 20px;" src="https://flagcdn.com/w40/sa.png" alt="" />
+          {{ api.currentLanguage == 'en' ? 'Saudi Arabia' : 'المملكة العربية السعودية' }}
+        </p>
+    </div>
+
+    <ng-template #img>
+      <div class="medical-edit bg-white">
+        <button
+        type="button"
+        class="close pull-right"
+        aria-label="Close"
+        (click)="api.hideModal()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+    
+        <div class="modal-header" style="padding-left: 26px !important;">
+            <h4 class="modal-title">{{ "REGISTER.SELECT_OPTIONS" | translate }}</h4>
+        </div>
+    
+        <div class="modal-body">
+          <ul class="col-12">
+            <li class="li_action" >
+              <input type="file" accept=".png,.jpg,.jpeg" (change)="uploadImg($event)" />
+              {{ "REGISTER.CHOOSE_GALRY" | translate }}
+            </li>
+            <li class="li_action" *ngIf="userData && userData?.profileImage?.original || isThumbnailUrl" (click)="removeImage()"> {{ "REGISTER.REMOVE_IMAGE" | translate }}</li>
+            <li class="li_action" (click)="api.hideModal()">{{ "COMMON.CANCEL" | translate }}</li>
+          </ul>
+        </div>
+      </div>
+    </ng-template>

@@ -1,0 +1,188 @@
+<div class="vh-100 mx-auto">
+  <div class="modal-header profile_header_pop">
+    <span class="register_foot w-100 mx-0">
+
+      <div class="d-flex justify-content-between">
+        <h4 class="mb-0">
+          <!-- <i aria-hidden="true" class="fa fa-chevron-left" (click)="api.hideModal()" *ngIf="updateView"></i>  -->
+          <i (click)="hideModal()" *ngIf="(updateView && !hideBackArrow)"><img
+              src="../../../assets/images/arrow_left.svg" alt="" width="16px" height="16px" /></i>
+          {{
+          "REGISTER.CONTRACT_DETAILS" | translate }}
+        </h4>
+        <span>
+          <a (click)="downloadContractPDF()" *ngIf="updateView" class="text-white d-flex align-items-center ">
+            <i class="mr-2"><img style="cursor: pointer;" class="object-fit-contain" src="assets/images/download.png"
+                width="15px" height="15px" alt="" /></i>
+            {{ "REGISTER.DOWNLOAD" | translate }}
+          </a>
+          <!-- <img style="cursor: pointer;" class="object-fit-contain ml-2" src="assets/images/cross_icon.svg" alt=""
+          (click)="api.hideModal()" /> -->
+        </span>
+      </div>
+
+      <!-- <label class="mt-2 m-0">
+            <span><img class="object-fit-contain" src="assets/images/register_Participation.svg" alt="" />{{ "REGISTER.PARTICIPATION" | translate }}</span>
+            <span *ngIf="user?.sportType[0] == 'football'"><img class="object-fit-contain" src="assets/images/register_football.svg" alt="" /> {{ "COMPETITION.FOOTBALL" | translate }}</span>
+            <span *ngIf="user?.gender == 'boy'"><img class="object-fit-contain" src="assets/images/Register_boy.png" alt="" /> {{ "REGISTER.BOY_PLAYER" | translate }} </span>
+            <span *ngIf="user?.gender == 'girls'"><img class="object-fit-contain" src="assets/images/register_girl.svg" alt="" /> {{ "REGISTER.GIRL_PLAYER" | translate }}</span>
+          </label> -->
+    </span>
+  </div>
+  <div class="modal-body contact_popup bg-white" style="max-height: 95%;overflow-y: auto;">
+    <form [formGroup]="contractFormGroup">
+
+      <div class="register_steptwo">
+        <div class="col-lg-11 col-12 mx-auto ">
+          <label class="m-2" style="color: red;" *ngIf="!updateView && user?.role == 'team_manager'"><span>{{
+              "LEAGUE.COACH_WARNING" | translate}}</span></label>
+          <label class="m-2" style="color: red;" *ngIf="!updateView && user?.role == 'play_ground_co'"><span>{{
+              "LEAGUE.FIELD_CO_WARNING" | translate}}</span></label>
+
+          <div class="select_role">
+            <img class="object-fit-contain" src="assets/images/{{sportType}}/contract_file.svg" alt="" />
+            <span class="d-flex align-items-center justify-content-between w-100">
+              <h6 class="mb-0">{{ "REGISTER.CONTRACT_DETAILS" | translate }}</h6>
+              <div class="form-group mb-0" *ngIf="fromMyProfile && leagueVersionOptions.length > 0"
+                style="min-width: 200px; margin-left: 15px;">
+                <mat-select [formControlName]="'leagueVersion'" (selectionChange)="onLeagueVersionChange($event.value)"
+                  placeholder="{{ 'REGISTER.SELECT_LEAGUE_VERSION' | translate }}">
+                  <mat-option *ngFor="let option of leagueVersionOptions" [value]="option.value">
+                    {{ option.label }}
+                  </mat-option>
+                </mat-select>
+              </div>
+            </span>
+
+          </div>
+
+          <div class="contract_img">
+            <h6><img class="object-fit-contain  mr-3 ml-3" src="assets/images/{{sportType}}/contract_img.svg"
+                alt="" />{{
+              "REGISTER.CONTRACT" | translate }}</h6>
+            <span>
+              <img class="object-fit-cover w-100" src="{{contractImg}}" alt="" />
+              <div class="position-relative w-100" (click)="openModalContract(contractZoom)"><img
+                  class="zoom_img position-absolute object-fit-contain"
+                  src="assets/images/{{sportType}}/contract_zoom.svg" alt="" />
+              </div>
+            </span>
+          </div>
+
+          <div class="Parties_first mb-4">
+            <h4>{{ "REGISTER.PARTIES" | translate }}</h4>
+
+            <div class="sela_sign">
+              <div class="party_Parties">
+                <div class="header_party">
+                  <p class="mb-0">{{ "REGISTER.FIRST_PARTY" | translate }}</p>
+                </div>
+                <h6 class="clamp clamp1">{{ "REGISTER.SELA" | translate }}</h6>
+                <h6 class="date_month">{{currentDate | date}}</h6>
+                <h6 class="sela_sign py-3 text-center">
+                  {{ "REGISTER.SELA_SIGN" | translate }}
+                  <!-- <img style="height: 42px;" class="object-fit-cover w-100" src="assets/images/sela_sign.jpeg" alt="" /> -->
+                </h6>
+              </div>
+              <div class="party_Parties" [ngClass]="signBase64Img  != null ? 'sign_uploaded' : 'no_sign'">
+                <div class="header_party">
+                  <p class="mb-0">{{ "REGISTER.SECOND_PARTY" | translate }}</p>
+                  <img class="object-fit-contain mr-2 ml-2" *ngIf="signBase64Img && !updateView"
+                    src="assets/images/green_edit_Pen.svg" alt="" (click)="openSignContract(digitalSignPopup)">
+                </div>
+
+                <h6 class="clamp clamp1">{{ api.currentLanguage == 'en' ? user?.fullName : user?.fullNameArabic }}</h6>
+                <h6 class="date_month">{{currentDate | date}}</h6>
+                <h6 class="sela_sign">
+                  <img style="height: 42px;" class="object-fit-contain w-100" src="{{signBase64Img}}" alt=""
+                    *ngIf="signBase64Img" />
+
+                  <div class="here_sign w-100" *ngIf="!signBase64Img" (click)="openSignContract(digitalSignPopup)">
+                    <img src="assets/images/{{sportType}}/here_sign.svg" alt="">
+                    <label class="mb-0">{{"REGISTER.CLICK_HERE_TO_SIGN" | translate}}
+                      <span [ngClass]="{
+                        'text-danger':
+                        contractFormGroup.controls['signImgUrl'].hasError('required') &&
+                        contractFormGroup.controls['signImgUrl'].touched
+                    }">*</span>
+                    </label>
+                  </div>
+
+                </h6>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group check-box-data " *ngIf="!updateView">
+            <div class="terms-input">
+              <mat-checkbox class="example-margin" formControlName="validInfoAgreement"><span>{{
+                  "REGISTER.VALID_INFO_AGREE" | translate }}<sup>*</sup></span></mat-checkbox>
+
+            </div>
+            <div class="text-danger" *ngIf="
+            contractFormGroup.controls['validInfoAgreement'].hasError('required') &&
+            contractFormGroup.controls['validInfoAgreement'].touched
+            ">
+              {{ "REGISTER.CONF_VALID_INFO_AGREE" | translate }}
+            </div>
+          </div>
+
+          <div class="form-group check-box-data " *ngIf="!updateView">
+            <div class="terms-input">
+              <mat-checkbox class="example-margin" formControlName="toolsAssetsAgreement"><span>{{
+                  "REGISTER.TOOLS_&_ASSETS_AGREE" | translate }}<sup>*</sup></span></mat-checkbox>
+
+            </div>
+            <div class="text-danger" *ngIf="
+            contractFormGroup.controls['toolsAssetsAgreement'].hasError('required') &&
+            contractFormGroup.controls['toolsAssetsAgreement'].touched
+            ">
+              {{ "REGISTER.CONF_TOOLS_&_ASSETS_AGREE" | translate }}
+            </div>
+          </div>
+
+
+
+
+
+        </div>
+      </div>
+
+      <div class="col-12 mt-3">
+        <button *ngIf="!updateView" class="w-100 btn" (click)="contractFormSubmit()" [disabled]="isBtnSubmit"
+          [ngClass]="!signBase64Img ? 'no-sign' : 'btn-primary'">
+          {{ "REGISTER.CONF_SIGN" | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- view contract sign popup -->
+<ng-template #contractZoom>
+  <div class="option-modal contract_download">
+    <div class="modal-header">
+      <h6 class="mb-0"><img class="object-fit-contain mr-2 ml-2" src="assets/images/white_contract_img.svg" width="15px"
+          height="15px" alt="" />{{ "REGISTER.CONTRACT" | translate }}</h6>
+      <h6 class="mb-0">
+        <a (click)="downloadContractPDF()">
+          <img style="cursor: pointer;" class="object-fit-contain mr-2" src="assets/images/download.png" width="15px"
+            height="15px" alt="" />
+          {{ "REGISTER.DOWNLOAD" | translate }}
+        </a>
+        <img style="cursor: pointer;" class="object-fit-contain ml-2" src="assets/images/cross_icon.svg" alt=""
+          (click)="api.hideModal()" />
+      </h6>
+    </div>
+    <div class="modal-body py-3">
+      <img *ngIf="!user" src="{{contractImg}}" />
+      <iframe *ngIf="user && pdfUrl" [src]="pdfUrl+'#toolbar=0' | safeUrl" frameborder="0"
+        style="height: 500px; width: 100%;"></iframe>
+    </div>
+  </div>
+</ng-template>
+<!-- add digital sign popup -->
+<ng-template #digitalSignPopup>
+  <app-digital-sign (finalSubmit)="getResponse($event)"></app-digital-sign>
+</ng-template>

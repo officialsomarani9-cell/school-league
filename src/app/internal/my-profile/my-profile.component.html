@@ -1,0 +1,987 @@
+<div class="dashb-main dashboard-cmn">
+  <div class="container-fluid">
+    <div class="col-xl-11 col-12 mx-auto my-profile">
+      <div class="profileview my-profile my-edit">
+        <div class="">
+          <ul class="nav nav-tabs border-0 mb-4" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="personal-information" data-toggle="tab"
+                data-target="#personal-tab-pane" type="button" role="tab" aria-controls="personal-tab-pane"
+                aria-selected="true" (click)="tabClickEvent('personalInfo')">
+                {{ "REGISTER.PERSONAL" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation" *ngIf="user?.role != 'scouter'">
+              <button class="nav-link" id="participation-details" data-toggle="tab"
+                data-target="#participation-tab-pane" type="button" role="tab" aria-controls="participation-tab-pane"
+                aria-selected="false" disabled (click)="tabClickEvent('participationDetails')">
+                {{ "REGISTER.PARTICIPATION_DETAILS" | translate }}
+              </button>
+            </li>
+            <!-- <li *ngIf="user.role=='team_manager'" class="nav-item" role="presentation">
+              <button class="nav-link" id="teams-players" data-toggle="tab" data-target="#teams-tab-pane" type="button"
+                role="tab" aria-controls="teams-tab-pane" aria-selected="false" (click)="tabClickEvent('teamsPlayers')">{{ 'REGISTER.TEAMS_&_PLAYERS' | translate }}</button>
+            </li> -->
+            <!-- <li *ngIf="user.role!='team_manager' && user.role!='referee'" class="nav-item" role="presentation" >
+              <button class="nav-link" id="teams-players" data-toggle="tab" data-target="#members-tab-pane" type="button"
+                role="tab" aria-controls="members-tab-pane" aria-selected="false" (click)="tabClickEvent('membersDetails')">{{ 'REGISTER.MEMBER_DETAILS' | translate }}</button>
+            </li> -->
+
+            <!-- PARTICIPATED GAME BUTTON SECTION -->
+            <li class="nav-item" role="presentation" *ngIf="user?.role == 'scouter'">
+              <button class="nav-link" id="particpate-game" data-toggle="tab" data-target="#particpate-tab-game"
+                type="button" role="tab" aria-controls="particpate-tab-game" aria-selected="false"
+                (click)="tabClickEvent('participatedGame')">
+                {{ "LEAGUE.PARTICIPATED_GAMES" | translate }}
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation" *ngIf="user?.role != 'scouter' && user?.isExternal == false">
+              <button class="nav-link" id="financial-details" data-toggle="tab" data-target="#financial-tab-pane"
+                type="button" role="tab" aria-controls="financial-tab-pane" aria-selected="false"
+                (click)="tabClickEvent('financialDetails')">
+                {{ "REGISTER.FINANCIAL_DETAILS" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation" *ngIf="user?.role == 'play_ground_co'">
+              <button class="nav-link" id="financial-details" data-toggle="tab" data-target="#financial-tab-pane"
+                type="button" role="tab" aria-controls="financial-tab-pane" aria-selected="false"
+                (click)="tabClickEvent('assetManagement')">
+                {{ "REGISTER.ASSET_MANAGEMENT" | translate }}
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content profile-view" id="myTabContent">
+            <div class="tab-pane show active" id="personal-tab-pane" role="tabpanel" aria-labelledby="personal-tab"
+              tabindex="0" *ngIf="selectedTab == 'personalInfo'">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3">
+                  <app-profile-view [userData]="user"></app-profile-view>
+                </div>
+                <div class="col-lg-8 col-xl-9 mt-5 mt-lg-0">
+                  <div class="gen-ifo d-flex justify-content-between align-items-center">
+                    <h4 class="heading mb-0 text-capitalize">
+                      {{ "REGISTER.INFORMATIONS" | translate }}
+                    </h4>
+                    <!-- <button type="button" class="btn btn-light white-btn" (click)="editProfile(user?._id)">
+                            <img src="assets/images/edit.svg" alt=""/>{{
+                              "COMMON.EDIT" | translate
+                            }}
+                          </button> -->
+                  </div>
+                  <div class="card gen-info bg-transparent border-0 no-shadow">
+                    <ul class="editing">
+                      <li class="" (click)="openModelSide(personalInfo)">
+                        <div class="list-head">
+                          <span>{{ "REGISTER.PERSONAL" | translate }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+                      <li (click)="openModelSide(bankDetails)"
+                        *ngIf="user.role != 'scouter' && user?.isExternal == false">
+                        <div class="list-head">
+                          <span>{{ "REGISTER.BANK_DETAIL" | translate }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+                      <!-- && user.role!='technical_co' && user.role!='sela_co' -->
+                      <li *ngIf="
+                          user.role != 'team_manager' &&
+                          user.role != 'referee' &&
+                          user.role != 'sela_media_co' &&
+                          user.role != 'sela_reg_tech_co' &&
+                          user.role != 'sela_reg_co' &&
+                          user.role != 'scouter' && user?.isExternal == false
+                          
+                        " (click)="openModelSide(playGroundDetail)">
+                        <div class="list-head">
+                          <span>{{
+                            "REGISTER.PLAY_GROUND_DETAIL" | translate
+                            }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+                      <li (click)="openModelSide(accountInformation)">
+                        <div class="list-head">
+                          <span>{{ "REGISTER.ACC_INFO" | translate }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+                      <li (click)="openModelSide(myContract)"
+                        *ngIf="user.role != 'scouter' && user.isExternal == false">
+                        <div class="list-head">
+                          <span>{{ "REGISTER.MY_CONTRACTS" | translate }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+                      <li (click)="openSportsTypeModel(sportsPopup)"
+                        *ngIf="user.role != 'worker' && user.role != 'keeper' && user.role != 'scouter' && user.role != 'play_ground_co' && user.role != 'sela_reg_tech_co' && user.role != 'sela_reg_co' && user.isExternal == false && ((user?.permission && user?.permission?.mainPermissions?.includes('manageMyAccount')) || (user.role != 'referee' ? !api.allowedRolesForEduLevels.includes(user.role) : ''))">
+                        <div class="list-head">
+                          <span>{{ "LEAGUE.MANAGE_ACCOUNT" | translate }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li>
+
+                      <!-- <li (click)="openDeleteTypeModel(deletePopup)">
+                        <div class="list-head">
+                          <span>{{
+                            "LEAGUE.DELETE_MY_ACCOUNT" | translate
+                          }}</span>
+                        </div>
+                        <div class="list-context">
+                          <img src="assets/images/arrow-right.svg" alt="" />
+                        </div>
+                      </li> -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!--finance details-->
+            <div class="container-fluid btm-line my-team" *ngIf="selectedTab == 'financialDetails'">
+              <p>
+                {{ total }} {{ "REGISTER.PARTICIPATEDLEAGUES" | translate }}
+              </p>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead class="bg-gradient">
+                    <tr>
+                      <th>#</th>
+                      <th>{{ "FINANCIAL_DETAILS.LEAGUE_NAME" | translate }}</th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.NO_OF_PARTICIPATED_LEAGUES" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.NUMBER_OF_SCHEDULE_GAME" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.NUMBER_OF_JOINED_GAME" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.CALCULATION_METHOD" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.FIXED_AMOUNT" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "FINANCIAL_DETAILS.TOTAL_AMOUNT" | translate }}
+                      </th>
+                      <!-- <th class="text-center">
+                        {{ "REGISTER.TOTAL_AMT_PER_ASSIGNED_GAMES" | translate }}
+                      </th>
+                      <th class="text-center" *ngIf="user?.role == 'worker' || user?.role == 'keeper'">
+                        {{ "PLAYGROUND_CO.TIME_LINE" | translate }}
+                      </th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let member of myModel.allData; let i = index">
+                      <td class="text-center">
+                        {{ (myModel.currentPage - 1) * 10 + i + 1 }}.
+                      </td>
+
+                      <td>
+                        <img src="assets/images/{{ sportType }}/ball.svg" alt="" class="mr-2" width="16" height="16" />
+                          <a (click)="gotoLeague(member)">
+                            {{member?.leagueName || "--"}}
+                          </a>
+                      </td>
+
+                      <td class="text-center">
+                        <a (click)="member?.participatedGames ? showGames(member) : ''">
+                          {{(member?.participatedGames | number) || "--"}}
+                        </a>
+                      </td>
+
+                      <td class="text-center">
+                        {{
+                        (member?.playedGamesPerDayOrMonth | number) || "--"
+                        }}
+                      </td>
+
+                      <td class="text-center">
+                        {{
+                        (member?.noOfjoinedGames | number) || '--'
+                        }}
+                      </td>
+                      <td class="text-center">
+                        {{ perCalculatedMethod }}
+                      </td>
+
+                      <!-- <td class="text-center" *ngIf="member?.bonusDuration == 'daily'">
+                        {{ "REGISTER.DAILY" | translate }}
+                      </td>
+
+                      <td class="text-center" *ngIf="member?.bonusDuration == 'monthly'">
+                        {{ "REGISTER.MONTHLY" | translate }}
+                      </td>
+
+                      <td class="text-center" *ngIf="
+                          !member?.bonusDuration || member?.bonusDuration == ''
+                        ">
+                        --
+                      </td> -->
+
+                      <td class="text-center">
+                        {{ fixedAmount || "0" }} SAR
+                      </td>
+
+                      <td class="text-center">
+                        {{ (member?.totalAmount | number) || "0" }} SAR
+                      </td>
+
+                      <!-- <td class="text-center">
+                        {{
+                        (member?.assignedGamesTotalAmount | number) || '--'
+                        }} SAR
+                      </td> -->
+
+                      <td class="text-center" *ngIf="user?.role == 'worker' || user?.role == 'keeper'">
+                        <a (click)="api.getMainUserTimeline(user?._id)">{{
+                          "LEAGUE.VIEW" | translate
+                          }}</a>
+                      </td>
+                    </tr>
+                    <tr *ngIf="!myModel?.allData?.length">
+                      <td colspan="100%" class="text-center no_data_alert">
+                        <span>{{ "COMMON.NO_DATA_FOUND" | translate }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!--PARTICIPATED GAMES-->
+            <div class="container-fluid btm-line my-team" *ngIf="selectedTab == 'participatedGame'">
+              <p>
+                {{ total }} {{ "PARTICPATED_GAME.PARTICIPATEDLEAGUES" | translate }}
+              </p>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead class="bg-gradient">
+                    <tr>
+
+                      <th>
+                        #
+                      </th>
+                      <th>{{ "PARTICPATED_GAME.PARTICIPATEDLEAGUES" | translate }}</th>
+                      <th>{{'PARTICPATED_GAME.GAME_START_DATE' | translate}}</th>
+                      <th>{{'PARTICPATED_GAME.GAME_START_TIME' | translate}} </th>
+                      <th>{{'PARTICPATED_GAME.GAME_END_DATE' | translate}}</th>
+                      <th>{{'PARTICPATED_GAME.GAME_END_TIME' | translate}} </th>
+                      <!-- <th>{{ "PARTICPATED_GAME.GROUP" | translate }}</th> -->
+                      <th class="text-center">{{'PARTICPATED_GAME.TEAM_1' | translate}} </th>
+                      <th class="text-center">{{'PARTICPATED_GAME.TEAM_2' | translate}} </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of myModel.allData; let i = index">
+                      <td>{{ i + 1 }}.</td>
+                      <td>{{ data?.league_details?.name ||'--' }}</td>
+                      <td>{{ data?.startTime | date }}</td>
+                      <td>{{data?.startTime | date:'shortTime'}}</td>
+                      <td>{{ data?.endTime | date }}</td>
+                      <td>{{data?.endTime | date:'shortTime'}}</td>
+                      <!-- <td>{{ data?.group?.name ||'--' }}</td> -->
+                      <td>
+                        {{ data?.team_a_details?.name ||'--' }}
+                        <p>
+                          <a (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.team_a_details?._id,
+                                    data
+                                  )
+                                ">
+                            Add Report
+                          </a>
+                        </p>
+                      </td>
+                      <td>
+                        {{ data?.team_b_details?.name ||'--' }}
+                        <p>
+                          <a (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.team_a_details?._id,
+                                    data
+                                  )
+                                ">
+                            Add Report
+                          </a>
+                        </p>
+                      </td>
+                    </tr>
+                    <tr *ngIf="!myModel?.allData?.length">
+                      <td colspan="100%" class="text-center no_data_alert">
+                        <span>
+                          <img alt="pic" class="text-center" src="/assets/images/no_data.svg">
+                          {{'COMMON.NO_DATA_FOUND' | translate}}
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!--Asset Management details-->
+            <div class="container-fluid btm-line my-team" *ngIf="selectedTab == 'assetManagement'">
+              <p>
+                {{ total }} {{ "REGISTER.PARTICIPATEDLEAGUES" | translate }}
+              </p>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead class="bg-gradient">
+                    <tr>
+                      <th>#</th>
+                      <th class="text-center">{{ "LEAGUE.LEAGUE_NAME" | translate }}</th>
+                 
+                      <th class="text-center">{{"PARTICPATED_GAME.TEAM_1" | translate }}</th>
+                      <th class="text-center">{{"PARTICPATED_GAME.TEAM_2" | translate }}</th>
+                      <th class="text-center">{{
+                      "ADMIN_SETTINGS.EDUCATION_LEVEL" | translate }}</th>
+                      <th class="text-center">
+                        {{ "LEAGUE.SPORT_TYPE" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "LEAGUE.NO_OF_QTY" | translate }}
+                      </th>
+                      <th class="text-center">
+                        {{ "LEAGUE.ACTION" | translate }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let data of myModel.allData; let i = index">
+                      <td class="text-center">
+                        {{ (myModel.currentPage - 1) * 10 + i + 1 }}.
+                      </td>
+                      <td class="text-center">
+                        <img src="assets/images/{{ sportType }}/ball.svg" alt=""
+                          class="{{ api.currentLanguage === 'en' ? 'mr-2' : 'ml-2' }}" width="16" height="16" /><a
+                          (click)="gotoLeague(data)">{{
+                          data?.leagueInfo?.name || "--"
+                          }}</a>
+                      </td>
+                 
+
+                      <td class="text-center">
+                        <label 
+                          class="clamp"
+                          [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'a'), 'mb-2': isTeamNameExpanded(i, 'a')}"
+                          [title]="getFullTeamName(getTeamNameValue(data?.teamA))"
+                          [innerHTML]="getTeamNameDisplay(i, 'a', getTeamNameValue(data?.teamA), 40)"
+                          [dir]="getTeamNameDirection(data?.teamA)"
+                          (click)="toggleTeamNameExpansion(i, 'a', $event)"
+                          style="cursor: pointer; display: inline-block;"
+                        ></label>
+                      </td>
+                      <td class="text-center">
+                        <label 
+                          class="clamp"
+                          [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'b'), 'mb-2': isTeamNameExpanded(i, 'b')}"
+                          [title]="getFullTeamName(getTeamNameValue(data?.teamB))"
+                          [innerHTML]="getTeamNameDisplay(i, 'b', getTeamNameValue(data?.teamB), 40)"
+                          [dir]="getTeamNameDirection(data?.teamB)"
+                          (click)="toggleTeamNameExpansion(i, 'b', $event)"
+                          style="cursor: pointer; display: inline-block;"
+                        ></label>
+                      </td>
+                      <td class="text-center">
+                        {{
+                          data?.leagueInfo?.gender === 'boy'
+                            ? (api.currentLanguage === 'en'
+                                ? data?.levelmale[0]?.admin_en
+                                : data?.levelmale[0]?.admin_ar)
+                            : (api.currentLanguage === 'en'
+                                ? data?.levelfemale[0]?.admin_en
+                                : data?.levelfemale[0]?.admin_ar)
+                        }}
+                      </td>
+                      
+                      <td class="text-center">
+                        {{
+                        api.currentLanguage == "en"
+                        ? selectedSportsType?.en
+                        : selectedSportsType?.ar
+                        }}
+                      </td>
+                      
+                      <td class="text-center">
+                        {{ (data?.totalQuantity | number) || 0}}
+                      </td>
+                      <td class="text-center">
+                        <div class="btn-group" dropdown>
+                          <button id="button-animated" dropdownToggle type="button" class="btn btn-blue dropdown-toggle"
+                            aria-controls="dropdown-animated">
+                            {{ "LEAGUE.ACTION" | translate }}
+                            <span class="caret"></span>
+                          </button>
+                          <ul id="dropdown-animated" *dropdownMenu class="dropdown-menu py-0" role="menu"
+                            aria-labelledby="button-animated">
+                            <li role="menuitem">
+                              <a class="dropdown-item" (click)="openModelSideForAsset(assetMgmt, data)">{{
+                                data?.leagueInfo?.status != 'Completed' ?
+                                data?.assets?.length == 0
+                                ? ("COMMON.ADD" | translate)
+                                : ("COMMON.EDIT" | translate)
+                                : ("LEAGUE.VIEW" | translate)
+                                }}</a>
+                            </li>
+                            <li role="menuitem" *ngIf="data?.assets?.length > 0">
+                              <a class="dropdown-item" (click)="downloadAsset(data?._id)">{{
+                                "REGISTER.DOWNLOAD" | translate
+                                }}</a>
+                            </li>
+                          </ul>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr *ngIf="!myModel?.allData?.length">
+                      <td colspan="100%" class="text-center no_data_alert">
+                        <span>{{ "COMMON.NO_DATA_FOUND" | translate }}</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="teams-tab-pane" role="tabpanel" aria-labelledby="teams-tab" tabindex="2"
+              *ngIf="
+                user.role == 'team_manager' && selectedTab == 'teamsPlayers'
+              " class="nav-item">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3">
+                  <app-profile-view [userData]="user"></app-profile-view>
+                </div>
+                <!-- team table -->
+                <div *ngIf="showingTeamtable" class="col-lg-8 col-xl-9 mt-5 mt-lg-0">
+                  <div class="gen-ifo d-flex justify-content-between align-items-center">
+                    <h4 class="heading mb-0 text-capitalize">
+                      {{ totalTeam }} {{ "REGISTER.ADDED_TEAMS" | translate }}
+                    </h4>
+                    <!-- 11.2 -For the** Referee** >profile will be same as the team manger (coach )but the deference will be  the Referee will not responsible to register the team and players .  -->
+                    <label style="
+                        color: rgba(var(--primarycolor));
+                        cursor: pointer;
+                        margin-bottom: 0;
+                      " (click)="
+                        isBodyClickEnable = true;
+                        openModelcenter(teamAndPlayer, 'add', null, null)
+                      "><img src="assets/images/{{ sportType }}/add_icon.svg" alt="" />
+                      {{ "REGISTER.ADD_NEW_TEAM" | translate }}</label>
+                    <!-- <button type="button" class="btn btn-light white-btn" (click)="editProfile(user?._id)">
+                          <img src="assets/images/edit.svg" alt=""/>{{
+                            "COMMON.EDIT" | translate
+                          }}
+                        </button> -->
+                  </div>
+                  <div class="card bg-transparent border-0 no-shadow">
+                    <div class="table-responsive participants_table bg-transparent">
+                      <table class="table">
+                        <tbody *ngIf="teamsList?.length > 0">
+                          <tr *ngFor="let team of teamsList">
+                            <td class="text-black opacity-100">
+                              <i><img src="assets/images/{{ sportType }}/ball.svg" alt="" class="object-fit-contain"
+                                  width="20px" height="20px" /></i>{{ team.name }}
+                            </td>
+                            <td class="text-primary border-bottom" (click)="getTeamPlayerList(team._id)">
+                              <p>
+                                {{ team.noOfPlayers }}
+                                {{ "REGISTER.PLAYERS" | translate }}
+                              </p>
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center">
+                                <i class=""><img src="{{
+                                      team?.educationLevelDetails[0]?.icon
+                                    }}" alt="" class="mr-2" style="height: auto" /></i>
+                                <!-- FOR BOYS -->
+                                <div *ngIf="
+                                    team?.educationLevelDetails[0]?.gender ==
+                                    'boys'
+                                  ">
+                                  <p *ngIf="
+                                      team?.educationLevelDetails[0]?.type ==
+                                      'primary'
+                                    ">
+                                    {{ "REGISTER.PRIMARY" | translate }} -
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? team?.educationLevelDetails[0]?.en
+                                    : team?.educationLevelDetails[0]?.ar
+                                    }}
+                                  </p>
+                                  <p *ngIf="
+                                      team?.educationLevelDetails[0]?.type ==
+                                      'secondary'
+                                    ">
+                                    {{ "REGISTER.SECONDARY" | translate }} -
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? team?.educationLevelDetails[0]?.en
+                                    : team?.educationLevelDetails[0]?.ar
+                                    }}
+                                  </p>
+                                  <p *ngIf="
+                                      team?.educationLevelDetails[0]?.type ==
+                                      'highSchool'
+                                    ">
+                                    {{ "REGISTER.HIGH_SCHOOL" | translate }} -
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? team?.educationLevelDetails[0]?.en
+                                    : team?.educationLevelDetails[0]?.ar
+                                    }}
+                                  </p>
+                                </div>
+                                <!-- FOR GIRLS -->
+                                <div *ngIf="
+                                    team?.educationLevelDetails[0]?.gender ==
+                                    'girls'
+                                  ">
+                                  <p>
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? team?.educationLevelDetails[0]?.en
+                                    : team?.educationLevelDetails[0]?.ar
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                            </td>
+                            <td>{{ team.createdOn | date : "mediumDate" }}</td>
+
+                            <td>
+                              <div class="d-flex align-items-center justify-content-end g-4">
+                                <i (click)="
+                                    isBodyClickEnable = true;
+                                    openModelcenter(
+                                      teamAndPlayer,
+                                      'editTeam',
+                                      team._id,
+                                      null
+                                    )
+                                  "><img src="assets/images/edit_table.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                                <i (click)="
+                                    confirmToDelete(
+                                      team._id,
+                                      'team',
+                                      confirmation
+                                    )
+                                  "><img src="assets/images/delete.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tbody *ngIf="teamsList?.length == 0">
+                          <div class="not-found">
+                            <div class="text-center">
+                              {{ "COMMON.NO_DATA_FOUND" | translate }}
+                            </div>
+                          </div>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <!-- player table -->
+                <div *ngIf="!showingTeamtable" class="col-lg-8 col-xl-9 mt-5 mt-lg-0">
+                  <div class="gen-ifo d-flex justify-content-between align-items-center">
+                    <h4 class="heading mb-0 text-capitalize">
+                      {{ totalPlayer }}
+                      {{ "REGISTER.ADDED_PLAYERS" | translate }}
+                    </h4>
+                    <label style="
+                        color: rgba(var(--primarycolor));
+                        cursor: pointer;
+                        margin-bottom: 0;
+                      " (click)="
+                        openModelcenter(
+                          teamAndPlayer,
+                          'addNewPlayer',
+                          playerTeamId,
+                          null
+                        )
+                      "><img src="assets/images/{{ sportType }}/add_icon.svg" alt="" />
+                      {{ "REGISTER.ADD_NEW_PLAYER" | translate }}</label>
+                    <!-- <button type="button" class="btn btn-light white-btn" (click)="editProfile(user?._id)">
+                          <img src="assets/images/edit.svg" alt=""/>{{
+                            "COMMON.EDIT" | translate
+                          }}
+                        </button> -->
+                  </div>
+                  <div class="card bg-transparent border-0 no-shadow">
+                    <div class="table-responsive participants_table bg-transparent">
+                      <table class="table">
+                        <tbody *ngIf="playerList?.length > 0">
+                          <tr *ngFor="let player of playerList">
+                            <td class="text-black opacity-100">
+                              <i><img [src]="
+                                    player?.profileImage?.thumbnail
+                                      ? player?.profileImage?.thumbnail
+                                      : player?.gender == 'boy'
+                                      ? api.malePlaceholder
+                                      : api.femalePlaceholder
+                                  " alt="" class="object-fit-contain" width="20px" height="20px" /></i>
+                              <a (click)="
+                                  isBodyClickEnable = true;
+                                  openModelcenter(
+                                    teamAndPlayer,
+                                    'editPlayer',
+                                    player.teamId,
+                                    player._id
+                                  )
+                                ">{{ player.fullName }}</a>
+                            </td>
+                            <td>
+                              {{
+                              player?.positionInfo?.length > 0
+                              ? api.currentLanguage == "en"
+                              ? player?.positionInfo[0]?.en
+                              : player?.positionInfo[0]?.ar
+                              : "-"
+                              }}
+                            </td>
+                            <td>
+                              {{
+                              player.convertedDOB.day +
+                              "-" +
+                              player.convertedDOB.month +
+                              "-" +
+                              player.convertedDOB.year
+                              }}
+                            </td>
+                            <td>
+                              {{ player.countryCode + " " + player.phone }}
+                            </td>
+                            <td>
+                              {{
+                              player.parentPhoneCountryCode &&
+                              player.parentPhone
+                              ? player.parentPhoneCountryCode +
+                              " " +
+                              player.parentPhone
+                              : ""
+                              }}
+                            </td>
+                            <td>
+                              <div class="d-flex align-items-center justify-content-end g-4">
+                                <i (click)="
+                                    isBodyClickEnable = true;
+                                    openModelcenter(
+                                      teamAndPlayer,
+                                      'editPlayer',
+                                      player.teamId,
+                                      player._id
+                                    )
+                                  "><img src="assets/images/edit_table.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                                <i (click)="
+                                    confirmToDelete(
+                                      player,
+                                      'player',
+                                      confirmation
+                                    )
+                                  "><img src="assets/images/delete.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tbody *ngIf="playerList?.length == 0">
+                          <div class="not-found">
+                            <div class="text-center">
+                              {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                            </div>
+                          </div>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="members-tab-pane" role="tabpanel" aria-labelledby="members-tab" tabindex="2"
+              *ngIf="
+                user.role != 'team_manager' &&
+                user.role != 'referee' &&
+                selectedTab == 'membersDetails'
+              ">
+              <div class="row">
+                <div class="col-lg-4 col-xl-3">
+                  <app-profile-view [userData]="user"></app-profile-view>
+                </div>
+                <div class="col-lg-8 col-xl-9 mt-5 mt-lg-0">
+                  <div class="gen-ifo d-flex justify-content-between align-items-center">
+                    <h4 class="heading mb-0 text-capitalize">
+                      {{ totalMembers }}
+                      {{
+                      user.role == "play_ground_co"
+                      ? ("REGISTER.ADDED_MEMBERS" | translate)
+                      : ("REGISTER.COUNT_MEMBERS" | translate)
+                      }}
+                    </h4>
+                    <label style="
+                        color: rgba(var(--primarycolor));
+                        cursor: pointer;
+                        margin-bottom: 0;
+                      " (click)="
+                        isBodyClickEnable = true;
+                        openModelcenter(coodinatorTeam, 'addMemeber')
+                      " *ngIf="user.role == 'play_ground_co'">
+                      <img src="assets/images/{{ sportType }}/add_icon.svg" alt="" />
+                      {{ "REGISTER.ADD_NEW_MEMBER" | translate }}
+                    </label>
+                  </div>
+                  <div class="card bg-transparent border-0 no-shadow">
+                    <div class="table-responsive participants_table bg-transparent memberstable">
+                      <table class="table">
+                        <tbody *ngIf="membersList?.length > 0">
+                          <tr *ngFor="let member of membersList">
+                            <td>
+                              <span>
+                                <img *ngIf="member?.role == 'play_ground_co'" src="assets/images/{{ sportType }}/{{
+                                    member?.gender == 'boy' ? 'boy' : 'girl'
+                                  }}_playground_Coordinator.svg" alt="" />
+                                <img *ngIf="member?.role == 'technical_co'" src="assets/images/{{ sportType }}/{{
+                                    member?.gender == 'boy' ? 'boy' : 'girl'
+                                  }}_Technical.svg" alt="" />
+                                <img *ngIf="member?.role == 'worker'" src="assets/images/{{ sportType }}/{{
+                                    member?.gender == 'boy' ? 'boy' : 'girl'
+                                  }}_Worker.svg" alt="" />
+                                <img *ngIf="member?.role == 'keeper'" src="assets/images/{{ sportType }}/{{
+                                    member?.gender == 'boy' ? 'boy' : 'girl'
+                                  }}_Keeper.svg" alt="" />
+                              </span>
+                              <strong style="color: rgba(var(--black))" *ngIf="member?.role == 'play_ground_co'">{{
+                                member?.gender == "boy"
+                                ? ("REGISTER.PLAYGROUND_CO_B" | translate)
+                                : ("REGISTER.PLAYGROUND_CO_G" | translate)
+                                }}</strong>
+                              <strong style="color: rgba(var(--black))" *ngIf="member?.role == 'technical_co'">{{
+                                member?.gender == "boy"
+                                ? ("REGISTER.TECHNICAL_CO_B" | translate)
+                                : ("REGISTER.TECHNICAL_CO_G" | translate)
+                                }}</strong>
+                              <strong style="color: rgba(var(--black))" *ngIf="member?.role == 'worker'">{{
+                                member?.gender == "boy"
+                                ? ("REGISTER.WORKER_B" | translate)
+                                : ("REGISTER.WORKER_G" | translate)
+                                }}</strong>
+                              <strong style="color: rgba(var(--black))" *ngIf="member?.role == 'keeper'">{{
+                                member?.gender == "boy"
+                                ? ("REGISTER.KEEPER_B" | translate)
+                                : ("REGISTER.KEEPER_G" | translate)
+                                }}</strong>
+                            </td>
+                            <td>
+                              {{
+                              member?.fullName
+                              ? (member?.fullName | slice : 0 : 50)
+                              : "-"
+                              }}
+                            </td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>
+                              {{
+                              member.registrationDate | date : "mediumDate"
+                              }}
+                            </td>
+
+                            <td *ngIf="user.role == 'play_ground_co'">
+                              <div class="d-flex align-items-center justify-content-end g-4">
+                                <i (click)="
+                                    isBodyClickEnable = true;
+                                    openModelcenter(
+                                      coodinatorTeam,
+                                      'editMember',
+                                      member._id
+                                    )
+                                  "><img src="assets/images/edit_table.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                                <i (click)="
+                                    confirmToDelete(
+                                      member._id,
+                                      'member',
+                                      confirmation
+                                    )
+                                  "><img src="assets/images/delete.svg" alt=""
+                                    class="object-fit-contain rounded-0" /></i>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tbody *ngIf="membersList?.length == 0">
+                          <div class="not-found">
+                            <div class="text-center">
+                              {{ "COMMON.NO_DATA_FOUND" | translate }}
+                            </div>
+                          </div>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container-fluid">
+          <div class="row pagi-position report" *ngIf="myModel?.allData?.length">
+            <div class="col-lg-4 showing-text">
+              {{ "LEAGUE.SHOWING" | translate }}
+              {{ (myModel.currentPage - 1) * 10 + 1 }}
+              {{ "LEAGUE.TO" | translate }}
+              {{ (myModel.currentPage - 1) * 10 + myModel.allData.length }}
+              {{ "LEAGUE.OF" | translate }} {{ myModel.totalItems }}
+              {{ "LEAGUE.RECORDS" | translate }}
+            </div>
+            <div class="col-lg-8">
+              <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event,selectedTab)"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #teamAndPlayer>
+  <app-teams-and-players [role]="role" [recievedTeamId]="teamId" [recievedPlayerId]="playerId" (teamAdded)="getTeams()"
+    (playerAddedOrEdited)="refreshPlayerListing($event)" (newTeamAdded)="openModal()">
+  </app-teams-and-players>
+</ng-template>
+<!-- this modal for Add technical coordinator and worker and keeper  -->
+<ng-template #coodinatorTeam>
+  <app-coodinator-team-members-popup [role]="role" [recievedMemberId]="memberId"
+    (memberAdded)="getMembers()"></app-coodinator-team-members-popup>
+</ng-template>
+<!-- this modal for Sign Contract for technical coordinator and worker and keeper  -->
+<ng-template #signContract>
+  <app-contract-popup [fromMyProfile]="true" (finalSubmit)="getResponse($event)"></app-contract-popup>
+</ng-template>
+<!-- contract Thankyou popup -->
+<ng-template #contractThankyou>
+  <div class="option-modal thank_account">
+    <img class="object-fit-contain d-flex mt-3 mb-2" style="margin: auto" src="assets/images/thank_you.png" alt="" />
+
+    <div class="modal-header">
+      <h4>{{ "COMMON.THANKYOU" | translate }}</h4>
+    </div>
+    <div class="modal-body">
+      <h6>{{ "REGISTER.ACCOUNT_ACTIVATED_SUCCESS" | translate }}</h6>
+    </div>
+    <!-- <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-light"
+        (click)="goToLogin()"
+      >
+        {{ "LOGIN.LOGIN" | translate }}
+      </button>
+    </div> -->
+  </div>
+</ng-template>
+
+<ng-template #yob>
+  <div class="medical-edit">
+    <button type="button" class="close pull-right" aria-label="Close" (click)="api.hideModal()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="modal-header">
+      <h4 class="modal-title">{{ "LEAGUE.YOB" | translate }}</h4>
+    </div>
+
+    <div class="modal-body">
+      <p>{{ dataModel }}</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-light" (click)="api.modalRef.hide()">
+        {{ "LEAGUE.Close" | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>
+<ng-template #personalInfo>
+  <app-personal-information-popup (afterSubmit)="afterProfileUpdate($event)"></app-personal-information-popup>
+</ng-template>
+<ng-template #bankDetails>
+  <app-bank-detail-popup></app-bank-detail-popup>
+</ng-template>
+<ng-template #accountInformation>
+  <app-account-information-popup></app-account-information-popup>
+</ng-template>
+<ng-template #myContract>
+  <app-contract-popup [updateView]="true" [fromMyProfile]="true"></app-contract-popup>
+</ng-template>
+<ng-template #playGroundDetail>
+  <app-play-ground-details></app-play-ground-details>
+</ng-template>
+
+<ng-template #assetMgmt>
+  <app-asset-management-popup (afterSubmit)="afterAssetUpdate($event)"
+    [assetToUpdate]="assetToUpdate"></app-asset-management-popup>
+</ng-template>
+
+<ng-template #confirmation>
+  <div class="option-modal">
+    <div class="modal-header 12 my-4">
+      <h5 class="modal-title mb-0 text-center" *ngIf="itemToDelete == 'team'">
+        {{ "REGISTER.ARE_YOU_SURE_DELETE_TEAM" | translate }}
+      </h5>
+      <h5 class="modal-title mb-0 text-center" *ngIf="itemToDelete == 'player'">
+        {{ "REGISTER.ARE_YOU_SURE_DELETE_PLAYER" | translate }}
+      </h5>
+      <h5 class="modal-title mb-0 text-center" *ngIf="itemToDelete == 'member'">
+        {{ "REGISTER.ARE_YOU_SURE_DELETE_MEMBER" | translate }}
+      </h5>
+    </div>
+    <div class="modal-body d-flex align-items-center justify-content-center"
+      style="padding-bottom: 20px !important; gap: 12px">
+      <!-- <p>{{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</p>  -->
+      <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+        {{ "REGISTER.NO" | translate }}
+      </button>
+      <button type="button" class="btn btn-primary w-50" (click)="confirmYes()">
+        {{ "REGISTER.YES" | translate }}
+      </button>
+    </div>
+    <div class="modal-footer"></div>
+  </div>
+</ng-template>
+<ng-template #sportsPopup>
+  <app-sport-type-popup [userData]="user" (afterSubmit)="afterProfileUpdate($event)"></app-sport-type-popup>
+</ng-template>
+
+<ng-template #deletePopup>
+  <app-delete-popup></app-delete-popup>
+</ng-template>
+
+<ng-template #teamPlayers>
+  <app-add-player-report-popup [inputFromParent]="playerReportData" [selectedMatchId]="matchId"
+    [selectedTeamId]="teamIdData">
+  </app-add-player-report-popup>
+</ng-template>

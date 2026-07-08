@@ -1,0 +1,31 @@
+.team_player_popup ul li:not(:last-child) {
+    margin-bottom: 30px;
+}
+
+.team_player_popup ul li i img {
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(var(--primary), 0.5);
+}
+
+@media (min-width: 991px) {
+    .team_player_popup .borderright li {
+        padding-left: 40px;
+    }
+
+    .team_player_popup .borderright {
+        position: relative;
+
+    }
+
+    .team_player_popup .borderright:before {
+        border-right: 1px solid rgba(0, 0, 0, 0.5);
+        position: absolute;
+        content: "";
+        left: 0;
+        right: 0;
+        margin: auto;
+        width: 2px;
+        height: 100%;
+    }
+}

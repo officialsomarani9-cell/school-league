@@ -1,0 +1,568 @@
+/* Copied base styles from internal group detail */
+.grouping_stage .homebox .card-table tbody tr:first-child th,
+.grouping_stage .homebox .card-table tbody tr:first-child td {}
+
+.homebox .card-table tbody tr:first-child {
+  background: transparent;
+}
+
+.grouping_stage .homebox .card-table .Participantsteam tbody td:nth-last-child(1),
+.grouping_stage .homebox .card-table thead th:nth-last-child(1) {
+  text-align: left !important;
+  padding-left: 30px !important;
+}
+
+.grouping_stage .homebox .card-table tbody tr:first-child th,
+.grouping_stage .homebox .card-table tbody tr {
+  color: #646464;
+  font-weight: 400 !important;
+}
+
+.grouping_stage .homebox .card-table tbody tr:first-child th,
+.grouping_stage .homebox .card-table tbody tr:first-child td {
+  font-weight: 400;
+}
+
+.homebox .card-table tbody tr.yellowRowColor h6,
+.homebox .card-table tbody tr.yellowRowColor th,
+.homebox .card-table tbody tr.yellowRowColor td {
+  color: #e6900e;
+}
+
+/* Match internal group-detail: team list + standing table layout */
+.group-team-list-scroll {
+  height: 180px;
+  overflow: auto;
+}
+
+.standing-table-scroll {
+  height: 247px;
+  overflow: auto;
+}
+
+/* Scoped layout for athletic individual standing table (3 columns). */
+.athletic-standing-table {
+  /* table-layout: fixed; */
+  width: 100%;
+}
+
+.athletic-standing-table th,
+.athletic-standing-table td {
+  vertical-align: middle;
+}
+
+.athletic-standing-table th:nth-child(1),
+.athletic-standing-table td:nth-child(1) {
+  text-align: center;
+}
+
+.athletic-standing-table th:nth-child(2),
+.athletic-standing-table td:nth-child(2) {
+  text-align: left;
+  width: 40%;
+}
+
+.athletic-standing-table th:nth-child(3),
+.athletic-standing-table td:nth-child(3) {
+  width: 40%;
+  text-align: center !important;
+  padding-left: 0 !important;
+}
+
+.rank-select-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.rank-select {
+  width: 48px;
+  height: 28px;
+  padding: 2px 6px;
+  display: inline-block;
+}
+
+.rank-index {
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Podium row highlight (standing table top 3) - match screenshot style. */
+.athletic-standing-table tbody tr.podium-row--gold td {
+  background: #fff6d6;
+}
+
+.athletic-standing-table tbody tr.podium-row--silver td {
+  background: #eef2f7;
+}
+
+.athletic-standing-table tbody tr.podium-row--bronze td {
+  background: #f6e3d2;
+}
+
+.bg-lightgreen {
+  background: rgba(var(--textsecondary), 0.15);
+  border-radius: 12px;
+}
+
+.border-radius-8 {
+  border-radius: 8px;
+}
+
+.border-radius-12 {
+  border-radius: 12px;
+}
+
+.grouping_stage .homeedu_tabs .nav-link {
+  border: 1px solid rgba(var(--black), 0.2) !important;
+  text-transform: capitalize !important;
+  font-weight: 500 !important;
+}
+
+/* Athletic Games / Winners pills: terracotta active state (reference UI) */
+.grouping_stage .homebox .athletic-games-winners-nav .nav-link.active {
+  background-color: #d16b3d !important;
+  color: #fff !important;
+  border-color: #d16b3d !important;
+}
+
+/* Group card list: school / coach / winner (match athletic game-schedule cards) */
+.group-detail-participant-list__item:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.group-detail-participant-list__num {
+  color: rgba(var(--primarycolor), 1);
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.group-detail-participant-list__name {
+  color: rgba(var(--primarycolor), 0.95);
+  font-size: 0.95rem;
+}
+
+.group-detail-participant-list__school {
+  color: rgba(var(--primarycolor), 0.55);
+}
+
+.group-detail-participant-list__coach {
+  color: rgba(var(--primarycolor), 0.45);
+}
+
+.group-detail-participant-list__item--winner .group-detail-participant-list__name,
+.group-detail-participant-list__item--winner .group-detail-participant-list__num {
+  color: #c17a1a;
+}
+
+.group-detail-participant-list__item--winner .group-detail-participant-list__school {
+  color: #c17a1a;
+  opacity: 0.9;
+}
+
+.group-detail-participant-list__item--winner .group-detail-participant-list__coach {
+  color: #c17a1a;
+  opacity: 0.9;
+}
+
+.group-detail-participant-list__crown {
+  filter: drop-shadow(0 1px 2px rgba(198, 115, 25, 0.5));
+}
+
+.group-detail-participant-list__item--myteam .group-detail-participant-list__name,
+.group-detail-participant-list__item--myteam .group-detail-participant-list__num {
+  color: #0099cc;
+}
+
+.group-detail-participant-list__item--myteam .group-detail-participant-list__school {
+  color: rgba(0, 153, 204, 0.75);
+}
+
+.group-detail-participant-list__item--myteam .group-detail-participant-list__coach {
+  color: rgba(0, 153, 204, 0.6);
+}
+
+
+.athletic-api-group-list-cstm {
+  position: relative;
+}
+
+.athletic-api-group-list-cstm .group-detail-participant-list__num {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 09 april 2026 starts here */
+.grouping_stage .homebox .card-table thead th,
+.grouping_stage .homebox .card-table tbody td {
+  font-size: 15px !important;
+}
+
+/* 09 april 2026 starts here */
+
+/* Internal-like calendar panel styles for individual group-detail */
+.rightpanel .datepickercontainer .calendar {
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Keep the side calendar compact like internal screenshot. */
+:host ::ng-deep .rightpanel .fc {
+  font-size: 0.85rem;
+}
+
+:host ::ng-deep .rightpanel .fc .fc-toolbar {
+  margin-bottom: 0.5rem;
+}
+
+/* Athletic Winners tab — compact card, light body, centered title + list block, gold + crown when iswin */
+.athletic-winner-card {
+  border-radius: 14px;
+  overflow: hidden;
+  max-width: 100%;
+  background: #fff;
+  color: #4a4a4a;
+  border: 1px solid rgba(209, 130, 94, 0.28);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.athletic-winner-card__header {
+  background: #4db6a5;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #fff;
+  text-align: center;
+}
+
+.athletic-winner-card__header-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.athletic-winner-card__body {
+  padding: 1rem 1rem 0.85rem;
+  text-align: center;
+  background: linear-gradient(180deg, #fff9f5 0%, #fdf2ec 100%);
+}
+
+.athletic-winner-card__sport {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  color: #c45d2e;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* Center the list as a block under the sport title (same visual axis) */
+.athletic-winner-card__players-outer {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.athletic-winner-card__players {
+  margin: 0;
+  text-align: left;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.athletic-winner-card__player-row {
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: #3a3a3a;
+}
+
+.athletic-winner-card__player-row:last-child {
+  margin-bottom: 0;
+}
+
+.athletic-winner-card__player-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  justify-content: flex-start;
+}
+
+.athletic-winner-card__rank {
+  flex-shrink: 0;
+  min-width: 1.35rem;
+  font-weight: 700;
+  color: #c45d2e;
+}
+
+.athletic-winner-card__rank--winner {
+  color: #b8860b;
+  text-shadow: none;
+}
+
+.athletic-winner-card__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.athletic-winner-card__name--winner {
+  font-weight: 700;
+  color: #b8860b;
+  text-shadow: none;
+}
+
+.athletic-winner-card__crown {
+  margin-left: 2px;
+  margin-top: 1px;
+  filter: drop-shadow(0 1px 1px rgba(184, 134, 11, 0.35));
+}
+
+.athletic-winner-card__name-sub {
+  padding-left: 1.75rem;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(60, 60, 60, 0.62);
+  line-height: 1.3;
+  text-align: start;
+}
+
+.athletic-winner-card__name-sub--winner {
+  color: rgba(184, 134, 11, 0.9);
+}
+
+.athletic-winner-card__footer {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(209, 130, 94, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #5c4a42;
+}
+
+.athletic-winner-card__field-icon {
+  opacity: 0.75;
+  filter: brightness(0.35);
+}
+
+.athletic-winner-card__status-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.athletic-live-card {
+  background: linear-gradient(180deg,
+      rgba(var(--primarycolor), 0.95) 0%,
+      rgba(var(--primarycolor), 0.85) 100%);
+  border: 1px solid rgba(var(--primarycolor), 0.2);
+  border-radius: 14px;
+  color: #fff;
+  padding: 14px 18px;
+}
+
+.athletic-live-card__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  margin-bottom: 4px;
+}
+
+.athletic-live-card__status {
+  background: rgba(var(--primarycolor), 0.12);
+  color: rgba(var(--primarycolor), 1);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  border: 1px solid rgba(var(--white), 0.8);
+  background-color: rgba(var(--white), 0.95);
+}
+
+.athletic-live-card__location-pill {
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  background: #01ab9e;
+  border: 2px solid #fdd63c;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.athletic-live-card__field {
+  font-size: 13px;
+  text-decoration: underline;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.athletic-live-card__duration {
+  text-align: center;
+  font-size: 38px;
+  font-weight: 700;
+  margin: 10px 0 6px;
+  color: #fff;
+  line-height: 1.05;
+}
+
+.athletic-live-card__players {
+  margin-top: 8px;
+}
+
+/* Rank 1–3: medal colors on player name only (not row / school / crown) */
+.athletic-live-card__players .athletic-player-name--gold {
+  color: #fff176;
+}
+
+.athletic-live-card__players .athletic-player-name--silver {
+  color: #eceff1;
+}
+
+.athletic-live-card__players .athletic-player-name--bronze {
+  color: #ffcc80;
+}
+
+.athletic-live-card__roles {
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  margin-top: 10px;
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(110px, 1fr));
+  gap: 10px;
+  font-size: 12px;
+  color: #fff;
+}
+
+.athletic-live-card__roles>div {
+  padding: 0 8px;
+}
+
+.athletic-live-card__roles>div:not(:first-child) {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.athletic-live-card__roles i {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.calendar-details i img {
+  margin-top: -7px;
+}
+
+.game_schedule_info ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.game_schedule_info .locationblock {
+  border-radius: 25px;
+}
+
+/* FullCalendar overrides: apply styles inside calendar DOM */
+:host ::ng-deep .fc-event.fc-event-start.fc-event-end.fc-event-past {
+  margin: 0;
+}
+
+:host ::ng-deep .fc-event-past.fc-event-end.fc-daygrid-event .fc-event-title,
+:host ::ng-deep .fc-event-future.fc-event-end.fc-daygrid-event .fc-event-title {
+  top: -10px;
+  transform: translate(-50%, 0px);
+  left: 50%;
+  overflow: unset;
+}
+
+:host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame {
+  position: relative;
+}
+
+:host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame .fc-daygrid-day-events {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  min-height: 0;
+}
+
+:host ::ng-deep .fc-daygrid-body-balanced tr:has(.fc-daygrid-more-link) {
+  position: relative;
+  z-index: 2;
+}
+
+:host-context([dir="rtl"]) .grouping_stage .homebox .card-table .Participantsteam tbody td:nth-last-child(1),
+:host-context([dir="rtl"]) .grouping_stage .homebox .card-table thead th:nth-last-child(1) {
+  text-align: right !important;
+}
+
+:host-context([dir="rtl"]) .athletic-standing-table td:nth-child(2) {
+  text-align: right;
+}
+
+:host-context([dir="rtl"]) .groupstagegroups.nav-tabs {
+  padding: 0;
+}
+
+:host-context([dir="rtl"]) .athletic-api-group-list-cstm .group-detail-participant-list__num {
+  left: unset;
+  right: 0;
+  margin-inline: 0px 6px;
+}
+
+:host-context([dir="rtl"]) .group-detail-participant-list {
+  padding: 0px;
+}
+
+:host-context([dir="rtl"]) .athletic-api-group-list-cstm.pl-3 {
+  padding: 0px 16px 0px 8px !important;
+}
+
+:host-context([dir="rtl"]) .accordion .card-body ul li .group-detail-participant-list__name {
+  margin: 0;
+}
+
+:host-context([dir="rtl"]) .athletic-live-card__players .small {
+  text-align: right;
+}
+
+
+:host-context([dir="rtl"]) .athletic-live-card__roles div:not(:first-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
+    border-left: none;
+}
+
+:host-context([dir="rtl"]) .athletic-live-card__roles i {
+    margin-right: 0;
+    margin-left: 4px;
+}
+
+:host-context([dir="rtl"]) .athletic-live-card__roles {
+  text-align: right;
+}

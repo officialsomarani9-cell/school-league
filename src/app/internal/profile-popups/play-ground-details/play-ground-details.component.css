@@ -1,0 +1,182 @@
+/* Field registration – match mobile design */
+
+.field-reg-mobile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+/* Orange header */
+.field-reg-mobile .field-reg-header {
+  background: rgba(var(--primarycolor)) !important;
+  color: rgba(var(--white));
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 0;
+  flex-shrink: 0;
+}
+
+.field-reg-mobile .field-reg-header h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: rgba(var(--white));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.field-reg-mobile .field-reg-header h4 i {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.field-reg-mobile .field-reg-edit-btn {
+  border: none;
+  border-radius: 5px;
+  background: rgba(var(--white), 0.2);
+  color: rgba(var(--white));
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+.field-reg-mobile .field-reg-edit-btn:hover {
+  background: rgba(var(--white), 0.3);
+}
+
+/* Body: white, generous spacing */
+.field-reg-mobile .modal-body.bg-white {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: #fff;
+}
+
+/* .field-reg-mobile .register_steptwo {
+  max-width: 480px;
+  margin: 0 auto;
+} */
+
+/* Instruction section: icon left, title bold dark, subtitle lighter grey */
+.field-reg-mobile .field-reg-instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.field-reg-mobile .field-reg-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.field-reg-mobile .field-reg-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.field-reg-mobile .field-reg-subtitle {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Dropdown: white bg, light grey border, rounded, card-like */
+.field-reg-mobile .field-reg-dropdown-wrap {
+  margin-bottom: 24px;
+}
+
+.field-reg-mobile .field-reg-dropdown-wrap .field-reg-select {
+  width: 100%;
+}
+
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-mdc-form-field,
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-form-field {
+  width: 100%;
+}
+
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-mdc-text-field-wrapper,
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-form-field-flex {
+  background: #fff !important;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 0 14px;
+  min-height: 48px;
+  align-items: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-mdc-form-field-subscript-wrapper,
+::ng-deep .field-reg-mobile .field-reg-dropdown-wrap .mat-form-field-subscript-wrapper {
+  display: none;
+}
+
+.field-reg-mobile .field-reg-error {
+  font-size: 0.75rem;
+  margin-top: 6px;
+}
+
+/* Field Location: bold dark label */
+.field-reg-mobile .field-reg-map-section {
+  margin-bottom: 24px;
+}
+
+.field-reg-mobile .field-reg-section-label {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.field-reg-mobile .field-reg-map-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  min-height: 220px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.field-reg-mobile .field-reg-map-wrap agm-map {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: 12px;
+}
+
+/* Update button: full-width orange */
+.field-reg-mobile .field-reg-update-btn {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(var(--white));
+  background: rgba(var(--primarycolor));
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.field-reg-mobile .field-reg-update-btn:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.field-reg-mobile .field-reg-update-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RTL */
+body[dir="rtl"] .field-reg-mobile .field-reg-header h4 i img {
+  transform: rotate(180deg);
+}

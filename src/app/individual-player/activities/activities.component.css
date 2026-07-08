@@ -1,0 +1,1022 @@
+.game_schedule_info li {
+    background: transparent !important;
+    border: 0;
+    width: 46%;
+}
+.playerteam_pop{
+    margin-top: 100px;
+}
+.activity_block h6 {
+    /* white-space: nowrap; */
+    overflow: hidden;
+    /* text-overflow: ellipsis; */
+    /* width: 160px; */
+}
+
+.activity_block .clamp label {
+    cursor: pointer;
+}
+
+.activity_block .clamp {
+    display: -webkit-box!important;
+    -webkit-box-orient: vertical;
+    overflow: hidden!important;  
+    white-space: normal;
+} 
+
+.activity_block .clamp.clamp1 {
+    white-space: nowrap;
+}
+
+.game_schedule_info li>div {
+    /* overflow: hidden; */
+    /* background: linear-gradient( 0%, rgba(var(--primarycolor)) 100%); */
+    background: linear-gradient(180deg, rgba(var(--primarycolor), 0.89) 0%, rgba(var(--primarycolor)) 100%);
+
+    border: 1px solid #EAEAEA;
+    border-radius: 16px;
+}
+
+.filter-btn h4 {
+    font-size: 15px !important;
+}
+
+.upcoming_button li {
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+}
+
+.team_details {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 112px;
+    max-height: 92px;
+}
+
+.team_details h6 {
+    font-size: 14px;
+    margin-bottom: 0;
+    line-height: 25px;
+    color: rgba(var(--white));
+    display: inline-block;
+}
+
+.team_details label {
+    position: relative;
+    cursor: default;
+}
+
+.team_details label:hover,
+.team_details h6:hover,
+.activity_block p span:hover {
+    text-decoration: underline;
+}
+
+/* Player / school names are no longer opening a modal; avoid "clickable" affordance */
+.team_details h6,
+.team_details p,
+.team_details label {
+    cursor: default;
+}
+.team_details label:hover,
+.team_details h6:hover,
+.team_details p:hover {
+    text-decoration: none;
+}
+
+/* 
+.team_details label:before {
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background: rgba(var(--white));
+    bottom: 0px;
+    width: 100%;
+    height: 1px;
+} */
+
+#myActivites .team_details p {
+    text-overflow: ellipsis;
+}
+.team_details label {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+    /* white-space: nowrap; */
+    /* max-width: 100px; */
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    top: 5px;
+}
+
+.upcoming_button li.active {
+    background-color: rgba(var(--primarycolor)) !important;
+}
+
+/* City league sub-stage buttons (Grouping / Final knockout) - spacing like General/Regional/Elite tabs */
+.city_league_sub_tabs .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.city_league_sub_tabs .nav-item {
+    position: relative;
+    flex: 0 0 auto;
+}
+.city_league_sub_tabs .nav-link {
+    font-size: 14px;
+    text-align: center;
+    width: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background: rgba(var(--white));
+    border: 1px solid #e6e6e6;
+    color: rgba(var(--primarycolor));
+}
+.city_league_sub_tabs .nav-link.active {
+    background: rgb(var(--primarycolor));
+    color: rgba(var(--white));
+    border: 2px solid rgb(var(--yellow)) !important;
+}
+
+.filter-set .btn.btn-primary {
+    background: rgba(var(--primarycolor)) !important;
+    border: none !important;
+}
+
+.filter-btn .bi-caret-down-fill {
+    color: rgba(var(--primarycolor)) !important;
+}
+
+.game_schedule_info .team_details ul.list li>p {
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.team_details h6 {
+    font-size: 14px !important;
+    border-bottom: 1px solid rgba(var(--white), 0);
+}
+
+.text-decoration-underline:hover::before {
+    background: rgba(var(--textsecondary));
+}
+
+.game_schedule_info .location-details p {
+    font-size: 10px !important;
+}
+
+.view_details {
+    background: #01ab9e;
+    font-size: 12px;
+}
+
+.game_schedule_info .view_details:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    /* white-space: nowrap; */
+    overflow: hidden;
+    /* text-overflow: ellipsis; */
+}
+
+/* School dropdown styling to match other filters */
+.filterBox .outline_players .mat-form-field,
+.outline_players .mat-form-field,
+.filterBox .form-group.outline_players .mat-form-field,
+.form-group.outline_players .mat-form-field {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    line-height: 1 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .form-group.outline_players,
+.form-group.outline_players {
+    margin-bottom: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-wrapper,
+.outline_players .mat-form-field-wrapper,
+.filterBox .form-group.outline_players .mat-form-field-wrapper,
+.form-group.outline_players .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-subscript-wrapper,
+.outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-flex,
+.outline_players .mat-form-field-flex,
+.filterBox .form-group.outline_players .mat-form-field-flex,
+.form-group.outline_players .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-infix,
+.outline_players .mat-form-field-infix,
+.filterBox .form-group.outline_players .mat-form-field-infix,
+.form-group.outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-select-trigger,
+.filterBox .outline_players .mat-mdc-select-trigger,
+.outline_players .mat-select-trigger,
+.outline_players .mat-mdc-select-trigger,
+.filterBox .form-group.outline_players .mat-select-trigger,
+.filterBox .form-group.outline_players .mat-mdc-select-trigger,
+.form-group.outline_players .mat-select-trigger,
+.form-group.outline_players .mat-mdc-select-trigger {
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+    line-height: 1.2 !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 10px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-infix,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    top: 0 !important;
+    height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    border-width: 1px !important;
+    height: 38px !important;
+}
+
+.myactivityform .outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    padding: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-select-trigger,
+.myactivityform .outline_players .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+.school-dropdown-fix .mat-form-field-wrapper {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-infix {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+}
+
+.school-dropdown-fix .mat-select-trigger,
+.school-dropdown-fix .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.school-dropdown-fix > div >div >div +div{
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+}
+
+.winner-popup-wrapper {
+    background: linear-gradient(180deg, #f8f9fc 0%, #eef2f8 100%);
+    border: 1px solid #e0e6ef;
+    box-shadow: 0 14px 34px rgba(20, 34, 66, 0.2);
+    border-radius: 24px;
+    padding: 20px 22px 22px;
+    width: 100%;
+    max-width: 520px;
+    min-width: 460px;
+    margin: 0 auto;
+}
+
+.winner-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.winner-popup-title {
+    margin: 0;
+    color: rgba(var(--primarycolor));
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.winner-close-btn {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(var(--primarycolor), 0.16);
+    color: #7c1d2d;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.winner-close-mark {
+    font-size: 24px;
+    transform: translateY(-1px);
+}
+
+.winner-close-btn:hover {
+    background: rgba(var(--primarycolor), 0.2);
+}
+
+.winner-option {
+    background: #fff;
+    border: 1px solid #d9e2ef;
+    border-radius: 14px;
+    min-height: 78px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.winner-option:hover {
+    border-color: rgba(var(--primarycolor), 0.35);
+    box-shadow: 0 6px 14px rgba(20, 34, 66, 0.1);
+}
+
+.winner-option:has(input[type="radio"]:checked) {
+    border-color: rgba(var(--primarycolor), 0.65);
+    box-shadow: 0 10px 22px rgba(20, 34, 66, 0.14);
+}
+
+.winner-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: rgba(var(--primarycolor));
+    margin: 0;
+}
+
+.winner-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(var(--primarycolor), 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.winner-avatar i {
+    font-size: 22px;
+    color: rgba(var(--primarycolor));
+    line-height: 1;
+}
+
+.winner-name {
+    color: #1e2838;
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.winner-reason-wrap {
+    width: 100%;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.winner-reason-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e2838;
+    margin-bottom: 8px;
+}
+
+.winner-reason-select {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #d9e2ef;
+    min-height: 48px;
+    font-size: 16px;
+    padding: 10px 14px;
+    background-color: #fff;
+}
+
+.winner-both-withdraw-wrap {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 6px;
+}
+
+.winner-both-withdraw-btn {
+    background: #fff;
+    color: rgba(var(--primarycolor));
+    border: 2px solid rgba(var(--primarycolor), 0.45);
+    min-width: 220px;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 8px 18px;
+    transition: all 0.2s ease;
+}
+
+.winner-both-withdraw-btn:hover {
+    background: rgba(var(--primarycolor), 0.08);
+}
+
+.winner-submit-wrap {
+    text-align: center;
+    margin-top: 14px;
+}
+
+.winner-submit-btn {
+    background: rgba(var(--primarycolor));
+    color: #fff;
+    border: 0;
+    min-width: 150px;
+    min-height: 44px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 8px 18px;
+    box-shadow: 0 8px 18px rgba(var(--primarycolor), 0.28);
+    transition: all 0.2s ease;
+}
+
+.winner-submit-btn:hover:not(:disabled) {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+.winner-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.winner-view-popup-wrapper {
+    background: linear-gradient(180deg, rgba(248, 249, 252, 0.92) 0%, rgba(238, 242, 248, 0.92) 100%);
+}
+
+.winner-view-options .winner-view-option {
+    cursor: default;
+}
+
+.winner-view-options .winner-view-option:hover {
+    border-color: rgba(var(--primarycolor), 0.35);
+    box-shadow: none;
+}
+
+.winner-view-reason-wrap {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding: 6px 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.winner-view-reason-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e2838;
+    margin-bottom: 6px;
+}
+
+.winner-view-reason-value {
+    background: rgba(var(--primarycolor), 0.08);
+    border: 1px solid rgba(var(--primarycolor), 0.18);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e2838;
+}
+
+.winner-update-btn {
+    min-width: 220px;
+}
+
+@media (max-width: 576px) {
+    .winner-popup-wrapper {
+        min-width: 0;
+        max-width: 94vw;
+        padding: 16px;
+    }
+}
+
+/* Athletic Add Result: same winner-popup shell, per-lane MIN / SC / MS */
+.athletic-heat-empty {
+    color: #1e2838;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.athletic-heat-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.athletic-heat-row {
+    background: #fff;
+    border: 1px solid #d9e2ef;
+    border-radius: 14px;
+    min-height: 78px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    transition: all 0.2s ease;
+}
+
+.athletic-heat-row:hover {
+    border-color: rgba(var(--primarycolor), 0.35);
+    box-shadow: 0 6px 14px rgba(20, 34, 66, 0.1);
+}
+
+.athletic-heat-avatar {
+    flex-shrink: 0;
+}
+
+.athletic-heat-name {
+    flex: 1 1 120px;
+    min-width: 100px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.athletic-heat-times {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    flex: 1 1 200px;
+    justify-content: flex-end;
+}
+
+.athletic-time-field {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.athletic-time-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #5a6578;
+    letter-spacing: normal;
+    display: block;
+    max-width: 104px;
+    text-align: center;
+    line-height: 1.25;
+    white-space: normal;
+}
+
+.athletic-time-input {
+    width: 52px;
+    min-width: 48px;
+    height: 40px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 10px;
+    border: 1px solid #d9e2ef;
+    background: #f8fafc;
+}
+
+.athletic-time-input:focus {
+    border-color: rgba(var(--primarycolor), 0.55);
+    background: #fff;
+    box-shadow: 0 0 0 2px rgba(var(--primarycolor), 0.12);
+    outline: none;
+}
+
+.athletic-heat-distance-row {
+    align-items: flex-end;
+}
+
+.athletic-dist-colon {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e2838;
+    padding-bottom: 8px;
+    line-height: 1;
+    user-select: none;
+}
+
+.athletic-heat-popup-subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: #5a6578;
+}
+
+/* Athletic Add / View / Edit result — match category block */
+.athletic-result-match-details {
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(30, 40, 56, 0.08);
+}
+
+.athletic-view-result-wrapper .athletic-result-match-details {
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.athletic-md-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(30, 40, 56, 0.08);
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.athletic-md-row:last-of-type {
+    border-bottom: 0;
+    padding-bottom: 2px;
+}
+
+.athletic-md-label {
+    font-weight: 700;
+    color: #5a6578;
+    flex: 0 1 42%;
+}
+
+.athletic-md-value {
+    font-weight: 600;
+    color: #1e2838;
+    text-align: end;
+    flex: 1 1 48%;
+    word-break: break-word;
+}
+
+@media (max-width: 576px) {
+    .athletic-heat-times {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .athletic-heat-name {
+        font-size: 18px;
+    }
+}
+
+/* Athletic View Result — GROUP Ranking */
+.athletic-view-result-wrapper {
+    background: linear-gradient(180deg, #e8e8ea 0%, #dcdcdf 100%);
+    border: 1px solid #c8ccd4;
+}
+
+.athletic-view-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.athletic-view-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.athletic-view-back {
+    border: 0;
+    background: transparent;
+    color: rgba(var(--primarycolor));
+    padding: 4px 6px;
+    line-height: 1;
+    font-size: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.athletic-view-back:hover {
+    background: rgba(var(--primarycolor), 0.08);
+}
+
+.athletic-view-main-title {
+    margin: 0;
+    font-size: 22px;
+    flex: 1;
+}
+
+.athletic-view-close-corner {
+    flex-shrink: 0;
+}
+
+.athletic-view-subtitle {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1e2838;
+    margin: 0 0 14px;
+}
+
+.athletic-view-rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: min(52vh, 420px);
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 6px;
+}
+
+.athletic-view-rank-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 999px;
+    padding: 12px 16px;
+    border: 1px solid #e2e6ee;
+    box-shadow: 0 2px 8px rgba(20, 34, 66, 0.06);
+}
+
+.athletic-view-rank-num {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e2838;
+    min-width: 28px;
+    text-align: center;
+}
+
+.athletic-view-rank-avatar {
+    flex-shrink: 0;
+    background: rgba(101, 80, 166, 0.12);
+}
+
+.athletic-view-rank-avatar i {
+    color: #6550a6;
+}
+
+.athletic-view-rank-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e2838;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.athletic-view-rank-time {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: #1e2838;
+    flex-shrink: 0;
+}
+
+.athletic-view-edit-result-btn {
+    background: #3a3a3f;
+    color: #fff;
+    border: 0;
+    min-width: 200px;
+    min-height: 48px;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 10px 20px;
+    margin-top: 8px;
+}
+
+.athletic-view-edit-result-btn:hover {
+    filter: brightness(1.05);
+    color: #fff;
+}
+
+/* Athletics My Activities game cards: top 3 by finish time (dark card body) */
+.athletic-card-top-three {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.athletic-card-rank-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.athletic-card-rank-1 {
+    border-left: 4px solid #d4af37;
+    background: rgba(212, 175, 55, 0.12);
+}
+
+.athletic-card-rank-2 {
+    border-left: 4px solid #c0c0c0;
+    background: rgba(192, 192, 192, 0.12);
+}
+
+.athletic-card-rank-3 {
+    border-left: 4px solid #cd7f32;
+    background: rgba(205, 127, 50, 0.12);
+}
+
+.athletic-card-rank-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    min-width: 22px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.athletic-card-rank-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.athletic-card-rank-time {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+}
+
+@media (max-width: 576px) {
+    .athletic-view-rank-row {
+        padding: 10px 12px;
+    }
+
+    .athletic-view-main-title {
+        font-size: 18px;
+    }
+}
+
+
+/*  Start for Athletic Participants Display */
+.player-scroll-box {
+    max-height: 80px;
+    width: 80%;              /* control width */
+    overflow-y: auto;
+    padding: 6px;
+  
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+  
+    color: white;
+    font-size: 12px;
+  
+    text-align: center;     /* ✅ text center */
+    margin: 0 auto;         /* ✅ box center */
+  }
+  
+  /* optional scrollbar */
+  .player-scroll-box::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .player-scroll-box::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+  }
+/*  End for Athletic Participants Display */    

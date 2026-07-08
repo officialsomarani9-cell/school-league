@@ -1,0 +1,954 @@
+<div class="d-flex flex-row bg-surface-secondary" [class.rtl-mode]="getCurrentLanguage() === 'ar'" [attr.dir]="getCurrentLanguage() === 'ar' ? 'rtl' : 'ltr'">
+  <app-sidebar class="page-side-bar" [sportType]="sportType"></app-sidebar>
+  <div class="right-sidebar">
+    <!-- Top Navigation Bar -->
+    <app-top-nav [sportType]="sportType" [userName]="userName" [displayId]="displayId" [userId]="userId"></app-top-nav>
+    <div class="guest-registration-page">
+      <div class="registration-card" [ngSwitch]="currentStep">
+        <ng-container *ngSwitchCase="'registration'">
+          <div class="registration-layout">
+            <div class="form-panel" [formGroup]="registrationForm">
+
+          <div class="form-section">
+            <div class="section-title">{{ "GUEST_REGISTRATION.SELECT_ROLE" | translate }}</div>
+            <div class="chip-group">
+              <button
+                *ngFor="let role of roles"
+                type="button"
+                class="chip-button"
+                [class.chip-button--active]="role === selectedRole"
+                (click)="selectRole(role)">
+                {{ "GUEST_REGISTRATION." + role.toUpperCase() | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-section" *ngIf="selectedRole !== 'Parents'">
+            <div class="section-title">{{"GUEST_REGISTRATION.SELECT_GENDER" | translate }}</div>
+            <div class="chip-group">
+              <button
+                *ngFor="let gender of genders"
+                type="button"
+                class="chip-button"
+                [class.chip-button--active]="gender === selectedGender"
+                (click)="selectGender(gender)">
+                {{ "GUEST_REGISTRATION." + gender.toUpperCase() | translate }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-section" *ngIf="participationQuestion">
+            <p class="question">
+              {{ participationQuestion.question || (selectedRole === 'Parents' ? ("GUEST_REGISTRATION.PARENT_PARTICIPATING_QUESTION" | translate) : ("GUEST_REGISTRATION.PARTICIPATING_QUESTION" | translate)) }}
+            </p>
+            <div class="chip-group chip-group--compact">
+              <button
+                *ngFor="let option of (participationQuestion?.options || [])"
+                type="button"
+                class="chip-button"
+                [class.chip-button--active]="participationAnswer === option.value"
+                (click)="selectParticipationOption(option.value)">
+                {{ option.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" for="firstName">{{"GUEST_REGISTRATION.FIRST_NAME" | translate }}</label>
+            <input
+              id="firstName"
+              type="text"
+              class="form-control custom-input"
+              [placeholder]="'GUEST_REGISTRATION.FIRST_NAME_PH' | translate"
+              formControlName="firstName"
+              autocomplete="off"
+              maxlength="25"
+              appAllowEnglishOrArabicOnly>
+            <div class="field-error" *ngIf="isControlInvalid('firstName')">
+              {{ "GUEST_REGISTRATION.FIRST_NAME_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" for="middleName">{{"GUEST_REGISTRATION.MIDDLE_NAME" | translate }}</label>
+            <input
+              id="middleName"
+              type="text"
+              class="form-control custom-input"
+              [placeholder]="'GUEST_REGISTRATION.MIDDLE_NAME_PH' | translate"
+              formControlName="middleName"
+              autocomplete="off"
+              maxlength="25"
+              appAllowEnglishOrArabicOnly>
+            <div class="field-error" *ngIf="isControlInvalid('middleName')">
+              {{ "GUEST_REGISTRATION.MIDDLE_NAME_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" for="lastName">{{"GUEST_REGISTRATION.LAST_NAME" | translate }}</label>
+            <input
+              id="lastName"
+              type="text"
+              class="form-control custom-input"
+              [placeholder]="'GUEST_REGISTRATION.LAST_NAME_PH' | translate"
+              formControlName="lastName"
+              autocomplete="off"
+              maxlength="25"
+              appAllowEnglishOrArabicOnly>
+            <div class="field-error" *ngIf="isControlInvalid('lastName')">
+              {{ "GUEST_REGISTRATION.LAST_NAME_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="chip-group chip-group--compact chip-group--inline">
+              <button
+                *ngFor="let id of idTypes"
+                type="button"
+                class="chip-button"
+                [class.chip-button--active]="selectedIdType === id.value"
+                (click)="selectIdType(id.value)">
+                {{ "GUEST_REGISTRATION." + id.label | translate }}
+              </button>
+            </div>
+            <ng-container *ngIf="selectedIdType === 'id'; else iqamaFields">
+              <input
+                type="text"
+                class="form-control custom-input"
+                [placeholder]="'GUEST_REGISTRATION.NATIONAL_ID_PH' | translate"
+                maxlength="10"
+                formControlName="saudiId"
+                (input)="onIdInput('saudiId')"
+                (keydown)="onIdKeyDown($event, 'saudiId')">
+              <div class="field-error" *ngIf="isControlInvalid('saudiId')">
+                {{ "GUEST_REGISTRATION.VALID_NATIONAL_ID_ERROR" | translate }}
+              </div>
+            </ng-container>
+            <ng-template #iqamaFields>
+              <input
+                type="text"
+                class="form-control custom-input"
+                [placeholder]="'GUEST_REGISTRATION.IQAMA_ID_PH' | translate"
+                maxlength="10"
+                formControlName="iqamaId"
+                (input)="onIdInput('iqamaId')"
+                (keydown)="onIdKeyDown($event, 'iqamaId')">
+              <div class="field-error" *ngIf="isControlInvalid('iqamaId')">
+                {{ "GUEST_REGISTRATION.VALID_IQAMA_ID_ERROR" | translate }}
+              </div>
+              <select class="form-control custom-input" formControlName="iqamaNationality">
+                <option value="">
+                  {{ "GUEST_REGISTRATION.SELECT_NATIONALITY" | translate }}
+                </option>
+                <option *ngFor="let nationality of nationalities" [value]="nationality.code">
+                  {{ (api.currentLanguage === 'ar' || translate.currentLang === 'ar') ? (nationality.name_ar || nationality.name) : nationality.name }}
+                </option>
+              </select>
+              <div class="field-error" *ngIf="isControlInvalid('iqamaNationality')">
+                {{ "GUEST_REGISTRATION.SELECT_NATIONALITY" | translate }}
+              </div>
+            </ng-template>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" for="password">{{ "REGISTER.PASS" | translate }}</label>
+            <div class="password-input-wrapper">
+              <input
+                id="password"
+                [type]="showRegistrationPassword ? 'text' : 'password'"
+                class="form-control custom-input"
+                [placeholder]="('REGISTER.PASS_PH' | translate) || 'Enter your password'"
+                formControlName="password"
+                maxlength="10">
+              <button
+                type="button"
+                class="password-toggle-btn"
+                (click)="toggleRegistrationPasswordVisibility()"
+                tabindex="-1">
+                <svg *ngIf="!showRegistrationPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg *ngIf="showRegistrationPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="field-error" *ngIf="isControlInvalid('password')">
+              {{ ("REGISTER.PASS_REQUIRED" | translate) || "Password is required (minimum 7 characters)" }}
+            </div>
+          </div>
+
+          <div class="form-section">
+            <label class="field-label" for="confirmPassword">{{ "REGISTER.CONF_PASS" | translate }}</label>
+            <div class="password-input-wrapper">
+              <input
+                id="confirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                class="form-control custom-input"
+                [placeholder]="('REGISTER.CONF_PH' | translate) || 'Confirm your password'"
+                formControlName="confirmPassword"
+                maxlength="10">
+              <button
+                type="button"
+                class="password-toggle-btn"
+                (click)="toggleConfirmPasswordVisibility()"
+                tabindex="-1">
+                <svg *ngIf="!showConfirmPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg *ngIf="showConfirmPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="field-error" *ngIf="isControlInvalid('confirmPassword')">
+              {{ ("REGISTER.CONF_REQUIRED" | translate) || "Passwords do not match" }}
+            </div>
+            <div class="field-error" *ngIf="registrationForm.get('confirmPassword')?.hasError('passwordMismatch') && registrationForm.get('confirmPassword')?.touched">
+              {{ ("REGISTER.CONF_REQUIRED" | translate) || "Passwords do not match" }}
+            </div>
+          </div>
+
+      <button class="primary-action" type="button" (click)="startVideoFlow()">
+        {{"GUEST_REGISTRATION.CONTINUE_WATCHING_VIDEO" | translate }}
+          </button>
+          <button class="skip-action" type="button" (click)="onSkipRegistration()">
+            {{ "GUEST_REGISTRATION.SKIP" | translate }}
+          </button>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-content">
+            <!-- <div class="hero-logo">
+              <img src="assets/images/white-logo.svg" alt="Almadaris League Logo" />
+            </div> -->
+            <!-- <h6>Some heading would be here</h6>
+            <p>Some subheading would be here</p> -->
+            <!-- <div class="hero-illustration">
+              <img class="object-fit-contain" src="assets/images/register_Participation.svg" alt="stadium illustration" />
+            </div> -->
+          </div>
+
+          <!-- <div class="hero-footer">
+            <img src="assets/images/footer_logo.png" alt="">
+            <img src="assets/images/footer_logo1.png" alt="">
+          </div> -->
+        </div>
+          </div>
+        </ng-container>
+        <ng-container *ngSwitchCase="'splash'">
+          <div class="splash-video-panel">
+            <!-- Loading state - show only one spinner -->
+            <div class="splash-video-loading" *ngIf="isSplashVideoLoading && !splashVideoUrl">
+              <div class="loading-spinner"></div>
+              <!-- <p>{{ ("GUEST_REGISTRATION.LOADING_SPLASH_VIDEO" | translate) || "Loading video..." }}</p> -->
+            </div>
+
+            <!-- Video content -->
+            <div class="splash-video-wrapper" *ngIf="splashVideoUrl">
+              <!-- Title above video -->
+              <div class="splash-video-title-card">
+                <h6 class="splash-video-title">{{ splashVideoTitle }}</h6>
+              </div>
+
+              <!-- Video player container -->
+              <div class="splash-video-player-container">
+                <video
+                  #splashVideoPlayer
+                  class="splash-video-player"
+                  [src]="splashVideoUrl"
+                  [poster]="splashVideoThumbnailUrl"
+                  autoplay
+                  playsinline
+                  preload="metadata"
+                  muted
+                  controls
+                  controlsList="nodownload noremoteplayback noplaybackrate"
+                  (ended)="onSplashVideoCompleted()"
+                  (loadedmetadata)="onSplashVideoMetadataLoaded()"
+                  (timeupdate)="onSplashVideoTimeUpdate()"
+                  (waiting)="onSplashVideoWaiting()"
+                  (canplay)="onSplashVideoCanPlay()"
+                  (play)="onSplashVideoPlay()">
+                  {{ ("GUEST_REGISTRATION.VIDEO_NOT_SUPPORTED" | translate) || "Your browser does not support the video tag." }}
+                </video>
+                
+                <!-- Video loading spinner - show when video is buffering or loading -->
+                <div class="video-loading-overlay" *ngIf="(isVideoPlayerLoading || isVideoBuffering) && !isSplashVideoLoading">
+                  <div class="loading-spinner"></div>
+                  <!-- <p *ngIf="isVideoBuffering" class="buffering-message">{{ ("GUEST_REGISTRATION.VIDEO_BUFFERING" | translate) || "Buffering..." }}</p>
+                  <p *ngIf="!isVideoBuffering" class="loading-message">{{ ("GUEST_REGISTRATION.LOADING_VIDEO" | translate) || "Loading video..." }}</p> -->
+                </div>
+
+              </div>
+
+              <!-- Description below video -->
+              <div class="splash-video-description-card">
+                <p class="splash-video-description">{{ splashVideoDescription }}</p>
+              </div>
+
+              <!-- Download App and Continue buttons -->
+              <div class="splash-video-continue-button-container">
+                <button 
+                  type="button"
+                  class="splash-video-download-app-btn"
+                  (click)="openAppStore()">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  {{ ("GUEST_REGISTRATION.DOWNLOAD_APP" | translate) || "Download App" }}
+                </button>
+                <button 
+                  type="button"
+                  class="splash-video-continue-btn"
+                  [class.disabled]="!splashVideoWatched"
+                  [disabled]="!splashVideoWatched"
+                  (click)="onContinueToVideos()">
+                  {{ ("GUEST_REGISTRATION.CONTINUE_TO_VIDEO_PAGE" | translate) || "Continue to Video Page" }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngSwitchCase="'videos'">
+        <div class="videos-panel">
+
+          <div class="videos-header">
+          </div>
+
+          <div class="video-loading" *ngIf="isLoadingVideos">
+            <p>Loading videos...</p>
+          </div>
+          <div class="video-grid" *ngIf="!isLoadingVideos && videos.length > 0">
+            <div
+              class="video-card"
+              [class.video-card--disabled]="!isVideoEnabled(video, i)"
+              *ngFor="let video of videos; let i = index"
+              (click)="isVideoEnabled(video, i) ? openVideo(video) : null">
+              <div class="video-thumbnail">
+                <img [src]="video.thumbnailUrl || video.thumbnail" [alt]="getVideoTitle(video)" />
+                <button class="play-pulse" [class.play-pulse--disabled]="!isVideoEnabled(video, i)">
+                  <span class="triangle"></span>
+                </button>
+                <div class="video-duration">{{ getVideoDisplayTime(video) }}</div>
+                <div class="video-status-badge" [ngClass]="getStatusBadgeClass(video, i)">
+                  <svg *ngIf="video.status === 'watched' || video.status === 'completed'" class="status-check-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  {{ getStatusText(video, i) }}
+                </div>
+                <div class="video-lock-overlay" *ngIf="!isVideoEnabled(video, i)">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <p>{{ "GUEST_REGISTRATION.COMPLETE_PREVIOUS_VIDEO" | translate }}</p>
+                </div>
+              </div>
+              <div class="video-info">
+                <p class="video-title">{{ getVideoTitle(video) }}</p>
+                <div class="video-description" *ngIf="getVideoDescription(video)" [class.video-description--locked]="!isVideoEnabled(video, i)">
+                  <p class="video-description-text" [class.expanded]="video.isDescriptionExpanded && isVideoEnabled(video, i)">
+                    {{ (video.isDescriptionExpanded && isVideoEnabled(video, i)) ? getVideoDescription(video) : getTruncatedVideoDescription(video) }}
+                  </p>
+                  <button 
+                    *ngIf="isVideoDescriptionLong(video) && isVideoEnabled(video, i)"
+                    class="video-description-toggle"
+                    type="button"
+                    (click)="toggleVideoDescription(video, $event)">
+                    {{ getReadMoreLessText(video.isDescriptionExpanded || false) }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="video-empty" *ngIf="!isLoadingVideos && videos.length === 0">
+            <p>No videos available</p>
+          </div>
+
+          <div class="videos-footer">
+            <p>{{"GUEST_REGISTRATION.PAGE_VIDEO" | translate }} {{ watchedCount }} {{"GUEST_REGISTRATION.PAGE_VIDEO_1" | translate }} {{ videos.length }} {{"GUEST_REGISTRATION.PAGE_VIDEO_2" | translate }}</p>
+            <button 
+              class="primary-action" 
+              type="button"  
+              (click)="continueToQuiz()"
+              [disabled]="watchedCount < videos.length || videos.length === 0">
+              {{"GUEST_REGISTRATION.CONTINUE_TO_QUIZ" | translate }}
+            </button>
+          </div>
+        </div>
+        </ng-container>
+        <ng-container *ngSwitchCase="'survey'">
+          <div class="survey-panel">
+
+            <div class="survey-header">
+            </div>
+
+            <h5 class="survey-instruction">{{ "GUEST_REGISTRATION.ANSWER_FOLLOWING_QUESTIONS" | translate }}</h5>
+            <p class="survey-subheading">{{ "REGISTER.ALL_FIELDS_MANDATORY" | translate }}</p>
+
+            <div class="survey-empty" *ngIf="surveyQuestions.length === 0">
+              <p>{{ "GUEST_REGISTRATION.NO_QUESTIONS_AVAILABLE" | translate }}</p>
+            </div>
+
+            <div class="survey-grid" *ngIf="surveyQuestions.length > 0">
+              <div class="survey-question" *ngFor="let question of surveyQuestions; let i = index">
+                <div class="question-label">
+                  {{ question.id || (i + 1) }}. 
+                  <span> {{ getQuestionText(question) }}</span>
+                  <span class="required-asterisk">*</span>
+                </div>
+                <div class="survey-options" [class.disabled]="areAnswersSubmitted || isExamAlreadyTaken">
+                  <label
+                    *ngFor="let option of question.options"
+                    class="survey-option-label"
+                    [class.selected]="question.selected === option.value"
+                    [class.disabled]="areAnswersSubmitted || isExamAlreadyTaken">
+                    <input
+                      type="radio"
+                      [name]="'question_' + question._id"
+                      [value]="option.value"
+                      [checked]="question.selected === option.value"
+                      [disabled]="areAnswersSubmitted || isExamAlreadyTaken"
+                      (change)="onAnswerChange(question, convertToString(option.value))"
+                      class="survey-radio">
+                    <span class="survey-option-text" 
+                          [title]="getOptionText(option)">
+                      {{ getOptionText(option) }}
+                    </span>
+                  </label>
+                </div>
+                <div class="question-feedback" [class.question-feedback--wrong]="question.status === 'wrong'">
+                  <ng-container [ngSwitch]="question.status">
+                    <span *ngSwitchCase="'correct'" class="status-pill status-pill--success">
+                      {{ "GUEST_REGISTRATION.CORRECT_ANS" | translate }}
+                    </span>
+                    <div *ngSwitchCase="'wrong'">
+                      <span class="status-pill status-pill--danger">
+                        {{ "GUEST_REGISTRATION.WRONG_ANS" | translate }}
+                      </span>
+                      <div class="correct-answer-text" *ngIf="getCorrectAnswerText(question)">
+                        {{ "GUEST_REGISTRATION.THE_CORRECT_ANSWER" | translate }} {{ getCorrectAnswerText(question) }}
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+
+            <div class="survey-experience">
+              <div class="rating-card" [class.disabled]="areAnswersSubmitted || isExamAlreadyTaken">
+                <h5>{{ "GUEST_REGISTRATION.RATE_YOUR_EXPERIENCE" | translate }}</h5>
+                <div class="rating-stars">
+                  <button
+                    *ngFor="let star of [1,2,3,4,5]"
+                    type="button"
+                    [class.is-filled]="star <= starRating"
+                    [disabled]="areAnswersSubmitted || isExamAlreadyTaken"
+                    (click)="areAnswersSubmitted || isExamAlreadyTaken ? null : (starRating = star)">
+                    ★
+                  </button>
+                </div>
+              </div>
+              <div class="opinion-card" [class.disabled]="areAnswersSubmitted || isExamAlreadyTaken">
+                <h5 [style.text-align]="getCurrentLanguage() === 'ar' ? 'right' : 'left'" [style.direction]="getCurrentLanguage() === 'ar' ? 'rtl' : 'ltr'">{{ "GUEST_REGISTRATION.WRITE_YOUR_OPINION" | translate }}</h5>
+                <textarea 
+                  [(ngModel)]="opinion" 
+                  [placeholder]="'GUEST_REGISTRATION.WRITE_YOUR_OPINION_PLACEHOLDER' | translate" 
+                  maxlength="200" 
+                  appAllowEnglishOrArabicOnly
+                  [disabled]="areAnswersSubmitted || isExamAlreadyTaken"></textarea>
+              </div>
+            </div>
+
+            <div class="survey-actions">
+              <button 
+                *ngIf="!areAnswersSubmitted && !isExamAlreadyTaken" 
+                class="primary-action" 
+                type="button" 
+                (click)="submitQuizAnswers()"
+                [disabled]="isSubmitting">
+                <span *ngIf="!isSubmitting">{{ "GUEST_REGISTRATION.SUBMIT" | translate }}</span>
+                <span *ngIf="isSubmitting">{{ "GUEST_REGISTRATION.SUBMITTING" | translate }}</span>
+              </button>
+              <button 
+                *ngIf="areAnswersSubmitted || isExamAlreadyTaken" 
+                class="primary-action" 
+                type="button" 
+                (click)="viewSurveyResults()">
+                {{ "GUEST_REGISTRATION.VIEW_RESULTS" | translate }}
+              </button>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngSwitchCase="'score'">
+          <div class="score-panel">
+
+            <div class="score-header">
+            </div>
+
+            <div class="score-content">
+              <h1 class="congratulations animate-congratulations">{{ "GUEST_REGISTRATION.CONGRSS" | translate }}</h1>
+              <p class="score-text animate-score-text" style="font-size: 20px !important;margin-top: 40px;">{{ "GUEST_REGISTRATION.ANS" | translate }} {{ correctAnswersCount }} {{ "GUEST_REGISTRATION.OUTOF" | translate }} {{ totalQuestionsCount }} {{ "GUEST_REGISTRATION.CORRECT" | translate }}.</p>
+            </div>
+
+            <div class="score-actions">
+              <button class="primary-action animate-button" type="button" (click)="viewCertificate()">
+                <span class="button-content">
+                  {{ "GUEST_REGISTRATION.VIEW_CERTIFICATE" | translate }}
+                </span>
+              </button>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container *ngSwitchCase="'certificate'">
+          <div class="certificate-panel">
+
+            <div class="certificate-header">
+            </div>
+
+            <div class="certificate-container">
+              <!-- Player Certificate (Male) -->
+              <div *ngIf="selectedRole === 'Players' && selectedGender === 'Male'" class="certificate-card player-certificate player_male_certificate" id="certificate-content" [style.background-image]="'url(assets/images/certificate/certificate_bg.jpg)'">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="player-certificate-content">
+                  <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid" width="150"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير للطالب:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .استمر في العمل بجد، فأنت نجم المستقبل</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">استمر في العمل بجد، فأنت نجم المستقبل.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sinceregratitude and <br class="d-lg-block d-none"/> appreciation to the student:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the  School <br class="d-lg-none d-block"/>League workshop.</h3>
+                    <h3 class="certificate-english-description">Keep working hard, for you are the star of the future.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Player Certificates (Female) -->
+              <div *ngIf="selectedRole === 'Players' && selectedGender === 'Female'" class="certificate-card player-certificate player_famale_certificate" id="certificate-content">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="player-certificate-content">
+                   <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير للطالبة:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .استمري في العمل بجد، فأنت نجمة المستقبل</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">استمري في العمل بجد، فأنت نجمة المستقبل.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sincere gratitude and <br class="d-lg-block d-none"/> appreciation to the student:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the School League workshop.</h3>
+                    <h3 class="certificate-english-description">You are an important partner in creating the star of the future.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parent Certificate (Male) -->
+              <div *ngIf="selectedRole === 'Parents' && selectedGender === 'Male'" class="certificate-card parent-certificate parent_male_certificate" id="certificate-content">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="parent-certificate-content">
+                   <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid"  width="150"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير لولي الأمر:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .أنت شريك أساسي في صناعة نجم المستقبل</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">أنت شريك أساسي في صناعة نجم المستقبل.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sincere gratitude and <br class="d-lg-block d-none"/> appreciation to the parent:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the School League workshop.</h3>
+                    <h3 class="certificate-english-description">You are an important partner in creating the star of the future.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Parent Certificate (Female) -->
+              <div *ngIf="selectedRole === 'Parents' && selectedGender === 'Female'" class="certificate-card parent-certificate parent_female_certificate" id="certificate-content">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="parent-certificate-content">
+                   <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid"  width="150"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير لولي الأمر:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .أنت شريكة أساسية في صناعة نجمة المستقبل</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">أنت شريك أساسي في صناعة نجم المستقبل.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sincere gratitude and <br class="d-lg-block d-none"/> appreciation to the parent:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the School League workshop.</h3>
+                    <h3 class="certificate-english-description">You are an important partner in creating the star of the future.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Teacher Certificate (Male) -->
+              <div *ngIf="selectedRole === 'Teacher' && selectedGender === 'Male'" class="certificate-card teacher-certificate teacher_male_certificate" id="certificate-content">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="teacher-certificate-content">
+                  <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid"  width="150"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير للمعلم:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .أنت شريك أساسي في بناء مستقبل الطلاب</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">أنت شريك أساسي في بناء مستقبل الطلاب.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sincere gratitude and <br class="d-lg-block d-none"/> appreciation to the teacher:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the School League workshop.</h3>
+                    <h3 class="certificate-english-description">You are an important partner in building the future of the students.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Teacher Certificate (Female) -->
+              <div *ngIf="selectedRole === 'Teacher' && selectedGender === 'Female'" class="certificate-card teacher-certificate teacher_female_certificate" id="certificate-content">
+                <button class="certificate-download" type="button" (click)="downloadCertificate()" title="Download Certificate">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                </button>
+                <div class="certificate-pattern"></div>
+                <div class="teacher-certificate-content">
+                  <div class="certificate-arabic-logo">
+                    <figure>
+                      <img src="assets/images/certificate/school_league_logo.svg" alt="" class="img-fluid"  width="150"/>
+                    </figure>
+                  </div>
+                  <!-- Arabic Content -->
+                  <div *ngIf="getCurrentLanguage() === 'ar'">
+                    <h3 class="certificate-english-header">تتقدم إدارة مشروع دوري المدارس بجزيل الشكر والتقدير للمعلمة:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <!-- <p class="certificate-arabic-message">.شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس
+                      .أنت شريكة أساسية في بناء مستقبل الطالبات</p> -->
+                      <h3 class="certificate-english-description">شكرا لمشاركتك وحضورك في ورشة عمل دوري المدارس.</h3>
+                      <h3 class="certificate-english-description">أنت شريكة أساسية في بناء مستقبل الطالبات.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">جيل اليوم يصنع إنجازات المستقبل</h4>
+                  </div>
+                  <!-- English Content -->
+                  <div *ngIf="getCurrentLanguage() === 'en'">
+                    <h3 class="certificate-english-header">The School League Project Management extends its sincere gratitude and <br class="d-lg-block d-none"/> appreciation to the teacher:</h3>
+                    <h1 class="certificate-name-english">{{ username }}</h1>
+                    <h3 class="certificate-english-description">Thank you for your participation and attendance at the School League workshop.</h3>
+                    <h3 class="certificate-english-description">You are an important partner in building the future of the students.</h3>
+                    <div class="certificate-divider"></div>
+                    <h4 class="certificate-english-footer">Today's generation creates the achievements of the future</h4>
+                  </div>
+                  <div class="certificate-arabic-bottomlogo">
+                    <figure>
+                      <img src="assets/images/certificate/logos_bottom.svg" alt="" class="img-fluid"/>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-share">
+              <button type="button" class="social-icon-btn" (click)="openSocialMedia('whatsapp')" title="Open WhatsApp">
+                <img src="assets/images/whatsapp (1).svg" alt="whatsapp" />
+              </button>
+              <button type="button" class="social-icon-btn" (click)="openSocialMedia('instagram')" title="Open Instagram">
+                <img src="assets/images/instagram (1).svg" alt="instagram" />
+              </button>
+              <button type="button" class="social-icon-btn" (click)="openSocialMedia('linkedin')" title="Open LinkedIn">
+                <img src="assets/images/linkedin (1).svg" alt="linkedin" />
+              </button>
+              <button type="button" class="social-icon-btn" (click)="downloadCertificate()" title="Download Certificate">
+                <img src="assets/images/Group 79246223 (1).svg" alt="Download" />
+              </button>
+              <button type="button" class="social-icon-btn" (click)="openSocialMedia('twitter')" title="Open Twitter">
+                <img src="assets/images/X.svg" alt="twitter" />
+              </button>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Account Created Modal -->
+<div
+  class="account-activation-modal-overlay"
+  *ngIf="showAccountCreatedModal"
+  (click)="onAccountCreatedConfirmed()"
+>
+  <div class="account-activation-modal account-created-modal" (click)="$event.stopPropagation()">
+    <!-- <div class="modal-header-section">
+      <h6 class="modal-title">
+        {{ accountCreatedMessage }}
+      </h6>
+      <button class="modal-close-btn" (click)="onAccountCreatedConfirmed()" type="button">
+        <span>&times;</span>
+      </button>
+    </div> -->
+    <div class="modal-body">
+      <h6 class="modal-title">{{ accountCreatedMessage }}</h6>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="modal-btn modal-btn-primary" (click)="onAccountCreatedConfirmed()">
+        {{ "COMMON.OK" | translate }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" *ngIf="selectedVideo">
+  <div class="video-modal__backdrop" (click)="closeVideoModal()"></div>
+  <div class="video-modal__content">
+    <button class="video-modal__close" (click)="closeVideoModal()">×</button>
+    <h3>{{ selectedVideo.title }}</h3>
+    <div class="video-wrapper">
+      <video
+        *ngIf="selectedVideo"
+        #videoPlayer
+        controls
+        preload="metadata"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
+        [src]="selectedVideo.originalUrl || selectedVideo.source || selectedVideo.url || selectedVideo.videoUrl"
+        [poster]="selectedVideo.thumbnailUrl || selectedVideo.thumbnail"
+        (loadedmetadata)="onVideoLoaded($event)"
+        (play)="onVideoPlay($event)"
+        (timeupdate)="onVideoTimeUpdate($event)"
+        (ended)="onVideoEnded($event)"
+        (pause)="onVideoPause($event)"
+        (seeked)="onVideoSeeked($event)"
+        (error)="onVideoError($event)"
+        (loadstart)="onVideoLoadStart($event)">
+        Your browser does not support HTML video.
+      </video>
+      <div class="video-loading-overlay" *ngIf="isVideoLoading">
+        <p>Loading video...</p>
+      </div>
+      <div class="video-error-message" *ngIf="videoError">
+        <p>{{ videoError }}</p>
+        <button (click)="retryVideoLoad()">Retry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Account Activation Modal -->
+<div class="account-activation-modal-overlay" *ngIf="showAccountActivationModal" (click)="closeAccountActivationModal()">
+  <div class="account-activation-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header-section">
+      <h2 class="modal-title">Account activation</h2>
+      <button class="modal-close-btn" (click)="closeAccountActivationModal()" type="button">
+        <span>&times;</span>
+      </button>
+    </div>
+    
+    <!-- <div class="modal-info-banner">
+      <span>Please verify your ID</span>
+    </div> -->
+
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="modal-form">
+      <div class="modal-form-group">
+        <label for="loginId" class="modal-label">ID Number</label>
+        <input
+          id="loginId"
+          type="text"
+          class="modal-input"
+          formControlName="id"
+          placeholder="Enter your ID number"
+          maxlength="10"
+          [class.error]="loginForm.get('id')?.invalid && (loginForm.get('id')?.dirty || loginForm.get('id')?.touched)">
+        <div class="modal-error" *ngIf="
+          loginForm.get('id')?.hasError('required') &&
+          loginForm.get('id')?.touched &&
+          !(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))
+        ">
+          {{ "REGISTER.IQAMA_REQUIRED" | translate }}
+        </div>
+        <div class="modal-error" *ngIf="(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))">
+          {{ "REGISTER.ID_NO_LEN" | translate }}
+        </div>
+        <div class="modal-error" *ngIf="loginForm.get('id')?.hasError('pattern') &&
+          !(loginForm.get('id')?.hasError('minlength') || loginForm.get('id')?.hasError('maxlength'))">
+          {{ "LOGIN.VALID_LOGIN_ID" | translate }}
+        </div>
+      </div>
+
+      <div class="modal-form-group">
+        <label for="loginPassword" class="modal-label">Password</label>
+        <div class="password-input-wrapper">
+          <input
+            id="loginPassword"
+            [type]="showPassword ? 'text' : 'password'"
+            class="modal-input"
+            formControlName="password"
+            placeholder="Enter your password"
+            [class.error]="loginForm.get('password')?.invalid && (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)">
+          <button
+            type="button"
+            class="password-toggle-btn"
+            (click)="togglePasswordVisibility()"
+            tabindex="-1">
+            <svg *ngIf="!showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg *ngIf="showPassword" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-error" *ngIf="
+          loginForm.get('password')?.hasError('required') &&
+          loginForm.get('password')?.touched
+        ">
+          {{ "LOGIN.PASS_REQUIRED" | translate }}
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-btn-outline" (click)="closeAccountActivationModal()">
+          {{ "LOGIN.LOGIN" | translate }}
+        </button>
+        <button type="submit" class="modal-btn modal-btn-primary" [disabled]="isLoggingIn || !loginForm.valid">
+          <span *ngIf="!isLoggingIn">{{ "REGISTER.SIGNUP" | translate }}</span>
+          <span *ngIf="isLoggingIn">Loading...</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

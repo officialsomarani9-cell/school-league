@@ -1,0 +1,370 @@
+.my_team.card {
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+
+.card_img_table span img {
+    margin-left: -10px;
+    width: 44px;
+    border-radius: 50%;
+    height: 44px;
+    border: 1px solid #ddd;
+    padding: 1px;
+    background: rgba(var(--white));
+}
+
+.card_img_table p {
+    font-size: 16px !important;
+    margin-bottom: 0;
+}
+.no-border .btn-outline-secondary {
+    border-radius: 0 !important;
+  }
+.card_img_table span p {
+    background: rgba(var(--primarycolor));
+    font-size: 16px;
+    color: rgba(var(--white));
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-left: -20px;
+}
+
+.card_img_table {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.card_img_table span {
+    font-size: 88px;
+    color: #773dbd;
+    font-weight: 500;
+    margin-left: 25px;
+    display: flex;
+    align-items: center;
+}
+
+.card-table tbody th h6 {
+    color: rgba(var(--black));
+}
+
+.arrow {
+    width: 30px;
+    height: 30px;
+    background: #01AB9E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.playersblock {
+    background-color: rgba(1, 171, 157, 0.116);
+
+}
+
+.playerlisting {
+    max-height: 250px;
+    height: auto;
+    overflow-y: auto;
+}
+
+.player_list ul {
+    padding-left: 0;
+    padding-right: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 30px;
+
+}
+
+.player_list li {
+    padding: 10px 0;
+    border-radius: 8px;
+    background-color: rgba(var(--white));
+    border: 1px solid rgba(var(--white));
+    display: inline-block;
+    width: 100%;
+    height: max-content;
+    position: relative;
+}
+
+.player_list li:not(:last-child) {
+    margin-bottom: 20px;
+}
+.player_list li .tootltip_alert{
+transform: none !important;
+}
+.games_type .player_list li:not(:last-child) {
+    border-bottom: 0.5px solid #d5d5d5;
+    margin-bottom: 0;
+    border-radius: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.accordion-content {
+    display: none;
+}
+
+.edit_widthdraw .btn-outline-secondary {
+    border: 1px solid rgba(var(--primarycolor)) !important;
+    background-color: rgba(var(--white));
+    border-radius: 0 0 12px 0;
+}
+
+.edit_widthdraw .btn-secondary {
+    border: 1px solid rgba(var(--primarycolor)) !important;
+    background: rgba(var(--primarycolor));
+    border-radius: 0 !important;
+}
+
+.edit_widthdraw {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/**/
+.general_title_leaguetable li {
+    display: inline-block;
+    width: 35.6%;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.general_title_leaguetable li:first-child {
+    padding-left: 37px;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(2) span {
+    width: 100%;
+    font-size: 12px;
+    color: #646464;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(2) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.general_title_leaguetable {
+    list-style: none;
+    background-image: linear-gradient(rgba(var(--primarycolor), 0.02), rgba(var(--primarycolor), 0.141));
+    margin-bottom: 0;
+    padding: 20px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid #DDD;
+}
+
+.generalLeaguetable mat-accordion .mat-expansion-panel {
+    box-shadow: unset;
+    border: 1px solid #DDD;
+}
+
+.row.pagi-position.report ul {
+    margin-bottom: 0;
+}
+
+mat-panel-title.mat-expansion-panel-header-title:first-child {
+    flex-grow: initial;
+    font-size: 28px;
+    margin-right: 28px;
+}
+
+.generalLeaguetable .mat-expansion-panel-header {
+    height: 70px;
+    padding: 0px 20px;
+}
+
+/* .generalLeaguetable mat-expansion-panel-header {
+
+} */
+.generalLeaguetable .mat-expansion-panel-spacing {
+    margin: 0;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title p:not(:first-child) {
+    padding-right: 10px;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title p {
+    margin-bottom: 0;
+    /* padding-right: 23px; */
+    padding-right: 4px;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title {
+    width: 10%;
+    min-width: 20px;
+}
+
+.generalLeaguetable mat-panel-title.mat-expansion-panel-header-title:last-child {
+    justify-content: flex-end;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title span img {
+    margin-left: -5px;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title span,
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title span i {
+    display: flex;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title span p {
+    padding-right: 0 !important;
+    background: rgba(var(--primarycolor));
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px !important;
+    color: rgba(var(--white));
+    margin-left: -5px;
+}
+
+.mat-expansion-panel-body {
+    background: #E6F7F6;
+}
+
+.generalLeaguetable mat-expansion-panel-header.mat-expanded .mat-expansion-panel-header-title .arrow i {
+    transform: none;
+    transition: all ease-in-out 0.5s;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title .arrow i {
+    transform: rotatex(180deg);
+    transition: all ease-in-out 0.5s;
+}
+
+.mat-content.mat-content-hide-toggle .arrow i {
+    transition: all ease-in-out 0.5s;
+}
+
+.footer_buttons .btn:disabled {}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(2) {
+    min-width: 125px;
+}
+
+.generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(3) {
+    min-width: 250px !important;
+}
+
+.regional_league li button {
+    border-color: rgba(var(--primarycolor), 0.2) !important;
+}
+
+@media (min-width: 991px) {
+    .tournament_knockout button {
+        padding: 15px 35px;
+    }
+}
+
+@media (max-width: 767px) {
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title p {
+        padding-right: 20px;
+    }
+
+    mat-panel-title.mat-expansion-panel-header-title:first-child {
+        font-size: 18px;
+        margin-right: 18px;
+    }
+
+    .player_list ul {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .mat-expansion-panel-header-title,
+    .mat-expansion-panel-header-description {
+        margin-right: 8px;
+    }
+
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(3) {
+        min-width: 160px !important;
+    }
+
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(2) {
+        min-width: 105px;
+    }
+
+    .generalLeaguetable .mat-expansion-panel-header {
+        padding: 0 10px;
+    }
+
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title span img {
+        margin-left: -15px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(3) {
+        min-width: 120px !important;
+    }
+}
+
+@media (max-width: 475.98px) {
+    .generalLeaguetable mat-expansion-panel-header .mat-expansion-panel-header-title:nth-child(3) {
+        min-width: 95px !important;
+    }
+}
+
+/* Team name display styles - matching guest-user component */
+h6 label.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+h6 label.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+h6 label.clamp.mb-2 {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+    margin-bottom: 8px;
+}
+
+h6 label.clamp .expand-ellipsis {
+    color: rgba(var(--primarycolor), 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline;
+}
+
+h6 label.clamp .expand-ellipsis:hover {
+    color: rgba(var(--primarycolor), 1) !important;
+    text-decoration: underline !important;
+}
+
+/* Ensure label is clickable when it contains truncated text */
+h6 label.clamp:has(.expand-ellipsis) {
+    cursor: pointer;
+}

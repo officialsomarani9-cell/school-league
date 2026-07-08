@@ -1,0 +1,34 @@
+.dashboard-cards .card-body {
+    background: #F4F4F9;
+    border-radius: 16px;
+    box-shadow: none;
+    border: 0;
+    padding: 15px !important;
+    cursor: pointer;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.dashboard-cards .card-body:hover {
+    background: #222C89;
+  }
+  
+  .dashboard-cards .card-body .card-icon label {
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 100%;
+  }
+  
+  .dashboard-cards .card-body .card-icon label span {
+    width: unset;
+  }
+
+  .dashboard-cards .card-body:hover span,
+.dashboard-cards .card-body:hover p {
+  color: #fff;
+}

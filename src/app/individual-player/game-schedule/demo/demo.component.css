@@ -1,0 +1,107 @@
+/* Same as internal demo; nav uses Bootstrap btn-link instead of mat-button */
+.calendar.calenderEvents {
+  font-family: Arial, sans-serif;
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: 15px;
+}
+
+.calenderEvents .header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: rgb(var(--primarycolor));
+  color: #fff;
+  font-size: 20px;
+}
+
+.calenderEvents .header .calendar-nav-btn {
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+}
+
+.calenderEvents .days {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+.calenderEvents .scroll-container {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.calenderEvents .selected-day {
+}
+
+.calenderEvents .day {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  width: 60px;
+  height: 90px;
+  padding: 25px 0;
+  border: 1px solid #ddd;
+  text-align: center;
+  position: relative;
+  justify-content: space-evenly;
+}
+.calenderEvents .day p {
+  display: none;
+}
+.calenderEvents .day li.past img {
+  background: grey;
+}
+.calenderEvents .day li.current img {
+  background: rgba(var(--primarycolor));
+}
+.calenderEvents .day li {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+}
+.calenderEvents .day li span {
+  width: 100%;
+  position: absolute;
+  top: 0px;
+  font-size: 15px;
+  text-shadow: 2px 0 #fff, -2px 0 #fff, 0 2px #fff, 0 -2px #fff, 1px 1px #fff,
+    -1px -1px #fff, 1px -1px #fff, -1px 1px #fff;
+  font-weight: bold;
+  color: #000;
+}
+.calenderEvents .day li img {
+  background: #01ab9e;
+  border-radius: 50% !important;
+  padding: 4px;
+  margin-top: -54px;
+}
+.calenderEvents .current-day {
+  background-color: rgb(var(--primarycolor));
+  color: #fff;
+}
+.day.selected-day {
+  background: #222c89;
+}
+.day.selected-day {
+  background-color: rgb(var(--primarycolor));
+}
+.selected-day span {
+  color: #fff;
+}

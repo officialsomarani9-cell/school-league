@@ -1,0 +1,130 @@
+<div
+      class="option-modal thank_account bg-white overflow-hidden"
+      style="border-radius: 12px"
+    >
+      <div
+        class="modal-header text-center justify-content-center"
+        style="padding-top: 5px !important; padding-bottom: 5px !important"
+      >
+        <h5 class="mb-0 p-3 font-weight-bold">
+          {{ "LEAGUE.ARE_YOU_SURE_REPLACE" | translate }} 
+        </h5>
+      </div>
+<mat-stepper [linear]="true" #stepper>
+  <mat-step [stepControl]="firstFormGroup" *ngIf="combinedDataForReplace?.length >= 1">
+    <form [formGroup]="firstFormGroup">
+      <ng-template matStepLabel>
+        <span>
+          {{api.currentLanguage == 'en' ? combinedDataForReplace[0].en : combinedDataForReplace[0].ar}} -> {{api.currentLanguage == 'en' ? combinedDataForReplace[0].rep_en : combinedDataForReplace[0].rep_ar}}
+        </span>
+      </ng-template>
+      <div class="modal-body">
+          <textarea
+            placeholder="{{ 'LEAGUE.REPLACE_PLACEHOLDER' | translate }}"
+            class=""
+            style="min-height: 200px"
+            formControlName="reason1"
+          ></textarea>
+          <div
+            class="text-danger text-left"
+            *ngIf="
+              firstFormGroup.controls['reason1'].hasError('required') &&
+              firstFormGroup.controls['reason1'].touched
+            "
+          >
+            {{ "LEAGUE.REPLACE_REASON" | translate }}
+          </div>
+        <!-- <button mat-button matStepperNext>{{'COMMON.NEXT' | translate}}</button> -->
+        <div
+            class="d-flex align-items-center pt-3 footer_buttons"
+            style="gap: 12px"
+          >
+            <button
+              type="button"
+              class="btn btn-outline-primary w-50"
+              (click)="api.hideModal()"
+            >
+              {{ "COMMON.CANCEL" | translate }}
+            </button>
+            <button
+              type="submit"
+              [disabled]="btnDisabled"
+              class="btn btn-primary w-50"
+              (click)="submitFirstForm()"
+            >
+              {{ combinedDataForReplace?.length == 1 ? ("COMMON.SUBMIT" | translate) : ("COMMON.NEXT" | translate) }}
+            </button>
+          </div>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step [stepControl]="secondFormGroup" *ngIf="combinedDataForReplace?.length >= 2">
+    <form [formGroup]="secondFormGroup">
+      <ng-template matStepLabel>
+        <span (click)="submitFirstForm()">{{api.currentLanguage == 'en' ? combinedDataForReplace[1].en : combinedDataForReplace[1].ar}} -> {{api.currentLanguage == 'en' ? combinedDataForReplace[1].rep_en : combinedDataForReplace[1].rep_ar}}
+        </span>
+      </ng-template>
+      <div class="modal-body">
+          <textarea
+            placeholder="{{ 'LEAGUE.REPLACE_PLACEHOLDER' | translate }}"
+            class=""
+            style="min-height: 200px"
+            formControlName="reason2"
+          ></textarea>
+          <div
+            class="text-danger text-left"
+            *ngIf="
+              secondFormGroup.controls['reason2'].hasError('required') &&
+              secondFormGroup.controls['reason2'].touched
+            "
+          >
+            {{ "LEAGUE.REPLACE_REASON" | translate }}
+          </div>
+      <div class="d-flex align-items-center pt-3 footer_buttons"
+            style="gap: 12px">
+        <button matStepperPrevious type="button"
+              class="btn btn-outline-primary w-50">{{'COMMON.PREV' | translate}}</button>
+        <button
+              type="submit"
+              [disabled]="btnDisabled"
+              class="btn btn-primary w-50" 
+              (click)="submitSecondFormGroup()"
+            >
+              {{ combinedDataForReplace?.length == 2 ? ("COMMON.SUBMIT" | translate) :  ('COMMON.NEXT' | translate) }}
+            </button>
+      </div>
+    </div>
+    </form>
+  </mat-step>
+  <mat-step *ngIf="combinedDataForReplace?.length == 3">
+    <form [formGroup]="thirdFormGroup">
+    <ng-template matStepLabel>
+      <span (click)="submitSecondFormGroup()">{{api.currentLanguage == 'en' ? combinedDataForReplace[2].en : combinedDataForReplace[2].ar}} -> {{api.currentLanguage == 'en' ? combinedDataForReplace[2].rep_en : combinedDataForReplace[2].rep_ar}}
+      </span></ng-template>
+    <div class="modal-body">
+          <textarea
+            placeholder="{{ 'LEAGUE.REPLACE_PLACEHOLDER' | translate }}"
+            class=""
+            style="min-height: 200px"
+            formControlName="reason3"
+          ></textarea>
+          <div
+            class="text-danger text-left"
+            *ngIf="
+              thirdFormGroup.controls['reason3'].hasError('required') &&
+              thirdFormGroup.controls['reason3'].touched
+            "
+          >
+            {{ "LEAGUE.REPLACE_REASON" | translate }}
+          </div>
+    <div class="d-flex align-items-center pt-3 footer_buttons"
+            style="gap: 12px">
+      <button matStepperPrevious type="button"
+              class="btn btn-outline-primary w-50">{{'COMMON.PREV' | translate}}</button>
+      <button class="btn btn-primary w-50 " (click)="submitThirdFormGroup()">{{'COMMON.SUBMIT' | translate}}</button>
+    </div>
+  </div>
+  </form>
+  </mat-step>
+</mat-stepper>
+</div>

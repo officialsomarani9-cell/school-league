@@ -1,0 +1,588 @@
+<div *ngIf="pendingMatches?.length"
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      <h5 class="league-status-title mb-3">{{ 'LEAGUE.PENDING' | translate }}</h5>
+      <ul
+        class="align-items-start list-style-none pl-0 pr-0"
+        *ngFor="let data of pendingMatches; let i = index"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"
+                  ><img src="assets/images/ic_post_location_green.svg" alt=""
+                /></i>
+                <p class="mb-0">
+                  <span *ngIf="actualSportType === 'athletic' || actualSportType === 'taekwondo'">
+                    {{ getLocation(data) }}
+                  </span>
+                  <span *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+                    {{
+                      api.currentLanguage == "en"
+                        ? data?.cityInfo?.en
+                        : data?.cityInfo?.ar
+                    }}
+                  </span>
+                  | {{ data?.formattedStartTime || "--" }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Athletic: multi-player (teamMatchesOfGroup) or legacy single-player -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto athletic-popup-players-scroll">
+                <div class="text-center mb-3" *ngFor="let p of getAthleticMatchPlayersForPopup(data)">
+                  <h6 class="mb-1">{{ getAthleticPopupPlayerName(p) }}</h6>
+                  <p class="mb-0" style="color: #646464">{{ getAthleticPopupPlayerSchool(p) }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && !getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-center">
+                  <div class="col-12 text-center">
+                    <h6>{{ getPlayerName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerSchool(data) }}
+                    </p>
+                    <p class="mb-0 mt-2" style="color: #646464; font-size: 0.9rem;">
+                      {{ getSportInfo(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Taekwondo: Player A vs Player B View -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb">
+                    <h6>{{ getPlayerAName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerASchool(data) }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="getTaekwondoDurationDisplay(data)">
+                      {{ getTaekwondoDurationDisplay(data) }} {{ "LEAGUE.MINS" | translate }}
+                    </h6>
+                    <h6 *ngIf="!getTaekwondoDurationDisplay(data)">VS</h6>
+                  </div>
+                  <div class="col-5 arb_eng">
+                    <h6>{{ getPlayerBName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerBSchool(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Sports: Team vs Team View -->
+            <div class="team_details py-3" *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_a_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_a_SchoolInfo?.en
+                          : data?.teamId_a_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="sportType != 'volleyball'">{{data?.teamId_a_count || '0'}} -
+                      {{data?.teamId_b_count || '0'}}</h6>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && !data?.volleyball_results?.result_a?.isResultAdded &&!data?.volleyball_results?.result_b?.isResultAdded && !data?.volleyball_results?.result_c?.isResultAdded">
+                      0 - 0</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_a?.isResultAdded">
+                      {{data?.volleyball_results?.result_a?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_a?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_b?.isResultAdded">
+                      {{data?.volleyball_results?.result_b?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_b?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_c?.isResultAdded">
+                      {{data?.volleyball_results?.result_c?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_c?.teamId_b_count}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_b_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_b_SchoolInfo?.en
+                          : data?.teamId_b_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="upcomingMatches?.length"
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      <h5 class="league-status-title mb-3">{{ 'LEAGUE.UPCOMING' | translate }}</h5>
+      <ul
+        class="align-items-start list-style-none pl-0 pr-0"
+        *ngFor="let data of upcomingMatches; let i = index"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"
+                  ><img src="assets/images/ic_post_location_green.svg" alt=""
+                /></i>
+                <p class="mb-0">
+                  <span *ngIf="actualSportType === 'athletic' || actualSportType === 'taekwondo'">
+                    {{ getLocation(data) }}
+                  </span>
+                  <span *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+                    {{
+                      api.currentLanguage == "en"
+                        ? data?.cityInfo?.en
+                        : data?.cityInfo?.ar
+                    }}
+                  </span>
+                  | {{ data?.formattedStartTime || "--" }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Athletic: multi-player (teamMatchesOfGroup) or legacy single-player -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto athletic-popup-players-scroll">
+                <div class="text-center mb-3" *ngFor="let p of getAthleticMatchPlayersForPopup(data)">
+                  <h6 class="mb-1">{{ getAthleticPopupPlayerName(p) }}</h6>
+                  <p class="mb-0" style="color: #646464">{{ getAthleticPopupPlayerSchool(p) }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && !getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-center">
+                  <div class="col-12 text-center">
+                    <h6>{{ getPlayerName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerSchool(data) }}
+                    </p>
+                    <p class="mb-0 mt-2" style="color: #646464; font-size: 0.9rem;">
+                      {{ getSportInfo(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Taekwondo: Player A vs Player B View -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb">
+                    <h6>{{ getPlayerAName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerASchool(data) }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="getTaekwondoDurationDisplay(data)">
+                      {{ getTaekwondoDurationDisplay(data) }} {{ "LEAGUE.MINS" | translate }}
+                    </h6>
+                    <h6 *ngIf="!getTaekwondoDurationDisplay(data)">VS</h6>
+                  </div>
+                  <div class="col-5 arb_eng">
+                    <h6>{{ getPlayerBName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerBSchool(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Sports: Team vs Team View -->
+            <div class="team_details py-3" *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_a_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_a_SchoolInfo?.en
+                          : data?.teamId_a_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="sportType != 'volleyball'">{{data?.teamId_a_count || '0'}} -
+                      {{data?.teamId_b_count || '0'}}</h6>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && !data?.volleyball_results?.result_a?.isResultAdded &&!data?.volleyball_results?.result_b?.isResultAdded && !data?.volleyball_results?.result_c?.isResultAdded">
+                      0 - 0</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_a?.isResultAdded">
+                      {{data?.volleyball_results?.result_a?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_a?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_b?.isResultAdded">
+                      {{data?.volleyball_results?.result_b?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_b?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_c?.isResultAdded">
+                      {{data?.volleyball_results?.result_c?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_c?.teamId_b_count}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_b_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_b_SchoolInfo?.en
+                          : data?.teamId_b_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="ongoingMatches?.length"
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      <h5 class="league-status-title mb-3">{{ 'LEAGUE.ONGOING' | translate }}</h5>
+      <ul
+        class="align-items-start list-style-none pl-0 pr-0"
+        *ngFor="let data of ongoingMatches; let i = index"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"
+                  ><img src="assets/images/ic_post_location_green.svg" alt=""
+                /></i>
+                <p class="mb-0">
+                  <span *ngIf="actualSportType === 'athletic' || actualSportType === 'taekwondo'">
+                    {{ getLocation(data) }}
+                  </span>
+                  <span *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+                    {{
+                      api.currentLanguage == "en"
+                        ? data?.cityInfo?.en
+                        : data?.cityInfo?.ar
+                    }}
+                  </span>
+                  | {{ data?.formattedStartTime || "--" }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Athletic: multi-player (teamMatchesOfGroup) or legacy single-player -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto athletic-popup-players-scroll">
+                <div class="text-center mb-3" *ngFor="let p of getAthleticMatchPlayersForPopup(data)">
+                  <h6 class="mb-1">{{ getAthleticPopupPlayerName(p) }}</h6>
+                  <p class="mb-0" style="color: #646464">{{ getAthleticPopupPlayerSchool(p) }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && !getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-center">
+                  <div class="col-12 text-center">
+                    <h6>{{ getPlayerName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerSchool(data) }}
+                    </p>
+                    <p class="mb-0 mt-2" style="color: #646464; font-size: 0.9rem;">
+                      {{ getSportInfo(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Taekwondo: Player A vs Player B View -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb">
+                    <h6>{{ getPlayerAName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerASchool(data) }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="getTaekwondoDurationDisplay(data)">
+                      {{ getTaekwondoDurationDisplay(data) }} {{ "LEAGUE.MINS" | translate }}
+                    </h6>
+                    <h6 *ngIf="!getTaekwondoDurationDisplay(data)">VS</h6>
+                  </div>
+                  <div class="col-5 arb_eng">
+                    <h6>{{ getPlayerBName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerBSchool(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Sports: Team vs Team View -->
+            <div class="team_details py-3" *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_a_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_a_SchoolInfo?.en
+                          : data?.teamId_a_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="sportType != 'volleyball'">{{data?.teamId_a_count || '0'}} -
+                      {{data?.teamId_b_count || '0'}}</h6>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && !data?.volleyball_results?.result_a?.isResultAdded &&!data?.volleyball_results?.result_b?.isResultAdded && !data?.volleyball_results?.result_c?.isResultAdded">
+                      0 - 0</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_a?.isResultAdded">
+                      {{data?.volleyball_results?.result_a?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_a?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_b?.isResultAdded">
+                      {{data?.volleyball_results?.result_b?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_b?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_c?.isResultAdded">
+                      {{data?.volleyball_results?.result_c?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_c?.teamId_b_count}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_b_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_b_SchoolInfo?.en
+                          : data?.teamId_b_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="completedMatches?.length"
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      <h5 class="league-status-title mb-3">{{ 'LEAGUE.COMPLETED' | translate }}</h5>
+      <ul
+        class="align-items-start list-style-none pl-0 pr-0"
+        *ngFor="let data of completedMatches; let i = index"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"
+                  ><img src="assets/images/ic_post_location_green.svg" alt=""
+                /></i>
+                <p class="mb-0">
+                  <span *ngIf="actualSportType === 'athletic' || actualSportType === 'taekwondo'">
+                    {{ getLocation(data) }}
+                  </span>
+                  <span *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+                    {{
+                      api.currentLanguage == "en"
+                        ? data?.cityInfo?.en
+                        : data?.cityInfo?.ar
+                    }}
+                  </span>
+                  | {{ data?.formattedStartTime || "--" }}
+                </p>
+              </div>
+            </div>
+
+            <!-- Athletic: multi-player (teamMatchesOfGroup) or legacy single-player -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto athletic-popup-players-scroll">
+                <div class="text-center mb-3" *ngFor="let p of getAthleticMatchPlayersForPopup(data)">
+                  <h6 class="mb-1">{{ getAthleticPopupPlayerName(p) }}</h6>
+                  <p class="mb-0" style="color: #646464">{{ getAthleticPopupPlayerSchool(p) }}</p>
+                </div>
+              </div>
+            </div>
+            <div class="team_details py-3" *ngIf="actualSportType === 'athletic' && !getAthleticMatchPlayersForPopup(data).length">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-center">
+                  <div class="col-12 text-center">
+                    <h6>{{ getPlayerName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerSchool(data) }}
+                    </p>
+                    <p class="mb-0 mt-2" style="color: #646464; font-size: 0.9rem;">
+                      {{ getSportInfo(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Taekwondo: Player A vs Player B View -->
+            <div class="team_details py-3" *ngIf="actualSportType === 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb">
+                    <h6>{{ getPlayerAName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerASchool(data) }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="getTaekwondoDurationDisplay(data)">
+                      {{ getTaekwondoDurationDisplay(data) }} {{ "LEAGUE.MINS" | translate }}
+                    </h6>
+                    <h6 *ngIf="!getTaekwondoDurationDisplay(data)">VS</h6>
+                  </div>
+                  <div class="col-5 arb_eng">
+                    <h6>{{ getPlayerBName(data) }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{ getPlayerBSchool(data) }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Regular Sports: Team vs Team View -->
+            <div class="team_details py-3" *ngIf="actualSportType !== 'athletic' && actualSportType !== 'taekwondo'">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_a_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_a_SchoolInfo?.en
+                          : data?.teamId_a_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <h6 *ngIf="sportType != 'volleyball'">{{data?.teamId_a_count || '0'}} -
+                      {{data?.teamId_b_count || '0'}}</h6>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && !data?.volleyball_results?.result_a?.isResultAdded &&!data?.volleyball_results?.result_b?.isResultAdded && !data?.volleyball_results?.result_c?.isResultAdded">
+                      0 - 0</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_a?.isResultAdded">
+                      {{data?.volleyball_results?.result_a?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_a?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_b?.isResultAdded">
+                      {{data?.volleyball_results?.result_b?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_b?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_c?.isResultAdded">
+                      {{data?.volleyball_results?.result_c?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_c?.teamId_b_count}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_b_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_b_SchoolInfo?.en
+                          : data?.teamId_b_SchoolInfo?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,56 @@
+<div class="report creat_teamnew custom-team-class">
+  <div class="modal-header profile_header_pop d-flex justify-content-between align-items-center">
+    <h4 class="mb-0 text-white">
+      <i>
+        <img
+          src="../../../assets/images/arrow_left.svg"
+          alt=""
+          (click)="close()"
+          style="cursor: pointer"
+        />
+      </i>
+      {{ 'REGISTER.PLAYERS_REG' | translate }}
+    </h4>
+    <small class="shut" aria-label="Close" (click)="close()">
+      <img src="assets/images/close.svg" alt="" />
+      <img src="assets/images/details_cross.png" alt="" />
+    </small>
+  </div>
+
+  <div class="modal-body">
+    <div class="teamplayer form-fields">
+      <!-- Single mat-stepper hosting both steps: team registration then player registration -->
+      <mat-stepper linear #stepper>
+        <!-- STEP 1: Team (sport, education level, optional weight/sport name) -->
+        <mat-step>
+          <ng-template matStepLabel>{{ 'REGISTER.TEAM_REG' | translate }}</ng-template>
+          <!-- Reuse existing team-registration popup component for team step logic.
+               Hide its internal modal header to avoid duplicate header bars.
+               When editing, pass role and recievedPlayerId so it can prefill from getPlayerDetail. -->
+          <app-individual-player-team-registration
+            [hideHeader]="true"
+            [role]="role"
+            [recievedPlayerId]="recievedPlayerId"
+            (continueWithSelections)="onContinueWithSelections($event, stepper)"
+          ></app-individual-player-team-registration>
+        </mat-step>
+
+        <!-- STEP 2: Player registration -->
+        <mat-step>
+          <ng-template matStepLabel>{{ 'REGISTER.PLAYERS_REG' | translate }}</ng-template>
+          <!-- Reuse existing add-player popup component for player step logic.
+               Hide its internal modal header so we don't get a double red header bar. -->
+          <app-individual-player-add-player
+            [role]="role"
+            [recievedPlayerId]="recievedPlayerId"
+            [registrationSelections]="registrationSelections"
+            [hideHeader]="true"
+            (playerAddedOrEdited)="onPlayerAddedOrEdited($event)"
+            (finalSubmit)="onFinalSubmit($event)"
+          ></app-individual-player-add-player>
+        </mat-step>
+      </mat-stepper>
+    </div>
+  </div>
+</div>
+

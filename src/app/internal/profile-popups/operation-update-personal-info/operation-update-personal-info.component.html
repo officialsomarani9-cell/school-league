@@ -1,0 +1,25 @@
+<div class="update-personal-info-popup">
+  <div class="popup-overlay">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+      <!-- Personal Information Popup Component -->
+      <div *ngIf="!showContractPopup && !showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <app-personal-information-popup (afterSubmit)="afterPersonalInfoSubmit($event)"></app-personal-information-popup>
+      </div>
+
+      <!-- Contract Popup Component -->
+      <div *ngIf="showContractPopup && !showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <app-contract-popup 
+          [updateView]="true"
+          [hideBackArrow]="true"
+          (finalSubmit)="onContractSubmit($event)">
+        </app-contract-popup>
+      </div>
+
+      <!-- Play Ground Details Popup Component -->
+      <div *ngIf="showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <app-play-ground-details></app-play-ground-details>
+      </div>
+    </div>
+  </div>
+</div>
+

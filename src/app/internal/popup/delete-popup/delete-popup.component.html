@@ -1,0 +1,115 @@
+<div class="option-modal bg-white ng-star-inserted" style="border-radius: 8px !important; overflow: hidden">
+  <h6 type="button" class="pull-right">
+    <img src="assets/images/cross.svg" alt="" class="object-fit-contain ml-2 close" style="cursor: pointer"
+      (click)="api.hideModal()" />
+  </h6>
+  <div class="modal-header">
+    <h5 class="modal-title mb-0 text-18 text-left">
+      {{ "DELETE_ACCOUNT.DELETE_MY_ACCOUNT" | translate }}
+    </h5>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="finalSubmit()">
+    <div class="modal-body" style="padding: 20px !important">
+      <h6 class="delet_myaccount">{{ "DELETE_ACCOUNT.LABEL_DELETE" | translate }}</h6>
+      <div style="padding-bottom: 20px !important; gap: 12px">
+        <ul class="px-0 list-style-none choose-sport w-100">
+          <li style="padding: 0; border: 0; text-align: left">
+            <div class="px-0">
+              <mat-select class="border-0 px-0" formControlName="reason" (selectionChange)="onSelectReason($event)"
+                placeholder="{{ 'DELETE_ACCOUNT.REASON_PLACEHOLDER' | translate }}">
+                <mat-option value="Trouble getting started"> {{api.currentLanguage == 'en' ? 'Trouble getting started' :
+                  'مشكلة في بدء استخدام التطبيق' }} </mat-option>
+                <mat-option value="I have privacy concerns"> {{api.currentLanguage == 'en' ? 'I have privacy concerns' :
+                  'مخاوف تتعلق بالخصوصية' }} </mat-option>
+                <mat-option value="Created a second account"> {{api.currentLanguage == 'en' ? 'Created a second account'
+                  : 'انشأت حساب اخر' }} </mat-option>
+                <mat-option value="Others"> {{api.currentLanguage == 'en' ? 'Others' : 'أخرى' }} </mat-option>
+              </mat-select>
+            </div>
+            <div class="text-danger" *ngIf="form.controls['reason'].hasError('required') &&
+                                form.controls['reason'].touched">
+              {{ "DELETE_ACCOUNT.SELECT_REASON_ERROR" | translate }}
+            </div>
+          </li>
+
+          <li style="padding: 0px; border: 0;" [ngStyle]="{'display': selectedReason == 'Others' ? 'block' : 'none'}">
+              <textarea
+            placeholder="{{ 'DELETE_ACCOUNT.WRITE_REASON' | translate }}"
+            class=""
+            style="min-height: 100px;border: 1px solid rgba(127, 127, 127, 0.360195); padding: 14px"
+            formControlName="reasonBox"
+          ></textarea>
+            <div class="text-danger text-left" *ngIf="form.controls['reasonBox'].hasError('required') &&
+              form.controls['reasonBox'].touched">
+              {{ form.controls['reasonBox'].hasError('required') ? ("DELETE_ACCOUNT.WRITE_REASON_ERROR" | translate) : 'text' }}
+              
+            </div>
+          </li>
+          <li style="padding: 0; border: 0; text-align: left">
+            <mat-checkbox formcontrolname="checkbox" (change)="onCheckboxChange($event, 'checkbox')"
+              class="mat-mdc-checkbox text-left mat-accent ng-untouched ng-pristine ng-valid">
+              <div class="mdc-form-field">
+                <label for="mat-mdc-checkbox-4-input">{{
+                  "DELETE_ACCOUNT.ALL_USERS_CHECKBOX_CONFIMATION" | translate
+                  }}</label>
+              </div>
+            </mat-checkbox>
+            <div class="text-danger" *ngIf="form.get('checkbox')?.touched && form.get('checkbox')?.invalid">
+              {{ "DELETE_ACCOUNT.ALL_USERS_CHECKBOX_CONFIMATION_ERROR" | translate }}
+            </div>
+          </li>
+          <li style="padding: 0; border: 0; text-align: left" *ngIf="user?.role == 'team_manager'">
+            <mat-checkbox formcontrolname="checkbox1" (change)="onCheckboxChange($event, 'checkbox1')"
+              class="mat-mdc-checkbox text-left mat-accent ng-untouched ng-pristine ng-valid">
+              <div class="mdc-form-field">
+                <label for="mat-mdc-checkbox-4-input">{{
+                  "DELETE_ACCOUNT.PLAYER_CHECKBOX_CONFIMATION" | translate
+                  }}</label>
+              </div>
+            </mat-checkbox>
+            <div class="text-danger" *ngIf="form.controls['checkbox1'].hasError('required') &&
+                                form.controls['checkbox1'].touched">
+              {{ "DELETE_ACCOUNT.PLAYER_CHECKBOX_CONFIMATION_ERROR" | translate }}
+            </div>
+          </li>
+
+          <li style="padding: 0; border: 0; text-align: left" *ngIf="user?.role == 'play_ground_co'">
+            <mat-checkbox formcontrolname="checkbox2" (change)="onCheckboxChange($event, 'checkbox2')"
+              class="mat-mdc-checkbox text-left mat-accent ng-untouched ng-pristine ng-valid">
+              <div class="mdc-form-field">
+                <label for="mat-mdc-checkbox-4-input">{{
+                  "DELETE_ACCOUNT.PLAYER_WORKER_CHECKBOX_CONFIMATION" | translate
+                  }}</label>
+              </div>
+            </mat-checkbox>
+            <div class="text-danger" *ngIf="form.controls['checkbox2'].hasError('required') &&
+                                form.controls['checkbox2'].touched">
+              {{ "DELETE_ACCOUNT.PLAYER_WORKER_CHECKBOX_CONFIMATION_ERROR" | translate }}
+            </div>
+          </li>
+
+          <li style="padding: 0; border: 0; text-align: left" *ngIf="user?.role == 'team_manager'">
+            <mat-checkbox formcontrolname="checkbox2" (change)="onCheckboxChange($event, 'checkbox2')"
+              class="mat-mdc-checkbox text-left mat-accent ng-untouched ng-pristine ng-valid">
+              <div class="mdc-form-field">
+                <label for="mat-mdc-checkbox-4-input">{{
+                  "DELETE_ACCOUNT.CONF_FOR_TEAMS" | translate
+                  }}</label>
+              </div>
+            </mat-checkbox>
+            <div class="text-danger" *ngIf="form.controls['checkbox2'].hasError('required') &&
+                                form.controls['checkbox2'].touched">
+              {{ "DELETE_ACCOUNT.CONF_FOR_TEAMS_ERR" | translate }}
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="d-flex align-items-center ng-star-inserted">
+      <button type="button" class="btn btn-outline-primary w-50 rounded-0" (click)="api.hideModal()">
+        {{ "COMMON.CANCEL" | translate }}</button><button type="submit" class="btn btn-primary w-50 rounded-0">
+        {{ "REGISTER.CONFIRM" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

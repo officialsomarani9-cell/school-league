@@ -1,0 +1,49 @@
+<form [formGroup]="refereeForm" (ngSubmit)="onSubmit()">
+  <div class="option-modal add-referee-simple-popup">
+    <div class="modal-header">
+      <h4 class="mb-0">{{ isEditMode ? ("GAME.EDIT_REFREE" | translate) : ("GAME.ADD_REFREE" | translate) }}</h4>
+      <button
+        type="button"
+        class="border-0 cross_icon_img"
+        (click)="onCancel()"
+        aria-label="Close"
+      >
+        <img src="assets/images/cross.svg" alt="" />
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>
+          {{ "REGISTER.REFREE" | translate }}
+          <span [ngClass]="{
+            'text-danger': refereeForm.controls['refereeIds'].hasError('required') &&
+                          refereeForm.controls['refereeIds'].touched
+          }">*</span>
+        </label>
+        <ng-multiselect-dropdown
+          class="input-sm"
+          [placeholder]="api.currentLanguage == 'en' ? 'Select Referee' : 'اختر الحكم'"
+          [data]="refereeList"
+          [settings]="refereeSettings"
+          formControlName="refereeIds">
+        </ng-multiselect-dropdown>
+        <div class="text-danger" *ngIf="
+          refereeForm.controls['refereeIds'].hasError('required') &&
+          refereeForm.controls['refereeIds'].touched
+        ">
+          {{ "REGISTER.REFREE" | translate }} {{ "COMMON.REQUIRED" | translate }}
+        </div>
+      </div>
+      <div class="submit-button-container">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="refereeForm.invalid"
+        >
+          {{ "COMMON.SUBMIT" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
+

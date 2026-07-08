@@ -1,0 +1,22 @@
+.icon-list {
+  display: inline-flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 10px; /* space between icons */
+  align-items: center;
+}
+
+.icon-list li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Add separator (|) after every li except last one */
+.icon-list li:not(:last-child)::after {
+  content: '|';
+  margin-left: 10px;
+  margin-right: 5px;
+  color: #999; /* or your preferred separator color */
+}

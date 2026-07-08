@@ -1,0 +1,317 @@
+@media (max-width: 1200px) {
+    .homebox .card-body h5{
+        font-size: 13px !important;
+    }
+    .card-body, .card-head .p-2{
+        padding: 1rem 0.5rem;
+        
+    }
+    .homebox .homeedu_tabs .nav-link{
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    .table.Participantsteam th, .table.Participantsteam td{
+        padding: 0.3rem;
+    }
+}
+/* City league sub-stage: same design and placement as upper league buttons */
+.homebox .city_league_sub_tabs #pills-sub-tab {
+  display: flex;
+  flex-wrap: wrap;
+}
+.homebox .city_league_sub_tabs .nav-item {
+  position: relative;
+  padding: 0 7px;
+  flex: 1 1 0%;
+  min-width: 0;
+  max-width: 50%;
+}
+.homebox .city_league_sub_tabs .nav-link,
+.homebox .city_league_sub_tabs .nav-link.disable {
+  font-size: 16.09px;
+  text-align: center;
+  width: 100%;
+  border-radius: 8px;
+  padding: 15px;
+  background: rgba(var(--white));
+  border: 2px solid rgba(var(--white)) !important;
+  color: inherit;
+}
+.homebox .city_league_sub_tabs .nav-link:not(.active) {
+  color: rgba(var(--black), 0.7);
+  border: 2px solid rgba(var(--primarycolor), 0.15) !important;
+}
+.homebox .city_league_sub_tabs .nav-link.active {
+  background: rgb(var(--primarycolor));
+  color: rgba(var(--white));
+  border: 3px solid rgb(var(--yellow)) !important;
+}
+
+.ongoing-upcoming-tab ul{
+border-bottom: 2px solid rgba(var(--primarycolor), 0.106);
+}
+.ongoing-upcoming-tab ul button.active::before{
+    opacity: 1;
+    width: 100%;
+    visibility: visible;
+    transition: all ease-in-out 0.5s;
+}
+.ongoing-upcoming-tab ul button::before{
+    position: absolute;
+    content: '';
+    left: 0;
+    right: 0;
+    height: 2px;
+    width: 0;
+    background: rgba(var(--primarycolor));
+    bottom: 0;
+    margin: auto;
+    opacity: 0;
+    visibility: hidden;
+    transition: all ease-in-out 0.5s;
+}
+.ongoing-upcoming-tab ul button{
+    border: 0;
+    position: relative;
+}
+
+.datepicker-container input{
+    border: 0;
+}
+@media (max-width: 991px) {
+    body .homebox .card-table tbody tr th:first-child{
+        font-size: 20px !important;
+    }
+    .Participantsteam p{
+        font-size: 12px;
+    }
+    .Participantsteam h6{
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .ongoingcards .card-head p{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .homebox .ongoingcards .card {
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    app-league-banner h3{
+        font-size: 20px !important;
+    }
+    .homebox .timer ul li{width: 100%;}
+    .homebox .homeedu_tabs .nav-link, .homebox .homeedu_tabs .nav-link.disable{
+        font-size: 10px !important;
+        font-weight: 500;
+    }
+}
+/* Knockout match rows: prevent cards overlapping; add spacing between each row (ongoing/upcoming/completed) */
+.homebox .games_type_block ul.accordion.row.knockout-match-row {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+/* Connecting line between match card and winner card (same as knockout-stage) */
+/* .homebox .games_type_block ul.accordion.row.knockout-match-row li:first-child::after {
+  position: absolute;
+  content: "";
+  right: 0%;
+  background: linear-gradient(0deg, rgba(var(--white), 0.2) 0.06%, rgb(111 122 222 / 59%) 157.32%);
+  height: 2px;
+  width: 63px;
+  top: 50%;
+  margin: auto;
+  z-index: 11;
+} */
+.homebox .games_type_block ul.accordion.row.knockout-match-row li:last-child::after {
+  position: absolute;
+  content: "";
+  left: 0%;
+  background: linear-gradient(0deg, rgba(var(--white), 0.2) 0.06%, rgb(111 122 222 / 59%) 157.32%);
+  height: 2px;
+  width: 63px;
+  top: 50%;
+  margin: auto;
+  z-index: -11;
+}
+/* Match card above line */
+.homebox .knockout-match-row .game_schedule_info.gamescheduleinfo {
+  z-index: 99;
+}
+/* RTL: swap connector line positions */
+body[dir="rtl"] .homebox .games_type_block ul.accordion.row.knockout-match-row li:first-child::after {
+  left: 0%;
+  right: unset !important;
+}
+body[dir="rtl"] .homebox .games_type_block ul.accordion.row.knockout-match-row li:last-child::after {
+  right: 0%;
+  left: unset !important;
+}
+.homebox .games_type_block ul.accordion.row.knockout-match-row:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 991px) {
+  .homebox .games_type_block ul.accordion.row.knockout-match-row {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Knockout match rows: winner tab matches match card height (like first screenshot) */
+@media (min-width: 992px) {
+  .homebox .knockout-match-row {
+    align-items: stretch;
+  }
+  .homebox .knockout-match-row .winner_tab {
+    display: flex;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .homebox .knockout-match-row .winner_tab .card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    width: 100%;
+  }
+  .homebox .knockout-match-row .winner_tab .card.pl-lg-5 {
+    padding-left: 1rem;
+  }
+  .homebox .knockout-match-row .winner_tab .card-body {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 0;
+  }
+}
+.homebox .knockout-match-row .winner_tab .card p {
+  color: #B1B0B0;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+/* When stacked on mobile, give winner card a minimum height so it doesn't look too small */
+.homebox .knockout-match-row .winner_tab .card {
+  min-height: 180px;
+  position: relative;
+  z-index: 2;
+}
+@media (min-width: 992px) {
+  .homebox .knockout-match-row .winner_tab .card {
+    min-height: 0;
+  }
+}
+
+.btn_style {
+  position: relative; /* anchor for the icon */
+}
+
+.btn_style i.bi-caret-down-fill {
+  position: absolute;
+  top: 100%;           /* places it below the button */
+  left: 50%;           /* center horizontally */
+  transform: translateX(-50%);
+  margin: auto;
+}
+ng-multiselect-dropdown[ng-reflect-disabled="true"]:hover  {
+  cursor: not-allowed !important;
+}
+
+.btn.disabled {
+	cursor: not-allowed;
+}
+
+/* Contract Popup Wrapper Styles (same as operation-update-personal-info) */
+.update-personal-info-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure contract popup fits properly */
+.update-personal-info-popup app-contract-popup {
+  width: 100%;
+  display: block;
+}
+
+/* Override vh-100 class from contract-popup */
+.update-personal-info-popup app-contract-popup ::ng-deep .vh-100 {
+  height: auto !important;
+  max-height: 90vh;
+  min-height: auto;
+  overflow-y: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .popup-content {
+    width: 95%;
+    max-width: 95%;
+    margin: 20px;
+  }
+}
+
+/* FullCalendar overrides: pierce encapsulation so styles apply to calendar DOM */
+:host ::ng-deep .fc-event.fc-event-start.fc-event-end.fc-event-past {
+  margin: 0;
+}
+:host ::ng-deep .fc-event-past.fc-event-end.fc-daygrid-event .fc-event-title,
+:host ::ng-deep .fc-event-future.fc-event-end.fc-daygrid-event .fc-event-title {
+  top: -10px;
+  transform: translate(-50%, 0px);
+  left: 50%;
+  overflow: unset;
+}
+
+/* Align calendar event balls with date numbers (same row as other dates) */
+:host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame {
+  position: relative;
+}
+:host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame .fc-daygrid-day-events {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  min-height: 0;
+}
+
+:host ::ng-deep .fc-daygrid-body-balanced tr:has(.fc-daygrid-more-link) {
+  position: relative;
+  z-index: 2;
+}

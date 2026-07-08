@@ -1,0 +1,2143 @@
+<div class="dashb-main">
+  <div class="container-fluid container-xxl">
+    <!-- Header -->
+    <!-- <header class="page-top-images">
+              <div class="userInfo mb-5 playerInfo">
+  
+              </div>
+          </header> -->
+    <!-- Main -->
+
+    <main class="bg-surface-secondary dashboard-outer grouping_stage">
+      <div class="homeedu_tabs container-fluid">
+        <div>
+          <div class="bck-top mb-3" style="margin-bottom: 40px">
+            <a class="dashb-btn" (click)="api.goBack()">
+              <i aria-hidden="true" class=""><img src="assets/images/arrow-left.svg" alt="" width="15"
+                  height="15" /></i>
+              <span class="text-black">{{ "LOGIN.BACK" | translate }}</span></a>
+          </div>
+          <nav aria-label="breadcrumb" class="bg-transparent">
+            <ol class="breadcrumb bg-transparent px-0 pb-4 mb-0">
+              <li class="breadcrumb-item">
+                <a class="text-primary" routerLink="/home">{{
+                  "COMMON.HOME" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "LEAGUE.SCHOOL_TOURNAMENT" | translate
+                  }}</a>
+              </li>
+
+              <li class="breadcrumb-item" aria-current="page" *ngIf="newleagugeType == 'generalLeague'">
+                <a class="text-primary"> {{ "LEAGUE.GENERAL" | translate }}</a>
+              </li>
+              <li class="breadcrumb-item" aria-current="page" *ngIf="newleagugeType == 'regionalLeague'">
+                <a class="text-primary"> {{ "LEAGUE.CITY" | translate }} </a>
+              </li>
+              <li class="breadcrumb-item" aria-current="page" *ngIf="newleagugeType == 'eliteLeague'">
+                <a class="text-primary">{{ "LEAGUE.ELITE" | translate }}</a>
+              </li>
+
+              <li class="breadcrumb-item" *ngIf="
+                  newleagugeType == 'generalLeague' &&
+                  playType != 'finalKnockout'
+                ">
+                <a class="text-primary">{{
+                  "LEAGUE.Office_tournament_knockout" | translate
+                  }}</a>
+              </li>
+
+              <li class="breadcrumb-item" *ngIf="newleagugeType == 'regionalLeague'">
+                <a class="text-primary">{{
+                  "LEAGUE.Office_tournament_knockout" | translate
+                  }}</a>
+              </li>
+
+              <li class="breadcrumb-item" *ngIf="newleagugeType == 'eliteLeague'">
+                <a class="text-primary">{{
+                  "LEAGUE.Elite_tournament_knockout" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item" *ngIf="
+                  newleagugeType == 'generalLeague' &&
+                  playType == 'finalKnockout'
+                ">
+                <a class="text-primary">{{
+                  sportType == "football"
+                  ? ("LEAGUE.Final_offices_tournament_knockout" | translate)
+                  : ("LEAGUE.Final_offices_tournament_knockout" | translate)
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="breadcrumb-item active text-secondary">{{
+                  currentTab == "games"
+                  ? ("LEAGUE.MEMBER_GAMES" | translate)
+                  : currentTab == "Winners"
+                  ? ("LEAGUE.WINNERS" | translate)
+                  : ("LEAGUE.TOP_RANKING_PLAYERS" | translate)
+                  }}
+                </a>
+              </li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="homebox gameSchedule">
+          <app-round-info (updateIndex)="updateGroupIndex($event)" [allData]="allRounds"></app-round-info>
+          <div class="homeedu_tabs pt-4" *ngIf="gameStatus != 'winners'">
+            <ul class="nav nav-pills mb-3 px-0 justify-content-center gap-15 games_winner" id="pills-tab"
+              role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="pills-gme-tab" data-toggle="pill" data-target="#pills-gme"
+                  type="button" role="tab" aria-controls="pills-gme" aria-selected="true" (click)="detailsTab('games')">
+                  {{ "LEAGUE.MEMBER_GAMES" | translate }}
+                </button>
+              </li>
+
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-toprankng-tab" data-toggle="pill" data-target="#pills-toprankng"
+                  type="button" role="tab" aria-controls="pills-toprankng" aria-selected="false"
+                  (click)="detailsTab('Winners')">
+                  {{ "LEAGUE.WINNERS" | translate }}
+                </button>
+              </li>
+
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="pills-toprankng-tab" data-toggle="pill" data-target="#pills-toprankng"
+                  type="button" role="tab" aria-controls="pills-toprankng" aria-selected="false"
+                  (click)="detailsTab('topRanking')">
+                  {{ "LEAGUE.TOP_RANKING" | translate }}
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="tab-content mt-5" id="pills-tabContent">
+            <div class="tab-pane fade show active" id="pills-gme" role="tabpanel" aria-labelledby="pills-gme-tab"
+              [style.display]="currentTab == 'games' ? 'block' : 'none'">
+              <app-demo [calenderEvents]="calendarOptions.events" (dateClick)="dateClick2($event)"
+                (click)="eventClick($event, 'hide')"></app-demo>
+            </div>
+          </div>
+          <div class="col-lg-12 col-12 px-0 mt-4 pt-4" *ngIf="upcomingMatches?.length > 0 && currentTab == 'games'">
+            <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+              <div class="" id="pills-games">
+                <div class="games_type_block">
+                  <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample"
+                    *ngFor="let data of upcomingMatches; let i = index">
+                    <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                      {{
+                      data?.matchType == "WINNER"
+                      ? ("LEAGUE.FINAL" | translate)
+                      : data?.matchType == "LOSER"
+                      ? ("LEAGUE.LOSER" | translate)
+                      : ""
+                      }}
+                    </span>
+                    <li class="col-lg-3 col-12">
+                      <div class="card pr-lg-5">
+                        <div class="card-body" style="height: 190px; overflow: auto">
+                          <div class="row align-items-start flex-column py-2 no-gutters">
+                            <div class="col-12" [ngClass]="
+                                data?.lead == data?.teamId_a
+                                  ? 'winnerActive'
+                                  : data?.teamId_a_Info?.isMyTeam
+                                  ? 'myTeamColor'
+                                  : ''
+                              ">
+                              <h5 class="mb-2" (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.teamId_a_Info?._id
+                                  )
+                                " [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                                <span class="mr-2">1.</span>{{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4" title="{{
+                                  api.currentLanguage == 'en'
+                                    ? data?.teamId_a_SchoolInfo?.en
+                                    : data?.teamId_a_SchoolInfo?.ar
+                                }}">
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.teamId_a_SchoolInfo?.en
+                                : data?.teamId_a_SchoolInfo?.ar
+                                }}<span>{{
+                                  data?.teamId_a_Info?.noOfPlayers || "--"
+                                  }}
+
+                                  {{ "COMMON.PLAYERS" | translate }}</span>
+                              </p>
+                            </div>
+                            <div class="col-12 px-0 text-right py-2 text-decoration-linethrough">
+                              <h3 class="text-black font-circular-bold mb-0">
+                                VS
+                              </h3>
+                            </div>
+                            <div class="col-12" [ngClass]="
+                                data?.lead == data?.teamId_b
+                                  ? 'winnerActive'
+                                  : data?.teamId_b_Info?.isMyTeam
+                                  ? 'myTeamColor'
+                                  : ''
+                              ">
+                              <h5 class="mb-2" (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.teamId_a_Info?._id
+                                  )
+                                " [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                                <span class="mr-2">2.</span>{{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4" title="{{
+                                  api.currentLanguage == 'en'
+                                    ? data?.teamId_b_SchoolInfo?.en
+                                    : data?.teamId_b_SchoolInfo?.ar
+                                }}">
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.teamId_b_SchoolInfo?.en
+                                : data?.teamId_b_SchoolInfo?.ar
+                                }}<span>{{ data?.teamId_b_Info?.noOfPlayers }}
+                                  {{ "LEAGUE.PLAYERS" | translate }}</span>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-lg-6 col-12 game_schedule_info gamescheduleinfo">
+                      <div class="position-relative">
+                        <div class="location-details">
+                          <div class="locationblock" (click)="openViewMapLocation(mapLocation, data)">
+                            <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                            <p class="mb-0" style="cursor: pointer;">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.cityInfo?.en
+                              : data?.cityInfo?.ar
+                              }}
+                              | {{ data?.formattedStartTime || "--" }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between game-card-header-row">
+                          <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1 game-card-ongoing-pill">
+                            {{ "LEAGUE.UPCOMING" | translate }}
+                            <span class="bg-danger rounded-circle d-inline-block"
+                              style="width: 5px; height: 5px; margin-left: 5px"></span>
+                          </p>
+                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                height="22px" /></i>
+                            <span class="text-decoration-underline cursor-pointer">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.fieldInfo?.en
+                              : data?.fieldInfo?.ar
+                              }}</span>
+                          </p>
+                        </div>
+                        <div class="team_details py-3">
+                          <div class="col-lg-11 col-12 mx-auto">
+                            <div class="row align-items-center justify-content-center">
+                              <div class="col-4" [ngClass]="
+                              data?.lead == data?.teamId_a
+                                ? 'winnerActive'
+                                : data?.teamId_a_Info?.isMyTeam
+                                ? 'myTeamColor'
+                                : ''
+                            ">
+                                <div class="text-right">
+                                  <h6 (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_a_Info?._id
+                                      )
+                                    " class="cursor-pointer" [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                                    <img *ngIf="data?.resultStatus === 'Approved' && isWinnerTeam(data, 'a')" alt="" width="20px" height="20px"
+                                      src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                                  </h6>
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_a_SchoolInfo?.en
+                                        : data?.teamId_a_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_a_SchoolInfo?.en
+                                    : data?.teamId_a_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <!-- <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_a_Info?.eduAdminId || data?.teamId_a_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_a_Info?.eduAdminId?.en || data?.teamId_a_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_a_Info?.eduAdminId?.ar || data?.teamId_a_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p> -->
+                                </div>
+                              </div>
+                              <div class="col-4 text-center text-white game-card-time-col">
+                                <h5 class="game-card-time-value" *ngIf="shouldUseRegionalFootballResultLogic(data); else defaultOngoingDuration">
+                                  {{ getRegionalFootballCenterText(data) }}
+                                </h5>
+                                <ng-template #defaultOngoingDuration>
+                                  <h5 class="game-card-time-value">
+                                    {{
+                                    data?.duration ? (formatDurationMs(data?.duration) + " " + ("LEAGUE.MINS" | translate)) : "--:--"
+                                    }}
+                                  </h5>
+                                </ng-template>
+                              </div>
+                              <div class="col-4 arabic_engl" [ngClass]="
+                              data?.lead == data?.teamId_b
+                                ? 'winnerActive'
+                                : data?.teamId_b_Info?.isMyTeam
+                                ? 'myTeamColor'
+                                : ''
+                            ">
+                                <div class="">
+                                  <h6 (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_b_Info?._id
+                                      )
+                                    " class="cursor-pointer" [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                                    <img *ngIf="data?.resultStatus === 'Approved' && isWinnerTeam(data, 'b')" alt="" width="20px" height="20px"
+                                      src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                                  </h6>
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_b_SchoolInfo?.en
+                                        : data?.teamId_b_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_b_SchoolInfo?.en
+                                    : data?.teamId_b_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <!-- <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_b_Info?.eduAdminId || data?.teamId_b_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_b_Info?.eduAdminId?.en || data?.teamId_b_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_b_Info?.eduAdminId?.ar || data?.teamId_b_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p> -->
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- for other League types -->
+                          <div class="col-12 mx-auto ongoing-field" *ngIf="
+                              newleagugeType != 'eliteLeague' &&
+                              playType != 'FINAL_KNOCKOUT'
+                            ">
+                            <div class="row no-gutters ongoing-field">
+                              <div class="col-12 game-card-roles">
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/field_name.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == "boy" ? "REGISTER.REPORTER_CO_BOY" : "REGISTER.REPORTER_CO_GIRL") | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.sela_co_Id_Info[0] ? (api.currentLanguage ? data?.sela_co_Id_Info[0]?.firstName + ' ' + data?.sela_co_Id_Info[0]?.middleName + ' ' + data?.sela_co_Id_Info[0]?.lastName : data?.sela_co_Id_Info[0]?.firstNameArabic + ' ' + data?.sela_co_Id_Info[0]?.middleNameArabic + ' ' + data?.sela_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.sela_co_Id_Info[0] ? (api.currentLanguage ? data?.sela_co_Id_Info[0]?.firstName + " " + data?.sela_co_Id_Info[0]?.middleName + " " + data?.sela_co_Id_Info[0]?.lastName : data?.sela_co_Id_Info[0]?.firstNameArabic + " " + data?.sela_co_Id_Info[0]?.middleNameArabic + " " + data?.sela_co_Id_Info[0]?.lastNameArabic) : ("GAME.NO_ROLE" | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/refree.svg" alt="" /></i>
+                                    <span>{{ "REGISTER.REFREE" | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.referee_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.referee_Id_Info[0]?.firstName + ' ' + data?.referee_Id_Info[0]?.middleName + ' ' + data?.referee_Id_Info[0]?.lastName : data?.referee_Id_Info[0]?.firstNameArabic + ' ' + data?.referee_Id_Info[0]?.middleNameArabic + ' ' + data?.referee_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.referee_Id_Info[0] ? (api.currentLanguage == "en" ? data?.referee_Id_Info[0]?.firstName + " " + data?.referee_Id_Info[0]?.middleName + " " + data?.referee_Id_Info[0]?.lastName : data?.referee_Id_Info[0]?.firstNameArabic + " " + data?.referee_Id_Info[0]?.middleNameArabic + " " + data?.referee_Id_Info[0]?.lastNameArabic) : ("GAME.NO_ROLE" | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/reporterco.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == "boy" ? "REGISTER.FIELD_TECH_CO_BOY" : "REGISTER.FIELD_TECH_CO_BOY") | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.technical_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.technical_co_Id_Info[0]?.firstName + ' ' + data?.technical_co_Id_Info[0]?.middleName + ' ' + data?.technical_co_Id_Info[0]?.lastName : data?.technical_co_Id_Info[0]?.firstNameArabic + ' ' + data?.technical_co_Id_Info[0]?.middleNameArabic + ' ' + data?.technical_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.technical_co_Id_Info[0] ? (api.currentLanguage == "en" ? data?.technical_co_Id_Info[0]?.firstName + " " + data?.technical_co_Id_Info[0]?.middleName + " " + data?.technical_co_Id_Info[0]?.lastName : data?.technical_co_Id_Info[0]?.firstNameArabic + " " + data?.technical_co_Id_Info[0]?.middleNameArabic + " " + data?.technical_co_Id_Info[0]?.lastNameArabic) : ("GAME.NO_ROLE" | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/field_name.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == "boy" ? "REGISTER.PLAYGROUND_CO_B" : "REGISTER.PLAYGROUND_CO_G") | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.play_ground_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.play_ground_co_Id_Info[0]?.firstName + ' ' + data?.play_ground_co_Id_Info[0]?.middleName + ' ' + data?.play_ground_co_Id_Info[0]?.lastName : data?.play_ground_co_Id_Info[0]?.firstNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.middleNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.play_ground_co_Id_Info[0] ? (api.currentLanguage == "en" ? data?.play_ground_co_Id_Info[0]?.firstName + " " + data?.play_ground_co_Id_Info[0]?.middleName + " " + data?.play_ground_co_Id_Info[0]?.lastName : data?.play_ground_co_Id_Info[0]?.firstNameArabic + " " + data?.play_ground_co_Id_Info[0]?.middleNameArabic + " " + data?.play_ground_co_Id_Info[0]?.lastNameArabic) : ("GAME.NO_ROLE" | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/reporterco.svg" alt="" /></i>
+                                    <span>{{ "REGISTER.SCOUTER_B" | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="api.getFullNamesCommaSeprated(data?.scouter_Id_Info, api.currentLanguage)">{{ data?.scouter_Id_Info ? (data?.scouter_Id_Info[0] ? (api.currentLanguage == "en" ? data?.scouter_Id_Info[0]?.fullName : data?.scouter_Id_Info[0]?.fullNameArabic) : ("GAME.NO_ROLE" | translate)) : ("GAME.NO_ROLE" | translate) }}{{ data?.scouter_Id_Info?.length > 1 ? " +" + (data?.scouter_Id_Info?.length - 1) + " " + ("COMMON.MORE" | translate) : "" }}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <!-- only for Elite > Knockout stage -->
+                          <app-elite-knockout-assigned-roles *ngIf="
+                              newleagugeType === 'eliteLeague' &&
+                              playType === 'FINAL_KNOCKOUT'
+                            " [infoData]="data" [page]="pageType"></app-elite-knockout-assigned-roles>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-lg-3 col-12 winner_tab completedwinner">
+                      <div class="card pl-lg-5">
+                        <div class="card-body text-center" *ngIf="data?.resultStatus === 'Approved' && data?.lead != null; else upcomingWinnerPlaceholder">
+                          <p class="d-flex align-items-center justify-content-center">
+                            {{ "LEAGUE.WINNER" | translate }}
+                          </p>
+                          <p class="d-block text-orange text-16 mb-2"
+                            [dir]="isWinnerTeam(data, 'a') ? getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo) : getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)"
+                            [title]="isWinnerTeam(data, 'a') ? getFullTeamName(data?.teamId_a_Info?.name) : getFullTeamName(data?.teamId_b_Info?.name)">
+                            {{ isWinnerTeam(data, 'a') ? (api.fixTeamName(data?.teamId_a_Info?.name) || '--') : (api.fixTeamName(data?.teamId_b_Info?.name) || '--') }}
+                            <i class="mx-2"><img alt="" width="20px" height="20px"
+                                src="/assets/images/female_queen.svg" class="rounded-circle" /></i>
+                          </p>
+                          <p class="mb-2" *ngIf="isWinnerTeam(data, 'a')"
+                            [title]="api.currentLanguage == 'en' ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar">
+                            {{ api.currentLanguage == "en" ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar }}
+                          </p>
+                          <p class="mb-2" *ngIf="isWinnerTeam(data, 'b')"
+                            [title]="api.currentLanguage == 'en' ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar">
+                            {{ api.currentLanguage == "en" ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar }}
+                          </p>
+                        </div>
+                        <ng-template #upcomingWinnerPlaceholder>
+                          <div class="card-body text-center">
+                            <p class="d-flex align-items-center justify-content-center">
+                              {{ "LEAGUE.WINNER" | translate }}
+                            </p>
+                            <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--ongoing matches-->
+
+          <div class="col-lg-12 col-12 px-0 mt-4 pt-4" *ngIf="ongoingMatches?.length > 0 && currentTab == 'games'">
+            <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+              <div class="" id="pills-games">
+                <div class="games_type_block">
+                  <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample"
+                    *ngFor="let data of ongoingMatches; let i = index">
+                    <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                      {{
+                      data?.matchType == "WINNER"
+                      ? ("LEAGUE.FINAL" | translate)
+                      : data?.matchType == "LOSER"
+                      ? ("LEAGUE.LOSER" | translate)
+                      : ""
+                      }}
+                    </span>
+                    <li class="col-lg-3 col-12">
+                      <div class="card pr-lg-5">
+                        <div class="card-body" style="height: 240px; overflow: auto">
+                          <div class="row align-items-start flex-column py-2 no-gutters">
+                            <div class="col-12" [ngClass]="
+                                data?.lead == data?.teamId_a
+                                  ? 'winnerActive'
+                                  : data?.teamId_a_Info?.isMyTeam
+                                  ? 'myTeamColor'
+                                  : ''
+                              ">
+                              <h5 class="mb-2" (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.teamId_a_Info?._id
+                                  )
+                                " [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                                <span class="mr-2">1.</span>{{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4" title="{{
+                                  api.currentLanguage == 'en'
+                                    ? data?.teamId_a_SchoolInfo?.en
+                                    : data?.teamId_a_SchoolInfo?.ar
+                                }}">
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.teamId_a_SchoolInfo?.en
+                                : data?.teamId_a_SchoolInfo?.ar
+                                }}<span>{{
+                                  data?.teamId_a_Info?.noOfPlayers || "--"
+                                  }}
+
+                                  {{ "LEAGUE.PLAYERS" | translate }}</span>
+                              </p>
+                            </div>
+                            <div class="col-12 px-0 text-right py-2 text-decoration-linethrough">
+                              <h3 class="text-black font-circular-bold mb-0">
+                                VS
+                              </h3>
+                            </div>
+                            <div class="col-12" [ngClass]="
+                                data?.lead == data?.teamId_b
+                                  ? 'winnerActive'
+                                  : data?.teamId_b_Info?.isMyTeam
+                                  ? 'myTeamColor'
+                                  : ''
+                              ">
+                              <h5 class="mb-2" (click)="
+                                  openCenterModal(
+                                    teamPlayers,
+                                    data?.teamId_b_Info?._id
+                                  )
+                                " [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                                <span class="mr-2">2.</span>{{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4" title="{{
+                                  api.currentLanguage == 'en'
+                                    ? data?.teamId_b_SchoolInfo?.en
+                                    : data?.teamId_b_SchoolInfo?.ar
+                                }}">
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.teamId_b_SchoolInfo?.en
+                                : data?.teamId_b_SchoolInfo?.ar
+                                }}<span>{{ data?.teamId_b_Info?.noOfPlayers }}
+                                  {{ "LEAGUE.PLAYERS" | translate }}</span>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-lg-6 col-12 game_schedule_info gamescheduleinfo">
+                      <div class="position-relative">
+                        <div class="location-details">
+                          <div class="locationblock" (click)="openViewMapLocation(mapLocation, data)">
+                            <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                            <p class="mb-0" style="cursor: pointer;">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.cityInfo?.en
+                              : data?.cityInfo?.ar
+                              }}
+                              | {{ data?.formattedStartTime || "--" }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between game-card-header-row">
+                          <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1 game-card-ongoing-pill">
+                            {{ "LEAGUE.ONGOING" | translate }}
+                            <span class="bg-danger rounded-circle d-inline-block"
+                              style="width: 5px; height: 5px; margin-left: 5px"></span>
+                          </p>
+                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                height="22px" /></i>
+                            <span class="text-decoration-underline cursor-pointer">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.fieldInfo?.en
+                              : data?.fieldInfo?.ar
+                              }}</span>
+                          </p>
+                        </div>
+                        <div class="team_details py-3">
+                          <div class="col-lg-11 col-12 mx-auto">
+                            <!-- Volleyball ongoing: same column layout as completed (col-4, col-2, col-4) for alignment -->
+                            <div class="row align-items-center justify-content-center">
+                              <div class="col-4" [ngClass]="
+                              data?.lead == data?.teamId_a
+                                ? 'winnerActive'
+                                : data?.teamId_a_Info?.isMyTeam
+                                ? 'myTeamColor'
+                                : ''
+                            ">
+                                <div class="text-right">
+                                  <h6 class="cursor-pointer" [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)"
+                                    (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_a_Info?._id
+                                      )
+                                    ">
+                                    <img *ngIf="data?.resultStatus === 'Approved' && isWinnerTeam(data, 'a')" alt="" width="20px" height="20px"
+                                      src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                                  </h6>
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_a_SchoolInfo?.en
+                                        : data?.teamId_a_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_a_SchoolInfo?.en
+                                    : data?.teamId_a_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_a_Info?.eduAdminId || data?.teamId_a_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_a_Info?.eduAdminId?.en || data?.teamId_a_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_a_Info?.eduAdminId?.ar || data?.teamId_a_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div [ngClass]="sportType == 'volleyball' ? 'col-2 text-center text-white game-card-time-col game-card-ongoing-volleyball-center' : 'col-4 text-center text-white game-card-time-col'">
+                                <h5 class="game-card-time-value" *ngIf="shouldUseRegionalFootballResultLogic(data); else defaultUpcomingDuration">
+                                  {{ getRegionalFootballCenterText(data) }}
+                                </h5>
+                                <ng-template #defaultUpcomingDuration>
+                                  <h5 class="game-card-time-value">
+                                    {{
+                                    data?.duration ? (formatDurationMs(data?.duration) + " " + ("LEAGUE.MINS" | translate)) : "--:--"
+                                    }}
+                                  </h5>
+                                </ng-template>
+                              </div>
+                              <div class="col-4" [ngClass]="
+                              data?.lead == data?.teamId_b
+                                ? 'winnerActive'
+                                : data?.teamId_b_Info?.isMyTeam
+                                ? 'myTeamColor'
+                                : ''
+                            ">
+                                <div class="">
+                                  <h6 class="cursor-pointer" [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)"
+                                    (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_b_Info?._id
+                                      )
+                                    ">
+                                    <img *ngIf="data?.resultStatus === 'Approved' && isWinnerTeam(data, 'b')" alt="" width="20px" height="20px"
+                                      src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                                  </h6>
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_b_SchoolInfo?.en
+                                        : data?.teamId_b_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_b_SchoolInfo?.en
+                                    : data?.teamId_b_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_b_Info?.eduAdminId || data?.teamId_b_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_b_Info?.eduAdminId?.en || data?.teamId_b_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_b_Info?.eduAdminId?.ar || data?.teamId_b_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-12 mx-auto ongoing-field ongoing-roles-wrapper" *ngIf="newleagugeType != 'eliteLeague' && playType != 'knockout'">
+                            <div class="row no-gutters">
+                              <div class="col-12 game-card-roles">
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/media_re.svg" alt="" /></i>
+                                    <span>{{ api.currentLanguage == 'en' ? 'Media Co' : (data?.leagueInfo?.gender == 'boy' ? 'REGISTER.MEDIA_CO_BOY' : 'REGISTER.MEDIA_CO_GIRL') | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.sela_media_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.sela_media_co_Id_Info[0]?.firstName + ' ' + data?.sela_media_co_Id_Info[0]?.middleName + ' ' + data?.sela_media_co_Id_Info[0]?.lastName : data?.sela_media_co_Id_Info[0]?.firstNameArabic + ' ' + data?.sela_media_co_Id_Info[0]?.middleNameArabic + ' ' + data?.sela_media_co_Id_Info[0]?.lastNameArabic) : '--'">{{ data?.sela_media_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.sela_media_co_Id_Info[0]?.firstName + ' ' + data?.sela_media_co_Id_Info[0]?.middleName + ' ' + data?.sela_media_co_Id_Info[0]?.lastName : data?.sela_media_co_Id_Info[0]?.firstNameArabic + ' ' + data?.sela_media_co_Id_Info[0]?.middleNameArabic + ' ' + data?.sela_media_co_Id_Info[0]?.lastNameArabic) : '--' }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/field_name.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == 'boy' ? 'REGISTER.REPORTER_CO_BOY' : 'REGISTER.REPORTER_CO_GIRL') | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.sela_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.sela_co_Id_Info[0]?.firstName + ' ' + data?.sela_co_Id_Info[0]?.middleName + ' ' + data?.sela_co_Id_Info[0]?.lastName : data?.sela_co_Id_Info[0]?.firstNameArabic + ' ' + data?.sela_co_Id_Info[0]?.middleNameArabic + ' ' + data?.sela_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.sela_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.sela_co_Id_Info[0]?.firstName + ' ' + data?.sela_co_Id_Info[0]?.middleName + ' ' + data?.sela_co_Id_Info[0]?.lastName : data?.sela_co_Id_Info[0]?.firstNameArabic + ' ' + data?.sela_co_Id_Info[0]?.middleNameArabic + ' ' + data?.sela_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/refree.svg" alt="" /></i>
+                                    <span>{{ 'REGISTER.REFREE' | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.referee_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.referee_Id_Info[0]?.firstName + ' ' + data?.referee_Id_Info[0]?.middleName + ' ' + data?.referee_Id_Info[0]?.lastName : data?.referee_Id_Info[0]?.firstNameArabic + ' ' + data?.referee_Id_Info[0]?.middleNameArabic + ' ' + data?.referee_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.referee_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.referee_Id_Info[0]?.firstName + ' ' + data?.referee_Id_Info[0]?.middleName + ' ' + data?.referee_Id_Info[0]?.lastName : data?.referee_Id_Info[0]?.firstNameArabic + ' ' + data?.referee_Id_Info[0]?.middleNameArabic + ' ' + data?.referee_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/reporterco.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == 'boy' ? 'REGISTER.FIELD_TECH_CO_BOY' : 'REGISTER.FIELD_TECH_CO_BOY') | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.technical_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.technical_co_Id_Info[0]?.firstName + ' ' + data?.technical_co_Id_Info[0]?.middleName + ' ' + data?.technical_co_Id_Info[0]?.lastName : data?.technical_co_Id_Info[0]?.firstNameArabic + ' ' + data?.technical_co_Id_Info[0]?.middleNameArabic + ' ' + data?.technical_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.technical_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.technical_co_Id_Info[0]?.firstName + ' ' + data?.technical_co_Id_Info[0]?.middleName + ' ' + data?.technical_co_Id_Info[0]?.lastName : data?.technical_co_Id_Info[0]?.firstNameArabic + ' ' + data?.technical_co_Id_Info[0]?.middleNameArabic + ' ' + data?.technical_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/field_name.svg" alt="" /></i>
+                                    <span>{{ (data?.leagueInfo?.gender == 'boy' ? 'REGISTER.PLAYGROUND_CO_B' : 'REGISTER.PLAYGROUND_CO_G') | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="data?.play_ground_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.play_ground_co_Id_Info[0]?.firstName + ' ' + data?.play_ground_co_Id_Info[0]?.middleName + ' ' + data?.play_ground_co_Id_Info[0]?.lastName : data?.play_ground_co_Id_Info[0]?.firstNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.middleNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate)">{{ data?.play_ground_co_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.play_ground_co_Id_Info[0]?.firstName + ' ' + data?.play_ground_co_Id_Info[0]?.middleName + ' ' + data?.play_ground_co_Id_Info[0]?.lastName : data?.play_ground_co_Id_Info[0]?.firstNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.middleNameArabic + ' ' + data?.play_ground_co_Id_Info[0]?.lastNameArabic) : ('GAME.NO_ROLE' | translate) }}</p>
+                                </div>
+                                <div class="game-card-role-item">
+                                  <div class="game-card-role-label">
+                                    <i><img src="assets/images/reporterco.svg" alt="" /></i>
+                                    <span>{{ 'REGISTER.SCOUTER_B' | translate }}</span>
+                                  </div>
+                                  <p class="text-white mb-0 game-card-role-value" [title]="api.getFullNamesCommaSeprated(data?.scouter_Id_Info, api.currentLanguage)">{{ data?.scouter_Id_Info ? (data?.scouter_Id_Info[0] ? (api.currentLanguage == 'en' ? data?.scouter_Id_Info[0]?.fullName : data?.scouter_Id_Info[0]?.fullNameArabic) : ('GAME.NO_ROLE' | translate)) : ('GAME.NO_ROLE' | translate) }}{{ data?.scouter_Id_Info?.length > 1 ? ' +' + (data?.scouter_Id_Info?.length - 1) + ' ' + ('COMMON.MORE' | translate) : '' }}</p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- only for Elite > Knockout stage -->
+                          <app-elite-knockout-assigned-roles
+                            *ngIf="newleagugeType === 'eliteLeague' && playType === 'FINAL_KNOCKOUT'" [infoData]="data"
+                            [page]="pageType"></app-elite-knockout-assigned-roles>
+
+                          <!-- ONGOING GAME -->
+                          <div class="col-12 mx-auto text-center mt-2 pt-4" *ngIf="
+                              !data?.userRoleAttendence?.attendanceIn &&
+                              data?.userRoleAttendence
+                                ?.attendanceEligibilityForMatches
+                            ">
+                            <!-- <a class="text-orange text-decoration-underline d-inline-block" (click)="
+                                openSportsTypeModel(
+                                  attendancePopup,
+                                  data?._id,
+                                  data?.fieldInfo,
+                                  'onGoing'
+                                )
+                              ">{{ "LEAGUE.CHECK_IN_LOCATION" | translate }}</a> -->
+                          </div>
+                          <div class="col-12 mx-auto text-center mt-2 pt-4 text-orange" *ngIf="
+                              data?.userRoleAttendence?.attendanceIn &&
+                              data?.userRoleAttendence
+                                ?.attendanceEligibilityForMatches
+                            ">
+                            {{ "LEAGUE.CHECK_IN" | translate }} :
+                            {{
+                            data?.userRoleAttendence?.attendanceIn
+                            | date : "medium"
+                            }}
+                            <!-- | -->
+                            <!-- <a *ngIf="!data?.userRoleAttendence?.attendanceOut"
+                              class="text-orange text-decoration-underline d-inline-block" (click)="
+                                openSportsTypeModel(
+                                  attendancePopup,
+                                  data?._id,
+                                  data?.fieldInfo,
+                                  'onGoing'
+                                )
+                              ">
+                              {{ "LEAGUE.CHECK_OUT" | translate }}</a> -->
+                            <span *ngIf="data?.userRoleAttendence?.attendanceOut">{{ "LEAGUE.CHECK_OUT" | translate }} :
+                              {{
+                              data?.userRoleAttendence?.attendanceOut
+                              | date : "medium"
+                              }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+
+                    <!-- WINNER CROWN ONGOING MATCH -->
+                    <li class="col-lg-3 col-12 winner_tab completedwinner">
+                      <div class="card pl-lg-5">
+                        <div class="card-body text-center" *ngIf="data?.resultStatus === 'Approved' && data?.lead != null; else ongoingWinnerPlaceholder">
+                          <p class="d-flex align-items-center justify-content-center">
+                            {{ "LEAGUE.WINNER" | translate }}
+                          </p>
+                          <p class="d-block text-orange text-16 mb-2"
+                            [dir]="isWinnerTeam(data, 'a') ? getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo) : getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)"
+                            [title]="isWinnerTeam(data, 'a') ? getFullTeamName(data?.teamId_a_Info?.name) : getFullTeamName(data?.teamId_b_Info?.name)">
+                            {{ isWinnerTeam(data, 'a') ? (api.fixTeamName(data?.teamId_a_Info?.name) || '--') : (api.fixTeamName(data?.teamId_b_Info?.name) || '--') }}
+                            <i class="mx-2"><img alt="" width="20px" height="20px"
+                                src="/assets/images/female_queen.svg" class="rounded-circle" /></i>
+                          </p>
+                          <p class="mb-2" *ngIf="isWinnerTeam(data, 'a')"
+                            [title]="api.currentLanguage == 'en' ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar">
+                            {{ api.currentLanguage == "en" ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar }}
+                          </p>
+                          <p class="mb-2" *ngIf="isWinnerTeam(data, 'b')"
+                            [title]="api.currentLanguage == 'en' ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar">
+                            {{ api.currentLanguage == "en" ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar }}
+                          </p>
+                        </div>
+                        <ng-template #ongoingWinnerPlaceholder>
+                          <div class="card-body text-center">
+                            <p class="d-flex align-items-center justify-content-center">
+                              {{ "LEAGUE.WINNER" | translate }}
+                            </p>
+                            <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                          </div>
+                        </ng-template>
+                      </div>
+                    </li>
+
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--completed matches-->
+          <div class="col-lg-12 col-12 px-0 mt-4 pt-4 completedMatches"
+            *ngIf="completedMatches?.length > 0 && currentTab == 'games'">
+            <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+              <div class="" id="pills-games">
+                <div class="games_type_block">
+                  <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample"
+                    *ngFor="let data of completedMatches; let i = index">
+                    <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                      {{
+                      data?.matchType == "WINNER"
+                      ? ("LEAGUE.FINAL" | translate)
+                      : data?.matchType == "LOSER"
+                      ? ("LEAGUE.LOSER" | translate)
+                      : ""
+                      }}
+                    </span>
+                    <li class="col-lg-3 col-12">
+                      <div class="card pr-lg-5">
+                        <div class="card-body" style="height: 200px; overflow: auto">
+                          <div class="row align-items-start flex-column py-2 no-gutters">
+                            <div class="col-12"
+                              [ngClass]="data?.lead == data?.teamId_a ? 'winnerActive' : data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''">
+                              <h5 class="mb-2" (click)="openCenterModal(teamPlayers,data?.teamId_a_Info?._id)"
+                                [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                                <span class="mr-2">1.</span>{{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4"
+                                title="{{api.currentLanguage == 'en' ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar}}">
+                                {{ api.currentLanguage == "en" ? data?.teamId_a_SchoolInfo?.en :
+                                data?.teamId_a_SchoolInfo?.ar}}
+                                <span>
+                                  {{ data?.teamId_a_Info?.noOfPlayers || "--"}}
+                                  {{ "LEAGUE.PLAYERS" | translate }}
+                                </span>
+                              </p>
+                            </div>
+                            <div class="col-12 px-0 text-right py-2 text-decoration-linethrough">
+                              <h3 class="text-black font-circular-bold mb-0">
+                                VS
+                              </h3>
+                            </div>
+                            <div class="col-12"
+                              [ngClass]=" data?.lead == data?.teamId_b ? 'winnerActive' : data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : '' ">
+                              <h5 class="mb-2" (click)=" openCenterModal(teamPlayers,data?.teamId_b_Info?._id)"
+                                [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                                <span class="mr-2">2.</span>
+                                {{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                              </h5>
+                              <p class="d-flex align-items-center justify-content-between ml-4"
+                                title="{{api.currentLanguage == 'en' ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar}}">
+                                {{ api.currentLanguage == "en" ? data?.teamId_b_SchoolInfo?.en :
+                                data?.teamId_b_SchoolInfo?.ar}}
+                                <span>
+                                  {{ data?.teamId_b_Info?.noOfPlayers }}
+                                  {{ "LEAGUE.PLAYERS" | translate }}
+                                </span>
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="col-lg-6 col-12 game_schedule_info gamescheduleinfo">
+                      <div class="position-relative">
+                        <div class="location-details">
+                          <div class="locationblock" (click)="openViewMapLocation(mapLocation, data)">
+                            <i class="mx-2">
+                              <img src="assets/images/ic_post_location_white.svg" alt="" />
+                            </i>
+                            <p class="mb-0" style="cursor: pointer;">
+                              {{ api.currentLanguage == "en" ? data?.cityInfo?.en : data?.cityInfo?.ar}} | {{
+                              data?.formattedStartTime || "--" }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="col-12 d-flex align-items-center justify-content-between game-card-header-row">
+                          <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1 game-card-ongoing-pill">
+                            {{ "LEAGUE.COMPLETED" | translate }}
+                            <span class="bg-danger rounded-circle d-inline-block"
+                              style="width: 5px; height: 5px; margin-left: 5px">
+                            </span>
+                          </p>
+                          <div class="d-flex flex-column align-items-end text-end game-card-header-right">
+                            
+                            <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                              <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                  height="22px" /></i>
+                              <span class="text-decoration-underline cursor-pointer"> {{
+                                api.currentLanguage == "en"
+                                ? data?.fieldInfo?.en
+                                : data?.fieldInfo?.ar
+                                }}</span>
+                            </p>
+                          </div>
+                        </div>
+                        <div class="team_details py-3" style="min-height: 180px">
+                          <div class="col-12 mx-auto">
+                            <div class="row align-items-center justify-content-center border-bottom-0"
+                              style="min-height: 150px">
+                              <div class="col-4" [ngClass]="
+                                  data?.resultStatus === 'Approved' && data?.lead == data?.teamId_a
+                                    ? 'winnerActive'
+                                    : data?.teamId_a_Info?.isMyTeam
+                                    ? 'myTeamColor'
+                                    : ''
+                                ">
+                                <div class="text-right">
+                                  <h6 class="cursor-pointer" (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_a_Info?._id
+                                      )
+                                    " [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                                    <img *ngIf="
+                                    data?.resultStatus === 'Approved' && data?.lead === data?.teamId_a_Info?._id
+                                  " alt="" width="20px" height="20px" src="/assets/images/female_queen.svg"
+                                  class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                                  
+                                  </h6>
+
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_a_SchoolInfo?.en
+                                        : data?.teamId_a_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_a_SchoolInfo?.en
+                                    : data?.teamId_a_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_a_Info?.eduAdminId || data?.teamId_a_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_a_Info?.eduAdminId?.en || data?.teamId_a_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_a_Info?.eduAdminId?.ar || data?.teamId_a_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="col-2 text-center text-white game-card-score-col">
+                                <h5 class="game-card-score-value" *ngIf="sportType != 'volleyball'">
+                                  {{ data?.teamId_a_count || "0" }} -
+                                  {{ data?.teamId_b_count || "0" }}
+                                </h5>
+                                <!-- Volleyball: one line per set, vertically stacked and centered (screenshot alignment) -->
+                                <div class="game-card-volleyball-scores" *ngIf="sportType == 'volleyball'">
+                                  <h5 class="game-card-score-value" *ngIf="getVolleyballSetScores(data).length === 0">
+                                    0 - 0
+                                  </h5>
+                                  <h5 class="game-card-score-value" *ngFor="let score of getVolleyballSetScores(data)">
+                                    {{ score.teamA }} - {{ score.teamB }}
+                                  </h5>
+                                </div>
+                              </div>
+                              <div class="col-4" [ngClass]="
+                                  data?.resultStatus === 'Approved' && data?.lead == data?.teamId_b
+                                    ? 'winnerActive'
+                                    : data?.teamId_b_Info?.isMyTeam
+                                    ? 'myTeamColor'
+                                    : ''
+                                ">
+                                <div class="">
+                                  <h6 class="cursor-pointer" (click)="
+                                      openCenterModal(
+                                        teamPlayers,
+                                        data?.teamId_b_Info?._id
+                                      )
+                                    " [ngStyle]="{
+                                      color:
+                                        data?.resultStatus === 'Approved' &&
+                                        data?.teamId_a_count <
+                                        data?.teamId_b_count
+                                          ? 'orange'
+                                          : ''
+                                    }" [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                    [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                                    <img *ngIf="
+                                    data?.resultStatus === 'Approved' && data?.lead === data?.teamId_b_Info?._id
+                                  " alt="" width="20px" height="20px" src="/assets/images/female_queen.svg"
+                                  class="rounded-circle" />
+                                    {{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+
+                              
+                                  </h6>
+
+                                  <p title="{{
+                                      api.currentLanguage == 'en'
+                                        ? data?.teamId_b_SchoolInfo?.en
+                                        : data?.teamId_b_SchoolInfo?.ar
+                                    }}">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.teamId_b_SchoolInfo?.en
+                                    : data?.teamId_b_SchoolInfo?.ar
+                                    }}
+                                  </p>
+                                  <p class="mb-0 text-12"
+                                    *ngIf="newleagugeType == 'eliteLeague' && (data?.teamId_b_Info?.eduAdminId || data?.teamId_b_Info?.eduAdminDetail)">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? (data?.teamId_b_Info?.eduAdminId?.en || data?.teamId_b_Info?.eduAdminDetail?.en)
+                                    : (data?.teamId_b_Info?.eduAdminId?.ar || data?.teamId_b_Info?.eduAdminDetail?.ar)
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                              <!-- Non-volleyball: single View result button -->
+                               <!--  *ngIf="data?.lead == null && data?.resultStatus !='Approved'": because in knockout stage, we don't want to show the view result button for the completed matches -->
+                              <div class="col-lg-2 col-6 view_details" *ngIf="sportType != 'volleyball' && data?.lead == null && data?.resultStatus !='Approved'">
+                                <button class="btn btn-primary min-width-auto text-14 py-2 font-CircularStd px-2"
+                                  (click)="
+                                    openGameResultModal(
+                                      gameResultPopup,
+                                      data,
+                                      'a'
+                                    )
+                                  ">
+                                  {{ "LEAGUE.VIEW_RESULT" | translate }}
+                                </button>
+                              </div>
+                              <!-- Volleyball completed: single View result button only (no duplicates) -->
+
+                               <!--  *ngIf="data?.lead == null && data?.resultStatus !='Approved'": because in knockout stage, we don't want to show the view result button for the completed matches -->
+                              <div class="col-lg-2 col-6 view_details" *ngIf="sportType == 'volleyball' && data?.lead == null && data?.resultStatus !='Approved'">
+                                <button class="btn btn-primary min-width-auto text-14 py-2 font-CircularStd px-2"
+                                  (click)="
+                                    openGameResultModal(
+                                      gameResultPopup,
+                                      data,
+                                      'a'
+                                    )
+                                  ">
+                                  {{ "LEAGUE.VIEW_RESULT" | translate }}
+                                </button>
+                              </div>
+                            </div>
+                            <div class="row border-bottom-0">
+                              <p class="text-white mb-0" *ngIf="data?.resultStatus">
+                                <span class="game-card-result-status">{{ "LEAGUE.RESULT_STATUS" | translate }}: {{ data?.resultStatus }}</span>
+                              </p>
+                            </div>
+                          </div>
+                          <div class="col-12 mx-auto text-center mt-2 pt-4" *ngIf="
+                              !data?.userRoleAttendence?.attendanceIn &&
+                              data?.userRoleAttendence
+                                ?.attendanceEligibilityForMatches
+                            ">
+                            <!-- In completed game not allowed to check in -->
+                            <!-- COMPLETED GAME -->
+                            <!-- <a class="text-orange d-inline-block" style="cursor: not-allowed">{{
+                              "LEAGUE.CHECK_IN_LOCATION" | translate }}</a> -->
+                          </div>
+                          <div class="col-12 mx-auto text-center mt-2 pt-4 text-orange" *ngIf="
+                              data?.userRoleAttendence?.attendanceIn &&
+                              data?.userRoleAttendence
+                                ?.attendanceEligibilityForMatches
+                            ">
+                            {{ "LEAGUE.CHECK_IN" | translate }} :
+                            {{
+                            data?.userRoleAttendence?.attendanceIn
+                            | date : "medium"
+                            }}
+                            <!-- | -->
+                            <!-- <a *ngIf="!data?.userRoleAttendence?.attendanceOut"
+                              class="text-orange text-decoration-underline d-inline-block" (click)="
+                                openSportsTypeModel(
+                                  attendancePopup,
+                                  data?._id,
+                                  data?.fieldInfo,
+                                  'completed'
+                                )
+                              ">
+                              {{ "LEAGUE.CHECK_OUT" | translate }}</a> -->
+                            <span *ngIf="data?.userRoleAttendence?.attendanceOut">{{ "LEAGUE.CHECK_OUT" | translate }} :
+                              {{
+                              data?.userRoleAttendence?.attendanceOut
+                              | date : "medium"
+                              }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+
+                    <li class="col-lg-3 col-12 winner_tab completedwinner" *ngIf="data?.lead != null && data?.resultStatus =='Approved'">
+                      <div class="card pl-lg-5">
+                        <div class="card-body text-center bgreengredient">
+                          <!-- {{data?.lead | json}} -->
+                          <p 
+                            class="d-flex align-items-center justify-content-center text-green mb-2">
+                            {{ "LEAGUE.QUALIFIED_FOR" | translate }}
+                            <!-- {{
+                              data?.qualifiedFor?.en == "Round 2"
+                                ? ("LEAGUE.FINAL" | translate)
+                                : api.currentLanguage == "en"
+                                ? data?.qualifiedFor?.en
+                                : data?.qualifiedFor?.ar
+                            }} -->
+                            
+                            {{
+                            api.currentLanguage == "en"
+                            ? data?.qualifiedFor?.en
+                            : data?.qualifiedFor?.ar
+                            }}
+                          </p>
+
+                          <!-- <p *ngIf="allRounds?.length == 1"
+                          class="d-flex align-items-center justify-content-center text-green mb-2"
+                        >
+                          {{ "LEAGUE.QUALIFIED_REGIONAL" | translate }}
+                          
+                        </p>
+
+                        <p *ngIf="playType == 'FINAL_KNOCKOUT' && newleagugeType == 'regionalLeague' && allRounds?.length == 1"
+                        class="d-flex align-items-center justify-content-center text-green mb-2"
+                      >
+                        {{ "LEAGUE.QUALIFIED_ELITE" | translate }}
+                        
+                      </p> -->
+                          <p
+                            class="d-flex align-items-center justify-content-center text-orange text-16 mb-2">
+                            {{
+                            data?.lead === data?.teamId_a_Info?._id
+                            ? data?.teamId_a_Info?.name
+                            : data?.teamId_b_Info?.name
+                            }}<i class="mx-2">
+                              <img *ngIf="data?.lead === data?.teamId_a_Info?._id" alt="" width="20px" height="20px"
+                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                              <img *ngIf="data?.lead === data?.teamId_b_Info?._id" alt="" width="20px" height="20px"
+                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                            </i>
+                          </p>
+
+                          <p *ngIf="data?.lead === data?.teamId_a_Info?._id" class="mb-2" title="{{
+                              api.currentLanguage == 'en'
+                                ? data?.teamId_a_SchoolInfo?.en
+                                : data?.teamId_a_SchoolInfo?.ar
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? data?.teamId_a_SchoolInfo?.en
+                            : data?.teamId_a_SchoolInfo?.ar
+                            }}
+                          </p>
+
+                          <p *ngIf="data?.lead === data?.teamId_b_Info?._id" class="mb-2" title="{{
+                              api.currentLanguage == 'en'
+                                ? data?.teamId_b_SchoolInfo?.en
+                                : data?.teamId_b_SchoolInfo?.ar
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? data?.teamId_b_SchoolInfo?.en
+                            : data?.teamId_b_SchoolInfo?.ar
+                            }}
+                          </p>
+
+                          <p class="d-flex align-items-center justify-content-center"
+                            *ngIf="data?.lead === data?.teamId_a_Info?._id" title="{{
+                              api.currentLanguage == 'en'
+                                ? data?.teamId_a_OfficeInfo?.en
+                                : data?.teamId_a_OfficeInfo?.ar
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? data?.teamId_a_OfficeInfo?.en
+                            : data?.teamId_a_OfficeInfo?.ar
+                            }}
+                          </p>
+                          <p class="d-flex align-items-center justify-content-center"
+                            *ngIf="data?.lead === data?.teamId_b_Info?._id" title="{{
+                              api.currentLanguage == 'en'
+                                ? data?.teamId_b_OfficeInfo?.en
+                                : data?.teamId_b_OfficeInfo?.ar
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? data?.teamId_b_OfficeInfo?.en
+                            : data?.teamId_b_OfficeInfo?.ar
+                            }}
+                          </p>
+                        </div>
+                      </div>
+                    </li>
+                    <!-- WINNER CROWN  COMPLETED MATCH-->
+                    <li class="col-lg-3 col-12 winner_tab completedwinner"
+                      *ngIf="!(data?.resultStatus === 'Approved' && data?.lead != null)">
+                      <div class="card pl-lg-5">
+                        <div class="card-body text-center">
+                          <p class="d-flex align-items-center justify-content-center">
+                            {{ "LEAGUE.WINNER" | translate }}
+                          </p>
+
+                          <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                        </div>
+                      </div>
+                    </li>
+
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <span class="text-center" *ngIf="
+            !upcomingMatches?.length &&
+            !ongoingMatches?.length &&
+            !completedMatches?.length &&
+            currentTab == 'games'
+          ">
+          <h4 class="mt-3">{{ "GAME.DATE_EMPTY_DATE" | translate }}</h4>
+        </span>
+        <div class="tab-pane fade" id="pills-toprankng" role="tabpanel" aria-labelledby="pills-toprankng"
+          *ngIf="currentTab == 'topRanking'">
+          <div class="homeedu_tabs gap-0">
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img src="../../../../assets/images/crown_green.svg" alt="" /></i>
+                  {{ "LEAGUE.TOP_PLAYERS" | translate }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let data of alltoprankingData?.topPlayers;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i><img class="rounded-circle" [src]="
+                            data?.playerDetails?.isReplacedFrom == false
+                              ? data?.playerDetails?.profileImage?.thumbnail
+                                ? data?.playerDetails?.profileImage?.thumbnail
+                                : data?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : data?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? data?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : data?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" /></i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            data?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? data?.playerDetails?.fullName
+                              : data?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? data?.playerDetails?.fullName
+                          : data?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="data?.playerDetails?.isReplacedFrom == false"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.topPlayers,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="data?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? data?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : data?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? data?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : data?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.topPlayers,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          data?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? data?.playerDetails?.position?.en
+                          : data?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? data?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : data?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="data?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.topPlayers,
+                        i
+                      )
+                    " *ngIf="data?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img src="../../../../assets/images/matchtroffy.svg" alt="" /></i>
+                  {{ "LEAGUE.MAN_OF_THE_MATCH" | translate }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.manOfMatch;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.manOfMatch,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.manOfMatch,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.manOfMatch,
+                        i
+                      )
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img src="../../../../assets/images/crown_green.svg" alt="" /></i>
+                  {{
+                  (sportType == 'volleyball' || sportType == 'basketball') ?
+                  ("LEAGUE.MOST_GOAL_MAKER_P" | translate) : ("LEAGUE.MOST_GOAL_MAKER" | translate)
+                  }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.mostGoalMaker;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.mostGoalMaker,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.mostGoalMaker,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.mostGoalMaker,
+                        i
+                      )
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img class="rounded-circle" src="../../../../assets/images/goal_maker.svg"
+                      alt="" /></i>
+                  {{ "LEAGUE.RED_CARDS" | translate }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.redCards;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.redCards,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.redCards,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(alltoprankingData?.redCards, i)
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img class="rounded-circle" src="../../../../assets/images/goal_maker.svg"
+                      alt="" /></i>
+                  {{ "LEAGUE.YELLOW_CARDS" | translate }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.yellowCards;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.yellowCards,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.yellowCards,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.yellowCards,
+                        i
+                      )
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img class="" src="../../../../assets/images/goal_keeper_green.svg"
+                      alt="" /></i>{{ "LEAGUE.GOAL_KEEPER" | translate }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.goalKeeper;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.goalKeeper,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.goalKeeper,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.goalKeeper,
+                        i
+                      )
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+
+            <div class="">
+              <div class="newheadingstyle text-center">
+                <h5 class="text-green font-weight-bold mt-5 mb-4">
+                  <i class="pr-2 pl-2"><img class="" src="../../../../assets/images/goal_keeper_green.svg"
+                      alt="" /></i>{{
+                  (sportType == 'volleyball' || sportType == 'basketball') ?
+                  ("LEAGUE.GOAL_MAKERS_P" | translate) : ("LEAGUE.GOAL_MAKERS" | translate)
+                  }}
+                </h5>
+              </div>
+              <ul class="list-style-none bg-lightgreen p-3 row align-items-center border-radius-12 toprankinglisting">
+                <li class="col-lg-3" *ngFor="
+                    let player of alltoprankingData?.goalMakers;
+                    let i = index
+                  ">
+                  <div class="my-3 bg-white p-2 border-radius-8">
+                    <div class="d-flex align-items-center">
+                      <i>
+                        <img class="rounded-circle" [src]="
+                            player?.playerDetails?.isReplacedFrom == false
+                              ? player?.playerDetails?.profileImage?.thumbnail
+                                ? player?.playerDetails?.profileImage?.thumbnail
+                                : player?.playerDetails?.gender == 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.profileImage?.thumbnail
+                              : player?.playerDetails?.gender == 'boy'
+                              ? api.malePlaceholder
+                              : api.femalePlaceholder
+                          " alt="" width="43px" height="43px" />
+                      </i>
+                      <span class="mx-2 text-left">
+                        <h5 class="mb-0 text-14" [ngClass]="
+                            player?.playerDetails?.isReplacedFrom == true
+                              ? 'line-over'
+                              : ''
+                          " title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.fullName
+                              : player?.playerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.fullName
+                          : player?.playerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative" *ngIf="
+                              player?.playerDetails?.isReplacedFrom == false
+                            "><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.goalMakers,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <h5 *ngIf="player?.playerDetails?.isReplacedFrom == true" class="mb-0 text-14" title="{{
+                            api.currentLanguage == 'en'
+                              ? player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.fullName
+                              : player?.playerDetails?.replacePlayerInfo[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.fullName
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.arabicFullName
+                          }}
+                          <i class="position-relative"><img src="../../../../assets/images/{{
+                                sportType
+                              }}/info_icon.svg" alt="" width="15px" height="15px" (click)="
+                                showHideTopRankPlayerInfo(
+                                  alltoprankingData?.goalMakers,
+                                  i
+                                )
+                              " />
+                          </i>
+                        </h5>
+                        <p class="mb-0 text-secondary font-weight-normal">
+                          {{
+                          player?.playerDetails?.isReplacedFrom == false
+                          ? this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.position?.en
+                          : player?.playerDetails?.position?.ar
+                          : this.api.currentLanguage == "en"
+                          ? player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.en
+                          : player?.playerDetails?.replacePlayerInfo[0]
+                          ?.newPlayerDetails?.position?.ar
+                          }}
+                        </p>
+                      </span>
+                    </div>
+                  </div>
+                  <!-- info popup -->
+                  <app-top-ranking-player-info-popup [infoData]="player?.matchesDetails" (onClosePopup)="
+                      showHideTopRankPlayerInfo(
+                        alltoprankingData?.goalMakers,
+                        i
+                      )
+                    " *ngIf="player?.showMatchDetails == true"></app-top-ranking-player-info-popup>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="winner == true">
+          <!-- Show final round winner -->
+          <!-- {{finalRoundId}} -- {{round_id}} -->
+          <span *ngIf="finalRoundId && finalRoundId === round_id">
+            <app-round-match-winner-team-info [sportType]="sportType"
+              [finalRoundId]="finalRoundId"></app-round-match-winner-team-info>
+          </span>
+          <!-- Show other rounds winners -->
+          <div class="mt-3" id="pills-winners" *ngIf="finalRoundId != round_id">
+            <div class="">
+              <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample">
+                <li class="col-lg-4 col-12 mb-5 pb-4" *ngFor="let data of allwinnerData; let i = index">
+                  <div class="card position-relative" style="
+                      background: linear-gradient(
+                        180.07deg,
+                        rgba(255, 255, 255, 0.2) 0.06%,
+                        rgba(111, 122, 222, 0.2) 157.32%
+                      );
+                      border-radius: 15px;
+                      border: 1px solid rgba(var(--primarycolor), 0.05);
+                    ">
+                    <div class="location-details">
+                      <div class="locationblock winners" (click)="openViewMapLocation(mapLocation, data)">
+                        <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                        <p class="mb-0" style="cursor: pointer;">
+                          {{
+                          api.currentLanguage == "en"
+                          ? data?.cityInfo?.en
+                          : data?.cityInfo?.ar
+                          }}
+                          <span *ngIf="!data?.isBye">| {{ data?.formattedStartTime || "--" }}</span>
+                        </p>
+                      </div>
+                    </div>
+                    <!-- <div class="card-header">
+                              <p class="text-16 text-white text-center"><i class="pr-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>Riyadh | Sunday, Feb 01, 2021 | 8:00PM</p>
+                            </div> -->
+                    <div class="card-body school_date-team" style="padding: 0">
+                      <div class="card-body" style="padding-top: 10px !important">
+                        <div class="row align-items-start flex-column py-2 no-gutters">
+                          <div class="col-12" [ngClass]="
+                              data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''
+                            ">
+                            <h5 class="mb-2" [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                              [dir]="getTeamNameDirection(data?.teamId_a_Info?.name, data?.teamId_a_SchoolInfo)">
+                              <span class="mr-2">1.</span>{{ api.fixTeamName(data?.teamId_a_Info?.name) || "--" }}
+                            </h5>
+                            <p class="d-flex align-items-center justify-content-between" title="{{
+                                api.currentLanguage == 'en'
+                                  ? data?.teamId_a_SchoolInfo?.en
+                                  : data?.teamId_a_SchoolInfo?.ar
+                              }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.teamId_a_SchoolInfo?.en
+                              : data?.teamId_a_SchoolInfo?.ar
+                              }}<span>{{ data?.teamId_a_count || "--" }}
+                                {{ "COMMON.PLAYERS" | translate }}</span>
+                            </p>
+                          </div>
+                          <!-- Bye: show qualified message; normal match: show score and team 2 -->
+                          <div class="col-12 px-0 py-2" *ngIf="data?.isBye">
+                            <p class="text-16 text-success font-weight-bold mb-0">{{ "LEAGUE.AUTOMATICALLY_QUALIFIED_BYE" | translate }}</p>
+                          </div>
+                          <div class="col-12 px-0 text-right py-2 text-decoration-linethrough" *ngIf="!data?.isBye">
+                            <ng-container *ngIf="isApprovedResultStatus(data); else winnersDuration">
+                              <h3 class="text-black font-circular-bold mb-0">
+                                {{ data?.teamId_a_count }} -
+                                {{ data?.teamId_b_count }}
+                              </h3>
+                            </ng-container>
+                            <ng-template #winnersDuration>
+                              <h5 class="text-black font-circular-bold mb-0">
+                                {{
+                                  data?.duration
+                                    ? (data.duration / 3600000 | number : '1.0-0')
+                                      + ':' +
+                                      ((data.duration % 3600000) / 60000 | number : '1.0-0')
+                                      + ' ' +
+                                      ('LEAGUE.MINS' | translate)
+                                    : '--:--'
+                                }}
+                              </h5>
+                            </ng-template>
+                          </div>
+                          <div class="col-12" *ngIf="!data?.isBye" [ngClass]="
+                              data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : ''
+                            ">
+                            <h5 class="mb-2" [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                              [dir]="getTeamNameDirection(data?.teamId_b_Info?.name, data?.teamId_b_SchoolInfo)">
+                              <span class="mr-2">2.</span>{{ api.fixTeamName(data?.teamId_b_Info?.name) || "--" }}
+                            </h5>
+                            <p class="d-flex align-items-center justify-content-between" title="{{
+                                api.currentLanguage == 'en'
+                                  ? data?.teamId_b_SchoolInfo?.en
+                                  : data?.teamId_b_SchoolInfo?.ar
+                              }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? data?.teamId_b_SchoolInfo?.en
+                              : data?.teamId_b_SchoolInfo?.ar
+                              }}<span>{{ data?.teamId_b_count || "--" }}
+                                {{ "COMMON.PLAYERS" | translate }}</span>
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="card-footer" *ngIf="!data?.isBye && isApprovedResultStatus(data) && data?.lead">
+                      <i><img src="assets/images/crown.svg" alt="" /></i>
+                      <p class="mb-0"
+                        [title]="(api.currentLanguage == 'en' ? (isWinnerTeam(data, 'a') ? data?.teamId_a_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.en) : (isWinnerTeam(data, 'a') ? data?.teamId_a_SchoolInfo?.ar : data?.teamId_b_SchoolInfo?.ar)) + ' / ' + getFullTeamName(isWinnerTeam(data, 'a') ? data?.teamId_a_Info?.name : data?.teamId_b_Info?.name)"
+                        [dir]="getTeamNameDirection(isWinnerTeam(data, 'a') ? data?.teamId_a_Info?.name : data?.teamId_b_Info?.name, isWinnerTeam(data, 'a') ? data?.teamId_a_SchoolInfo : data?.teamId_b_SchoolInfo)">
+                        {{
+                        api.currentLanguage == "en"
+                        ? (isWinnerTeam(data, 'a') ? data?.teamId_a_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.en)
+                        : (isWinnerTeam(data, 'a') ? data?.teamId_a_SchoolInfo?.ar : data?.teamId_b_SchoolInfo?.ar)
+                        }}
+                        /
+                        {{
+                        api.fixTeamName(
+                        isWinnerTeam(data, 'a')
+                        ? data?.teamId_a_Info?.name
+                        : data?.teamId_b_Info?.name
+                        ) || "--"
+                        }}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <ng-template #showFieldLocation>
+      <app-location></app-location>
+    </ng-template>
+
+    <ng-template #teamPlayers>
+      <app-team-players [inputFromParent]="myTeam"></app-team-players>
+    </ng-template>
+
+    <ng-template #viewDetail>
+      <app-view-detail></app-view-detail>
+    </ng-template>
+    <app-view-games-on-date [sportType]="sportType" [inputFromparent]="calendarPopup" [scheduleDates]="allDateOriinal"
+      *ngIf="popupVisible" [left]="popupLeft" [top]="popupTop"
+      (closeDateInfo)="onCloseDateInfo($event)"></app-view-games-on-date>
+    <ng-template #gameResultPopup>
+      <app-game-result-popup [resultDetail]="resultDetail"></app-game-result-popup>
+    </ng-template>
+
+    <ng-template #attendancePopup>
+      <app-attendance-popup [teamMatchesId]="this.teamMatchesId" [location]="location" [fieldInfo]="fieldInfo"
+        (onSuccess)="onSuccess($event)"></app-attendance-popup>
+    </ng-template>
+
+    <ng-template #mapLocation>
+      <app-view-field-location-map [data]="groupArrangementData" [centerOnField]="true"></app-view-field-location-map>
+    </ng-template>
+  </div>
+</div>

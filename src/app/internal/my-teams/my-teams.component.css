@@ -1,0 +1,190 @@
+.profileview .nav-tabs {
+    gap: 20px;
+}
+
+.team-name {
+    display: inline-block;
+    max-width: 180px; /* adjust as per UI */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.team-name.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.team-name.expanded {
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+    max-width: 100%;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.team-name .expand-ellipsis {
+    color: rgba(var(--primarycolor), 0.7) !important;
+    cursor: pointer;
+    text-decoration: underline;
+    pointer-events: auto;
+    margin-left: 2px;
+}
+
+.team-name .expand-ellipsis:hover {
+    color: rgba(var(--primarycolor), 1) !important;
+    text-decoration: underline;
+}
+  
+
+.profileview .nav-tabs li button:disabled {
+    opacity: 0.4;
+}
+
+.profileview .nav-tabs li button.active {
+    background: rgba(var(--primarycolor));
+    color: rgba(var(--white));
+}
+
+.profileview .nav-tabs li button {
+    background: rgba(var(--white));
+    color: rgba(var(--primarycolor));
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 10px 25px;
+    border: 1px solid rgba(var(--primarycolor));
+}
+
+.profileview .nav-tabs li button#disabled-tab {
+    opacity: 0.5;
+}
+
+.my-team table thead th {
+    padding: 20px 10px !important;
+    font-family: "CircularStd" !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: rgba(var(--black));
+}
+
+.my-team .table-responsive table {
+    table-layout: fixed;
+    margin-bottom: 0;
+}
+
+.my-team .table-responsive {
+    border-radius: 12px;
+    border: 0.5px solid #979797;
+    /* overflow: revert-layer; */
+}
+
+.my-team table thead {
+    padding: 20px !important;
+}
+
+.my-team table td:nth-child(1),
+.my-team table th:nth-child(1) {
+    min-width: 70px;
+    width: 70px;
+}
+
+.my-team table td .team-name{
+    white-space: unset;
+}
+.my-team table td,
+.my-team table th {
+    min-width: 110px;
+    max-width: 110px;
+    font-size: 14px;
+}
+
+.my-team table td p,
+.my-team table th p {
+    font-size: 14px !important;
+    margin-bottom: 0;
+}
+
+.my-team table tbody tr.removed-from-league {
+    background-color: #e0e0e0;
+    opacity: 0.8;
+}
+
+.my-team table tbody tr.removed-from-league td {
+    color: #666;
+}
+
+#dropdown-animated {
+    min-width: 140px;
+    max-width: 100%;
+}
+
+.a-disabled {
+    cursor: not-allowed !important;
+}
+
+.ellipsis-cell {
+    max-width: 150px;
+    /* or any width you want */
+    white-space: nowrap;
+    /* keep text on one line */
+    overflow: hidden;
+    /* hide overflow */
+    text-overflow: ellipsis;
+    /* add ... */
+
+    display: table-cell;
+    /* keep it as a table cell */
+    vertical-align: middle;
+    /* center vertically */
+}
+
+/* General league stage buttons (myTeams only): unselected = white + primary border; selected = primary bg + white text + yellow border */
+.my-teams-general-stage-btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.my-teams-general-stage-btns .nav-item .nav-link {
+    padding: 10px 22px;
+    border: 1px solid rgb(var(--primarycolor));
+    font-weight: 700;
+    font-size: 14px;
+    line-height: normal;
+    border-radius: 8px;
+    background: rgba(var(--white));
+    color: rgb(var(--primarycolor));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.my-teams-general-stage-btns .nav-item .nav-link:hover {
+    background: rgba(var(--white));
+    color: rgb(var(--primarycolor));
+    border-color: rgb(var(--primarycolor));
+}
+
+.my-teams-general-stage-btns .nav-item .nav-link.active {
+    background: rgb(var(--primarycolor));
+    color: rgba(var(--white));
+    border: 3px solid rgb(var(--yellow));
+}
+
+@media (max-width: 991px) {
+    .profileview .nav-tabs {
+        gap: 10px;
+    }
+
+    .profileview .nav-tabs li button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}

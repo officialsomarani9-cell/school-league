@@ -1,0 +1,509 @@
+<div class="tootltip_alert tootipartical" *ngIf="type != 'suggestedPlayer'" #popupRoot>
+  <div class="bg-white popup-card" style="
+      border: 1px solid #01ab9e;
+      border-radius: 15px;
+      width: 425px;
+      max-width: calc(100vw - 24px);
+    ">
+    <label class="cross_img"><img src="assets/images/close_black.svg" alt="" (click)="closePopup()" /></label>
+    <ul class="tootlip_tabs d-flex justify-content-center pl-0 pr-0" style="gap: 10px; margin: 10px 20px">
+      <li (click)="toggleGameDetails('game')" [class.active]="isGameDetailsVisible">
+        {{ "GAME.GAME_DETAILS" | translate }}
+      </li>
+      <li (click)="togglePlayerStats('player')" [class.active]="isPlayerStatsVisible">
+        {{ "GAME.PLAYER_STATISTICS" | translate }}
+      </li>
+    </ul>
+    <hr />
+    <div class="alert_tootltip" *ngIf="isGameDetailsVisible">
+      <ul class="align-items-start list-style-none pl-0 pr-0" *ngFor="let data of infoData; let i = index">
+        <label>{{ "LEAGUE.GAME" | translate }} #{{ i + 1 }}</label>
+        <li class="game_schedule_info gamescheduleinfo">
+          <div class="position-relative">
+            <div class="location-details col-12">
+              <div class="locationblock">
+                <i class="mx-2" style="top: -5px; position: relative"><img src="assets/images/{{ sportType }}/ic_post_location_blue.svg"
+                    alt="" /></i>
+                <p class="mb-0">
+                  {{
+                  api.currentLanguage == "en"
+                  ? data?.leagueId?.city?.en
+                  : data?.leagueId?.city?.ar
+                  }}
+                  | {{ data?.formattedStartTime }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-1">
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5">
+                    <div class="text-right" [ngClass]="
+                        ((!isGuestUser || data?.resultStatus === 'Approved') && data?.teamId_a_count > data?.teamId_b_count)
+                          ? 'winnerActive'
+                          : data?.teamId_a?.isMyTeam
+                          ? 'myTeamColor'
+                          : ''
+                      ">
+                      <h6 class="clamp"
+                        [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'a') && getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 10).showEllipsis, 'mb-2': isTeamNameExpanded(i, 'a')}"
+                        [title]="getFullTeamName(data?.teamId_a?.name)"
+                        [dir]="getTeamNameDirection(data?.teamId_a?.name, data?.teamId_a?.userId?.schoolId)"
+                        (click)="getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 10).showEllipsis && toggleTeamNameExpansion(i, 'a', $event)"
+                        style="cursor: pointer;">
+                        {{ getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 10).display }}
+                        <span class="expand-ellipsis"
+                          *ngIf="getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 10).showEllipsis"
+                          (click)="toggleTeamNameExpansion(i, 'a', $event)">
+                          ...
+                        </span>
+                        <img *ngIf="(!isGuestUser || data?.resultStatus === 'Approved') && data?.teamId_a_count > data?.teamId_b_count" alt="" width="20px" height="20px"
+                          class="rounded-circle" src="/assets/images/female_queen.svg" />
+                      </h6>
+                      <p class="mb-0 expandable-school" [ngClass]="{ 'expanded': isSchoolNameExpanded(i,'a') }"
+                        style="color: #98a6ca; cursor: pointer;"
+                        [title]="getFullSchoolName(data?.teamId_a?.userId?.schoolId)"
+                        [dir]="getSchoolNameDirection(data?.teamId_a?.userId?.schoolId)"
+                        (click)="getSchoolNameDisplay(i,'a',data?.teamId_a?.userId?.schoolId,20).showEllipsis && toggleSchoolNameExpansion(i,'a',$event)">
+                        {{ getSchoolNameDisplay(i,'a',data?.teamId_a?.userId?.schoolId,20).display }}
+                        <span class="expand-ellipsis"
+                          *ngIf="getSchoolNameDisplay(i,'a',data?.teamId_a?.userId?.schoolId,20).showEllipsis"
+                          (click)="toggleSchoolNameExpansion(i,'a',$event)">
+                          ...
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-2 text-center text-white p-0">
+                    <ng-container *ngIf="sportType != 'volleyball'">
+                      <h5 *ngIf="!isGuestUser || data?.resultStatus === 'Approved'; else guestPendingDuration">
+                        {{ data?.teamId_a_count || "0" }} -
+                        {{ data?.teamId_b_count || "0" }}
+                      </h5>
+                      <ng-template #guestPendingDuration>
+                        <div class="text-dark mb-0" style="font-size: 13px; font-weight: 400; line-height: 1.2;">
+                          {{
+                            (data?.duration || ((data?.endTime || 0) - (data?.startTime || 0))) > 0
+                              ? (((data?.duration || ((data?.endTime || 0) - (data?.startTime || 0))) / 3600000) | number : '1.0-0')
+                                + ':' +
+                                ((((data?.duration || ((data?.endTime || 0) - (data?.startTime || 0))) % 3600000) / 60000) | number : '1.0-0')
+                                + ' ' +
+                                ('LEAGUE.MINS' | translate)
+                              : '--:--'
+                          }}
+                        </div>
+                      </ng-template>
+                    </ng-container>
+                    <h5
+                      *ngIf="sportType == 'volleyball' && !hasVolleyballResultAdded(data) && (!isGuestUser || data?.resultStatus === 'Approved')">
+                      {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                    </h5>
+                    <h5
+                      *ngIf="sportType == 'volleyball' && !hasVolleyballResultAdded(data) && isGuestUser && data?.resultStatus !== 'Approved'">
+                      0 - 0
+                    </h5>
+                    <h5 *ngFor="let score of getVolleyballScores(data)">
+                      {{ score.teamA }} - {{ score.teamB }}
+                    </h5>
+                  </div>
+                  <div class="col-5">
+                    <div [ngClass]="
+                        ((!isGuestUser || data?.resultStatus === 'Approved') && data?.teamId_a_count < data?.teamId_b_count)
+                          ? 'winnerActive'
+                          : data?.teamId_a?.isMyTeam
+                          ? 'myTeamColor'
+                          : ''
+                      ">
+                      <h6 class="clamp"
+                        [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'b') && getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 10).showEllipsis, 'mb-2': isTeamNameExpanded(i, 'b')}"
+                        [title]="getFullTeamName(data?.teamId_b?.name)"
+                        [dir]="getTeamNameDirection(data?.teamId_b?.name, data?.teamId_b?.userId?.schoolId)"
+                        (click)="getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 10).showEllipsis && toggleTeamNameExpansion(i, 'b', $event)"
+                        style="cursor: pointer;">
+                        {{ getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 10).display }}
+                        <span class="expand-ellipsis"
+                          *ngIf="getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 10).showEllipsis"
+                          (click)="toggleTeamNameExpansion(i, 'b', $event)">
+                          ...
+                        </span>
+                        <img *ngIf="(!isGuestUser || data?.resultStatus === 'Approved') && data?.teamId_a_count < data?.teamId_b_count" alt="" width="20px" height="20px"
+                          class="rounded-circle" src="/assets/images/female_queen.svg" />
+                      </h6>
+                      <p class="mb-0 expandable-school" [ngClass]="{ 'expanded': isSchoolNameExpanded(i,'b') }"
+                        style="color: #98a6ca; cursor: pointer;"
+                        [title]="getFullSchoolName(data?.teamId_b?.userId?.schoolId)"
+                        [dir]="getSchoolNameDirection(data?.teamId_b?.userId?.schoolId)"
+                        (click)="getSchoolNameDisplay(i,'b',data?.teamId_b?.userId?.schoolId,20).showEllipsis && toggleSchoolNameExpansion(i,'b',$event)">
+                        {{ getSchoolNameDisplay(i,'b',data?.teamId_b?.userId?.schoolId,20).display }}
+                        <span class="expand-ellipsis"
+                          *ngIf="getSchoolNameDisplay(i,'b',data?.teamId_b?.userId?.schoolId,20).showEllipsis"
+                          (click)="toggleSchoolNameExpansion(i,'b',$event)">
+                          ...
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 mx-auto">
+                <div class="row align-items-center justify-content-between no-gutters">
+                  <div class="col-5 eng_arb">
+                    <div class="text-right">
+                      <p class="mb-0" style="font-size: 12px !important" title="{{ topplayerName || '--' }}">
+                        <i><img alt="" width="24px" height="24px" class="rounded-circle" [src]="
+                              topplayerprofileImage
+                                ? topplayerprofileImage
+                                : topplayerGender === 'boy'
+                                ? api.malePlaceholder
+                                : api.femalePlaceholder
+                            " /></i>
+                        {{ topplayerName || "--" }}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="col-2 text-center text-white"></div>
+                  <div class="col-5 arb_eng"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 mx-auto ongoing-field">
+              <div class="row align-items-center justify-content-start no-gutters py-2 px-0"
+                *ngIf="data?.leagueType != 'ELITE' && (data?.subLeagueType != 'FINAL_KNOCKOUT' || (userRole === 'play_ground_co' && data?.leagueType === 'GENERAL' && data?.subLeagueType === 'FINAL_KNOCKOUT'))">
+                <div class="col-12">
+                  <p class="text-14 d-flex align-items-start" style="gap: 8px">
+                    <span class="d-flex mb-0 pb-0" style="gap: 8px">
+                      <i><img src="assets/images/{{ sportType }}/media_rev.svg" alt="" /></i>
+                      <span>{{ "REGISTER.MEDIA_CO_BOY" | translate }}:</span>
+                    </span>
+                    <span title="{{
+                        data?.sela_media_co_Id?.length > 0
+                          ? api.currentLanguage == 'en'
+                            ? data?.sela_media_co_Id[0]?.firstName +
+                              ' ' +
+                              data?.sela_media_co_Id[0]?.middleName +
+                              ' ' +
+                              data?.sela_media_co_Id[0]?.lastName
+                            : data?.sela_media_co_Id[0]?.firstNameArabic +
+                              ' ' +
+                              data?.sela_media_co_Id[0]?.middleNameArabic +
+                              ' ' +
+                              data?.sela_media_co_Id[0]?.lastNameArabic
+                          : ('GAME.NO_ROLE' | translate)
+                      }}">
+                      {{
+                      data?.sela_media_co_Id?.length > 0
+                      ? api.currentLanguage == "en"
+                      ? data?.sela_media_co_Id[0]?.firstName +
+                      " " +
+                      data?.sela_media_co_Id[0]?.middleName +
+                      " " +
+                      data?.sela_media_co_Id[0]?.lastName
+                      : data?.sela_media_co_Id[0]?.firstNameArabic +
+                      " " +
+                      data?.sela_media_co_Id[0]?.middleNameArabic +
+                      " " +
+                      data?.sela_media_co_Id[0]?.lastNameArabic
+                      : ("GAME.NO_ROLE" | translate)
+                      }}</span>
+                  </p>
+                </div>
+                <div class="col-12">
+                  <p class="text-14 d-flex align-items-start" style="gap: 8px">
+                    <span class="d-flex mb-0 pb-0" style="gap: 8px">
+                      <i><img src="assets/images/{{ sportType }}/report_rev.svg" alt="" /></i>
+                      <span>{{ "REGISTER.PLAYGROUND_CO_B" | translate }}:</span>
+                    </span>
+                    <span title="{{
+                        data?.play_ground_co_Id?.length > 0
+                          ? api.currentLanguage == 'en'
+                            ? data?.play_ground_co_Id[0]?.firstName +
+                              ' ' +
+                              data?.play_ground_co_Id[0]?.middleName +
+                              ' ' +
+                              data?.play_ground_co_Id[0]?.lastName
+                            : data?.play_ground_co_Id[0]?.firstNameArabic +
+                              ' ' +
+                              data?.play_ground_co_Id[0]?.middleNameArabic +
+                              ' ' +
+                              data?.play_ground_co_Id[0]?.lastNameArabic
+                          : ('GAME.NO_ROLE' | translate)
+                      }}">
+                      {{
+                      data?.play_ground_co_Id?.length > 0
+                      ? api.currentLanguage == "en"
+                      ? data?.play_ground_co_Id[0]?.firstName +
+                      " " +
+                      data?.play_ground_co_Id[0]?.middleName +
+                      " " +
+                      data?.play_ground_co_Id[0]?.lastName
+                      : data?.play_ground_co_Id[0]?.firstNameArabic +
+                      " " +
+                      data?.play_ground_co_Id[0]?.middleNameArabic +
+                      " " +
+                      data?.play_ground_co_Id[0]?.lastNameArabic
+                      : ("GAME.NO_ROLE" | translate)
+                      }}</span>
+                  </p>
+                </div>
+
+                <div class="col-12">
+                  <p class="text-14 d-flex align-items-start" style="gap: 8px">
+                    <span class="d-flex mb-0 pb-0" style="gap: 8px">
+                      <i><img src="assets/images/{{ sportType }}/field_name_rev.svg" alt="" /></i>
+                      <span>{{ "REGISTER.FIELD_TECH_CO_BOY" | translate }}:</span>
+                    </span>
+                    <span title="{{
+                        data?.technical_co_Id?.length > 0
+                          ? api.currentLanguage == 'en'
+                            ? data?.technical_co_Id[0]?.firstName +
+                              ' ' +
+                              data?.technical_co_Id[0]?.middleName +
+                              ' ' +
+                              data?.technical_co_Id[0]?.lastName
+                            : data?.technical_co_Id[0]?.firstNameArabic +
+                              ' ' +
+                              data?.technical_co_Id[0]?.middleNameArabic +
+                              ' ' +
+                              data?.technical_co_Id[0]?.lastNameArabic
+                          : ('GAME.NO_ROLE' | translate)
+                      }}">
+                      {{
+                      data?.technical_co_Id?.length > 0
+                      ? api.currentLanguage == "en"
+                      ? data?.technical_co_Id[0]?.firstName +
+                      " " +
+                      data?.technical_co_Id[0]?.middleName +
+                      " " +
+                      data?.technical_co_Id[0]?.lastName
+                      : data?.technical_co_Id[0]?.firstNameArabic +
+                      " " +
+                      data?.technical_co_Id[0]?.middleNameArabic +
+                      " " +
+                      data?.technical_co_Id[0]?.lastNameArabic
+                      : ("GAME.NO_ROLE" | translate)
+                      }}</span>
+                  </p>
+                </div>
+                <div class="col-12">
+                  <p class="text-14 d-flex align-items-start" style="gap: 8px">
+                    <span class="d-flex mb-0 pb-0" style="gap: 8px">
+                      <i><img src="assets/images/{{ sportType }}/refree_rev.svg" alt="" /></i>
+                      <span>{{ "REGISTER.REFREE" | translate }}:</span>
+                    </span>
+                    <span title="{{
+                        data?.referee_Id?.length > 0
+                          ? api.currentLanguage == 'en'
+                            ? data?.referee_Id[0]?.firstName +
+                              ' ' +
+                              data?.referee_Id[0]?.middleName +
+                              ' ' +
+                              data?.referee_Id[0]?.lastName
+                            : data?.referee_Id[0]?.firstNameArabic +
+                              ' ' +
+                              data?.referee_Id[0]?.middleNameArabic +
+                              ' ' +
+                              data?.referee_Id[0]?.lastNameArabic
+                          : ('GAME.NO_ROLE' | translate)
+                      }}">
+                      {{
+                      data?.referee_Id?.length > 0
+                      ? api.currentLanguage == "en"
+                      ? data?.referee_Id[0]?.firstName +
+                      " " +
+                      data?.referee_Id[0]?.middleName +
+                      " " +
+                      data?.referee_Id[0]?.lastName
+                      : data?.referee_Id[0]?.firstNameArabic +
+                      " " +
+                      data?.referee_Id[0]?.middleNameArabic +
+                      " " +
+                      data?.referee_Id[0]?.lastNameArabic
+                      : ("GAME.NO_ROLE" | translate)
+                      }}</span>
+                  </p>
+                </div>
+
+                <div class="col-12">
+                  <p class="text-14 d-flex align-items-start" style="gap: 8px">
+                    <span class="d-flex mb-0 pb-0" style="gap: 8px">
+                      <i><img src="assets/images/{{ sportType }}/report_rev.svg" alt="" /></i>
+                      <span>{{ "REGISTER.SCOUTER_B" | translate }}:</span>
+                    </span>
+                    <span [title]="api.getFullNamesCommaSeprated(data?.scouter_Id, api.currentLanguage)">
+                      {{data?.scouter_Id ?
+                      data?.scouter_Id[0]
+                      ? (api.currentLanguage == 'en' ? data?.scouter_Id[0]?.fullName :
+                      data?.scouter_Id[0]?.fullNameArabic)
+                      : ('GAME.NO_ROLE' | translate) : ("GAME.NO_ROLE" | translate)
+                      }} {{data?.scouter_Id?.length > 1 ? '+'+(data?.scouter_Id?.length
+                      -1)+' ' : ''}}{{data?.scouter_Id?.length > 1 ? ("COMMON.MORE" | translate)
+                      : ''}}
+                    </span>
+                  </p>
+                </div>
+
+                <div class="col-6">
+                </div>
+
+              </div>
+              <!-- only for Elite > Knockout stage -->
+              <app-elite-knockout-assigned-roles *ngIf="
+                  data?.leagueType === 'ELITE' &&
+                  data?.subLeagueType === 'FINAL_KNOCKOUT'
+                " [infoData]="data" [page]="'playersInfo'"></app-elite-knockout-assigned-roles>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="alert_tootltip" *ngIf="isPlayerStatsVisible">
+      <ul class="align-items-start list-style-none pl-0 pr-0">
+        <div class="tootltip_alert tootipartical ng-star-inserted">
+          <div *ngFor="let data of infoData; let i = index">
+            <label style="padding-left: 20px; padding-right: 20px">{{ "LEAGUE.GAME" | translate }} #{{ i + 1 }}</label>
+
+            <div class="bg-lightgreen py-3 mb-4" style="border-radius: 8px; margin: 0 20px">
+              <div class="col-12">
+                <h3 class="text-18">
+                  {{ "REGISTER.INFORMATIONS" | translate }}
+                </h3>
+              </div>
+              <div
+                class="row information_goalcards align-items-center px-0 column-2 w-100 justify-content-between mx-0">
+                <div class="col-6">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{ "LEAGUE.TOP_PLAYERS" | translate }}
+                    <span class="text-16">{{
+                      data?.topPlayerCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+                <div class="col-6">
+                  <h4
+                    class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue font-weight-normal">
+                    {{ "LEAGUE.MAN_OF_THE_MATCH" | translate }}
+                    <span class="text-16">{{
+                      data?.manOfMatchCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+                <div class="col-6 border-right" *ngIf="
+                    sportType !== 'basketball' && sportType !== 'volleyball'
+                  ">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{ "LEAGUE.GOAL_KEEPER" | translate }}
+                    <span class="text-16">{{
+                      data?.goalKeeperCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+
+                <div class="col-6">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{
+                    (sportType == 'volleyball' || sportType == 'basketball') ?
+                    ("LEAGUE.GOAL_MAKERS_P" | translate) : ("LEAGUE.GOAL_MAKERS" | translate)
+                    }}
+                    <span class="text-16">{{
+                      data?.goalMakerCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+                <div class="col-6">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{
+                    ("LEAGUE.MOST_GOAL_MAKER" | translate)
+                    }}
+                    <span class="text-16">{{
+                      data?.mostGoalMakerCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+                <div class="col-6 border-right" *ngIf="
+                    sportType !== 'basketball' && sportType !== 'volleyball'
+                  ">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{ "LEAGUE.RED_CARDS" | translate }}
+                    <span class="text-16">{{ data?.redCardCount || "0" }}</span>
+                  </h4>
+                </div>
+                <div class="col-6" *ngIf="
+                    sportType !== 'basketball' && sportType !== 'volleyball'
+                  ">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{ "LEAGUE.YELLOW_CARDS" | translate }}
+                    <span class="text-16">{{
+                      data?.yellowCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div>
+
+                <!-- BEST SETTER -->
+                <!-- <div class="col-6" *ngIf="sportType == 'volleyball'">
+                  <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+                    {{ "LEAGUE.BEST_SETTER_B" | translate }}
+                    <span class="text-16">{{
+                      data?.bestSetterCardCount || "0"
+                      }}</span>
+                  </h4>
+                </div> -->
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="tootltip_alert tootipartical" *ngIf="type == 'suggestedPlayer'" #popupRoot>
+  <div class="bg-lightgreen py-3 border border-1 border-success"
+    style="border-radius: 8px; width: 380px; max-width: calc(100vw - 24px);">
+    <div class="col-12">
+      <h3 class="text-18">{{ "REGISTER.INFORMATIONS" | translate }}</h3>
+    </div>
+
+    <div class="row align-items-center px-0 column-2 w-100 justify-content-between mx-0">
+      <div class="col-6 border-right">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+          {{ "LEAGUE.TOP_PLAYERS" | translate }}
+          <span class="text-16">{{ infoData?.topPlayer }}</span>
+        </h4>
+      </div>
+      <div class="col-6">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue font-weight-normal">
+          {{ "LEAGUE.MAN_OF_THE_MATCH" | translate }}
+          <span class="text-16">{{ infoData?.manOfMatch }}</span>
+        </h4>
+      </div>
+      <div class="col-6 border-right">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+          {{ "LEAGUE.GOAL_KEEPER" | translate }}
+          <span class="text-16">{{ infoData?.goalKeeper }}</span>
+        </h4>
+      </div>
+      <div class="col-6">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+          {{
+          ("LEAGUE.MOST_GOAL_MAKER" | translate)
+          }}
+          <span class="text-16">{{ infoData?.mostGoalMaker }}</span>
+        </h4>
+      </div>
+      <div class="col-6 border-right">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+          {{ "LEAGUE.RED_CARDS" | translate }}
+          <span class="text-16">{{ infoData?.redCard }}</span>
+        </h4>
+      </div>
+      <div class="col-6">
+        <h4 class="mb-0 text-14 d-flex align-items-center justify-content-between text-blue">
+          {{ "LEAGUE.YELLOW_CARDS" | translate }}
+          <span class="text-16">{{ infoData?.yellowCard }}</span>
+        </h4>
+      </div>
+    </div>
+  </div>
+</div>

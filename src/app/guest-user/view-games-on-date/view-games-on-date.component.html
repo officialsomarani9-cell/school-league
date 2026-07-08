@@ -1,0 +1,459 @@
+<!-- <div 
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      
+    </div>
+  </div>
+</div> -->
+<div class="popup guestuser-calpopup" [style.left.px]="left" [style.top.px]="top" style="position: absolute">
+  <div class="on_date">
+    <label class="cross_img"
+      *ngIf="pendingMatches?.length || upcomingMatches?.length || completedMatches?.length || ongoingMatches?.length"><img
+        (click)="closePopup()" src="assets/images/close_black.svg" alt="" /></label>
+    <div class="bg-white date_on"
+      *ngIf="pendingMatches?.length || upcomingMatches?.length || completedMatches?.length || ongoingMatches?.length">
+      <h6 *ngIf="pendingMatches?.length" class="text-left">{{"LEAGUE.PENDING" | translate}}</h6>
+      <ul class="align-items-start list-style-none pl-0 pr-0" *ngFor="let data of pendingMatches; let i = index">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                <p class="mb-0">
+                  {{
+                  getPopupCityName(data)
+                  }}
+                  | {{ data?.formattedStartTime || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-3">
+              <div class="col-12 mx-auto px-0">
+                <div class="row align-items-center justify-content-between" *ngIf="!isGuestAthleticPopupMatch(data); else pendingAthleticPlayers">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp text-16 text-right" [title]="getFullTeamName(getPopupParticipantName(data, 'a'))"
+                      [innerHTML]="getTeamNameDisplay('pending', i, 'a', getPopupParticipantName(data, 'a'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'a'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('pending', i, 'a'), 'expanded': isTeamNameExpanded('pending', i, 'a')}"
+                      (click)="toggleTeamNameExpansion('pending', i, 'a', $event)" style="cursor: pointer"></h6>
+                    <p class="mb-0 clamp text-right" style="color: #646464"
+                      [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [innerHTML]="getSchoolNameDisplay('pending', i, 'a', getPopupParticipantSchoolInfo(data, 'a'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('pending', i, 'a'), 'expanded': isSchoolNameExpanded('pending', i, 'a')}"
+                      (click)="toggleSchoolNameExpansion('pending', i, 'a', $event)" style="cursor: pointer"></p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <!-- <h6>{{data?.teamId_a_count || '--'}} - {{data?.teamId_b_count || '--'}}</h6> -->
+                    <h6 *ngIf="sportType != 'volleyball'">{{ getDisplayTeamScore(data, 'a') }} -
+                      {{ getDisplayTeamScore(data, 'b') }}</h6>
+                    <h6 *ngIf="sportType != 'volleyball' && shouldShowPenaltyScore(data)"
+                      title="{{'REGISTER.PENALTY_RESULT' | translate}}">{{'REGISTER.PENALTY_RESULT' | translate}}</h6>
+                    <h6 *ngIf="sportType != 'volleyball' && shouldShowPenaltyScore(data)">
+                      {{ getDisplayPenaltyScore(data, 'a') }} -
+                      {{ getDisplayPenaltyScore(data, 'b') }}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && (!isResultApproved(data) || !hasVolleyballResultAdded(data))">
+                      0 - 0</h6>
+                    <h6 *ngFor="let score of (sportType == 'volleyball' && isResultApproved(data) ? getAllVolleyballScores(data) : [])">
+                      {{score.teamA}} - {{score.teamB}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp text-left" [title]="getFullTeamName(getPopupParticipantName(data, 'b'))"
+                      [innerHTML]="getTeamNameDisplay('pending', i, 'b', getPopupParticipantName(data, 'b'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'b'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('pending', i, 'b'), 'expanded': isTeamNameExpanded('pending', i, 'b')}"
+                      (click)="toggleTeamNameExpansion('pending', i, 'b', $event)" style="cursor: pointer"></h6>
+                    <p class="mb-0 clamp text-left" style="color: #646464"
+                      [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [innerHTML]="getSchoolNameDisplay('pending', i, 'b', getPopupParticipantSchoolInfo(data, 'b'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('pending', i, 'b'), 'expanded': isSchoolNameExpanded('pending', i, 'b')}"
+                      (click)="toggleSchoolNameExpansion('pending', i, 'b', $event)" style="cursor: pointer"></p>
+                  </div>
+                </div>
+                <ng-template #pendingAthleticPlayers>
+                  <div class="text-center py-1" style="max-height: 190px; overflow: auto;">
+                    <div class="mb-2" *ngFor="let player of getAthleticPopupPlayers(data)">
+                      <h6 class="mb-0">{{ player?.name || '--' }}</h6>
+                      <p class="mb-0" style="color: #646464">{{ player?.school || '--' }}</p>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <h6 *ngIf="upcomingMatches?.length" class="text-left">{{"LEAGUE.UPCOMING" | translate}}</h6>
+      <ul class="align-items-start list-style-none pl-0 pr-0" *ngFor="let data of upcomingMatches; let i = index">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                <p class="mb-0">
+                  {{
+                  getPopupCityName(data)
+                  }}
+                  | {{ data?.formattedStartTime || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-3">
+              <div class="col-12 mx-auto px-0">
+                <div class="row align-items-center justify-content-between mx-0" *ngIf="!isGuestAthleticPopupMatch(data); else upcomingAthleticPlayers">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'a'))"
+                      [innerHTML]="getTeamNameDisplay('upcoming', i, 'a', getPopupParticipantName(data, 'a'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'a'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('upcoming', i, 'a'), 'expanded': isTeamNameExpanded('upcoming', i, 'a')}"
+                      (click)="toggleTeamNameExpansion('upcoming', i, 'a', $event)" style="cursor: pointer"></h6>
+
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [innerHTML]="getSchoolNameDisplay('upcoming', i, 'a', getPopupParticipantSchoolInfo(data, 'a'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('upcoming', i, 'a'), 'expanded': isSchoolNameExpanded('upcoming', i, 'a')}"
+                      (click)="toggleSchoolNameExpansion('upcoming', i, 'a', $event)" style="cursor: pointer"></p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <!-- For non-volleyball: show score when approved; otherwise show planned duration -->
+                    <ng-container *ngIf="sportType != 'volleyball'">
+                      <h6 *ngIf="!isGuestTaekwondoSport() && isResultApproved(data); else popupUpcomingDuration">
+                        {{ getDisplayTeamScore(data, 'a') }} - {{ getDisplayTeamScore(data, 'b') }}
+                      </h6>
+                      <ng-template #popupUpcomingDuration>
+                        <h6>{{ getPopupDurationDisplay(data) + ' Min' }}</h6>
+                      </ng-template>
+                    </ng-container>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && (!isResultApproved(data) || !hasVolleyballResultAdded(data))">
+                      0 - 0</h6>
+                    <h6 *ngFor="let score of (sportType == 'volleyball' && isResultApproved(data) ? getAllVolleyballScores(data) : [])">
+                      {{score.teamA}} - {{score.teamB}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'b'))"
+                      [innerHTML]="getTeamNameDisplay('upcoming', i, 'b', getPopupParticipantName(data, 'b'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'b'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('upcoming', i, 'b'), 'expanded': isTeamNameExpanded('upcoming', i, 'b')}"
+                      (click)="toggleTeamNameExpansion('upcoming', i, 'b', $event)" style="cursor: pointer"></h6>
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [innerHTML]="getSchoolNameDisplay('upcoming', i, 'b', getPopupParticipantSchoolInfo(data, 'b'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('upcoming', i, 'b'), 'expanded': isSchoolNameExpanded('upcoming', i, 'b')}"
+                      (click)="toggleSchoolNameExpansion('upcoming', i, 'b', $event)" style="cursor: pointer"></p>
+                  </div>
+                </div>
+                <ng-template #upcomingAthleticPlayers>
+                  <div class="text-center py-1" style="max-height: 190px; overflow: auto;">
+                    <div class="mb-2" *ngFor="let player of getAthleticPopupPlayers(data)">
+                      <h6 class="mb-0">{{ player?.name || '--' }}</h6>
+                      <p class="mb-0" style="color: #646464">{{ player?.school || '--' }}</p>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <h6 *ngIf="completedMatches?.length" class="text-left">{{"LEAGUE.COMPLETED" | translate}}</h6>
+      <ul class="align-items-start list-style-none pl-0 pr-0" *ngFor="let data of completedMatches; let i = index">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                <p class="mb-0">
+                  {{
+                  getPopupCityName(data)
+                  }}
+                  | {{ data?.formattedStartTime || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-3">
+              <div class="col-12 mx-auto px-0">
+                <div class="row align-items-center justify-content-between" *ngIf="!isGuestAthleticPopupMatch(data); else completedAthleticPlayers">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'a'))"
+                      [innerHTML]="getTeamNameDisplay('completed', i, 'a', getPopupParticipantName(data, 'a'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'a'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('completed', i, 'a'), 'expanded': isTeamNameExpanded('completed', i, 'a')}"
+                      (click)="toggleTeamNameExpansion('completed', i, 'a', $event)" style="cursor: pointer"></h6>
+
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [innerHTML]="getSchoolNameDisplay('completed', i, 'a', getPopupParticipantSchoolInfo(data, 'a'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('completed', i, 'a'), 'expanded': isSchoolNameExpanded('completed', i, 'a')}"
+                      (click)="toggleSchoolNameExpansion('completed', i, 'a', $event)" style="cursor: pointer"></p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <ng-container *ngIf="sportType != 'volleyball'">
+                      <h6 *ngIf="!isGuestTaekwondoSport() && isResultApproved(data); else completedDuration">
+                        {{ getDisplayTeamScore(data, 'a') }} -
+                        {{ getDisplayTeamScore(data, 'b') }}
+                      </h6>
+                      <ng-template #completedDuration>
+                        {{
+                          isGuestTaekwondoSport() && isGuestTaekwondoCompletedStatus(data)
+                            ? 'Vs'
+                            : (getPopupDurationDisplay(data) + ' Min')
+                        }}
+                      </ng-template>
+                    </ng-container>
+                    <h6 *ngIf="sportType != 'volleyball' && shouldShowPenaltyScore(data)"
+                      title="{{'REGISTER.PENALTY_RESULT' | translate}}">{{'REGISTER.PENALTY_RESULT' | translate}}</h6>
+                    <h6 *ngIf="sportType != 'volleyball' && shouldShowPenaltyScore(data)">
+                      {{ getDisplayPenaltyScore(data, 'a') }} -
+                      {{ getDisplayPenaltyScore(data, 'b') }}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && (!isResultApproved(data) || !hasVolleyballResultAdded(data))">
+                      0 - 0</h6>
+                    <h6 *ngFor="let score of (sportType == 'volleyball' && isResultApproved(data) ? getAllVolleyballScores(data) : [])">
+                      {{score.teamA}} - {{score.teamB}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'b'))"
+                      [innerHTML]="getTeamNameDisplay('completed', i, 'b', getPopupParticipantName(data, 'b'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'b'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('completed', i, 'b'), 'expanded': isTeamNameExpanded('completed', i, 'b')}"
+                      (click)="toggleTeamNameExpansion('completed', i, 'b', $event)" style="cursor: pointer"></h6>
+
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [innerHTML]="getSchoolNameDisplay('completed', i, 'b', getPopupParticipantSchoolInfo(data, 'b'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('completed', i, 'b'), 'expanded': isSchoolNameExpanded('completed', i, 'b')}"
+                      (click)="toggleSchoolNameExpansion('completed', i, 'b', $event)" style="cursor: pointer"></p>
+                  </div>
+                </div>
+                <ng-template #completedAthleticPlayers>
+                  <div class="text-center py-1" style="max-height: 190px; overflow: auto;">
+                    <div class="mb-2" *ngFor="let player of getAthleticPopupPlayers(data)">
+                      <h6 class="mb-0">{{ player?.name || '--' }}</h6>
+                      <p class="mb-0" style="color: #646464">{{ player?.school || '--' }}</p>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <h6 *ngIf="ongoingMatches?.length" class="text-left">{{"LEAGUE.ONGOING" | translate}}</h6>
+      <ul class="align-items-start list-style-none pl-0 pr-0" *ngFor="let data of ongoingMatches; let i = index">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                <p class="mb-0">
+                  {{
+                  getPopupCityName(data)
+                  }}
+                  | {{ data?.formattedStartTime || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-3">
+              <div class="col-12 mx-auto px-0">
+                <div class="row align-items-center justify-content-between" *ngIf="!isGuestAthleticPopupMatch(data); else ongoingAthleticPlayers">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'a'))"
+                      [innerHTML]="getTeamNameDisplay('ongoing', i, 'a', getPopupParticipantName(data, 'a'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'a'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('ongoing', i, 'a'), 'expanded': isTeamNameExpanded('ongoing', i, 'a')}"
+                      (click)="toggleTeamNameExpansion('ongoing', i, 'a', $event)" style="cursor: pointer"></h6>
+
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [innerHTML]="getSchoolNameDisplay('ongoing', i, 'a', getPopupParticipantSchoolInfo(data, 'a'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'a'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('ongoing', i, 'a'), 'expanded': isSchoolNameExpanded('ongoing', i, 'a')}"
+                      (click)="toggleSchoolNameExpansion('ongoing', i, 'a', $event)" style="cursor: pointer"></p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                    <!-- For non-volleyball: show score when approved; otherwise show live duration -->
+                    <ng-container *ngIf="sportType != 'volleyball'">
+                      <h6 *ngIf="!isGuestTaekwondoSport() && isResultApproved(data); else popupOngoingDuration">
+                        {{ getDisplayTeamScore(data, 'a') }} - {{ getDisplayTeamScore(data, 'b') }}
+                      </h6>
+                      <ng-template #popupOngoingDuration>
+                        <h6>{{ getPopupDurationDisplay(data) + ' Min' }}</h6>
+                      </ng-template>
+                    </ng-container>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && (!isResultApproved(data) || !hasVolleyballResultAdded(data))">
+                      0 - 0</h6>
+                    <h6 *ngFor="let score of (sportType == 'volleyball' && isResultApproved(data) ? getAllVolleyballScores(data) : [])">
+                      {{score.teamA}} - {{score.teamB}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6 class="clamp" [title]="getFullTeamName(getPopupParticipantName(data, 'b'))"
+                      [innerHTML]="getTeamNameDisplay('ongoing', i, 'b', getPopupParticipantName(data, 'b'), 20)"
+                      [dir]="getTeamNameDirection(getPopupParticipantName(data, 'b'))"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded('ongoing', i, 'b'), 'expanded': isTeamNameExpanded('ongoing', i, 'b')}"
+                      (click)="toggleTeamNameExpansion('ongoing', i, 'b', $event)" style="cursor: pointer"></h6>
+
+                    <p class="mb-0 clamp" style="color: #646464" [title]="getFullSchoolName(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [innerHTML]="getSchoolNameDisplay('ongoing', i, 'b', getPopupParticipantSchoolInfo(data, 'b'), 20)"
+                      [dir]="getSchoolNameDirection(getPopupParticipantSchoolInfo(data, 'b'))"
+                      [ngClass]="{'clamp1': !isSchoolNameExpanded('ongoing', i, 'b'), 'expanded': isSchoolNameExpanded('ongoing', i, 'b')}"
+                      (click)="toggleSchoolNameExpansion('ongoing', i, 'b', $event)" style="cursor: pointer"></p>
+                  </div>
+                </div>
+                <ng-template #ongoingAthleticPlayers>
+                  <div class="text-center py-1" style="max-height: 190px; overflow: auto;">
+                    <div class="mb-2" *ngFor="let player of getAthleticPopupPlayers(data)">
+                      <h6 class="mb-0">{{ player?.name || '--' }}</h6>
+                      <p class="mb-0" style="color: #646464">{{ player?.school || '--' }}</p>
+                    </div>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- <div *ngIf="ongoingMatches?.length"
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      
+    </div>
+  </div>
+</div> -->
+  <!-- 
+<div
+  class="popup"
+  [style.left.px]="left"
+  [style.top.px]="top"
+  style="position: absolute"
+>
+  <div class="on_date">
+    <label class="cross_img"
+      ><img (click)="closePopup()" src="assets/images/close_black.svg" alt=""
+    /></label>
+    <div class="bg-white date_on">
+      <ul
+        class="align-items-start list-style-none pl-0 pr-0"
+        *ngFor="let data of completedMatches; let i = index"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="mb-0">{{'LEAGUE.GAME' | translate}} #{{ i + 1 }}</p>
+        </div>
+        <li class="game_schedule_info gamescheduleinfo w-100">
+          <div class="position-relative">
+            <div class="location-details">
+              <div class="locationblock">
+                <i class="mx-2"
+                  ><img src="assets/images/ic_post_location_green.svg" alt=""
+                /></i>
+                <p class="mb-0">
+                  {{
+                    api.currentLanguage == "en"
+                      ? data?.fieldInfo?.en
+                      : data?.fieldInfo?.ar
+                  }}
+                  | {{ data?.formattedStartTime || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            <div class="team_details py-3">
+              <div class="col-12 mx-auto px-0">
+                <div class="row align-items-center justify-content-between">
+                  <div class="col-5 eng_arb" [ngClass]="data?.teamId_a_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_a_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_a_SchoolInfo?.en
+                          : data?.teamId_a_SchoolInfo?.en
+                      }}
+                    </p>
+                  </div>
+                  <div class="col-2 px-0 text-center">
+                      <h6 *ngIf="sportType != 'volleyball'">
+                        {{
+                          isGuestTaekwondoSport()
+                            ? (
+                              isGuestTaekwondoCompletedStatus(data)
+                                ? 'Vs'
+                                : (getPopupDurationDisplay(data) + ' Min')
+                            )
+                            : ((data?.teamId_a_count || '0') + ' - ' + (data?.teamId_b_count || '0'))
+                        }}
+                      </h6>
+
+                    <h6
+                      *ngIf="sportType == 'volleyball' && !data?.volleyball_results?.result_a?.isResultAdded &&!data?.volleyball_results?.result_b?.isResultAdded && !data?.volleyball_results?.result_c?.isResultAdded">
+                      0 - 0</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_a?.isResultAdded">
+                      {{data?.volleyball_results?.result_a?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_a?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_b?.isResultAdded">
+                      {{data?.volleyball_results?.result_b?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_b?.teamId_b_count}}</h6>
+                    <h6
+                      *ngIf="sportType == 'volleyball' && data?.volleyball_results?.result_c?.isResultAdded">
+                      {{data?.volleyball_results?.result_c?.teamId_a_count}} -
+                      {{data?.volleyball_results?.result_c?.teamId_b_count}}</h6>
+                  </div>
+                  <div class="col-5 arb_eng" [ngClass]="data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''">
+                    <h6>{{ data?.teamId_b_Info?.name || "--" }}</h6>
+                    <p class="mb-0" style="color: #646464">
+                      {{
+                        api.currentLanguage == "en"
+                          ? data?.teamId_b_SchoolInfo?.en
+                          : data?.teamId_b_SchoolInfo?.en
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div> -->

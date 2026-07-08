@@ -1,0 +1,3 @@
+.my-team td a {
+    color: rgba(var(--primarycolor)) !important;
+}

@@ -1,0 +1,197 @@
+<div class="option-modal bg-white" style="border-radius: 8px !important; overflow: hidden;" *ngIf="userData?.role!= 'play_ground_co' && userData?.role!= 'sela_co' && userData?.role!= 'technical_co'">
+  <h6 type="button" class="pull-right" (click)="api.hideModal()" >
+    <img style="cursor: pointer;" class="object-fit-contain ml-2 close" src="assets/images/cross.svg" alt=""
+    (click)="api.hideModal()" /></h6>
+  <div class="modal-header">
+    <h5 class="modal-title mb-0 text-18 text-left" >{{'LEAGUE.MANAGE_ACCOUNT' | translate}}</h5>
+  </div>
+  <div class="modal-body" style="padding: 20px !important;">
+  <div class="d-flex align-items-center justify-content-center"
+    style="padding-bottom: 20px !important; gap:12px;">
+    <section class="example-section w-100" [formGroup]="SportsForm">
+      <ul class="px-0 list-style-none choose-sport">
+        <li *ngIf="showBallSportsVisible"><mat-checkbox (change)="onCheckboxChange('football', $event.checked)" formControlName="football" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.FOOTBALL' | translate}}</mat-checkbox></li>
+      <div class="form-group mt-3" *ngIf="SportsForm.get('football')?.value && !SportsForm.get('football')?.disabled">
+        <label>{{ "REGISTER.SUB_EDUCATION_ADMIN" | translate }}</label>
+        <mat-select formControlName="footballSubEduAdminId" [disabled]="!!SportsForm.get('football')?.disabled" placeholder="{{'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate}}">
+          <mat-option *ngFor="let subEdu of subEduArray" [value]="subEdu._id">
+            {{ api.currentLanguage == 'en' ? subEdu.en : subEdu.ar }}
+          </mat-option>
+        </mat-select>
+        <div class="text-danger" *ngIf="SportsForm.get('footballSubEduAdminId')?.hasError('required') && SportsForm.get('footballSubEduAdminId')?.touched">
+          {{ 'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate }}
+        </div>
+      </div>
+
+      <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('handball', $event.checked)" formControlName="handball" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.HANDBALL' | translate}}</mat-checkbox></li>
+        <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('basketball', $event.checked)"  formControlName="basketball"  [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.BASKETBALL' | translate}}</mat-checkbox></li>
+        <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('volleyball', $event.checked)" formControlName="volleyball" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.VOLLEYBALL' | translate}}</mat-checkbox></li>
+        <!-- Taekwondo: show when user can select it (showTaekwondo) or when user is already registered for it (display all registered sports) -->
+        <li *ngIf="showIndividualSports && (showTaekwondo && showTaekwondoForIndividualPlayer || userHasTaekwondoRegistered)"><mat-checkbox (change)="onCheckboxChange('taekwondo', $event.checked)" formControlName="taekwondo" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.TAEKWONDO' | translate}}</mat-checkbox></li>
+        <!-- Athletic: show when user can select it or when user is already registered for it (display all registered sports) -->
+        <li *ngIf="showIndividualSports && (showAthleticForIndividualPlayer || userHasAthleticRegistered)"><mat-checkbox (change)="onCheckboxChange('athletic', $event.checked)" formControlName="athletic" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.STRENGTH_GAMES' | translate}}</mat-checkbox></li>
+      </ul>   
+    </section>
+  
+  </div>
+  
+  </div>
+  <!-- Show Confirm and Cancel when user can edit; hide only when opening with all already selected (view time). After any check/uncheck, buttons stay visible. individual_player/worker/keeper: no buttons. -->
+  <div class="d-flex align-items-center" *ngIf="userData?.role !== 'individual_player' && userData?.role!='worker' && userData?.role!='keeper' && !shouldHideConfirmCancelButtons()">
+    <button type="button" class="btn btn-outline-primary w-50 rounded-0" (click)="api.hideModal()">
+      {{ "COMMON.CANCEL" | translate }}
+    </button>
+    <button type="button" class="btn btn-primary w-50 rounded-0" (click)="submit()">
+      {{ "REGISTER.CONFIRM" | translate }}
+    </button>
+  </div>
+</div>
+
+<!--stepper form including fields  -->
+
+
+  <span *ngIf="userData?.role == 'play_ground_co' || userData?.role == 'sela_co' || userData?.role == 'technical_co'">
+    
+    <div class="modal-header">
+      <h5 class="modal-title mb-0 text-18 text-center" >{{'LEAGUE.MANAGE_ACCOUNT' | translate}}</h5>
+    </div>
+    <h6 type="button" class="pull-right" (click)="api.hideModal()" >
+      <img style="cursor: pointer;" class="object-fit-contain ml-2 close" src="assets/images/cross.svg" alt=""
+      (click)="api.hideModal()" /></h6>
+  </span>
+
+<mat-stepper [linear]="isLinear" class="my_account_manager" #stepper *ngIf="userData?.role == 'play_ground_co' || userData?.role == 'sela_co' || userData?.role == 'technical_co'">
+
+  <mat-step [stepControl]="firstFormGroup">
+    <form [formGroup]="firstFormGroup">
+      <ng-template matStepLabel>{{'LEAGUE.MANAGE_ACCOUNT' | translate}}</ng-template>
+      <!-- <mat-form-field appearance="fill">
+        <mat-label>Name</mat-label>
+        <input matInput placeholder="Last name, First name" formControlName="firstCtrl" required>
+      </mat-form-field> -->
+      <div class="option-modal bg-white" style="border-radius: 8px !important; overflow: hidden;">
+       
+        <div class="modal-body" style="padding: 20px !important;">
+        <div class="d-flex align-items-center justify-content-center"
+          style="padding-bottom: 20px !important; gap:12px;">
+          <section class="example-section w-100" [formGroup]="SportsForm">
+            <ul class="px-0 list-style-none choose-sport">
+              <li *ngIf="showBallSportsVisible"><mat-checkbox (change)="onCheckboxChange('football', $event.checked)"  formControlName="football" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.FOOTBALL' | translate}}</mat-checkbox></li>
+              <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('handball', $event.checked)"  formControlName="handball" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.HANDBALL' | translate}}</mat-checkbox></li>
+              <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('basketball', $event.checked)" formControlName="basketball"  [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.BASKETBALL' | translate}}</mat-checkbox></li>
+              <li *ngIf="showBallSportsVisible && api.constants.version != 'v2'"><mat-checkbox (change)="onCheckboxChange('volleyball', $event.checked)" formControlName="volleyball" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.VOLLEYBALL' | translate}}</mat-checkbox></li>
+              <!-- Taekwondo: show when user can select it or when user is already registered for it (display all registered sports) -->
+              <li *ngIf="showIndividualSports && (showTaekwondo && showTaekwondoForIndividualPlayer || userHasTaekwondoRegistered)"><mat-checkbox (change)="onCheckboxChange('taekwondo', $event.checked)" formControlName="taekwondo" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.TAEKWONDO' | translate}}</mat-checkbox></li>
+              <li *ngIf="showIndividualSports && (showAthleticForIndividualPlayer || userHasAthleticRegistered)"><mat-checkbox (change)="onCheckboxChange('athletic', $event.checked)" formControlName="athletic" [disabled]="userData?.role=='worker' ||  userData?.role=='keeper'" class="text-left">{{'SCHOOL.STRENGTH_GAMES' | translate}}</mat-checkbox></li>
+            </ul>   
+            <div class="form-group mt-3" *ngIf="SportsForm.get('football')?.value && !SportsForm.get('football')?.disabled">
+              <label>{{ "REGISTER.SUB_EDUCATION_ADMIN" | translate }}</label>
+              <mat-select formControlName="footballSubEduAdminId" [disabled]="!!SportsForm.get('football')?.disabled" placeholder="{{'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate}}">
+                <mat-option *ngFor="let subEdu of subEduArray" [value]="subEdu._id">
+                  {{ api.currentLanguage == 'en' ? subEdu.en : subEdu.ar }}
+                </mat-option>
+              </mat-select>
+              <div class="text-danger" *ngIf="SportsForm.get('footballSubEduAdminId')?.hasError('required') && SportsForm.get('footballSubEduAdminId')?.touched">
+                {{ 'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate }}
+              </div>
+            </div>
+          </section>
+        
+        </div>
+        
+        </div>
+      </div>
+      <!-- <div>
+        <button mat-button matStepperNext>Next</button>
+      </div> -->
+      <div class="d-flex align-items-center" *ngIf="userData?.role!='worker' &&  userData?.role!='keeper'">
+        <button type="button" class="btn btn-outline-primary w-50 rounded-0" (click)="api.hideModal()">
+          {{ "COMMON.CANCEL" | translate }}
+        </button>
+
+        <button [disabled]="isBtnDisabled" type="button" class="btn btn-primary w-50 rounded-0" matStepperNext>{{'LEAGUE.CONTINUE_FIELD' | translate}}</button>
+       
+      </div>
+    </form>
+  </mat-step>
+  <mat-step [stepControl]="secondFormGroup"  label="{{'LEAGUE.SELECT_FIELD' | translate}}" >
+    <form [formGroup]="secondFormGroup">
+
+      <div style="padding: 20px !important;">
+
+        <div class="form-group">
+          <label>{{'LEAGUE.FOOTBALL_FIELD' | translate}}</label>
+          <ng-multiselect-dropdown class="input-sm" placeholder="{{'GAME.SELECT_FOOTBALL_FIELD' | translate}}" [data]="footballDetails" formControlName="football_Id" [settings]="dropdownSettings" 
+          [disabled]="!footballCheck">
+          </ng-multiselect-dropdown>
+
+          <div class="text-danger" *ngIf="
+          secondFormGroup.controls['football_Id'].hasError('required') &&
+          secondFormGroup.controls['football_Id'].touched
+          ">
+            {{'GAME.SELECT_FOOTBALL_FIELD_ER' | translate}}
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="api.constants.version != 'v2'">
+          <label>{{'LEAGUE.HANDBALL_FIELD' | translate}}</label>
+          <ng-multiselect-dropdown class="input-sm" placeholder="{{'GAME.SELECT_HANDBALL_FIELD' | translate}}" [data]="handballDetails" formControlName="handballball_Id" [settings]="dropdownSettings" 
+          [disabled]="!handballCheck">
+          </ng-multiselect-dropdown>
+          <div class="text-danger" *ngIf="
+          secondFormGroup.controls['handballball_Id'].hasError('required') &&
+          secondFormGroup.controls['handballball_Id'].touched
+          ">
+          {{'GAME.SELECT_HANDBALL_FIELD_ER' | translate}}
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="api.constants.version != 'v2'">
+          <label>{{'LEAGUE.BASKETBALL_FIELD' | translate}}</label>
+          <ng-multiselect-dropdown class="input-sm" placeholder="{{'GAME.SELECT_BASKETBALL_FIELD' | translate}}" [data]="basketballDetails" formControlName="basketball_Id" [settings]="dropdownSettings" 
+          [disabled]="!basketballCheck">
+          </ng-multiselect-dropdown>
+          <div class="text-danger" *ngIf="
+          secondFormGroup.controls['basketball_Id'].hasError('required') &&
+          secondFormGroup.controls['basketball_Id'].touched
+          ">
+          {{'GAME.SELECT_BASKETBALL_FIELD_ER' | translate}}
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="api.constants.version != 'v2'">
+          <label>{{'LEAGUE.VOLLEYBALL_FIELD' | translate}}</label>
+          <ng-multiselect-dropdown class="input-sm" placeholder="{{'GAME.SELECT_VOLLEYBALL_FIELD' | translate}}" [data]="volleyballDetails" formControlName="volleyball_Id" [settings]="dropdownSettings" 
+          [disabled]="!volleyballCheck">
+          </ng-multiselect-dropdown>
+
+          <div class="text-danger" *ngIf="
+          secondFormGroup.controls['volleyball_Id'].hasError('required') &&
+          secondFormGroup.controls['volleyball_Id'].touched
+          ">
+          {{'GAME.SELECT_VOLLEYBALL_FIELD_ER' | translate}}
+          </div>
+        </div>
+
+      </div>
+
+      <div class="d-flex align-items-center" *ngIf="userData?.role!='worker' &&  userData?.role!='keeper'">
+        <button type="button" class="btn btn-outline-primary w-50 rounded-0" (click)="api.hideModal()">
+          {{ "COMMON.CANCEL" | translate }}
+        </button>
+
+        <button type="button" class="btn btn-primary w-50 rounded-0" (click)="finalSubmit()">{{'COMMON.SUBMIT' | translate}}</button>
+       
+      </div>
+    </form>
+  </mat-step>
+  <!-- <mat-step>
+    <ng-template matStepLabel>Done</ng-template>
+    <p>You are now done.</p>
+    <div>
+      <button mat-button matStepperPrevious>Back</button>
+      <button mat-button (click)="stepper.reset()">Reset</button>
+    </div>
+  </mat-step> -->
+</mat-stepper>
+

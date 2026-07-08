@@ -1,0 +1,2830 @@
+<form [formGroup]="resultForm" class="gameResultPopup">
+  <div class="option-modal location_field viewDetail_profile mobile_locationfiels">
+    <div class="modal-header game_schedule_info">
+      <div class="position-relative col-12 px-0">
+        <div class="location-details">
+          <div class="locationblock">
+            <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+            <p class="mb-0">
+              {{
+              api.currentLanguage == "en"
+              ? editDetail?.cityInfo?.en
+              : editDetail?.cityInfo?.ar
+              }}
+              |
+              {{
+              editDetail?.startTime ? formatDate(editDetail?.startTime) : "--"
+              }}
+            </p>
+          </div>
+        </div>
+        <!-- Volleyball Set Tabs -->
+        <div *ngIf="sportType == 'volleyball' && (isResultAdded || isEditResult)"
+          class="d-flex justify-content-center mb-3" style="gap: 10px; margin-top: 15px;">
+          <button *ngFor="let set of [1,2,3,4,5]; let i = index" type="button" (click)="switchToSet(i + 1)"
+            [class.active]="currentSet === (i + 1)" [disabled]="isEditResult || !isSetAvailable(i + 1)"
+            style="padding: 8px 20px; border-radius: 6px; border: 1px solid rgba(var(--white)); background-color: transparent; color: #17a2b8; cursor: pointer; font-weight: 500;"
+            [style.background-color]="currentSet === (i + 1) ? 'rgba(var(--white))' : 'transparent'"
+            [style.color]="currentSet === (i + 1) ? 'rgba(var(--primarycolor))' : 'rgba(var(--white))'"
+            [style.opacity]="(isEditResult || !isSetAvailable(i + 1)) ? '0.5' : '1'"
+            [style.cursor]="(isEditResult || !isSetAvailable(i + 1)) ? 'not-allowed' : 'pointer'">
+            {{"REGISTER.SET" | translate}} {{ i + 1 }}
+          </button>
+        </div>
+        <!-- Winner Team Name (below set tabs for volleyball) -->
+        <div
+          *ngIf="sportType == 'volleyball' && (isResultAdded || isEditResult) && getWinnerTeamName() && !isEditResult"
+          class="d-flex justify-content-center align-items-center mb-3" style="gap: 8px; margin-top: -10px;">
+          <img src="assets/images/crown.svg" alt="Winner" style="width: 20px; height: 20px;" />
+          <h6 class="mb-0 clamp" style="color: #ffc107; font-weight: 600; cursor: pointer;"
+            [title]="getFullTeamName(getWinnerTeamName())"
+            [innerHTML]="getTeamNameDisplay(getWinnerTeamName() || 'winner', 'winner', getWinnerTeamName(), 40)"
+            [dir]="getTeamNameDirection({ name: getWinnerTeamName() })"
+            [ngClass]="{'clamp1': !isTeamNameExpanded(getWinnerTeamName() || 'winner', 'winner'), 'expanded': isTeamNameExpanded(getWinnerTeamName() || 'winner', 'winner')}"
+            (click)="toggleTeamNameExpansion(getWinnerTeamName() || 'winner', 'winner', $event)">
+          </h6>
+        </div>
+
+        <!-- Volleyball: Top arrows - show only Previous from set 2+, never show Next -->
+        <div *ngIf="sportType == 'volleyball'"
+          style="position: absolute; top: 8px; left: 0; right: 0; z-index: 2; pointer-events: none;">
+          <div class="d-flex justify-content-between align-items-center">
+            <ng-container *ngIf="currentSet > 1">
+              <button type="button" class="border-0 bg-transparent"
+                style="pointer-events: auto; padding: 0; cursor: pointer;" (click)="onPrevSetTop()"
+                [disabled]="isPrevDisabled()" [style.opacity]="isPrevDisabled() ? 0.5 : 1" aria-label="Previous set">
+                <div
+                  [ngStyle]="{ width: '36px', height: '36px', 'border-radius': '10px', display: 'flex', 'align-items': 'center', 'justify-content': 'center', 'background-color': sportThemeColor, 'box-shadow': '0 2px 6px rgba(0,0,0,0.15)' }">
+                  <span
+                    [ngStyle]="{ width: '16px', height: '16px', 'background-color': '#ffffff', '-webkit-mask': 'url(assets/images/arrow-left.svg) no-repeat center / contain', 'mask': 'url(assets/images/arrow-left.svg) no-repeat center / contain' }"></span>
+                </div>
+              </button>
+            </ng-container>
+            <!-- Forward/Next arrow intentionally removed for volleyball -->
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between field_header_name" style="margin-top: -10px">
+
+
+          <div class="team_details expand_title mt-5 col-xl-9 col-12 mx-auto">
+            <div class="row justify-content-between align-items-center">
+              <div class="col-4 p-0 desktopversion_team1">
+                <div class="text-left">
+                  <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_a_Info?.name)"
+                    [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', resultDetail?.teamId_a_Info?.name, 40)"
+                    [dir]="getTeamNameDirection({ name: resultDetail?.teamId_a_Info?.name, school_a_Info: resultDetail?.school_a_Info })"
+                    [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a')}"
+                    (click)="toggleTeamNameExpansion(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', $event)">
+                  </h6>
+                  <p [title]="getFullSchoolName(resultDetail?.school_a_Info)"
+                    [dir]="getSchoolNameDirection(resultDetail?.school_a_Info)">
+                    {{
+                    api.currentLanguage == "en"
+                    ? resultDetail?.school_a_Info?.en
+                    : resultDetail?.school_a_Info?.ar
+                    }}
+                  </p>
+                </div>
+                <!-- <div
+                  class="text-right"
+                  *ngIf="
+                    pageType == 'FINAL_KNOCKOUT' || this.pageType == 'finalKnockout'
+                  "
+                >
+                  <h6
+                    class="cursor-pointer"
+                    title="{{ resultDetail?.team_a.team_info?.name || '--' }}"
+                  >
+                    {{ resultDetail?.team_a.team_info?.name || "--" }}
+                  </h6>
+                  <p
+                    title="{{
+                      api.currentLanguage == 'en'
+                        ? resultDetail?.team_a.school_info?.en
+                        : resultDetail?.team_a.school_info?.ar
+                    }}"
+                  >
+                    {{
+                      api.currentLanguage == "en"
+                        ? resultDetail?.team_a.school_info?.en
+                        : resultDetail?.team_a.school_info?.ar
+                    }}
+                  </p>
+                </div> -->
+              </div>
+              <span class="col-2">
+                <div class="d-flex align-items-center justify-content-center number_zero text-center text-white"
+                  [class.red_alert]="
+                    resultForm.get('teamId_a_count')?.hasError('required') &&
+                    resultForm.get('teamId_a_count')?.touched
+                  ">
+                  <p class="mb-0">
+                    <input appAllownumbersonly class="bg-transparent border-0" formControlName="teamId_a_count"
+                      type="text" placeholder="-"
+                      [attr.maxlength]="(sportType === 'football' || sportType === 'volleyball' || sportType === 'handball' || sportType === 'basketball') ? 3 : 2"
+                      (input)="limitSelectionA($event)" />
+                  </p>
+                </div>
+              </span>
+              <span class="col-2">
+                <div class="d-flex align-items-center justify-content-center number_zero text-center text-white"
+                  [class.red_alert]="
+                    resultForm.get('teamId_b_count')?.hasError('required') &&
+                    resultForm.get('teamId_b_count')?.touched
+                  ">
+                  <p class="mb-0">
+                    <input appAllownumbersonly class="bg-transparent border-0" formControlName="teamId_b_count"
+                      type="text" placeholder="-"
+                      [attr.maxlength]="(sportType === 'football' || sportType === 'volleyball' || sportType === 'handball' || sportType === 'basketball') ? 3 : 2"
+                      (input)="limitSelectionB($event)" />
+                  </p>
+                </div>
+              </span>
+              <div class="col-4 p-0 desktopversion_team1">
+                <div class="text-right">
+                  <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_b_Info?.name)"
+                    [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', resultDetail?.teamId_b_Info?.name, 40)"
+                    [dir]="getTeamNameDirection({ name: resultDetail?.teamId_b_Info?.name, school_b_Info: resultDetail?.school_b_Info })"
+                    [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b')}"
+                    (click)="toggleTeamNameExpansion(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', $event)">
+                  </h6>
+                  <p [title]="getFullSchoolName(resultDetail?.school_b_Info)"
+                    [dir]="getSchoolNameDirection(resultDetail?.school_b_Info)">
+                    {{
+                    api.currentLanguage == "en"
+                    ? resultDetail?.school_b_Info?.en
+                    : resultDetail?.school_b_Info?.ar
+                    }}
+                  </p>
+                </div>
+              </div>
+              <!-- <div
+                class="col-4 p-0"
+                *ngIf="
+                  pageType == 'FINAL_KNOCKOUT' || this.pageType == 'finalKnockout'
+                "
+              >
+                <div>
+                  <h6
+                    class="cursor-pointer"
+                    title="{{ resultDetail?.team_b.team_info?.name || '--' }}"
+                  >
+                    {{ resultDetail?.team_b.team_info?.name || "--" }}
+                  </h6>
+                  <p
+                    title="{{
+                      api.currentLanguage == 'en'
+                        ? resultDetail?.team_b.school_info?.en
+                        : resultDetail?.team_b.school_info?.ar
+                    }}"
+                  >
+                    {{
+                      api.currentLanguage == "en"
+                        ? resultDetail?.team_b.school_info?.en
+                        : resultDetail?.team_b.school_info?.ar
+                    }}
+                  </p>
+                </div>
+              </div> -->
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+      <button type="button" class="border-0 cross_icon_img" (click)="closeModal()">
+        <i><img src="assets/images/cross_icon_img.svg" alt="" /></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="col-12 game_schedule_info completed_list">
+        <div class="team_details">
+          <div class="col-12 Goal_maker" *ngIf="this.isResultAdded">
+            <div class="row justify-content-between">
+              <div class="col-lg-4 col-12">
+                <div class="col-12 p-0 mobileversion_team1">
+                  <div>
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_a_Info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', resultDetail?.teamId_a_Info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.teamId_a_Info?.name, school_a_Info: resultDetail?.school_a_Info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.school_a_Info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.school_a_Info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.school_a_Info?.en
+                      : resultDetail?.school_a_Info?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="text-right" *ngIf="
+                      pageType == 'FINAL_KNOCKOUT' || this.pageType == 'finalKnockout'
+                    ">
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.team_a?.team_info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a', resultDetail?.team_a?.team_info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.team_a?.team_info?.name, schoolDetail: resultDetail?.team_a?.school_info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a'), 'expanded': isTeamNameExpanded(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.team_a?.school_info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.team_a?.school_info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.team_a?.school_info?.en
+                      : resultDetail?.team_a?.school_info?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+
+                <!--goal maker-->
+
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_a_goalMaker_Info').length">
+                    <i class="mx-2"><img src="assets/images/{{ sportType }}/register.svg" alt="" /></i>
+                    {{
+                    (sportType == 'volleyball' || sportType == 'basketball') ?
+                    ("REGISTER.GOAL_MAKER_BOY_P" | translate) : ("REGISTER.GOAL_MAKER_BOY" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of getTimelineData('teamId_a_goalMaker_Info')">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <label class="d-flex align-items-center mb-0">
+                          <img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" />
+                          <span class="mx-2 text-left">
+                            <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.fullName
+                              : player?.arabicFullName
+                              }}
+                            </h5>
+                            <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                              ?.fullName
+                              : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                              ?.arabicFullName
+                              }}
+                            </h5>
+                            <p class="mb-0 text-secondary font-weight-bold">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.positionInfo?.en
+                              : player?.positionInfo?.ar
+                              }}
+                            </p>
+                          </span>
+                        </label>
+                        <div class="countgroup">
+                          <h6 class="goal_count text-white">{{player?.goalCount || 0}}</h6>
+                          <p class="text-dark" style="font-size: 13px !important; line-height: unset;"> {{'LEAGUE.GOALS'
+                            | translate}}</p>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_a_manOfMatch_Info').length">
+                    <i class="mx-2"><img src="assets/images/trofy.svg" alt="" /></i>{{ "REGISTER.MAN_MATCH" | translate
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_a_manOfMatch_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_a_mostGoalMaker_Info').length">
+                    <i class="mx-2"><img src="assets/images/{{ sportType }}/register.svg" alt="" /></i>
+                    {{
+                    ("REGISTER.MOST_GOAL_MAKER" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_a_mostGoalMaker_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-left mb-5">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_a_topPlayer_Info').length">
+                    <i class="mx-2"><img src="assets/images/crown_white.svg" alt="" /></i>{{ "REGISTER.TOP_PLAYER" |
+                    translate }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of getTimelineData('teamId_a_topPlayer_Info')">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-left" *ngIf="sportType == 'football' || sportType == 'handball'">
+                  <h6 class="text-white mb-2"
+                    *ngIf="editDetail?.teamId_a_goalKeeper_Info?.length && editDetail?.zero_case_match !== 'WithdrawBoth'">
+                    <i class="mx-2"><img src="assets/images/goal_keeper_white.svg" alt="" /></i>{{
+                    resultDetail?.league_Info?.gender == "boy"
+                    ? ("REGISTER.GOAL_KEEPER_B" | translate)
+                    : ("REGISTER.GOAL_KEEPER_G" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright"
+                    *ngIf="editDetail?.zero_case_match !== 'WithdrawBoth'">
+                    <li *ngFor="
+                        let player of editDetail?.teamId_a_goalKeeper_Info
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- BEST SETTER -->
+                <!-- <div class="text-left" *ngIf="sportType == 'volleyball'">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_a_bestSetter_Info?.length">
+                    <i class="mx-2"><img src="assets/images/goal_keeper_white.svg" alt="" /></i>{{
+                    resultDetail?.league_Info?.gender == "boy"
+                    ? ("REGISTER.BEST_SETTER_B" | translate)
+                    : ("REGISTER.BEST_SETTER_G" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_a_bestSetter_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div> -->
+
+                <div class="text-left mb-4" *ngIf="
+                    (sportType == 'football' || sportType == 'handball') &&
+                    editDetail?.teamId_a_yellowCard_Info?.length > 0
+                  ">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_a_yellowCard_Info?.length">
+                    <i class="mx-2"><img src="assets/images/yellow_card.svg" alt="" /></i>{{ "LEAGUE.YELLOW_CARDS" |
+                    translate }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of editDetail?.teamId_a_yellowCard_Info
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" class="rounded-circle" /></i><span
+                          class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="text-left mb-4" *ngIf="
+                    (sportType == 'football' || sportType == 'handball') &&
+                    editDetail?.teamId_a_redCard_Info?.length > 0
+                  ">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_a_redCard_Info?.length">
+                    <i class="mx-2"><img src="assets/images/red_card.svg" alt="" /></i>{{ "LEAGUE.RED_CARDS" | translate
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of editDetail?.teamId_a_redCard_Info">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" class="rounded-circle" /></i><span
+                          class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- center line -->
+              <div class="col-lg-4 col-12">
+                <div class="timeline">
+                  <div class="container">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <div class="timeline-container">
+                          <!-- Zero Case Match Badge (hidden for handball FINAL_KNOCKOUT & football KNOCKOUT/FINAL_KNOCKOUT) -->
+                          <div class="text-center mb-3" *ngIf="editDetail?.zero_case_match && shouldShowZeroCaseMatchBadge()">
+                            <span class="badge" [ngClass]="{
+                              'badge-danger': editDetail?.zero_case_match === 'Loss',
+                              'badge-warning': editDetail?.zero_case_match === 'Withdraw' || editDetail?.zero_case_match === 'WithdrawBoth',
+                              'badge-info': editDetail?.zero_case_match === 'Draw',
+                              'badge-success': editDetail?.zero_case_match === 'RegularWin'
+                            }" style="font-size: 16px; padding: 8px 16px;">
+                              {{
+                              editDetail?.zero_case_match === 'WithdrawBoth'
+                              ? (api.currentLanguage == 'en' ? 'Withdrawal - Both Teams' : 'انسحاب الفريقين')
+                              : (editDetail?.zero_case_match === 'Loss'
+                              ? ('REGISTER.LOSS' | translate)
+                              : (editDetail?.zero_case_match === 'Draw'
+                              ? (api.currentLanguage == 'en' ? 'Draw' : 'تعادل عادي')
+                              : (editDetail?.zero_case_match === 'RegularWin'
+                              ? (api.currentLanguage == 'en' ? 'Regular Win' : 'فوز عادي')
+                              : ('REGISTER.WITHDRAW' | translate))))
+                              }}
+                            </span>
+                          </div>
+                          <!-- Knockout result in view: handball FINAL_KNOCKOUT; football FINAL_KNOCKOUT or KNOCKOUT -->
+                          <div class="text-center mb-3"
+                            *ngIf="shouldShowKnockoutResultInView() && getKnockoutResultViewLabel()">
+                            <span class="badge badge-warning" style="font-size: 16px; padding: 8px 16px;">
+                              {{ getKnockoutResultViewLabel() }}
+                            </span>
+                          </div>
+                          <div class="timeline-continue">
+                            <!-- teamId_b_goalMaker_Info -->
+                            <div class="row timeline-right" *ngIf="
+                                getTimelineData('teamId_b_goalMaker_Info').length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-date {{ sportType }}" [ngClass]="
+                                    getTimelineData('teamId_b_goalMaker_Info')[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    getTimelineData('teamId_b_goalMaker_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? getTimelineData('teamId_b_goalMaker_Info')[0]
+                                            ?.fullName
+                                        : getTimelineData('teamId_b_goalMaker_Info')[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_goalMaker_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? getTimelineData('teamId_b_goalMaker_Info')[0]
+                                  ?.fullName
+                                  : getTimelineData('teamId_b_goalMaker_Info')[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-date mt-0 {{ sportType }}" *ngIf="
+                                    getTimelineData('teamId_b_goalMaker_Info')[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    getTimelineData('teamId_b_goalMaker_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? getTimelineData('teamId_b_goalMaker_Info')[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : getTimelineData('teamId_b_goalMaker_Info')[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_goalMaker_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? getTimelineData('teamId_b_goalMaker_Info')[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : getTimelineData('teamId_b_goalMaker_Info')[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_b_manOfMatch_Info -->
+                            <div class="row timeline-right" *ngIf="
+                                getTimelineData('teamId_b_manOfMatch_Info').length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-manOfMatch" [ngClass]="
+                                    getTimelineData('teamId_b_manOfMatch_Info')[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    getTimelineData('teamId_b_manOfMatch_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_manOfMatch_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_b_manOfMatch_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_manOfMatch_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_manOfMatch_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_b_manOfMatch_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-manOfMatch mt-0" *ngIf="
+                                    getTimelineData('teamId_b_manOfMatch_Info')[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    getTimelineData('teamId_b_manOfMatch_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_manOfMatch_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_b_manOfMatch_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_manOfMatch_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_manOfMatch_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_b_manOfMatch_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_a_goalMaker_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                editDetail?.teamId_a_goalMaker_Info?.length
+                              ">
+                              <div class="col-md-6">
+                                <p class="timeline-date {{ sportType }}" [ngClass]="
+                                    editDetail?.teamId_a_goalMaker_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_a_goalMaker_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_a_goalMaker_Info[0]
+                                            ?.fullName
+                                        : editDetail?.teamId_a_goalMaker_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_goalMaker_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_a_goalMaker_Info[0]
+                                  ?.fullName
+                                  : editDetail?.teamId_a_goalMaker_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-date mt-0 {{ sportType }}" *ngIf="
+                                    editDetail?.teamId_a_goalMaker_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_a_goalMaker_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_a_goalMaker_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail?.teamId_a_goalMaker_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_goalMaker_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_a_goalMaker_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail?.teamId_a_goalMaker_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_a_manOfMatch_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                editDetail?.teamId_a_manOfMatch_Info?.length
+                              ">
+                              <div class="col-md-6">
+                                <p class="timeline-manOfMatch" [ngClass]="
+                                    editDetail?.teamId_a_manOfMatch_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_a_manOfMatch_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_manOfMatch_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_a_manOfMatch_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_manOfMatch_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_manOfMatch_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_a_manOfMatch_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-manOfMatch mt-0" *ngIf="
+                                    editDetail?.teamId_a_manOfMatch_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_a_manOfMatch_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_manOfMatch_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_a_manOfMatch_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_manOfMatch_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_manOfMatch_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_a_manOfMatch_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_a_yellowCard_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                (sportType == 'football' ||
+                                  sportType == 'handball') &&
+                                editDetail?.teamId_a_yellowCard_Info?.length
+                              ">
+                              <div class="col-6">
+                                <div class="timeline-date timeline-yellow">
+                                  <p [ngClass]="
+                                      editDetail?.teamId_a_yellowCard_Info[0]
+                                        ?.isReplacedFrom == true
+                                        ? 'line-over'
+                                        : ''
+                                    " title="{{
+                                      editDetail?.teamId_a_yellowCard_Info
+                                        ? api.currentLanguage == 'en'
+                                          ? editDetail
+                                              ?.teamId_a_yellowCard_Info[0]
+                                              ?.fullName
+                                          : editDetail
+                                              ?.teamId_a_yellowCard_Info[0]
+                                              ?.arabicFullName
+                                        : '--'
+                                    }}">
+                                    {{
+                                    editDetail?.teamId_a_yellowCard_Info
+                                    ? api.currentLanguage == "en"
+                                    ? editDetail
+                                    ?.teamId_a_yellowCard_Info[0]
+                                    ?.fullName
+                                    : editDetail
+                                    ?.teamId_a_yellowCard_Info[0]
+                                    ?.arabicFullName
+                                    : "--"
+                                    }}
+                                  </p>
+                                  <p class="mt-0" *ngIf="
+                                      editDetail?.teamId_a_yellowCard_Info[0]
+                                        ?.isReplacedFrom == true
+                                    " title="{{
+                                      editDetail?.teamId_a_yellowCard_Info
+                                        ? api.currentLanguage == 'en'
+                                          ? editDetail
+                                              ?.teamId_a_yellowCard_Info[0]
+                                              ?.replacePlayerInfo?.[0]
+                                              ?.newPlayerDetails?.fullName
+                                          : editDetail
+                                              ?.teamId_a_yellowCard_Info[0]
+                                              ?.replacePlayerInfo?.[0]
+                                              ?.newPlayerDetails?.arabicFullName
+                                        : '--'
+                                    }}">
+                                    {{
+                                    editDetail?.teamId_a_yellowCard_Info
+                                    ? api.currentLanguage == "en"
+                                    ? editDetail
+                                    ?.teamId_a_yellowCard_Info[0]
+                                    ?.replacePlayerInfo?.[0]
+                                    ?.newPlayerDetails?.fullName
+                                    : editDetail
+                                    ?.teamId_a_yellowCard_Info[0]
+                                    ?.replacePlayerInfo?.[0]
+                                    ?.newPlayerDetails?.arabicFullName
+                                    : "--"
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_a_redCard_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                (sportType == 'football' ||
+                                  sportType == 'handball') &&
+                                editDetail?.teamId_a_redCard_Info?.length
+                              ">
+                              <div class="col-6">
+                                <div class="timeline-date timeline-red">
+                                  <p [ngClass]="
+                                      editDetail?.teamId_a_redCard_Info[0]
+                                        ?.isReplacedFrom == true
+                                        ? 'line-over'
+                                        : ''
+                                    " title="{{
+                                      editDetail?.teamId_a_redCard_Info
+                                        ? api.currentLanguage == 'en'
+                                          ? editDetail?.teamId_a_redCard_Info[0]
+                                              ?.fullName
+                                          : editDetail?.teamId_a_redCard_Info[0]
+                                              ?.arabicFullName
+                                        : '--'
+                                    }}">
+                                    {{
+                                    editDetail?.teamId_a_redCard_Info
+                                    ? api.currentLanguage == "en"
+                                    ? editDetail?.teamId_a_redCard_Info[0]
+                                    ?.fullName
+                                    : editDetail?.teamId_a_redCard_Info[0]
+                                    ?.arabicFullName
+                                    : "--"
+                                    }}
+                                  </p>
+                                  <p class="mt-0" *ngIf="
+                                      editDetail?.teamId_a_redCard_Info[0]
+                                        ?.isReplacedFrom == true
+                                    " title="{{
+                                      editDetail?.teamId_a_redCard_Info
+                                        ? api.currentLanguage == 'en'
+                                          ? editDetail?.teamId_a_redCard_Info[0]
+                                              ?.replacePlayerInfo?.[0]
+                                              ?.newPlayerDetails?.fullName
+                                          : editDetail?.teamId_a_redCard_Info[0]
+                                              ?.replacePlayerInfo?.[0]
+                                              ?.newPlayerDetails?.arabicFullName
+                                        : '--'
+                                    }}">
+                                    {{
+                                    editDetail?.teamId_a_redCard_Info
+                                    ? api.currentLanguage == "en"
+                                    ? editDetail?.teamId_a_redCard_Info[0]
+                                    ?.replacePlayerInfo?.[0]
+                                    ?.newPlayerDetails?.fullName
+                                    : editDetail?.teamId_a_redCard_Info[0]
+                                    ?.replacePlayerInfo?.[0]
+                                    ?.newPlayerDetails?.arabicFullName
+                                    : "--"
+                                    }}
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_b_topPlayer_Info -->
+                            <div class="row timeline-right" *ngIf="
+                                getTimelineData('teamId_b_topPlayer_Info').length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-topPlayer" [ngClass]="
+                                    getTimelineData('teamId_b_topPlayer_Info')[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    getTimelineData('teamId_b_topPlayer_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? getTimelineData('teamId_b_topPlayer_Info')[0]
+                                            ?.fullName
+                                        : getTimelineData('teamId_b_topPlayer_Info')[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_topPlayer_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? getTimelineData('teamId_b_topPlayer_Info')[0]
+                                  ?.fullName
+                                  : getTimelineData('teamId_b_topPlayer_Info')[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-topPlayer mt-0" *ngIf="
+                                    getTimelineData('teamId_b_topPlayer_Info')[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    getTimelineData('teamId_b_topPlayer_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? getTimelineData('teamId_b_topPlayer_Info')[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : getTimelineData('teamId_b_topPlayer_Info')[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_topPlayer_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? getTimelineData('teamId_b_topPlayer_Info')[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : getTimelineData('teamId_b_topPlayer_Info')[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_b_yellowCard_Info -->
+                            <div class="row timeline-right" *ngIf="
+                                (sportType == 'football' ||
+                                  sportType == 'handball') &&
+                                editDetail?.teamId_b_yellowCard_Info?.length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-date timeline-yellow" [ngClass]="
+                                    editDetail?.teamId_b_yellowCard_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_b_yellowCard_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_yellowCard_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_b_yellowCard_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_yellowCard_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_yellowCard_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_b_yellowCard_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-date timeline-yellow mt-0" *ngIf="
+                                    editDetail?.teamId_b_yellowCard_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_b_yellowCard_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_yellowCard_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_b_yellowCard_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_yellowCard_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_yellowCard_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_b_yellowCard_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_b_redCard_Info -->
+                            <div class="row timeline-right" *ngIf="
+                                (sportType == 'football' ||
+                                  sportType == 'handball') &&
+                                editDetail?.teamId_b_redCard_Info?.length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-date timeline-red" [ngClass]="
+                                    editDetail?.teamId_b_redCard_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_b_redCard_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_b_redCard_Info[0]
+                                            ?.fullName
+                                        : editDetail?.teamId_b_redCard_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_redCard_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_b_redCard_Info[0]
+                                  ?.fullName
+                                  : editDetail?.teamId_b_redCard_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-date timeline-red mt-0" *ngIf="
+                                    editDetail?.teamId_b_redCard_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_b_redCard_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_b_redCard_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail?.teamId_b_redCard_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_redCard_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_b_redCard_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail?.teamId_b_redCard_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_b_goalKeeper_Info -->
+                            <div class="row timeline-right pb-4" *ngIf="
+                                sportType != 'basketball' &&
+                                sportType != 'volleyball' &&
+                                editDetail?.teamId_b_goalKeeper_Info?.length &&
+                                editDetail?.zero_case_match !== 'WithdrawBoth'
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-goalKeeper" [ngClass]="
+                                    editDetail?.teamId_b_goalKeeper_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_b_goalKeeper_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_goalKeeper_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_b_goalKeeper_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_goalKeeper_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_goalKeeper_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_b_goalKeeper_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-goalKeeper mt-0" *ngIf="
+                                    editDetail?.teamId_b_goalKeeper_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_b_goalKeeper_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_goalKeeper_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_b_goalKeeper_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_b_goalKeeper_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_goalKeeper_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_b_goalKeeper_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_a_topPlayer_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                editDetail?.teamId_a_topPlayer_Info?.length
+                              ">
+                              <div class="col-md-6">
+                                <p class="timeline-topPlayer" [ngClass]="
+                                    editDetail?.teamId_a_topPlayer_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_a_topPlayer_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_a_topPlayer_Info[0]
+                                            ?.fullName
+                                        : editDetail?.teamId_a_topPlayer_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_topPlayer_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_a_topPlayer_Info[0]
+                                  ?.fullName
+                                  : editDetail?.teamId_a_topPlayer_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-topPlayer mt-0" *ngIf="
+                                    editDetail?.teamId_a_topPlayer_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_a_topPlayer_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail?.teamId_a_topPlayer_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail?.teamId_a_topPlayer_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_topPlayer_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail?.teamId_a_topPlayer_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail?.teamId_a_topPlayer_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_a_goalKeeper_Info -->
+                            <div class="row timeline-left pb-4" *ngIf="
+                                sportType != 'basketball' &&
+                                sportType != 'volleyball' &&
+                                editDetail?.teamId_a_goalKeeper_Info?.length &&
+                                editDetail?.zero_case_match !== 'WithdrawBoth'
+                              ">
+                              <div class="col-md-6">
+                                <p class="timeline-goalKeeper" [ngClass]="
+                                    editDetail?.teamId_a_goalKeeper_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_a_goalKeeper_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_goalKeeper_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_a_goalKeeper_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_goalKeeper_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_goalKeeper_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_a_goalKeeper_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-goalKeeper mt-0" *ngIf="
+                                    editDetail?.teamId_a_goalKeeper_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_a_goalKeeper_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_goalKeeper_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_a_goalKeeper_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_goalKeeper_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_goalKeeper_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_a_goalKeeper_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                            <!-- teamId_b_bestSetter_Info -->
+                            <div class="row timeline-right pb-4" *ngIf="
+                                sportType == 'volleyball' &&
+                                getTimelineData('teamId_b_bestSetter_Info').length
+                              ">
+                              <div class="col-md-6"></div>
+                              <div class="col-md-6">
+                                <p class="timeline-bestSetter" [ngClass]="
+                                    getTimelineData('teamId_b_bestSetter_Info')[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    getTimelineData('teamId_b_bestSetter_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_bestSetter_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_b_bestSetter_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_bestSetter_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_bestSetter_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_b_bestSetter_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-bestSetter mt-0" *ngIf="
+                                    getTimelineData('teamId_b_bestSetter_Info')[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    getTimelineData('teamId_b_bestSetter_Info')
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_b_bestSetter_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_b_bestSetter_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  getTimelineData('teamId_b_bestSetter_Info')
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_b_bestSetter_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_b_bestSetter_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                            </div>
+                            <!-- teamId_a_bestSetter_Info -->
+                            <div class="row timeline-left" *ngIf="
+                                editDetail?.teamId_a_bestSetter_Info?.length
+                              ">
+                              <div class="col-md-6">
+                                <p class="timeline-bestSetter-left" [ngClass]="
+                                    editDetail?.teamId_a_bestSetter_Info[0]
+                                      ?.isReplacedFrom == true
+                                      ? 'line-over'
+                                      : ''
+                                  " title="{{
+                                    editDetail?.teamId_a_bestSetter_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_bestSetter_Info[0]
+                                            ?.fullName
+                                        : editDetail
+                                            ?.teamId_a_bestSetter_Info[0]
+                                            ?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_bestSetter_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_bestSetter_Info[0]
+                                  ?.fullName
+                                  : editDetail
+                                  ?.teamId_a_bestSetter_Info[0]
+                                  ?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                                <p class="timeline-bestSetter-left mt-0" *ngIf="
+                                    editDetail?.teamId_a_bestSetter_Info[0]
+                                      ?.isReplacedFrom == true
+                                  " title="{{
+                                    editDetail?.teamId_a_bestSetter_Info
+                                      ? api.currentLanguage == 'en'
+                                        ? editDetail
+                                            ?.teamId_a_bestSetter_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.fullName
+                                        : editDetail
+                                            ?.teamId_a_bestSetter_Info[0]
+                                            ?.replacePlayerInfo?.[0]
+                                            ?.newPlayerDetails?.arabicFullName
+                                      : '--'
+                                  }}">
+                                  {{
+                                  editDetail?.teamId_a_bestSetter_Info
+                                  ? api.currentLanguage == "en"
+                                  ? editDetail
+                                  ?.teamId_a_bestSetter_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.fullName
+                                  : editDetail
+                                  ?.teamId_a_bestSetter_Info[0]
+                                  ?.replacePlayerInfo?.[0]
+                                  ?.newPlayerDetails?.arabicFullName
+                                  : "--"
+                                  }}
+                                </p>
+                              </div>
+                              <div class="col-md-6"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- centerline end  -->
+
+              <div class="col-lg-4 col-12">
+                <div class="col-12 p-0 mobileversion_team1">
+                  <div>
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_b_Info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', resultDetail?.teamId_b_Info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.teamId_b_Info?.name, school_b_Info: resultDetail?.school_b_Info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.school_b_Info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.school_b_Info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.school_b_Info?.en
+                      : resultDetail?.school_b_Info?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+
+                <!--goal maker-->
+
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_b_goalMaker_Info').length">
+                    <i class="mx-2"><img src="assets/images/{{ sportType }}/register.svg" alt="" /></i>
+                    {{
+                    (sportType == 'volleyball' || sportType == 'basketball') ?
+                    ("REGISTER.GOAL_MAKER_BOY_P" | translate) : ( "REGISTER.GOAL_MAKER_BOY" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of getTimelineData('teamId_b_goalMaker_Info')">
+                      <div class="d-flex align-items-center justify-content-between">
+                        <label class="d-flex align-items-center">
+                          <img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" />
+                          <span class="mx-2 text-left">
+                            <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.fullName
+                              : player?.arabicFullName
+                              }}
+                            </h5>
+                            <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                              ?.fullName
+                              : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                              ?.arabicFullName
+                              }}
+                            </h5>
+                            <p class="mb-0 text-secondary font-weight-bold">
+                              {{
+                              api.currentLanguage == "en"
+                              ? player?.positionInfo?.en
+                              : player?.positionInfo?.ar
+                              }}
+                            </p>
+                          </span>
+                        </label>
+                        <div class="countgroup">
+                          <h6 class="goal_count text-white">{{player?.goalCount || 0}}</h6>
+                          <p class="text-dark" style="font-size: 13px !important; line-height: unset;"> {{'LEAGUE.GOALS'
+                            | translate}}</p>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_b_manOfMatch_Info').length">
+                    <i class="mx-2"><img src="assets/images/trofy.svg" alt="" /></i>{{ "REGISTER.MAN_MATCH" | translate
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_b_manOfMatch_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="text-left mb-4">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_b_mostGoalMaker_Info').length">
+                    <i class="mx-2"><img src="assets/images/{{ sportType }}/register.svg" alt="" /></i>
+                    {{
+                    ("REGISTER.MOST_GOAL_MAKER" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_b_mostGoalMaker_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-left mb-5">
+                  <h6 class="text-white mb-2" *ngIf="getTimelineData('teamId_b_topPlayer_Info').length">
+                    <i class="mx-2"><img src="assets/images/crown_white.svg" alt="" /></i>{{ "REGISTER.TOP_PLAYER" |
+                    translate }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of getTimelineData('teamId_b_topPlayer_Info')">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="text-left mb-4" *ngIf="sportType == 'football' || sportType == 'handball'">
+                  <h6 class="text-white mb-2"
+                    *ngIf="editDetail?.teamId_b_goalKeeper_Info?.length && editDetail?.zero_case_match !== 'WithdrawBoth'">
+                    <i class="mx-2"><img src="assets/images/goal_keeper_white.svg" alt="" /></i>{{
+                    resultDetail?.league_Info?.gender == "boy"
+                    ? ("REGISTER.GOAL_KEEPER_B" | translate)
+                    : ("REGISTER.GOAL_KEEPER_G" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright"
+                    *ngIf="editDetail?.zero_case_match !== 'WithdrawBoth'">
+                    <li *ngFor="
+                        let player of editDetail?.teamId_b_goalKeeper_Info
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- BEST SETTER -->
+                <!-- <div class="text-left" *ngIf="sportType == 'volleyball'">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_b_bestSetter_Info?.length">
+                    <i class="mx-2"><img src="assets/images/goal_keeper_white.svg" alt="" /></i>{{
+                    resultDetail?.league_Info?.gender == "boy"
+                    ? ("REGISTER.BEST_SETTER_B" | translate)
+                    : ("REGISTER.BEST_SETTER_G" | translate)
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of getTimelineData('teamId_b_bestSetter_Info')
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" /></i><span class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div> -->
+
+                <div class="text-left mb-4" *ngIf="
+                    (sportType == 'football' || sportType == 'handball') &&
+                    editDetail?.teamId_b_yellowCard_Info?.length > 0
+                  ">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_b_yellowCard_Info?.length">
+                    <i class="mx-2"><img src="assets/images/yellow_card.svg" alt="" /></i>{{ "LEAGUE.YELLOW_CARDS" |
+                    translate }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="
+                        let player of editDetail?.teamId_b_yellowCard_Info
+                      ">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" class="rounded-circle" /></i><span
+                          class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="text-left mb-4" *ngIf="
+                    (sportType == 'football' || sportType == 'handball') &&
+                    editDetail?.teamId_b_redCard_Info?.length > 0
+                  ">
+                  <h6 class="text-white mb-2" *ngIf="editDetail?.teamId_b_redCard_Info?.length">
+                    <i class="mx-2"><img src="assets/images/red_card.svg" alt="" /></i>{{ "LEAGUE.RED_CARDS" | translate
+                    }}
+                  </h6>
+                  <ul class="player_list list-style-none px-0 borderright">
+                    <li *ngFor="let player of editDetail?.teamId_b_redCard_Info">
+                      <div class="d-flex align-items-center">
+                        <i><img [src]="
+                              player?.isReplacedFrom == false
+                                ? player?.profileImage?.thumbnail
+                                  ? player?.profileImage?.thumbnail
+                                  : editDetail?.league_Info?.gender == 'boy'
+                                  ? 'assets/images/male.svg'
+                                  : 'assets/images/female.svg'
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.profileImage?.thumbnail
+                                : editDetail?.league_Info?.gender == 'boy'
+                                ? 'assets/images/male.svg'
+                                : 'assets/images/female.svg'
+                            " alt="" width="43px" height="43px" class="rounded-circle" /></i><span
+                          class="mx-2 text-left">
+                          <h5 class="mb-0 text-14 clamp clamp1" [ngClass]="
+                              player?.isReplacedFrom == true ? 'line-over' : ''
+                            " title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.fullName
+                                : player?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.fullName
+                            : player?.arabicFullName
+                            }}
+                          </h5>
+                          <h5 class="mb-0 text-14 clamp clamp1" *ngIf="player?.isReplacedFrom == true" title="{{
+                              api.currentLanguage == 'en'
+                                ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.fullName
+                                : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                                    ?.arabicFullName
+                            }}">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.fullName
+                            : player?.replacePlayerInfo?.[0]?.newPlayerDetails
+                            ?.arabicFullName
+                            }}
+                          </h5>
+                          <p class="mb-0 text-secondary font-weight-bold">
+                            {{
+                            api.currentLanguage == "en"
+                            ? player?.positionInfo?.en
+                            : player?.positionInfo?.ar
+                            }}
+                          </p>
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 Goal_maker" *ngIf="!this.isResultAdded">
+            <div class="row align-items-center justify-content-between">
+
+              <!-- Team A -->
+              <div class="col-lg-4 col-12 goal_marke"
+                [ngClass]="{'disabled-dropdown': isWithdrawalSelected() || isKnockoutWithdrawBothSelected()}">
+                <div class="col-12 p-0 mobileversion_team1">
+                  <div>
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_a_Info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', resultDetail?.teamId_a_Info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.teamId_a_Info?.name, school_a_Info: resultDetail?.school_a_Info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.teamId_a_Info?._id || resultDetail?.teamId_a_Info?.name || 'teamA', 'a', $event)">
+                    </h6>
+                    <p title="{{
+                        api.currentLanguage == 'en'
+                          ? resultDetail?.school_a_Info?.en
+                          : resultDetail?.school_a_Info?.ar
+                      }}">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.school_a_Info?.en
+                      : resultDetail?.school_a_Info?.ar
+                      }}
+                    </p>
+                  </div>
+                  <div class="text-right" *ngIf="
+                      pageType == 'FINAL_KNOCKOUT' || this.pageType == 'finalKnockout'
+                    ">
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.team_a?.team_info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a', resultDetail?.team_a?.team_info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.team_a?.team_info?.name, schoolDetail: resultDetail?.team_a?.school_info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a'), 'expanded': isTeamNameExpanded(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.team_a?.team_info?._id || resultDetail?.team_a?.team_info?.name || 'teamA_knockout', 'a', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.team_a?.school_info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.team_a?.school_info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.team_a?.school_info?.en
+                      : resultDetail?.team_a?.school_info?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Team A Goal Maker -->
+                <div class="form-group mb-4 goal-maker-with-count" *ngIf="shouldShowTeamAPlayerFields()"
+                  [class.red_alert]="resultForm.get('teamId_a_goalMaker')?.hasError('required') 
+                  && resultForm.get('teamId_a_goalMaker')?.touched">
+                  <ng-multiselect-dropdown [settings]="goal_Maker_A_Setting" formControlName="teamId_a_goalMaker"
+                    class="input-sm" placeholder="{{resultDetail?.league_Info?.gender == 'boy' ?
+                      (sportType == 'volleyball' || sportType == 'basketball') ? ('REGISTER.GOAL_MAKER_BOY_P' | translate) : ('REGISTER.GOAL_MAKER_BOY' | translate) :
+                      (sportType == 'volleyball' || sportType == 'basketball') ? ('REGISTER.GOAL_MAKER_GIRL_P' | translate) : ('REGISTER.GOAL_MAKER_GIRL' | translate)
+                     }}" [ngClass]="{'disabled-dropdown': isDropdownDisabled1}"
+                    [data]="sportType == 'volleyball' ? team_A_Player_Volleyball : team_A_Player"
+                    (onSelect)="onTeamAMostGoalMakerSelect($event)"
+                    (onDeSelect)="onTeamAMostGoalMakerSelect($event); onGoalMakerDeSelect('A', $event)">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Yellow Card -->
+                <div class="form-group mb-4 yellow_card"
+                  *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamAPlayerFields()">
+                  <ng-multiselect-dropdown formControlName="teamId_a_yellowCard" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{ 'REGISTER.YELLOW_CARD' | translate }}" [data]="team_A_Player"
+                    [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Red Card -->
+                <div class="form-group mb-4 red_card"
+                  *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamAPlayerFields()">
+                  <ng-multiselect-dropdown formControlName="teamId_a_redCard" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{ 'REGISTER.RED_CARD' | translate }}" [data]="team_A_Player"
+                    [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Top Player -->
+                <div class="form-group mb-4 top_player" *ngIf="shouldShowTeamAPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_a_topPlayer')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_a_topPlayer')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_a_topPlayer" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.Top_players_B' | translate)
+                        : ('REGISTER.Top_players_G' | translate)
+                    }}" [data]="team_A_Player" [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Goal Keeper -->
+                <div *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamAPlayerFields()"
+                  class="form-group mb-4 Goal_keeper" [class.red_alert]="
+                    resultForm
+                      .get('teamId_a_goalKeeper')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_a_goalKeeper')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_a_goalKeeper" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.GOAL_KEEPER_B' | translate)
+                        : ('REGISTER.GOAL_KEEPER_G' | translate)
+                    }}" [data]="team_A_Player" [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Man of Match -->
+                <div class="form-group mb-4 man_match" *ngIf="shouldShowTeamAPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_a_manOfMatch')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_a_manOfMatch')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_a_manOfMatch" [settings]="manofMatchSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.MAN_OF_MATCH_B' | translate)
+                        : ('REGISTER.MAN_OF_MATCH_G' | translate)
+                    }}" [data]="team_A_Player"
+                    [ngClass]="{'disabled-dropdown': isTeamAManOfMatchDisabled() || isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Most Goal Maker -->
+                <div class="form-group mb-4 goal_marke" *ngIf="shouldShowTeamAPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_a_mostGoalMaker')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_a_mostGoalMaker')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_a_mostGoalMaker" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.MOST_GOAL_MAKER_B' | translate)
+                        :('REGISTER.MOST_GOAL_MAKER_G' | translate)
+                    }}" [data]="sportType == 'volleyball' ? team_A_Player_Volleyball : team_A_Player"
+                    [disabled]="mostGoalDisable"
+                    [ngClass]="{ 'disabled-dropdown': isDropdownDisabled1 || sportType == 'basketball' || forVolleyballDisable}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team A Best Setter -->
+                <!-- <div *ngIf="sportType == 'volleyball' && shouldShowTeamAPlayerFields()"
+                  class="form-group mb-4 goal_marke" [class.red_alert]="
+                    resultForm
+                      .get('teamId_a_mostGoalMaker')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_a_mostGoalMaker')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_a_bestSetter" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.BEST_SETTER_B' | translate)
+                        : ('REGISTER.BEST_SETTER_G' | translate)
+                    }}" [data]="team_A_Player" [ngClass]="{'disabled-dropdown':userRole?.role === 'sela_co'}">
+                  </ng-multiselect-dropdown>
+                </div> -->
+
+
+              </div>
+
+              <!-- In Middle of Teams A & B select reason and select winner -->
+              <div class="col-lg-4 col-12 goal_marke">
+
+                <!-- Knockout Result: Football/Handball FINAL_KNOCKOUT only – 0-0 (3 options) or tie (2 options) -->
+                <div *ngIf="showKnockoutSelectWinnerDropdown()"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="selectWinnerSettings" formControlName="knockoutSelectWinner"
+                        class="input-sm"
+                        placeholder="{{api.currentLanguage == 'en' ? 'Select Winner' : 'اختر الفريق الفائز' }}"
+                        [data]="knockoutSelectWinnerOptions">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Select Reason field for 20-0 score (basketball only) -->
+                <div *ngIf="isScoreTwentyZero() && sportType === 'basketball'"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="reasonSettings" formControlName="selectReason"
+                        class="input-sm" placeholder="{{
+                          api.currentLanguage == 'en' ? 'Select Reason' : 'اختر السبب'
+                        }}" [data]="[
+                          { _id: 1, en: 'Withdraw', ar: 'انسحاب' },
+                          { _id: 2, en: 'Loss', ar: 'خسارة' }
+                        ]">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Select Reason field for 0-0 score (hidden when FINAL_KNOCKOUT Select Winner is shown) -->
+                <div *ngIf="isScoreZero() && !showKnockoutSelectWinnerDropdown() && (sportType !== 'volleyball' || currentSet === 1)"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="reasonSettings" formControlName="selectReason"
+                        class="input-sm" placeholder="{{
+                        api.currentLanguage == 'en' ? 'Select Reason' : 'اختر السبب'
+                      }}" [disabled]="sportType === 'basketball' || sportType === 'volleyball'"
+                        [ngClass]="{'disabled-dropdown': sportType === 'basketball' || sportType === 'volleyball'}"
+                        [data]="(sportType === 'basketball' || sportType === 'volleyball') ? [
+                        { _id: 2, en: 'Withdraw', ar: 'انسحاب' }
+                      ] : [
+                        { _id: 1, en: 'Draw', ar: 'تعادل عادي' },
+                        { _id: 2, en: 'Withdraw', ar: 'انسحاب' }
+                      ]">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Select Reason field for 25-0 / 0-25 score (volleyball only) -->
+                <div *ngIf="isScoreTwentyFiveZero() && sportType === 'volleyball'"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="reasonSettings" formControlName="selectReason"
+                        class="input-sm" placeholder="{{
+                        api.currentLanguage == 'en' ? 'Select Reason' : 'اختر السبب'
+                      }}" [data]="[
+                        { _id: 1, en: 'Regular Win', ar: 'فوز عادي' },
+                        { _id: 2, en: 'Withdraw', ar: 'انسحاب' }
+                      ]">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Select Reason field for 10-0 / 0-10 score (handball only) -->
+                <div *ngIf="isScoreTenZero() && sportType === 'handball'"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="reasonSettings" formControlName="selectReason"
+                        class="input-sm" placeholder="{{
+                       api.currentLanguage == 'en' ? 'Select Reason' : 'اختر السبب'
+                     }}" [data]="[
+                       { _id: 1, en: 'Regular Win', ar: 'فوز عادي' },
+                       { _id: 2, en: 'Withdraw', ar: 'انسحاب' }
+                     ]">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Select Reason field for 3-0 / 0-3 score (football only) -->
+                <div *ngIf="isScoreThreeZero() && sportType === 'football'"
+                  class="d-flex flex-column align-items-center justify-content-center h-100">
+                  <div style="width: 100%; padding: 20px;">
+                    <div class="form-group mb-4">
+                      <ng-multiselect-dropdown [settings]="reasonSettings" formControlName="selectReason"
+                        class="input-sm" placeholder="{{
+                       api.currentLanguage == 'en' ? 'Select Reason' : 'اختر السبب'
+                     }}" [data]="[
+                       { _id: 1, en: 'Regular Win', ar: 'فوز عادي' },
+                      { _id: 2, en: 'Withdraw', ar: 'انسحاب' }
+                     ]">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+
+              <!-- Team B -->
+              <div class="col-lg-4 col-12 goal_marke"
+                [ngClass]="{'disabled-dropdown': isWithdrawalSelected() || isKnockoutWithdrawBothSelected()}">
+                <div class="col-12 p-0 mobileversion_team1">
+                  <div>
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.teamId_b_Info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', resultDetail?.teamId_b_Info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.teamId_b_Info?.name, school_b_Info: resultDetail?.school_b_Info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b'), 'expanded': isTeamNameExpanded(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.teamId_b_Info?._id || resultDetail?.teamId_b_Info?.name || 'teamB', 'b', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.school_b_Info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.school_b_Info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.school_b_Info?.en
+                      : resultDetail?.school_b_Info?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+                <div class="col-4 p-0" *ngIf="
+                    pageType == 'FINAL_KNOCKOUT' || this.pageType == 'finalKnockout'
+                  ">
+                  <div>
+                    <h6 class="cursor-pointer clamp" [title]="getFullTeamName(resultDetail?.team_b?.team_info?.name)"
+                      [innerHTML]="getTeamNameDisplay(resultDetail?.team_b?.team_info?._id || resultDetail?.team_b?.team_info?.name || 'teamB_knockout', 'b', resultDetail?.team_b?.team_info?.name, 40)"
+                      [dir]="getTeamNameDirection({ name: resultDetail?.team_b?.team_info?.name, schoolDetail: resultDetail?.team_b?.school_info })"
+                      [ngClass]="{'clamp1': !isTeamNameExpanded(resultDetail?.team_b?.team_info?._id || resultDetail?.team_b?.team_info?.name || 'teamB_knockout', 'b'), 'expanded': isTeamNameExpanded(resultDetail?.team_b?.team_info?._id || resultDetail?.team_b?.team_info?.name || 'teamB_knockout', 'b')}"
+                      (click)="toggleTeamNameExpansion(resultDetail?.team_b?.team_info?._id || resultDetail?.team_b?.team_info?.name || 'teamB_knockout', 'b', $event)">
+                    </h6>
+                    <p [title]="getFullSchoolName(resultDetail?.team_b?.school_info)"
+                      [dir]="getSchoolNameDirection(resultDetail?.team_b?.school_info)">
+                      {{
+                      api.currentLanguage == "en"
+                      ? resultDetail?.team_b?.school_info?.en
+                      : resultDetail?.team_b?.school_info?.ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Team B Goal Maker -->
+                <div class="form-group mb-4 goal-maker-with-count" *ngIf="shouldShowTeamBPlayerFields()"
+                  [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_goalMaker')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_goalMaker')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_goalMaker" [settings]="goal_Maker_B_Setting"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? (sportType == 'volleyball' || sportType == 'basketball') ? ('REGISTER.GOAL_MAKER_BOY_P' | translate) : ('REGISTER.GOAL_MAKER_BOY' | translate)
+                        : (sportType == 'volleyball' || sportType == 'basketball') ? ('REGISTER.GOAL_MAKER_GIRL_P' | translate) : ('REGISTER.GOAL_MAKER_GIRL' | translate)
+                    }}" [data]="sportType == 'volleyball' ? team_B_Player_Volleyball : team_B_Player"
+                    [ngClass]="{ 'disabled-dropdown': isDropdownDisabled2 }"
+                    (onSelect)="onTeamBMostGoalMakerSelect($event)"
+                    (onDeSelect)="onTeamBMostGoalMakerSelect($event); onGoalMakerDeSelect('B', $event)">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Yellow Card -->
+                <div class="form-group mb-4 yellow_card"
+                  *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamBPlayerFields()">
+                  <ng-multiselect-dropdown formControlName="teamId_b_yellowCard" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{ 'REGISTER.YELLOW_CARD' | translate }}" [data]="team_B_Player"
+                    [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Red Card -->
+                <div class="form-group mb-4 red_card"
+                  *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamBPlayerFields()">
+                  <ng-multiselect-dropdown formControlName="teamId_b_redCard" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{ 'REGISTER.RED_CARD' | translate }}" [data]="team_B_Player"
+                    [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Top Player -->
+                <div class="form-group mb-4 top_player" *ngIf="shouldShowTeamBPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_topPlayer')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_topPlayer')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_topPlayer" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.Top_players_B' | translate)
+                        : ('REGISTER.Top_players_G' | translate)
+                    }}" [data]="team_B_Player" [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Goal Keeper -->
+                <div *ngIf="(sportType == 'football' || sportType == 'handball') && shouldShowTeamBPlayerFields()"
+                  class="form-group mb-4 Goal_keeper" [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_goalKeeper')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_goalKeeper')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_goalKeeper" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.GOAL_KEEPER_B' | translate)
+                        : ('REGISTER.GOAL_KEEPER_G' | translate)
+                    }}" [data]="team_B_Player" [ngClass]="{'disabled-dropdown': isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Man of Match -->
+                <div class="form-group mb-4 man_match" *ngIf="shouldShowTeamBPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_manOfMatch')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_manOfMatch')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_manOfMatch" [settings]="manofMatchSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.MAN_OF_MATCH_B' | translate)
+                        : ('REGISTER.MAN_OF_MATCH_G' | translate)
+                    }}" [data]="team_B_Player"
+                    [ngClass]="{'disabled-dropdown': isTeamBManOfMatchDisabled() || isDropdownDisabledForSelaCo()}">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Most Goal Maker -->
+                <div class="form-group mb-4 goal_marke" *ngIf="shouldShowTeamBPlayerFields()" [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_mostGoalMaker')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_mostGoalMaker')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_mostGoalMaker" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.MOST_GOAL_MAKER_B' | translate)
+                        :  ('REGISTER.MOST_GOAL_MAKER_G' | translate)
+                    }}" [data]="sportType == 'volleyball' ? team_B_Player_Volleyball : team_B_Player"
+                    [disabled]="mostGoalDisableB"
+                    [ngClass]="{ 'disabled-dropdown': isDropdownDisabled2 || sportType == 'basketball' || forVolleyballDisableB}"
+                    (onSelect)="onTeamBMostGoalMakerSelect($event)" (onDeSelect)="onTeamBMostGoalMakerSelect($event)">
+                  </ng-multiselect-dropdown>
+                </div>
+
+                <!-- Team B Best Setter -->
+                <!-- <div *ngIf="sportType == 'volleyball' && shouldShowTeamBPlayerFields()"
+                  class="form-group mb-4 goal_marke" [class.red_alert]="
+                    resultForm
+                      .get('teamId_b_mostGoalMaker')
+                      ?.hasError('required') &&
+                    resultForm.get('teamId_b_mostGoalMaker')?.touched
+                  ">
+                  <ng-multiselect-dropdown formControlName="teamId_b_bestSetter" [settings]="playerSettings"
+                    class="input-sm" placeholder="{{
+                      resultDetail?.league_Info?.gender == 'boy'
+                        ? ('REGISTER.BEST_SETTER_B' | translate)
+                        : ('REGISTER.BEST_SETTER_G' | translate)
+                    }}" [data]="team_B_Player" [ngClass]="{'disabled-dropdown':userRole?.role === 'sela_co'}">
+                  </ng-multiselect-dropdown>
+                </div> -->
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 mx-auto mt-lg-4 mt-2 pb-4 goal_marker_save">
+            <ng-container *ngIf="sportType == 'volleyball' && !isResultAdded">
+              <span class="badge badge-info"
+                style="font-size: 14px; padding: 6px 12px; background-color: #17a2b8; border: 1px solid #17a2b8;">
+                {{"REGISTER.SET" | translate}} {{ currentSet }}/{{ totalSets }}
+              </span>
+            </ng-container>
+          </div>
+          <div class="col-12 mx-auto mt-lg-4 mt-2 pb-4 goal_marker_save">
+            <!-- Volleyball: Show Next button for sets 1 and 2, Submit for set 3 -->
+            <ng-container *ngIf="sportType == 'volleyball' && !isResultAdded">
+              <div class="d-flex align-items-center justify-content-center" style="gap: 15px;">
+
+                <button *ngIf="currentSet <= totalSets" type="button" (click)="nextSet()"
+                  [disabled]="isNextButtonDisabled"
+                  [style.background-color]="isNextButtonDisabled ? '#6c757d' : '#17a2b8'"
+                  [style.border-color]="isNextButtonDisabled ? '#6c757d' : '#17a2b8'"
+                  [style.cursor]="isNextButtonDisabled ? 'not-allowed' : 'pointer'"
+                  [style.opacity]="isNextButtonDisabled ? '0.6' : '1'"
+                  style="color: white; padding: 10px 30px; border-radius: 6px; border: none;">
+                  {{ "COMMON.NEXT" | translate }}
+                </button>
+              </div>
+            </ng-container>
+            <!-- Non-volleyball or edit mode: Show Submit/Edit button -->
+            <ng-container *ngIf="sportType != 'volleyball' || isResultAdded">
+              <button *ngIf="!isResultAdded" type="submit" (click)="confirmed(confirmation)"
+                [disabled]="areScoresBlank()">
+                {{ "COMMON.SUBMIT" | translate }}
+              </button>
+              <ng-container *ngIf="userRole?.role !== 'sela_reg_tech_co'">
+                <button *ngIf="isResultAdded && !hideEditBtn" (click)="toggle()"
+                  [disabled]="isEditBtnDisbaled || resultDetail?.resultStatus === 'Approved' || editDetail?.resultStatus === 'Approved'">
+                  {{ "COMMON.EDIT" | translate }}
+                </button>
+              </ng-container>
+              <ng-container *ngIf="userRole?.role === 'sela_reg_tech_co'">
+                <button (click)="toggle()" *ngIf="isResultAdded && editDetail?.isResultCanBeEdited == true">
+                  {{ "COMMON.EDIT" | translate }}
+                </button>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<ng-template #confirmation>
+  <div class="option-modal thank_account bg-white overflow-hidden" style="border-radius: 12px">
+    <div class="modal-header text-center justify-content-center">
+      <h4 class="mb-0">
+        {{ "REGISTER.CONFRM_GAME_RESULT_SUBMIT" | translate }}
+      </h4>
+    </div>
+
+    <form class="ng-untouched ng-pristine ng-invalid ng-submitted">
+      <div class="modal-body">
+        <div class="d-flex align-items-center pt-3 footer_buttons" style="gap: 12px">
+          <button type="button" (click)="cancelConfirmed()" class="btn btn-outline-green w-50" [disabled]="disableNo">
+            {{ "REGISTER.NO" | translate }}
+          </button>
+          <button type="button" (click)="confirmedYes()" class="btn btn-green w-50" [disabled]="disableYes">
+            {{ "REGISTER.YES" | translate }}
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</ng-template>
+
+<ng-template #summaryTemplate>
+  <app-game-result-summery-popup [summaryData]="summaryData"
+    (closed)="onSummaryClosed()"></app-game-result-summery-popup>
+</ng-template>

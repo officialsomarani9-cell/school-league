@@ -1,0 +1,135 @@
+
+    <div class="dashb-main dashb-cmn">
+  
+        <!--filter-->
+        <div class="container-fluid">
+  
+            <a class="dashb-btn" routerLink="/home">
+            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+            </a>
+
+        </div>
+
+        <div class="container-fluid">
+
+            <div class="head-outer">
+                <h3 class="heading dots-head">{{ "LEAGUE.UPCOMING_TRYOUTS" | translate }} 
+                    <span *ngIf="totalUpcoming > 0">{{totalUpcoming}} {{ "COMMON.TRYOUTS" | translate }}</span>
+                </h3>
+            </div>
+
+            <div class="web-tryouts up-play">
+               
+                <div class="row mx-lg-n3" >
+                   
+                    <ngx-slick-carousel class="carousel" 
+                        #slickModal="slick-carousel" 
+                        [config]="slideConfig" 
+                        (init)="slickInit($event)"
+                        (breakpoint)="breakpoint($event)"
+                        (afterChange)="afterChange($event)"
+                        (beforeChange)="beforeChange($event)" *ngIf="upcoming.length > 0">
+                        
+                            <div class="slide" ngxSlickItem *ngFor="let data of upcoming">
+
+                            <div class="img-box" [ngClass]="data?.imageUrl?.original ? 'overlay-bg' : ''" routerLink="/tryoutDetails/{{data?.tryoutId}}/Upcoming">
+
+                                    <img class="img-bg" src="{{data?.imageUrl?.original ? data?.imageUrl?.original : api.tryoutBG}}" alt="pic" />
+
+                                <div class="match">
+                                    <h4>{{data?.title ? (data?.title | titlecase) : '-'}}</h4>
+                                    <div class="upcom {{data?.labelStatus | lowercase}}">{{ "LEAGUE.UPCOMING" | translate }}</div>
+                                </div>
+                                <div class="duration">
+                                    <ul>
+                                        <li><span>{{data?.startDate | date: 'dd MMMM'}}</span></li>
+                                            <li dir="ltr"><span>{{data?.startTime}}</span></li>
+                                            <li><span>{{data?.dayName}}</span></li>
+                                    </ul>
+                                </div>
+
+                                <div class="city-name">
+                                    <h5>{{api.currentLanguage == 'en' ? data?.city?.name : data?.city?.nameAr}}</h5>
+                                    <!-- <h6>0.2 km away</h6> -->
+                                </div>
+
+                                <div class="tryout-range">
+                                    <div class="num">
+                                        <ngx-slider [value]="data?.noOfJoinedPlayers" [options]="data?.options"></ngx-slider>
+                                        <img class="shirt" src="assets/images/shirt.svg" alt="" />
+                                    </div>
+                                    
+                                </div>
+
+                                <div class="joined-on">
+                                    <h5>
+                                        {{ "LEAGUE.JOINED" | translate }} <span>{{ "LEAGUE.ON" | translate }} {{data?.joinedOnDate | date: 'dd.MM.yyyy'}}</span>
+                                    </h5>
+                                    <a class="btn btn-white">{{ "LEAGUE.WITHDRAW" | translate }}</a>
+                                </div>
+
+                            </div>
+                            
+                            </div>
+                        
+                    </ngx-slick-carousel>
+                    <span *ngIf="upcoming.length == 0" class="no-data-found">{{ "COMMON.NO_UPCOMING_TRYOUTS" | translate }}</span>
+                </div>
+                
+            </div>
+
+            <div class="head-outer dots-head">
+                <h3 class="heading">{{ "LEAGUE.PLAYED_TRYOUT" | translate }}
+                    <span *ngIf="totalPlayed > 0">{{totalPlayed}} {{ "COMMON.TRYOUTS" | translate }} </span>
+                </h3>
+            </div>
+
+            <div class="web-tryouts up-play">
+                <div class="row mx-lg-n3" >
+                
+                    <ngx-slick-carousel class="carousel" 
+                      #slickModal="slick-carousel" 
+                      [config]="slideConfig" 
+                      (init)="slickInit($event)"
+                      (breakpoint)="breakpoint($event)"
+                      (afterChange)="afterChange($event)"
+                      (beforeChange)="beforeChange($event)" *ngIf="past.length > 0">
+                    
+                        <div class="slide" ngxSlickItem *ngFor="let data of past">
+
+                            <div class="img-box" [ngClass]="data?.imageUrl?.original ? 'overlay-bg' : ''" routerLink="/tryoutDetails/{{data?.tryoutId}}/Past">
+
+                                <img class="img-bg" src="{{data?.imageUrl?.original ? data?.imageUrl?.original : api.tryoutBG}}" alt="pic" />
+
+                                <div class="match">
+                                    <h4>{{data?.title ? (data?.title | titlecase) : '-'}}</h4>
+                                    <div class="upcom pending  {{data?.labelStatus | lowercase}}">{{ "LEAGUE.PLAYED" | translate }} {{ "LEAGUE.ON" | translate }} {{data?.startDate | date: 'dd.MM.yyyy'}}</div>
+                                </div>
+                                <div class="duration">
+                                    <ul>
+                                        <li><span>{{data?.startDate | date: 'dd MMMM'}}</span></li>
+                                        <li dir="ltr"><span>{{data?.startTime}}</span></li>
+                                        <li><span>{{data?.dayName}}</span></li>
+                                    </ul>
+                                </div>
+
+                                <div class="city-name">
+                                    <h5>{{api.currentLanguage == 'en' ? data?.city?.name : data?.city?.nameAr}}</h5>
+                                    <!-- <h6>0.2 km away</h6> -->
+                                </div>
+
+                                <div class="tryout-range">
+                                    <div class="num" *ngIf="data?.options">
+                                        <ngx-slider [value]="data?.noOfJoinedPlayers" [options]="data?.options"></ngx-slider>
+                                        <img class="shirt" src="assets/images/shirt.svg" alt="" />
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </ngx-slick-carousel>
+                    <span *ngIf="past.length == 0" class="no-data-found">{{ "COMMON.NO_PLAYED_TRYOUTS" | translate }}</span>
+                </div>
+            </div>
+        </div>
+    </div>

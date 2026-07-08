@@ -1,0 +1,241 @@
+<div class="vh-100 mx-auto">
+
+  <div class="modal-header profile_header_pop">
+    <h4>
+      <!-- <i aria-hidden="true" class="fa fa-chevron-left" (click)="api.hideModal()"></i> -->
+      <i (click)="api.hideModal()"><img src="../../../assets/images/arrow_left.svg" alt="" width="16px"
+          height="16px" /></i>
+      {{ 'REGISTER.BANK_DETAIL' |
+      translate }}
+    </h4>
+    <button *ngIf="!isEditable && hideShowIcon" class="d-flex align-items-center" (click)="enableBankForm()"><i
+        class="mr-2"><img src="assets/images/edit_white.svg" alt="" class="img-fluid" /></i>{{ 'COMMON.EDIT' | translate
+      }}</button>
+  </div>
+  <div class="modal-body contact_popup  bg-white">
+    <form [formGroup]="bankFormGroup">
+
+      <div class="register_step_profile_popup">
+        <div class="col-lg-11 col-12 mx-auto">
+
+          <div class="select_role mb-3">
+            <img class="object-fit-contain" src="assets/images/{{sportType}}/bank_icon.svg" alt="" />
+            <span>
+              <h6 class="mb-0">{{ "REGISTER.BANK_INFO" | translate }}</h6>
+              <!-- <label>{{ "REGISTER.ALL_FIELDS_MANDATORY" | translate }}</label> -->
+            </span>
+
+          </div>
+
+          <div class="form-group ">
+            <label>{{ "REGISTER.BANK_NAME" | translate }}
+              <span [ngClass]="{
+          'text-danger':
+          bankFormGroup.controls['bankName'].hasError('required') &&
+          bankFormGroup.controls['bankName'].touched
+        }">*</span></label>
+            <mat-select [formControlName]="'bankName'" placeholder="{{
+                'REGISTER.BANK_NAME_PH' | translate
+              }}" (valueChange)="onBankNameChange($event)">
+              <mat-option>
+                <ngx-mat-select-search [formControl]="bankNameSearch" placeholderLabel="{{
+                'REGISTER.BANK_NAME_PH' | translate
+              }}" noEntriesFoundLabel="{{
+                'COMMON.NO_RECORD_FOUND' | translate
+              }}">
+                </ngx-mat-select-search>
+              </mat-option>
+              <mat-option *ngFor="let bank of allBankList" [value]="bank._id">
+                {{
+                api.currentLanguage == "en" ? bank.en : bank.ar
+                }}</mat-option>
+              <mat-option *ngIf="!allBankList">
+                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+              </mat-option>
+            </mat-select>
+
+            <div class="text-danger" *ngIf="
+          bankFormGroup.controls['bankName'].hasError('required') &&
+          bankFormGroup.controls['bankName'].touched
+        ">
+              {{ "REGISTER.BANK_NAME_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>{{ "REGISTER.IBAN_NO" | translate }}<span [ngClass]="{
+        'text-danger':
+        bankFormGroup.controls['ibanNo'].hasError('required') &&
+        bankFormGroup.controls['ibanNo'].touched
+        }">*</span></label>
+            <label class="iban_copy position-relative">
+              <input formControlName="ibanNo" id="ibanNo" type="text" class="form-control"
+                placeholder='{{ "REGISTER.IBAN_NO_PH" | translate }}' autocomplete="off" appAllownumbersonly
+                (input)="onIbanInput($event)" (paste)="onIbanPaste($event)" (keyup)="verifyBankIDNumber()"
+                maxlength="22" />
+              <span>(SA)</span>
+            </label>
+            <div class="text-danger" *ngIf="
+        bankFormGroup.controls['ibanNo'].hasError('required') &&
+        bankFormGroup.controls['ibanNo'].touched
+        ">
+              {{ "REGISTER.IBAN_NO_PH" | translate }}
+            </div>
+            <div class="text-danger"
+              *ngIf="bankFormGroup.controls['ibanNo'].hasError('minlength') || bankFormGroup.controls['ibanNo'].hasError('maxlength')">
+              {{ "REGISTER.IBAN_NO_LEN" | translate }}
+            </div>
+            <div class="text-danger" *ngIf="!isBankCodeValid && 
+                        bankFormGroup.controls['ibanNo'].touched && 
+                        !bankFormGroup.controls['ibanNo'].hasError('minlength') &&
+                        !bankFormGroup.controls['ibanNo'].hasError('maxlength')">
+              {{ 'REGISTER.INVALID_IBAN_NO' | translate}}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>{{ "REGISTER.ACC_OWNER_NAME" | translate }} <span [ngClass]="{
+          'text-danger':
+          bankFormGroup.controls['accountOwnerName'].hasError('required') &&
+            bankFormGroup.controls['accountOwnerName'].touched
+        }">*</span></label>
+
+            <input formControlName="accountOwnerName" id="accountOwnerName" type="text" class="form-control"
+              placeholder="{{ 'REGISTER.ACC_OWNER_NAME_PH' | translate }}" autocomplete="off" appAllowOnlyEnglish />
+            <div class="text-danger" *ngIf="bankFormGroup.controls['accountOwnerName'].hasError('required') &&
+            bankFormGroup.controls['accountOwnerName'].touched">
+              {{ "REGISTER.ACC_OWNER_NAME_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>{{ "REGISTER.IBAN_COPY" | translate }}<span [ngClass]="{
+              'text-danger':
+              bankFormGroup.controls['ibanCopy'].hasError('required') &&
+                bankFormGroup.controls['ibanCopy'].touched
+            }">*</span></label>
+
+
+            <div class="id_photo_pic">
+
+              <div class="upload-photo" [ngStyle]="{'display' : !isEditable ? 'none' : 'flex'}">
+                <!-- <img
+                  [src]="bankFormGroup.get('ibanCopy')?.value.thumbnail ? bankFormGroup.get('ibanCopy')?.value.thumbnail:''"
+                  class="small-image img-fluid" /> -->
+                <img src="assets/images/{{sportType}}/img_thumb.svg" class="small-image img-fluid" width="15"
+                  height="15" />
+                <h6>{{ "REGISTER.IBAN_COPY_PLACE_HOLDER" | translate }} </h6>
+                <input type="file" #bankFile accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt,.xls,.xlsx"
+                  (change)="uploadImg($event, 'ibanCopy')" [disabled]="!isEditable"
+                  [attr.disabled]="!isEditable ? true : null" />
+
+              </div>
+              <label class="pt-0" [ngStyle]="{'display' : !isEditable ? 'none' : 'block'}" style="margin-top: 15px;">{{
+                "REGISTER.ATTACH_PHOTO_PH"
+                | translate }}</label>
+              <div class="attachment_preview mt-3 position-relative"
+                *ngIf="bankFormGroup.get('ibanCopy')?.value?.thumbnail || bankFormGroup.get('ibanCopy')?.value?.original">
+                <img *ngIf="ibanFileType === 'image'"
+                  [src]="bankFormGroup.get('ibanCopy')?.value.thumbnail ? bankFormGroup.get('ibanCopy')?.value.thumbnail:''"
+                  class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('iban')"
+                  [style.cursor]="(bankFormGroup.get('ibanCopy')?.value?.original || bankFormGroup.get('ibanCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+                <img *ngIf="ibanFileType === 'pdf'" src="assets/images/pdf.svg"
+                  class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('iban')"
+                  [style.cursor]="(bankFormGroup.get('ibanCopy')?.value?.original || bankFormGroup.get('ibanCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+                <img *ngIf="ibanFileType === 'document'" src="assets/images/document.svg"
+                  class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('iban')"
+                  [style.cursor]="(bankFormGroup.get('ibanCopy')?.value?.original || bankFormGroup.get('ibanCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+                <div class="position-absolute edit_delete">
+                  <i class="icon_delete">
+                    <img src="assets/images/{{sportType}}/edit.svg" alt="" width="15" height="15"
+                      (click)="bankFile.click()" *ngIf="isEditable" />
+                  </i>
+                  <i class="icon_edit">
+                    <img src="assets/images/cross_img.svg" alt="" width="18" height="18"
+                      (click)="deleteImage('ibanCopy')" *ngIf="isEditable" />
+                  </i>
+                </div>
+              </div>
+              <div class="text-danger" *ngIf="bankFormGroup.controls['ibanCopy'].hasError('required') &&
+            bankFormGroup.controls['ibanCopy'].touched">
+                {{ "REGISTER.IBAN_COPY_REQ" | translate }}
+              </div>
+            </div>
+
+          </div>
+          <div class="form-group">
+
+            <label>{{ "REGISTER.LIC_NO" | translate }}</label>
+            <input type="text" formControlName="freelanceNo" id="freelanceNo" class="form-control"
+              placeholder='{{ "REGISTER.LIC_NO_PH" | translate }}' autocomplete="off"
+              appAcceptEnglishArabicNumberAndSpace />
+            <div class="text-danger" *ngIf="
+        bankFormGroup.controls['freelanceNo'].hasError('required') &&
+        bankFormGroup.controls['freelanceNo'].touched
+        ">
+              {{ "REGISTER.LIC_NO_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-group id_photo_pic">
+            <label style="color: rgba(var(--black)); width: 100%; padding-top: 0; padding-bottom: 10px;">{{
+              "REGISTER.LIC_COPY" | translate }}</label>
+            <div class="upload-photo" [ngStyle]="{'display' : !isEditable ? 'none' : 'flex'}">
+              <!-- <img
+                [src]="bankFormGroup.get('freelanceCopy')?.value.thumbnail ? bankFormGroup.get('freelanceCopy')?.value.thumbnail:''"
+                class="large-image img-fluid" /> -->
+              <img src="assets/images/{{sportType}}/img_thumb.svg" class="small-image img-fluid" width="15"
+                height="15" />
+              <h6>{{ "REGISTER.LIC_COPY" | translate }} </h6>
+              <input #frelanceFile type="file" accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt,.xls,.xlsx"
+                (change)="uploadImg($event, 'licCopy')" [disabled]="!isEditable"
+                [attr.disabled]="!isEditable ? true : null" />
+
+            </div>
+            <label [ngStyle]="{'display' : !isEditable ? 'none' : 'block'}" class="pt-0" style="margin-top: 15px;">{{
+              "REGISTER.ATTACH_PHOTO_PH" |
+              translate }}</label>
+            <div class="attachment_preview mt-3 position-relative"
+              *ngIf="bankFormGroup.get('freelanceCopy')?.value?.thumbnail || bankFormGroup.get('freelanceCopy')?.value?.original">
+              <img *ngIf="licFileType === 'image'"
+                [src]="bankFormGroup.get('freelanceCopy')?.value.thumbnail ? bankFormGroup.get('freelanceCopy')?.value.thumbnail:''"
+                class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('lic')"
+                [style.cursor]="(bankFormGroup.get('freelanceCopy')?.value?.original || bankFormGroup.get('freelanceCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+              <img *ngIf="licFileType === 'pdf'" src="assets/images/pdf.svg"
+                class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('lic')"
+                [style.cursor]="(bankFormGroup.get('freelanceCopy')?.value?.original || bankFormGroup.get('freelanceCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+              <img *ngIf="licFileType === 'document'" src="assets/images/document.svg"
+                class="small-image img-fluid rounded-sm border overflow-hidden h-90" (click)="openAttachment('lic')"
+                [style.cursor]="(bankFormGroup.get('freelanceCopy')?.value?.original || bankFormGroup.get('freelanceCopy')?.value?.thumbnail) ? 'pointer' : 'default'" />
+              <div class="position-absolute edit_delete">
+                <i class="icon_delete">
+                  <img src="assets/images/{{sportType}}/edit.svg" alt="" width="15" height="15"
+                    (click)="frelanceFile.click()" *ngIf="isEditable" />
+                </i>
+                <i class="icon_edit">
+                  <img src="assets/images/cross_img.svg" alt="" width="18" height="18" (click)="deleteImage('licCopy')"
+                    *ngIf="isEditable" />
+                </i>
+              </div>
+            </div>
+            <!-- <div class="text-danger" *ngIf="imgError == true">
+        {{ "REGISTER.IMG_ONLY" | translate }}
+      </div> -->
+          </div>
+
+
+          <button *ngIf="isEditable" class="w-100 btn btn-primary btn-block"
+            (click)="updateBankDetailsConfirm(confirmation)">
+            {{ 'COMMON.UPDATE' | translate }}
+          </button>
+
+        </div>
+      </div>
+
+
+    </form>
+
+  </div>
+  <ng-template #confirmation>
+    <app-confirmation (afterConfirm)="afterConfirm($event)"></app-confirmation>
+  </ng-template>

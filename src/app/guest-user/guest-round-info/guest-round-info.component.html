@@ -1,0 +1,127 @@
+<ul class="nav nav-tabs groupstagegroups" id="myTab" role="tablist" *ngIf="allData?.length > 0">
+  <li
+    role="presentation"
+    class="nav-item"
+    *ngFor="let round of allData; let i = index"
+    (click)="getroundDetail(round._id,i)"
+  >
+    <button
+      [ngClass]="{
+        active: round?._id == localstorageRoundId
+      }"
+      id="arrangement-tab"
+      data-toggle="tab"
+      data-target="#groupa-tab"
+      type="button"
+      role="tab"
+      aria-controls="groupa"
+      aria-selected="true"
+      class="nav-link"
+      tabindex="{{ i }}"
+    >
+      <ng-container *ngIf="getApiRoundLabel(round) as apiLabel; else roundIndexLabel">
+        {{ apiLabel }}
+      </ng-container>
+      <ng-template #roundIndexLabel>
+        <span *ngIf="allData?.length === 2">
+          {{ i === 0 ? ('LEAGUE.S_FINAL' | translate) : ('LEAGUE.FINAL' | translate) }}
+        </span>
+        <span *ngIf="allData?.length > 3">
+          {{ i === allData.length - 2 ? ('LEAGUE.S_FINAL' | translate) : (i === allData.length - 1 ? ('LEAGUE.FINAL' | translate) : (('LEAGUE.ROUND' | translate) + ' ' + (i + 1))) }}
+        </span>
+        <span *ngIf="allData?.length !== 2 && allData?.length <= 3">
+          {{ i === allData.length - 1 ? ('LEAGUE.FINAL' | translate) : (('LEAGUE.ROUND' | translate) + ' ' + (i + 1)) }}
+        </span>
+      </ng-template>
+    </button>
+  </li>
+</ul>
+
+<!-- Round level summary info (players, teams, age group, location, games, education level) -->
+<div
+  class="groupstage py-lg-5 py-4 mt-lg-3 position-relative"
+  *ngIf="leagueData && showSummary"
+>
+  <div class="bg-gradient py-3">
+    <div
+      class="position-absolute mx-auto text-center groupstage_football d-xl-block d-none"
+    >
+      <div class="notregistered">
+        <figure class="mb-0">
+          <img src="assets/images/{{ sportType }}/ball.svg" alt="" />
+        </figure>
+      </div>
+    </div>
+    <div class="col-lg-11 col-12 mx-auto">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-xl-5 col-6">
+          <ul
+            class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around"
+          >
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.PARTICIPATED_PLAYERS' | translate }}</label>
+                <p class="mb-0">
+                  {{ leagueData?.partcipated_Players || '--' }}
+                  <span class="d-xl-block d-none">
+                    {{ 'LEAGUE.PLAYERS' | translate }}
+                  </span>
+                </p>
+              </div>
+            </li>
+            <li *ngIf="(sportType || '').toLowerCase() !== 'taekwondo' && (sportType || '').toLowerCase() !== 'athletic'">
+              <div>
+                <label>{{ 'LEAGUE.PARTICIPATED_TEAMS' | translate }}</label>
+                <p class="mb-0">
+                  {{ leagueData?.partcipated_Teams || '--' }}
+                  <span class="d-xl-block d-none">
+                    {{ 'LEAGUE.TEAMS' | translate }}
+                  </span>
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.AGE_GROUP' | translate }}</label>
+                <p class="mb-0">
+                  {{ getAgeGroupDisplay() }}
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-xl-5 col-6">
+          <ul
+            class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around"
+          >
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.LOCATION' | translate }}</label>
+                <p class="mb-0">
+                  {{ getLocationDisplay() }}
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.NO_OF_GAMES' | translate }}</label>
+                <p class="mb-0">
+                  {{ leagueData?.match_count || '--' }}
+                </p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <label>{{ 'REGISTER.EDU_LEVEL' | translate }}</label>
+                <p class="mb-0">
+                  {{ getEducationLevelDisplay() }}
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+.bg-blue{
+    background: #222C89;
+}
+.btn.btn-checkedout{
+    background: #A4A4A4;
+    border: 1px solid #E6E6E6;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    height: 52px;
+    overflow: hidden;
+}
+.btn.btn-checkout{
+    background: #A4A4A4;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    height: 52px;
+    overflow: hidden;
+}
+.btn.btn-checkin{
+    background: #01AB9E;
+    border: 1px solid #01AB9E;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    height: 52px;
+    overflow: hidden;
+}
+
+.btn.btn-checkedin span{
+    color: rgba(0, 0, 0, 0.5);
+}
+.btn.btn-checkedin{
+    background: #fff;
+    border: 1px solid #E6E6E6;
+    color: #000;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    height: 52px;
+    overflow: hidden;
+}

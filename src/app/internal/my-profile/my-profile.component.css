@@ -1,0 +1,90 @@
+.modal-content {
+    border-radius: 8px;
+    overflow: visible !important;
+}
+.profileview .nav-tabs{
+    gap: 20px;
+}
+.profileview .nav-tabs li button:disabled{
+    opacity: 0.4;
+}
+.profileview .nav-tabs li button.active{
+    background: rgba(var(--primarycolor));
+    color: rgba(var(--white));
+}
+.profileview .nav-tabs li button{
+    background: rgba(var(--white));
+    color: rgba(var(--primarycolor));
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 15px 25px;
+    border: 1px solid rgba(var(--primarycolor));
+}
+
+.profileview .nav-tabs li button#disabled-tab {
+    opacity: 0.5;
+}
+
+.profileview td a {
+    color: rgba(var(--primarycolor)) !important;
+}
+
+@media (max-width: 991px){
+    .profileview .nav-tabs li button{
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    .profileview .nav-tabs{
+        gap: 10px;
+    }
+}
+
+/* Team name expandable styles */
+.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 14px;
+    color: rgba(var(--black)) !important;
+}
+
+.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.clamp.mb-2 {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: break-word;
+    display: block;
+    margin-bottom: 8px;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+}
+
+.clamp .expand-ellipsis {
+    color: rgba(0, 0, 0, 0.5) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline-block !important;
+    margin-left: 2px;
+}
+
+.clamp .expand-ellipsis:hover {
+    color: rgba(0, 0, 0, 0.8) !important;
+    text-decoration: underline !important;
+}
+
+.clamp:has(.expand-ellipsis) {
+    cursor: pointer;
+}

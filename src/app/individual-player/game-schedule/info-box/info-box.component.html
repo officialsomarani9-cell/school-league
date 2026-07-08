@@ -1,0 +1,145 @@
+<ul class="nav nav-tabs groupstagegroups" id="myTab" role="tablist" *ngIf="allData.length > 0">
+  <li class="nav-item" role="presentation" *ngIf="showAllTab()">
+    <button
+      class="nav-link"
+      [ngClass]="{ active: !isActiveTabId }"
+      id="home-tab"
+      data-toggle="tab"
+      data-target="#home"
+      type="button"
+      role="tab"
+      aria-controls="home"
+      aria-selected="true"
+      [routerLink]="gameScheduleAllLink()"
+    >
+      {{ 'COMMON.ALL' | translate }}
+    </button>
+  </li>
+  <li role="presentation" class="nav-item" *ngFor="let group of allData; let i = index" (click)="getGroupDetail(group, i)">
+    <button
+      [ngClass]="{ active: isGroupTabActive(group) }"
+      id="arrangement-tab"
+      data-toggle="tab"
+      data-target="#groupa-tab"
+      type="button"
+      role="tab"
+      aria-controls="groupa"
+      aria-selected="true"
+      class="nav-link"
+      tabindex="{{ i }}"
+    >
+      {{ 'REGISTER.GROUP' | translate }} {{ i + 1 }}
+    </button>
+  </li>
+</ul>
+<div class="groupstage py-lg-5 py-4 mt-lg-3 position-relative" *ngIf="routeParams != 'home'">
+  <div class="bg-gradient py-3">
+    <div class="position-absolute mx-auto text-center groupstage_football d-xl-block d-none">
+      <div class="notregistered">
+        <figure class="mb-0">
+          <img src="assets/images/{{ sportType }}/ball.svg" alt="" />
+        </figure>
+      </div>
+    </div>
+    <div class="col-lg-12 col-12 mx-auto">
+      <div class="row align-items-center justify-content-between rrr">
+        <div class="col-xl-4 col-6">
+          <ul
+            class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around"
+          >
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.PARTICIPATED_PLAYERS' | translate }}</label>
+                <p class="mb-0">
+                  {{ getParticipatedPlayersCount() }}
+                  <span class="d-xl-block d-none">{{ 'LEAGUE.PLAYERS' | translate }}</span>
+                </p>
+              </div>
+            </li>
+            <li *ngIf="sportType !== 'athletic' && sportType !== 'taekwondo'">
+              <div>
+                <label>{{ 'LEAGUE.PARTICIPATED_TEAMS' | translate }}</label>
+                <p class="mb-0">
+                  {{ allinfo?.partcipated_Teams ? allinfo?.partcipated_Teams : leagueData?.noOfJoinedTeams }}
+                  <span class="d-xl-block d-none">{{ 'LEAGUE.TEAMS' | translate }}</span>
+                </p>
+              </div>
+            </li>
+            <li *ngIf="sportType !== 'athletic' && sportType !== 'taekwondo'">
+              <div>
+                <label>{{ 'LEAGUE.AGE_GROUP' | translate }}</label>
+                <p class="mb-0">
+                  {{
+                    api.currentLanguage === 'en'
+                      ? leagueData?.gender === 'boy'
+                        ? leagueData?.educationLevelMaleInfo?.en_year
+                        : leagueData?.educationLevelFemaleInfo?.en_year
+                      : leagueData?.gender === 'boy'
+                        ? leagueData?.educationLevelMaleInfo?.ar_year
+                        : leagueData?.educationLevelFemaleInfo?.ar_year
+                  }}
+                  <span class="d-xl-block d-none"></span>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="col-xl-4 col-6">
+          <ul
+            class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around"
+          >
+            <li>
+              <div>
+                <label>{{ 'LEAGUE.LOCATION' | translate }}</label>
+                <p class="mb-0">
+                  {{ api.currentLanguage == 'en' ? leagueData?.cityInfo?.en : leagueData?.cityInfo?.ar }}
+                </p>
+              </div>
+            </li>
+            </ul>
+          </div>
+        <div class="col-xl-4 col-6">
+          <ul
+            class="px-0 list-style-none row align-items-center justify-content-xl-between mb-0 player_info no-gutters justify-content-around"
+          >
+            <!-- <li>
+              <div>
+                <label>{{ 'LEAGUE.LOCATION' | translate }}</label>
+                <p class="mb-0">
+                  {{ api.currentLanguage == 'en' ? leagueData?.cityInfo?.en : leagueData?.cityInfo?.ar }}
+                </p>
+              </div>
+            </li> -->
+            <li>
+              <div>
+                <label>{{ 'COMMON.CREATED' | translate }} {{ allinfo?.match_count ? ('LEAGUE.MEMBER_GAMES' | translate) : ('REGISTER.Groups' | translate) }}</label>
+                <p class="mb-0">
+                  {{ getCreatedGroupsCount() }}
+                  <span class="d-xl-block d-none">{{
+                    allinfo?.match_count ? ('LEAGUE.MEMBER_GAMES' | translate) : ('REGISTER.Groups' | translate)
+                  }}</span>
+                </p>
+              </div>
+            </li>
+            <li *ngIf="sportType !== 'athletic' && sportType !== 'taekwondo'">
+              <div>
+                <label>{{ 'ADMIN_SETTINGS.EDUCATION_LEVEL' | translate }}</label>
+                <p class="mb-0">
+                  {{
+                    api.currentLanguage === 'en'
+                      ? leagueData?.gender === 'boy'
+                        ? leagueData?.educationLevelMaleInfo?.admin_en
+                        : leagueData?.educationLevelFemaleInfo?.admin_en
+                      : leagueData?.gender === 'boy'
+                        ? leagueData?.educationLevelMaleInfo?.admin_ar
+                        : leagueData?.educationLevelFemaleInfo?.admin_ar
+                  }}
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,2060 @@
+<div class="dashb-main dashb-players" id="myActivites">
+  <div class="container-fluid">
+    <div class="bck-top mb-3">
+      <a class="dashb-btn" routerLink="/home">
+        <i aria-hidden="true"><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+        <span>{{ "LOGIN.BACK" | translate }}</span>
+      </a>
+    </div>
+    <div class="bck-top headerNav">
+      <nav aria-label="breadcrumb" class="bg-transparent">
+        <ol class="breadcrumb bg-transparent px-0 pb-2 mb-0">
+          <li class="breadcrumb-item">
+            <a routerlink="/home" class="text-primary">{{
+              "COMMON.HOME" | translate
+              }}</a>
+          </li>
+
+          <li aria-current="page" class="breadcrumb-item active text-secondary">
+            {{ "COMMON.MY_ACTIVITIES" | translate }}
+          </li>
+        </ol>
+      </nav>
+    </div>
+    <div class="filter-set select-qual-filt" [ngStyle]="{ display: isFilterOpen == true ? 'none' : 'block' }">
+      <div class="row align-items-end align-items-lg-center">
+        <div class="col-6 col-lg-3 col-xl-6 justify-content-start">
+          <div class="filter-btn">
+            <button class="btn btn-primary" (click)="filterBtnClicked()">
+              <img class="mr-2 ml-2" src="assets/images/filter.svg" />
+              <h4>{{ "LEAGUE.FILTER" | translate }}</h4>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filterBox" [ngClass]="{ filterBoxOpen: isFilterOpen == true }">
+      <form [formGroup]="form" (ngSubmit)="applyFilters(gridview)">
+        <div class="filter-set">
+          <div class="row align-items-center">
+            <div class="col-4">
+              <div class="filter-btn">
+                <button class="btn btn-primary" (click)="filterBtnClicked()">
+                  <img class="mr-2 ml-2" src="assets/images/filter.svg" />
+                  {{ "LEAGUE.Close" | translate }}
+                </button>
+                <i class="bi bi-caret-down-fill" *ngIf="isFilterOpen == true"></i>
+              </div>
+            </div>
+            <div class="col-8"></div>
+          </div>
+        </div>
+
+        <div class="filterOuter filterTryout">
+          <div class="filterInside">
+            <div class="filterClose d-md-none" (click)="filterBtnClicked()">
+              <i class="bi bi-x"></i>
+            </div>
+
+            <div class="row reset-apply">
+              <div class="col-12 ml-auto">
+                <div class="rightButtons">
+                  <button class="btn-outline-primary mr-1 mr-sm-2" type="button" (click)="resetForm()">
+                    {{ "LEAGUE.RESET" | translate }}
+                  </button>
+                  <button class="btn-outline-primary m-0" type="submit">
+                    {{ "LEAGUE.APPLY_FILTER" | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filterList">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="row myactivityform">
+                    <!-- <div class="col-md-12 col-lg-3 form-group">
+                      <label>{{ "LEAGUE.LEAGUGE_STAGE" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{
+                          'LEAGUE.LEAGUGE_PLACEHOLDER' | translate
+                        }}"
+                        [data]="leagueStageStatus"
+                        [settings]="dropdownSettings2"
+                        formControlName="leagueStageStatus"
+                      >
+                      </ng-multiselect-dropdown>
+                    </div> -->
+
+                    <!-- <div class="col-md-12 col-lg-3 form-group">
+                      <label>{{ "LEAGUE.GAME_STATUS" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{
+                          'LEAGUE.SELECT_GAME_STATUS' | translate
+                        }}"
+                        [data]="gameStatus"
+                        [settings]="dropdownSettings2"
+                        formControlName="gameStatus"
+                      >
+                      </ng-multiselect-dropdown>
+                    </div> -->
+
+                    <!-- ELITE + isEliteMatchCommissioner[sport]: choose gender for lists + activities API -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="showEliteGenderFilterInActivities()">
+                      <label>{{ "REGISTER.GENDER" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select formControlName="activitiesEliteGender"
+                          (selectionChange)="onEliteActivitiesGenderChange()">
+                          <ng-container *ngIf="showBothGendersForEliteMatchCommissioner(); else eliteCommissionerGenderSystemOnly">
+                            <mat-option value="boy">{{ "REGISTER.MALE" | translate }}</mat-option>
+                            <mat-option value="girl">{{ "REGISTER.FEMALE" | translate }}</mat-option>
+                          </ng-container>
+                          <ng-template #eliteCommissionerGenderSystemOnly>
+                            <mat-option *ngIf="userData?.gender === 'boy'" value="boy">{{ "REGISTER.MALE" | translate }}</mat-option>
+                            <mat-option *ngIf="userData?.gender === 'girl'" value="girl">{{ "REGISTER.FEMALE" | translate }}</mat-option>
+                            <mat-option *ngIf="userData?.gender !== 'boy' && userData?.gender !== 'girl'" value="boy">{{ "REGISTER.MALE" | translate }}</mat-option>
+                          </ng-template>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <!-- Female Education Level Dropdown -->
+                    <!-- Show if: gender is girl OR (gender is girl AND role is team_manager) -->
+                    <!-- {{this.form.get('educationLevel')?.value | json}} -->
+                    <div class="col-md-12 col-lg-3 form-group"
+                      *ngIf="isFemaleEducationFilterVisible() && !isIndividualPlayerMinimalFiltersOnly()">
+                      <label>{{ "LEAGUE.EDU_FEMAIL_LEVEL" | translate }}</label>
+                      <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                          'LEAGUE.EDU_FEMAIL_LEVEL' | translate
+                        }}" [data]="educationLevelGirllist" [settings]="dropdownSettings"
+                        formControlName="educationLevel" (onSelect)="onEducationLevelChange($event)"
+                        (onDeSelect)="onEducationLevelChange($event)">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Male Education Level Dropdown -->
+                    <!-- Show if: gender is boy (only male filter) OR (gender is girl AND role is team_manager - both filters) -->
+                    <!-- Hide if role is play_ground_co or technical_co -->
+                    <!-- {{this.form.get('educationLevelMale')?.value | json}} -->
+                    <div class="col-md-12 col-lg-3 form-group"
+                      *ngIf="isMaleEducationFilterVisible() && !isIndividualPlayerMinimalFiltersOnly()">
+                      <label>{{ "LEAGUE.EDU_LEVEL" | translate }}</label>
+                      <ng-multiselect-dropdown class="input-sm" placeholder="{{ 'LEAGUE.EDU_LEVEL' | translate }}"
+                        [data]="educationLevelBoyslist" [settings]="dropdownSettings"
+                        [formControlName]="userData?.role == 'team_manager' ? 'educationLevelMale' : 'educationLevel'"
+                        (onSelect)="onEducationLevelChange($event)" (onDeSelect)="onEducationLevelChange($event)">
+                      </ng-multiselect-dropdown>
+
+                      <!-- old code for male education level dropdown -->
+                      <!-- <ng-multiselect-dropdown class="input-sm" placeholder="{{ 'LEAGUE.EDU_LEVEL' | translate }}"
+                        [data]="educationLevelBoyslist" [settings]="dropdownSettings"
+                        [formControlName]="userData?.role == 'team_manager' ? 'educationLevelMale' : 'educationLevel'"
+                        (onSelect)="onEducationLevelChange($event)" (onDeSelect)="onEducationLevelChange($event)">
+                      </ng-multiselect-dropdown> -->
+
+                    </div>
+
+                    <!-- <div class="col-md-12 col-lg-3 form-group">
+                      <label>{{ "LEAGUE.LEAGUE_NAME" | translate }}</label>
+                      <div class="search-dv">
+                        <input
+                          type="text"
+                          formControlName="leagueName"
+                          autocorrect="off"
+                          autocapitalize="off"
+                          spellcheck="off"
+                          class="form-control"
+                          placeholder="{{
+                            'LEAGUE.SEARCH_BY_LEAGAL_NAME' | translate
+                          }}"
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div> -->
+
+                    <!-- SUB EDUCATION ADMIN DROPDOWN WITH SEARCH -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="sportsTypeByStorage == 'football' && userData.role === 'sela_reg_co'">
+                      <label>{{ "REGISTER.SUB_EDU_ADMIN" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select [formControlName]="'subEduAdminId'"
+                          placeholder="{{'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate}}"
+                          [disabled]="subEduAdminIsLoading">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="subEduAdminIdSearch"
+                              placeholderLabel="{{'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let subEdu of subEduAdminArray" [value]="subEdu._id">
+                            {{api.currentLanguage == "en" ? subEdu.en : subEdu.ar }}
+                          </mat-option>
+                          <mat-option *ngIf="!subEduAdminArray || subEduAdminArray.length === 0">
+                            {{ subEduAdminIsLoading ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" |
+                            translate) }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <!-- SCHOOL DROPDOWN WITH SEARCH -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="api.constants.hideFields && api.constants.hideFields['office'] == false && userData?.role != 'team_manager' && !isIndividualPlayerMinimalFiltersOnly()">
+                      <label>{{ "REGISTER.SCHOOL_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select #schoolSelect [formControlName]="'schoolId'"
+                          placeholder="{{'REGISTER.SCHOOL_NAME_PH' | translate}}"
+                          (openedChange)="onSelectOpened($event)">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="schoolIdSearch"
+                              placeholderLabel="{{'REGISTER.EDU_ADMIN_SEARCH' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let school of schoolArray" [value]="school._id">
+                            {{api.currentLanguage == "en" ? school.en : school.ar }}
+                          </mat-option>
+                          <mat-option *ngIf="!schoolArray || schoolArray.length === 0">
+                            {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+
+
+                    <!-- Coach DROPDOWN WITH SEARCH -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="api.constants.hideFields && api.constants.hideFields['office'] == false && userData.role!='team_manager' && !isIndividualPlayerMinimalFiltersOnly()">
+                      <label>{{ "REGISTER.COACH_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select #coachSelect [formControlName]="'coachId'"
+                          placeholder="{{'REGISTER.COACH_NAME_PLACEHOLDER' | translate}}"
+                          (openedChange)="onSelectOpened($event, 'coach')">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="coachIdSearch"
+                              placeholderLabel="{{'REGISTER.COACH_NAME_PLACEHOLDER' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let coach of coachArray" [value]="coach._id">
+                            {{api.currentLanguage == "en" ? (coach.fullName || coach.name) : (coach.fullNameArabic ||
+                            coach.name) }}
+                          </mat-option>
+                          <mat-option *ngIf="!coachArray || coachArray.length === 0">
+                            {{ coachIsLoading ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" | translate)
+                            }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <!-- TEAM DROPDOWN WITH SEARCH -->
+                    <!-- <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form">
+                      <label>{{ "LEAGUE.TEAM_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select #teamSelect [formControlName]="'teamId'"
+                          placeholder="{{'LEAGUE.SEARCH_BY_TEAM_NAME' | translate}}">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="teamIdSearch"
+                              placeholderLabel="{{'LEAGUE.SEARCH_BY_TEAM_NAME' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let team of teamArray" [value]="team._id">
+                            {{ team.name }}
+                          </mat-option>
+                          <mat-option *ngIf="!teamArray || teamArray.length === 0">
+                            {{ teamIsLoading ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" | translate)
+                            }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div> -->
+
+                    <!-- Player Name Dropdown -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="!isIndividualPlayerMinimalFiltersOnly()">
+                      <label>{{ "REGISTER.PLAYER_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select #playerSelect [formControlName]="'playerId'"
+                          placeholder="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="playerNameSearch"
+                              placeholderLabel="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let player of playerArray" [value]="player._id">
+                            {{ api.currentLanguage == "en" ? player.fullName : player.arabicFullName }}
+                          </mat-option>
+                          <mat-option *ngIf="!playerArray || playerArray.length === 0">
+                            {{ playerIsLoading ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" | translate)
+                            }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+                    <!-- FIELD NAME DROPDOWN WITH SEARCH -->
+                    <div class="col-md-12 col-lg-3 form-group outline_players" [formGroup]="form"
+                      *ngIf="!restrictedRoles.includes(userData?.role)">
+                      <label>{{ "REGISTER.FIELD_NAME" | translate }}</label>
+                      <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                        <mat-select [formControlName]="'fieldId'" placeholder="{{'REGISTER.FIELD_NAME_PH' | translate}}"
+                          [disabled]="fieldIsLoading">
+                          <mat-option>
+                            <ngx-mat-select-search [formControl]="fieldIdSearch"
+                              placeholderLabel="{{'REGISTER.FIELD_NAME_PH' | translate}}"
+                              noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let field of fieldsArray" [value]="field._id">
+                            {{api.currentLanguage == "en" ? field.en : field.ar }}
+                          </mat-option>
+                          <mat-option *ngIf="!fieldsArray || fieldsArray.length === 0">
+                            {{ fieldIsLoading ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" | translate)
+                            }}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                    </div>
+
+
+                    <!-- FOR GAME DATE DROPDOWN -->
+                    <div class="col-md-12 col-lg-3 form-group">
+                      <label>{{ "REGISTER.GAME_START_DATE" | translate }}</label>
+                      <div class="icon-space">
+                        <ngx-datepicker class="form-control" [options]="options1"
+                          formControlName="createdAt"></ngx-datepicker>
+                        <img src="assets/images/date.svg" alt="" />
+                      </div>
+                    </div>
+
+                    <!-- ATHLETIC CATEGORY DROPDOWN -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportsTypeByStorage == 'athletic'">
+                      <label>
+                        {{
+                        sportType === 'athletic'
+                        ? ('REGISTER.ATHLETIC_CATEGORY' | translate)
+                        : ('REGISTER.SPORT_NAME' | translate)
+                        }}
+                      </label>
+                      <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                          'REGISTER.SELECT_SPORT_NAME' | translate
+                        }}" [data]="sportNameArray" [settings]="sportNameDropdownSettings" formControlName="sportName"
+                        (onSelect)="onSportNameChange($event)" (onDeSelect)="onSportNameChange($event)"
+                        (onSelectAll)="onSportNameChange($event)" (onDeSelectAll)="onSportNameChange($event)">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Track category: athletic + Running only (same as home) -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportsTypeByStorage == 'athletic'"
+                      [hidden]="!runningSportEnable">
+                      <label>{{ "REGISTER.TRACK_CATEGORY" | translate }}</label>
+                      <ng-multiselect-dropdown class="input-sm"
+                        placeholder="{{ 'REGISTER.SELECT_TRACK_CATEGORY' | translate }}" [data]="trackCategoryArray"
+                        [settings]="trackCategoryDropdownSettings" formControlName="trackCategory"
+                        (onSelect)="onTrackCategoryChange($event)" (onDeSelect)="onTrackCategoryChange($event)"
+                        (onSelectAll)="onTrackCategoryChange($event)" (onDeSelectAll)="onTrackCategoryChange($event)">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- WEIGHT CLASS (Taekwondo only; populated from individual/v1/filters when education level selected) -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportsTypeByStorage == 'taekwondo' && !isTaekwondoIndividualPlayerFiltersOnly()">
+                      <label>
+                        {{ "REGISTER.WEIGHT" | translate }}
+                      </label>
+                      <ng-multiselect-dropdown class="input-sm" placeholder="{{ 'REGISTER.WEIGHT' | translate }}"
+                        [data]="weightCategoryListFromApi" [settings]="weightClassDropdownSettings"
+                        formControlName="weightCategory"
+                        (onSelect)="onWeightCategoryChange($event)" (onDeSelect)="onWeightCategoryChange($event)"
+                        (onSelectAll)="onWeightCategoryChange($event)" (onDeSelectAll)="onWeightCategoryChange($event)">
+                      </ng-multiselect-dropdown>
+                    </div>
+                    <!-- BELT LEVEL (Taekwondo only; populated from individual/v1/filters when education level selected) -->
+                    <!-- <div class="col-md-12 col-lg-4 form-group" *ngIf="sportsTypeByStorage == 'taekwondo'">
+                      <label>
+                        {{ "COMPETITION.BELT_LEVEL" | translate }}
+                      </label>
+                      <ng-multiselect-dropdown class="input-sm"
+                        placeholder="{{ 'COMPETITION.SELECT_BELT_LEVEL' | translate }}" [data]="beltColorsListFromApi"
+                        [settings]="beltLevelDropdownSettings" formControlName="beltLevel">
+                      </ng-multiselect-dropdown>
+                    </div> -->
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- --- Select Tabs --- -->
+    <ul class="upcoming_button d-flex pl-0 pr-0 pt-2">
+      <li *ngIf="userData?.isExternal == false || userData?.role === 'individual_player'"
+        [ngClass]="{ active: selectedTab == 'GENERAL' }"
+        (click)="onSelectTab('GENERAL')">
+        {{ "LEAGUE.GENERAL" | translate }}
+      </li>
+      <li [ngClass]="{ active: selectedTab == 'REGIONAL' }" (click)="onSelectTab('REGIONAL')"
+        *ngIf="api.constants.version !== 'v2' && sportsTypeByStorage == 'football'">
+        {{ "LEAGUE.CITY" | translate }}
+      </li>
+      <li [ngClass]="{ active: selectedTab == 'ELITE' }" (click)="onSelectTab('ELITE')">
+        {{ "LEAGUE.ELITE" | translate }}
+      </li>
+    </ul>
+
+    <!-- Athletics + General league: preliminary / final qualifiers (subLeagueType for activities API) -->
+    <div class="city_league_sub_tabs pt-2 mt-2" *ngIf="shouldShowAthleticGeneralQualifierButtons()">
+      <ul class="nav nav-pills mb-0 px-0" role="tablist">
+        <li class="nav-item tournament_knockout" role="presentation" *ngIf="league_scope_settings?.FINAL_QUALIFIERS_GROUPING_STAGE">
+          <button type="button" class="nav-link"
+            [class.active]="selectedAthleticGeneralQualifierStage === 'FINAL_QUALIFIERS_GROUPING_STAGE'"
+            (click)="onSelectAthleticGeneralQualifierStage('FINAL_QUALIFIERS_GROUPING_STAGE')" role="tab">
+            {{ "LEAGUE.ONGOING_KNOCKOUT_INDIVIDUAL_PLAYER" | translate }}
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- City league sub-stage buttons: visibility from leagueScopeSettings (sportType + selected tab) -->
+    <!-- <div class="city_league_sub_tabs pt-2 mt-2" *ngIf="shouldShowSubStageButtons()">
+      <ul class="nav nav-pills mb-0 px-0" role="tablist">
+        <li class="nav-item" role="presentation" *ngIf="shouldShowGroupingStageButton()">
+          <button type="button" class="nav-link"
+            [class.active]="selectedCitySubLeagueType === 'GROUPING_STAGE'"
+            (click)="onSelectCitySubLeague('GROUPING_STAGE')"
+            role="tab">
+            {{ (selectedTab === 'ELITE' ? 'LEAGUE.Elite_tournament_grouping_stage' : 'LEAGUE.Office_tournament_grouping_stage') | translate }}
+          </button>
+        </li>
+        <li class="nav-item tournament_knockout" role="presentation" *ngIf="shouldShowKnockoutButton()">
+          <button type="button" class="nav-link"
+            [class.active]="selectedCitySubLeagueType === 'KNOCKOUT'"
+            (click)="onSelectCitySubLeague('KNOCKOUT')"
+            role="tab">
+            {{ (selectedTab === 'ELITE' ? 'LEAGUE.Office_ELITE_tournament_knockout' : 'LEAGUE.Office_tournament_knockout') | translate }}
+          </button>
+        </li>
+        <li class="nav-item tournament_knockout" role="presentation" *ngIf="shouldShowFinalKnockoutButton()">
+          <button type="button" class="nav-link"
+            [class.active]="selectedCitySubLeagueType === 'KNOCKOUT'"
+            (click)="onSelectCitySubLeague('KNOCKOUT')"
+            role="tab">
+            {{ "LEAGUE.Final_offices_tournament_knockout" | translate }}
+          </button>
+        </li>
+      </ul>
+    </div> -->
+  </div>
+
+  <!--grid-view-->
+  <div class="container-fluid" #gridview>
+    <div class="row align-items-center">
+      <!-- Ongoing Games -->
+      <div class="col-12 py-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <h4 class="text-16 mb-5">
+            {{ "LEAGUE.ONGOING_GAMES" | translate }}
+          </h4>
+        </div>
+        <!-- Ongoing Game Functionality -->
+        <div class="game_schedule_info activity_block">
+          <ul class="list-style-none px-0 row align-items-center justify-content-start">
+            <li class="col-xl-4 col-12" *ngFor="let data of ongoingDataList.allData; let i = index">
+              <div class="position-relative col-12 px-0">
+                <div class="location-details">
+                  <div class="locationblock">
+                    <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt=""
+                        (click)="openViewMapLocation(mapLocation, data)" /></i>
+                    <p class="mb-0">
+                      {{
+                      api.currentLanguage == "en"
+                      ? data?.city_Info?.en
+                      : data?.city_Info?.ar
+                      }}
+                      | {{ (data?.startTime | date : "fullDate") || "--" }} |
+                      {{ (data?.startTime | date : "shortTime") || "--" }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="col-12 my-2 d-flex align-items-center justify-content-between px-0">
+                  <div class="col-6" *ngIf="data?.matchType">
+                    <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                      {{
+                      data?.matchType == "WINNER"
+                      ? ("LEAGUE.FINAL" | translate)
+                      : data?.matchType == "LOSER"
+                      ? ("LEAGUE.LOSER" | translate)
+                      : ""
+                      }}
+                      <span class="bg-danger rounded-circle d-inline-block"
+                        style="width: 5px; height: 5px; margin-left: 5px">
+                      </span>
+                    </p>
+                  </div>
+                  <div class="col-6 maplocadata">
+                    <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                      <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                          height="22px" /></i><span class="cursor-pointer" title="{{
+                          api.currentLanguage == 'en'
+                            ? data?.field_Info?.en
+                            : data?.field_Info?.ar
+                        }}">
+                        {{
+                        api.currentLanguage == "en"
+                        ? data?.field_Info?.en
+                        : data?.field_Info?.ar
+                        }}</span>
+                    </p>
+                  </div>
+                  <div class="col-6 d-flex justify-content-end align-items-center" style="gap: 8px; flex-wrap: wrap;">
+
+                    <button type="button" class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="showOngoingEliteTaekwondoAddResultButton()"
+                      (click)="isMatchResultAdded(data) ? (sportsTypeByStorage === 'athletic' ? openAthleticViewResultPopup(athleticViewResultPopup, data) : openViewResultPopup(viewResultPopup, data)) : (sportsTypeByStorage === 'athletic' ? openAthleticHeatResultPopup(athleticHeatResultPopup, data) : openModeWinnerSelection(winnerResultPopup, data, 'a', 'Ongoing'))">
+                      {{ isMatchResultAdded(data) ? ("GAME.VIEW_RESULT" | translate) : ("GAME.ADD_RESULT" | translate) }}
+                    </button>
+
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                    *ngIf="showOngoingEliteTaekwondoAddResultButton()"
+                    (click)="openAddReportPopup(addReportPopup, data)">
+                      {{ getReportButtonText(data) }}
+                    </button> -->
+                    <button type="button" class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="showAddViewReportButtons()" [disabled]="true" aria-disabled="true">
+                      {{ getReportButtonText(data) }}
+                    </button>
+
+                  </div>
+
+                  <!-- <div class="col-6 d-flex justify-content-end align-items-center" *ngIf="data?.isResultAdded == true && showResultReportButtons()"
+                    style="gap: 8px; flex-wrap: wrap;">
+                    <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="data?.isResultAdded == true" (click)="
+                        openModelCenter(gameResultPopup, data, 'a', 'Ongoing','view')
+                      ">
+                      {{ "GAME.VIEW_RESULT" | translate }}
+                    </button>
+                    <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="data?.isResultAdded == true && showResultReportButtons()"
+                      (click)="openAddReportPopup(addReportPopup, data)">
+                      {{ getReportButtonText(data) }}
+                    </button>
+                  </div> -->
+                </div>
+
+                <!-- PLAYER NAMES (ATHLETIC) Ongoing Games: dynamic group + sport (EN/AR); track shown in center only -->
+                <div class="col-12 px-0 mb-2 text-center" *ngIf="sportsTypeByStorage === 'athletic'">
+                  <p class="text-white mb-0 text-10 clamp clamp1" [attr.title]="getAthleticGroupSportHeading(data)">
+                    {{ getAthleticGroupSportHeading(data) }}
+                  </p>
+                </div>
+
+                <div class="team_details py-3 px-3">
+                  <div class="row align-items-center justify-content-center no-gutters asdasdasd">
+                    <div class="col-12">
+                      <ng-container
+                        *ngIf="shouldShowAthleticRankingCardLayout(data); else athleticOngoingPlayersThreeCol">
+                        <div class="athletic-card-top-three w-100 px-2">
+                          <div *ngFor="let r of getAthleticCardTopThree(data)" class="athletic-card-rank-row"
+                            [ngClass]="'athletic-card-rank-' + r.rank">
+                            <span class="athletic-card-rank-num">{{ r.rank }}</span>
+                            <span class="athletic-card-rank-name" [attr.title]="r.playerLabel">{{ r.playerLabel
+                              }}</span>
+                            <span class="athletic-card-rank-time">{{ r.timeDisplay }}</span>
+                          </div>
+                        </div>
+                      </ng-container>
+                      <ng-template #athleticOngoingPlayersThreeCol>
+                        <div class="d-flex align-items-center justify-content-center">
+
+                          <!-- Player A Details Ongoing -->
+                          <div class="col-lg-4 col-5 px-0" *ngIf="data?.sportType != 'athletic'">
+                            <div class="text-left">
+                              <!-- <h6 style="cursor: pointer" class="text-white d-inline-block clamp clamp1"
+                              (click)=" openCenterModal(teamPlayers,data?.playerADetail)
+                              " [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                              [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')">
+                              <label>
+                                {{ getIndividualPlayerListLabel(data?.playerADetail) }}
+                              </label>
+                            </h6> -->
+                              <h6 class="text-white d-inline-block clamp"
+                                [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')"
+                                [ngClass]="isActivityNameExpanded('ongoing', i, 'a', 'player') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('ongoing', i, 'a', 'player', $event)"
+                              >
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerADetail) }}
+                                </label>
+                              </h6>
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('ongoing', i, 'a', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('ongoing', i, 'a', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_a_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_a_Info)"
+                              >
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.school_a_Info?.en
+                                : data?.school_a_Info?.ar
+                                }}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-4 col-2 text-center text-white">
+                            <!-- Taekwondo/Athletic: duration before result; athletic Running shows track (e.g. 120M); '-' after result entry -->
+                            <ng-container *ngIf="isWinnerBasedSportForCenterDisplay(); else ongoingNonWinnerSports">
+                              <h5 *ngIf="!data?.isResultAdded && shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                {{ getAthleticCardCenterTrackDisplayUppercase(data) }}
+                              </h5>
+                              <h5
+                                *ngIf="!data?.isResultAdded && !shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                {{ getMatchDurationDisplay(data) }} <span *ngIf="data?.duration">{{ "LEAGUE.MINS" |
+                                  translate }}</span>
+                              </h5>
+                              <h5 *ngIf="data?.isResultAdded">-</h5>
+                            </ng-container>
+                            <ng-template #ongoingNonWinnerSports>
+                              <!-- When result status is Pending: show only score for all roles -->
+                              <h5 *ngIf="isGameResultPending(data)">
+                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                              </h5>
+                              <!-- Show all scores for volleyball if any result is added (when not pending) -->
+                              <div
+                                *ngIf="!isGameResultPending(data) && sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data)">
+                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                  <h5 class="mb-0" style="font-size: 14px;">
+                                    {{ score.teamA }} - {{ score.teamB }}
+                                  </h5>
+                                </div>
+                              </div>
+                              <!-- Show duration for other sports or volleyball without results (when not pending) -->
+                              <h5
+                                *ngIf="!isGameResultPending(data) && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data))">
+                                {{
+                                data?.duration
+                                ? (data.duration / 3600000 | number : "1.0-0") +
+                                ":" +
+                                ((data.duration % 3600000) / 60000
+                                | number : "1.0-0") +
+                                " " +
+                                ("LEAGUE.MINS" | translate)
+                                : "--:--"
+                                }}
+                              </h5>
+                            </ng-template>
+                          </div>
+
+                          <!-- Player B Details Ongoing -->
+                          <div class="col-lg-4 col-5 px-0" *ngIf="data?.sportType != 'athletic'">
+                            <div class="text-right">
+                              <!-- <h6 style="cursor: pointer" class="text-white clamp clamp1 d-inline-block"
+                            (click)="openCenterModal(teamPlayers,data?.playerBDetail)"
+                             [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                              [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')">
+                              <label>{{ getIndividualPlayerListLabel(data?.playerBDetail) }}</label>
+                            </h6> -->
+                              <h6 class="text-white clamp d-inline-block"
+                                [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')"
+                                [ngClass]="isActivityNameExpanded('ongoing', i, 'b', 'player') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('ongoing', i, 'b', 'player', $event)"
+                              >
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerBDetail) }}
+                                </label>
+                              </h6>
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('ongoing', i, 'b', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('ongoing', i, 'b', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_b_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_b_Info)"
+                              >
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.school_b_Info?.en
+                                : data?.school_b_Info?.ar
+                                }}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-template>
+                    </div>
+
+
+                    <!--  Start Scroll Box -->
+                    <div class="player-scroll-box" *ngIf="data?.sportType == 'athletic'">
+                      <div *ngFor="let player of data?.players">
+                        {{
+                        api.currentLanguage === 'en'
+                        ? player?.playerDetail?.fullName
+                        : player?.playerDetail?.arabicFullName
+                        }}
+                      </div>
+                    </div>
+                    <!--  End Scroll Box -->
+
+                    <div class="col-12">
+                      <ul
+                        class="list list-style-none row align-items-center justify-content-around border-top border-bottom px-0 py-2 mx-0"
+                        style="
+                          border-color: rgba(255, 255, 255, 0.25) !important;
+                        " *ngIf="shouldShowRolesForOngoingUpcoming(data)">
+                        <!-- Referee -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.referee_Id_Info?.length > 0 ? getAllRefereeNames(data.referee_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/refree.svg" alt="" width="18px" height="18px" /></i>
+                            {{ "REGISTER.REFREE" | translate }}:
+                            <span
+                              [title]="data?.referee_Id_Info?.length > 0 ? getAllRefereeNames(data.referee_Id_Info) : ''">
+                              {{
+                              data?.referee_Id_Info?.length > 0
+                              ? getAllRefereeNames(data.referee_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- Sela Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.sela_co_Id_Info?.length > 0 ? getAllSelaCoNames(data.sela_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/reporterco.svg" alt="" width="18px" height="18px" /></i>
+                            {{(data?.leagueInfo?.gender == "boy" ? "REGISTER.REPORTER_CO_BOY" :
+                            "REGISTER.REPORTER_CO_GIRL") | translate}}:
+                            <span
+                              [title]="data?.referee_Id_Info?.length > 0 ? getAllSelaCoNames(data.referee_Id_Info) : ''">
+                              {{
+                              data?.sela_co_Id_Info?.length > 0
+                              ? getAllSelaCoNames(data.sela_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- Media Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.sela_media_co_Id_Info?.length > 0 ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i>
+                              <img src="assets/images/selafootball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'football'" />
+                              <img src="assets/images/selavolleyball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'volleyball'" />
+                              <img src="assets/images/selabasketball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'basketball'" />
+                              <img src="assets/images/selahandball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'handball'" />
+                              <!-- Fallback (Taekwondo + other sports): match Home icon -->
+                              <img src="assets/images/reporterco.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage != 'football' && sportsTypeByStorage != 'volleyball' && sportsTypeByStorage != 'basketball' && sportsTypeByStorage != 'handball'" />
+                            </i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.MEDIA_CO_BOY"
+                            : "REGISTER.MEDIA_CO_GIRL"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.sela_media_co_Id_Info?.length > 0 ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info) : ''">
+                              {{
+                              data?.sela_media_co_Id_Info?.length > 0
+                              ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- Technical Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.technical_co_Id_Info?.length > 0 ? getAllTechnicalCoNames(data.technical_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/field_name.svg" alt="" width="18px" height="18px" /></i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.FIELD_TECH_CO_BOY"
+                            : "REGISTER.FIELD_TECH_CO_GIRL"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.technical_co_Id_Info?.length > 0 ? getAllTechnicalCoNames(data.technical_co_Id_Info) : ''">
+                              {{
+                              data?.technical_co_Id_Info?.length > 0
+                              ? getAllTechnicalCoNames(data.technical_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- Playground Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.play_ground_co_Id_Info?.length > 0 ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/field_name.svg" alt="" width="18px" height="18px" /></i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.PLAYGROUND_CO_B"
+                            : "REGISTER.PLAYGROUND_CO_G"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.play_ground_co_Id_Info?.length > 0 ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info) : ''">
+                              {{
+                              data?.play_ground_co_Id_Info?.length > 0
+                              ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- Scouter -->
+                        <li class="mb-2">
+                          <p class="mb-0" [title]="
+                              api.getFullNamesCommaSeprated(
+                                data?.scouter_Id_Info,
+                                api.currentLanguage
+                              )
+                            ">
+                            <i><img src="assets/images/reporterco.svg" alt="" width="18px" height="18px" /></i>
+                            {{ "REGISTER.SCOUTER_B" | translate }} :
+                            {{
+                            data?.scouter_Id_Info
+                            ? data?.scouter_Id_Info[0]
+                            ? api.currentLanguage == "en"
+                            ? data?.scouter_Id_Info[0]?.fullName
+                            : data?.scouter_Id_Info[0]?.fullNameArabic
+                            : ("GAME.NO_ROLE" | translate)
+                            : ("GAME.NO_ROLE" | translate)
+                            }}
+                            {{
+                            data?.scouter_Id_Info?.length > 1
+                            ? "+" +
+                            (data?.scouter_Id_Info?.length - 1) +
+                            " "
+                            : ""
+                            }}{{
+                            data?.scouter_Id_Info?.length > 1
+                            ? ("COMMON.MORE" | translate)
+                            : ""
+                            }}
+                          </p>
+                        </li>
+
+                      </ul>
+
+                      <!-- only for Elite > Knockout stage -->
+                      <!-- <app-elite-knockout-assigned-roles *ngIf="
+                          data?.leagueType === 'ELITE' &&
+                          data?.subLeagueType === 'KNOCKOUT'
+                        " [infoData]="data" [page]="'myActivity'"></app-elite-knockout-assigned-roles> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <!-- Not Found Data -->
+          <div *ngIf="!ongoingDataList?.allData?.length" colspan="100%" class="text-center">
+            {{ "COMMON.NO_DATA_FOUND" | translate }}
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="container-fluid">
+          <div class="row pagi-position report" *ngIf="ongoingDataList?.allData?.length">
+            <div class="col-lg-4 showing-text">
+              {{ "LEAGUE.SHOWING" | translate }}
+              {{ (ongoingDataList.currentPage - 1) * 3 + 1 }}
+              {{ "LEAGUE.TO" | translate }}
+              {{
+              (ongoingDataList.currentPage - 1) * 3 +
+              ongoingDataList.allData.length
+              }}
+              {{ "LEAGUE.OF" | translate }} {{ ongoingDataList.totalItems }}
+              {{ "LEAGUE.RECORDS" | translate }}
+            </div>
+            <div class="col-lg-8">
+              <pagination [totalItems]="ongoingDataList?.totalItems" (pageChanged)="pageChangedOfOngoing($event)"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="3">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Games -->
+      <div class="col-12 pb-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <h4 class="text-16 mb-5">
+            {{ "LEAGUE.UPCOMING_GAMES" | translate }}
+          </h4>
+        </div>
+        <!-- Upcoming Game Functionality -->
+        <div class="game_schedule_info activity_block">
+          <ul class="list-style-none px-0 row align-items-center justify-content-start">
+            <li class="col-xl-4 col-12" *ngFor="let data of upcomingDataList.allData; let i = index">
+              <div class="position-relative col-12 px-0">
+                <div class="location-details">
+                  <div class="locationblock">
+                    <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt=""
+                        (click)="openViewMapLocation(mapLocation, data)" /></i>
+                    <p class="mb-0">
+                      {{
+                      api.currentLanguage == "en"
+                      ? data?.city_Info?.en
+                      : data?.city_Info?.ar
+                      }}
+                      | {{ (data?.startTime | date : "fullDate") || "--" }} |
+                      {{ (data?.startTime | date : "shortTime") || "--" }}
+                    </p>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="row align-items-center justify-content-between">
+                    <div class="col-6 " *ngIf="data?.matchType">
+                      <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                        {{
+                        data?.matchType == "WINNER"
+                        ? ("LEAGUE.FINAL" | translate)
+                        : data?.matchType == "LOSER"
+                        ? ("LEAGUE.LOSER" | translate)
+                        : ""
+                        }}
+                        <span class="bg-danger rounded-circle d-inline-block"
+                          style="width: 5px; height: 5px; margin-left: 5px">
+                        </span>
+                      </p>
+                    </div>
+                    <div class="col-6">
+                      <p class="text-white mb-0 pt-2 text-left clamp clamp1"
+                        (click)="openViewMapLocation(mapLocation, data)">
+                        <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                            height="22px" /></i><span class="cursor-pointer" title="{{
+                            api.currentLanguage == 'en'
+                              ? data?.field_Info?.en
+                              : data?.field_Info?.ar
+                          }}">
+                          {{
+                          api.currentLanguage == "en"
+                          ? data?.field_Info?.en
+                          : data?.field_Info?.ar
+                          }}</span>
+                      </p>
+                    </div>
+                    <!-- add/edit referee button only for allowed roles -->
+                    <div class="col-5 d-flex justify-content-end" *ngIf="showAddRefreeButton()">
+                      <button class="btn min-width-auto text-white py-1 font-CircularStd view_details">
+                        {{"GAME.ADD_REFREE" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- PLAYER NAMES (ATHLETIC) Upcoming Games: dynamic group + sport (EN/AR); track shown in center only -->
+                <div class="col-12 px-0 mb-2 text-center" *ngIf="sportsTypeByStorage === 'athletic'">
+                  <p class="text-white mb-0 text-10 clamp clamp1" [attr.title]="getAthleticGroupSportHeading(data)">
+                    {{ getAthleticGroupSportHeading(data) }}
+                  </p>
+                </div>
+
+                <div class="team_details py-3 px-3">
+                  <div class="row align-items-center justify-content-center no-gutters">
+                    <div class="col-12">
+                      <ng-container
+                        *ngIf="shouldShowAthleticRankingCardLayout(data); else athleticUpcomingPlayersThreeCol">
+                        <div class="athletic-card-top-three w-100 px-2">
+                          <div *ngFor="let r of getAthleticCardTopThree(data)" class="athletic-card-rank-row"
+                            [ngClass]="'athletic-card-rank-' + r.rank">
+                            <span class="athletic-card-rank-num">{{ r.rank }}</span>
+                            <span class="athletic-card-rank-name" [attr.title]="r.playerLabel">{{ r.playerLabel
+                              }}</span>
+                            <span class="athletic-card-rank-time">{{ r.timeDisplay }}</span>
+                          </div>
+                        </div>
+                      </ng-container>
+                      <ng-template #athleticUpcomingPlayersThreeCol>
+                        <div class="d-flex align-items-center justify-content-center">
+                          <div class="col-lg-4 col-5 px-0" *ngIf="data?.sportType != 'athletic'">
+                            <div class="text-left">
+                              <!-- <h6 style="cursor: pointer" class="text-white clamp clamp1 d-inline-block" [ngClass]="
+                                data?.lead == data?.teamId_a &&
+                                data?.teamId_a_count > data?.teamId_b_count
+                                  ? 'text-orange'
+                                  : data?.teamId_a_Info?.isMyTeam
+                                  ? 'myTeams'
+                                  : ''
+                              " [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                              [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')"
+                              (click)="
+                                openCenterModal(
+                                  teamPlayers,
+                                  data?.teamId_a_Info?._id
+                                )
+                              ">
+                              <label>{{ getIndividualPlayerListLabel(data?.playerADetail) }}</label>
+                            </h6> -->
+                              <h6 class="text-white clamp d-inline-block" 
+                                  [ngClass]="[
+                                    data?.lead == data?.teamId_a && data?.teamId_a_count > data?.teamId_b_count ? 'text-orange'
+                                    : data?.teamId_a_Info?.isMyTeam ? 'myTeams' : '',
+                                    isActivityNameExpanded('upcoming', i, 'a', 'player') ? 'mb-2' : 'clamp1'
+                                  ]" 
+                                [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('upcoming', i, 'a', 'player', $event)"
+                              >
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerADetail) }}
+                                </label>
+                              </h6>
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('upcoming', i, 'a', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('upcoming', i, 'a', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_a_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_a_Info)"
+                              >
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.school_a_Info?.en
+                                : data?.school_a_Info?.ar
+                                }}
+                              </p>
+                            </div>
+                          </div>
+                          <div class="col-lg-4 col-2 text-center text-white">
+                            <!-- Taekwondo/Athletic: duration before result; athletic Running shows track (e.g. 120M); '-' after result entry -->
+                            <ng-container *ngIf="isWinnerBasedSportForCenterDisplay(); else upcomingNonWinnerSports">
+                              <h5 *ngIf="!data?.isResultAdded && shouldUseAthleticTrackInCenterInsteadOfDuration(data)"
+                                class="text-white">
+                                {{ getAthleticCardCenterTrackDisplayUppercase(data) }}
+                              </h5>
+                              <h5 *ngIf="!data?.isResultAdded && !shouldUseAthleticTrackInCenterInsteadOfDuration(data)"
+                                class="text-white">
+                                {{ getMatchDurationDisplay(data) }} <span *ngIf="data?.duration">{{ "LEAGUE.MINS" |
+                                  translate }}</span>
+                              </h5>
+                              <h5 *ngIf="data?.isResultAdded" class="text-white">-</h5>
+                            </ng-container>
+                            <ng-template #upcomingNonWinnerSports>
+                              <!-- When result status is Pending: show only score for all roles -->
+                              <h5 *ngIf="isGameResultPending(data)" class="text-white">
+                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                              </h5>
+                              <!-- Otherwise show duration -->
+                              <h5 *ngIf="!isGameResultPending(data)" class="text-white">
+                                {{
+                                data?.duration
+                                ? (data.duration / 3600000 | number : "1.0-0") +
+                                ":" +
+                                ((data.duration % 3600000) / 60000
+                                | number : "1.0-0") +
+                                " " +
+                                ("LEAGUE.MINS" | translate)
+                                : "--:--"
+                                }}
+                              </h5>
+                            </ng-template>
+                          </div>
+                          <div class="col-lg-4 col-5 px-0" *ngIf="data?.sportType != 'athletic'">
+                            <div class="text-right">
+                              <!-- <h6 style="cursor: pointer" (click)="
+                                openCenterModal(
+                                  teamPlayers,
+                                  data?.teamId_b_Info?._id
+                                )
+                              " class="text-white clamp clamp1 d-inline-block" [ngClass]="
+                                data?.lead == data?.teamId_b &&
+                                data?.teamId_b_count > data?.teamId_a_count
+                                  ? 'text-orange'
+                                  : data?.teamId_b_Info?.isMyTeam
+                                  ? 'myTeams'
+                                  : ''
+                              " [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                              [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')">
+                              <label>{{ getIndividualPlayerListLabel(data?.playerBDetail) }}</label>
+                            </h6> -->
+                              <h6 class="text-white clamp d-inline-block" [ngClass]="[
+                            data?.lead == data?.teamId_b &&
+                            data?.teamId_b_count > data?.teamId_a_count
+                              ? 'text-orange'
+                              : data?.teamId_b_Info?.isMyTeam
+                              ? 'myTeams'
+                              : '',
+                            isActivityNameExpanded('upcoming', i, 'b', 'player') ? 'mb-2' : 'clamp1'
+                          ]" [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('upcoming', i, 'b', 'player', $event)"
+                              >
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerBDetail) }}
+                                </label>
+                              </h6>
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('upcoming', i, 'b', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('upcoming', i, 'b', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_b_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_b_Info)"
+                              >
+                                {{
+                                api.currentLanguage == "en"
+                                ? data?.school_b_Info?.en
+                                : data?.school_b_Info?.ar
+                                }}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-template>
+                    </div>
+                    <!--  Start Scroll Box -->
+                    <div class="player-scroll-box" *ngIf="data?.sportType == 'athletic'">
+                      <div *ngFor="let player of data?.players">
+                        {{
+                        api.currentLanguage === 'en'
+                        ? player?.playerDetail?.fullName
+                        : player?.playerDetail?.arabicFullName
+                        }}
+                      </div>
+                    </div>
+                    <!--  End Scroll Box -->
+
+
+                    <div class="col-12">
+                      <ul
+                        class="list list-style-none row align-items-center justify-content-around px-2 border-top border-bottom py-2 mx-0"
+                        style="
+                          border-color: rgba(255, 255, 255, 0.25) !important;
+                        " *ngIf="shouldShowRolesForOngoingUpcoming(data)">
+                        <!-- UPCOMING: Referee -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.referee_Id_Info?.length > 0 ? getAllRefereeNames(data.referee_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/refree.svg" alt="" width="18px" height="18px" /></i>
+                            {{ "REGISTER.REFREE" | translate }}:
+                            <span
+                              [title]="data?.referee_Id_Info?.length > 0 ? getAllRefereeNames(data.referee_Id_Info) : ''">
+                              {{
+                              data?.referee_Id_Info?.length > 0
+                              ? getAllRefereeNames(data.referee_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- UPCOMING: Sela Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.sela_co_Id_Info?.length > 0 ? getAllSelaCoNames(data.sela_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/reporterco.svg" alt="" width="18px" height="18px" /></i>
+                            {{(data?.leagueInfo?.gender == "boy" ? "REGISTER.REPORTER_CO_BOY" :
+                            "REGISTER.REPORTER_CO_GIRL") | translate}}:
+                            <span
+                              [title]="data?.referee_Id_Info?.length > 0 ? getAllSelaCoNames(data.referee_Id_Info) : ''">
+                              {{
+                              data?.sela_co_Id_Info?.length > 0
+                              ? getAllSelaCoNames(data.sela_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- UPCOMING: Media Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.sela_media_co_Id_Info?.length > 0 ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i>
+                              <img src="assets/images/selafootball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'football'" />
+                              <img src="assets/images/selavolleyball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'volleyball'" />
+                              <img src="assets/images/selabasketball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'basketball'" />
+                              <img src="assets/images/selahandball.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage == 'handball'" />
+                              <!-- Fallback (Taekwondo + other sports): match Home icon -->
+                              <img src="assets/images/reporterco.svg" alt="" width="18px" height="18px"
+                                *ngIf="sportsTypeByStorage != 'football' && sportsTypeByStorage != 'volleyball' && sportsTypeByStorage != 'basketball' && sportsTypeByStorage != 'handball'" />
+                            </i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.MEDIA_CO_BOY"
+                            : "REGISTER.MEDIA_CO_GIRL"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.sela_media_co_Id_Info?.length > 0 ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info) : ''">
+                              {{
+                              data?.sela_media_co_Id_Info?.length > 0
+                              ? getAllSelaMediaCoNames(data.sela_media_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- UPCOMING: Technical Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.technical_co_Id_Info?.length > 0 ? getAllTechnicalCoNames(data.technical_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/field_name.svg" alt="" width="18px" height="18px" /></i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.FIELD_TECH_CO_BOY"
+                            : "REGISTER.FIELD_TECH_CO_GIRL"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.technical_co_Id_Info?.length > 0 ? getAllTechnicalCoNames(data.technical_co_Id_Info) : ''">
+                              {{
+                              data?.technical_co_Id_Info?.length > 0
+                              ? getAllTechnicalCoNames(data.technical_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- UPCOMING: Playground Co -->
+                        <li class="mb-2">
+                          <p class="mb-0"
+                            [title]="data?.play_ground_co_Id_Info?.length > 0 ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info) : ('GAME.NO_ROLE' | translate)">
+                            <i><img src="assets/images/field_name.svg" alt="" width="18px" height="18px" /></i>
+                            {{
+                            (data?.leagueInfo?.gender == "boy"
+                            ? "REGISTER.PLAYGROUND_CO_B"
+                            : "REGISTER.PLAYGROUND_CO_G"
+                            ) | translate
+                            }}:
+                            <span
+                              [title]="data?.play_ground_co_Id_Info?.length > 0 ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info) : ''">
+                              {{
+                              data?.play_ground_co_Id_Info?.length > 0
+                              ? getAllPlayGroundCoNames(data.play_ground_co_Id_Info)
+                              : ("GAME.NO_ROLE" | translate)
+                              }}
+                            </span>
+                          </p>
+                        </li>
+
+                        <!-- UPCOMING: Scouter -->
+                        <li class="mb-2">
+                          <p class="mb-0" [title]="
+                                                      api.getFullNamesCommaSeprated(
+                                                        data?.scouter_Id_Info,
+                                                        api.currentLanguage
+                                                      )
+                                                    ">
+                            <i><img src="assets/images/reporterco.svg" alt="" width="18px" height="18px" /></i>
+                            {{ "REGISTER.SCOUTER_B" | translate }} :
+                            {{
+                            data?.scouter_Id_Info
+                            ? data?.scouter_Id_Info[0]
+                            ? api.currentLanguage == "en"
+                            ? data?.scouter_Id_Info[0]?.fullName
+                            : data?.scouter_Id_Info[0]?.fullNameArabic
+                            : ("GAME.NO_ROLE" | translate)
+                            : ("GAME.NO_ROLE" | translate)
+                            }}
+                            {{
+                            data?.scouter_Id_Info?.length > 1
+                            ? "+" +
+                            (data?.scouter_Id_Info?.length - 1) +
+                            " "
+                            : ""
+                            }}{{
+                            data?.scouter_Id_Info?.length > 1
+                            ? ("COMMON.MORE" | translate)
+                            : ""
+                            }}
+                          </p>
+                        </li>
+
+                      </ul>
+                      <!-- only for Elite > Knockout stage -->
+                      <!-- <app-elite-knockout-assigned-roles *ngIf="
+                          data?.leagueType === 'ELITE' &&
+                          data?.subLeagueType === 'KNOCKOUT'
+                        " [infoData]="data" [page]="'myActivity'"></app-elite-knockout-assigned-roles> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <!-- Not Found Data -->
+          <div *ngIf="!upcomingDataList?.allData?.length" colspan="100%" class="text-center">
+            {{ "COMMON.NO_DATA_FOUND" | translate }}
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="container-fluid">
+          <div class="row pagi-position report" *ngIf="upcomingDataList?.allData?.length">
+            <div class="col-lg-4 showing-text">
+              {{ "LEAGUE.SHOWING" | translate }}
+              {{ (upcomingDataList.currentPage - 1) * 3 + 1 }}
+              {{ "LEAGUE.TO" | translate }}
+              {{
+              (upcomingDataList.currentPage - 1) * 3 +
+              upcomingDataList.allData.length
+              }}
+              {{ "LEAGUE.OF" | translate }} {{ upcomingDataList.totalItems }}
+              {{ "LEAGUE.RECORDS" | translate }}
+            </div>
+            <div class="col-lg-8">
+              <pagination [totalItems]="upcomingDataList?.totalItems" (pageChanged)="pageChangedOfUpcoming($event)"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="3">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completed Games -->
+      <div class="col-12 pb-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <h4 class="text-16 mb-5">
+            {{ "LEAGUE.COMPLETED_GAMES" | translate }}
+          </h4>
+        </div>
+        <!-- Completed Game Functionality -->
+        <div class="game_schedule_info activity_block">
+          <ul class="list-style-none px-0 row align-items-center justify-content-start">
+            <li class="col-xl-4 col-12" *ngFor="let data of completedDataList.allData; let i = index">
+              <div class="position-relative col-12 px-0">
+                <div class="location-details">
+                  <div class="locationblock">
+                    <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt=""
+                        (click)="openViewMapLocation(mapLocation, data)" /></i>
+                    <p class="mb-0">
+                      {{
+                      api.currentLanguage == "en"
+                      ? data?.city_Info?.en
+                      : data?.city_Info?.ar
+                      }}
+                      | {{ (data?.startTime | date : "fullDate") || "--" }} |
+                      {{ (data?.startTime | date : "shortTime") || "--" }}
+                    </p>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <span class="badge badge-success text-white" *ngIf="data?.resultStatus === 'Approved'">
+                    {{ api.currentLanguage === 'en' ? 'Approved' : 'موافق عليه' }}
+                  </span>
+                  <span class="badge badge-warning text-white" *ngIf="data?.resultStatus === 'Pending'">
+                    {{ api.currentLanguage === 'en' ? 'Pending' : 'قيد المراجعة' }}
+                  </span>
+                </div>
+
+                <div class="col-12 my-2 d-flex align-items-center justify-content-between px-0">
+                  <div class="col-6" *ngIf="data?.matchType">
+
+                    <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                      {{
+                      data?.matchType == "WINNER"
+                      ? ("LEAGUE.FINAL" | translate)
+                      : data?.matchType == "LOSER"
+                      ? ("LEAGUE.LOSER" | translate)
+                      : ""
+                      }}
+                      <span class="bg-danger rounded-circle d-inline-block"
+                        style="width: 5px; height: 5px; margin-left: 5px">
+                      </span>
+                    </p>
+                  </div>
+                  <div class="col-6 maplocadata">
+                    <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                      <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                          height="22px" /></i><span class="cursor-pointer" title="{{
+                              api.currentLanguage == 'en'
+                                ? data?.field_Info?.en
+                                : data?.field_Info?.ar
+                            }}">
+                        {{
+                        api.currentLanguage == "en"
+                        ? data?.field_Info?.en
+                        : data?.field_Info?.ar
+                        }}</span>
+                    </p>
+                  </div>
+                  <!-- For FC (play_ground_co) role: hide buttons, show result status text only -->
+                  <!-- <div class="col-6 d-flex justify-content-end align-items-center"
+                        *ngIf="userData?.role !== 'play_ground_co'">
+                        <span class="text-white">
+                          {{"LEAGUE.RESULT_STATUS" | translate}}: {{ data?.resultStatus || '--' }}
+                        </span>
+                      </div> -->
+
+                  <!-- Completed actions: FTC/RC, RTC, ELITE match commissioner (Taekwondo & Athletic) -->
+                  <div class="col-6 d-flex justify-content-end align-items-center" style="gap: 8px; flex-wrap: wrap;"
+                    *ngIf="showCompletedResultButtons()">
+                    <button type="button" class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="canShowCompletedApproveButton(data)" (click)="approveResult(confirmation, data)">
+                      {{ api.currentLanguage === 'en' ? 'Approve' : 'موافقة' }}
+                    </button>
+                    <button type="button" class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="canShowCompletedAddOrViewResultButton(data)"
+                      (click)="isMatchResultAdded(data) ? (sportsTypeByStorage === 'athletic' ? openAthleticViewResultPopup(athleticViewResultPopup, data) : openViewResultPopup(viewResultPopup, data)) : (sportsTypeByStorage === 'athletic' ? openAthleticHeatResultPopup(athleticHeatResultPopup, data) : openModeWinnerSelection(winnerResultPopup, data, 'a', 'Completed'))">
+                      {{ isMatchResultAdded(data) ? ("GAME.VIEW_RESULT" | translate) : ("GAME.ADD_RESULT" | translate) }}
+                    </button>
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                          (click)="openAddReportPopup(addReportPopup, data)">
+                          {{ getReportButtonText(data) }}
+                        </button> -->
+                    <button type="button" class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                      *ngIf="showAddViewReportButtons()" [disabled]="true" aria-disabled="true">
+                      {{ getReportButtonText(data) }}
+                    </button>
+
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                          *ngIf="data?.isResultAdded == false && showResultReportButtons() && userData?.role !== 'sela_reg_tech_co' && api.hasRoleAccessToAddResults(userData)"
+                          (click)="openAddReportPopup(addReportPopup, data)">
+                          {{ getReportButtonText(data) }}
+                        </button> -->
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                          *ngIf="data?.isResultAdded == true && showResultReportButtons()"
+                          (click)="openModelCenter(gameResultPopup, data, 'a', 'Completed','view')">
+                          {{ "GAME.VIEW_RESULT" | translate }}
+                        </button> -->
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details"
+                          *ngIf="data?.isResultAdded && showResultReportButtons() && ( (userData.role === 'sela_reg_tech_co' && (data?.technical_co_report_submit === true || (data?.technical_co_result_doc && data.technical_co_result_doc.length > 0))) || (userData.role !== 'sela_reg_tech_co' && (hasReport(data) || (userData.role === 'technical_co' && data?.technical_co_report_submit === true) || (data?.status === 'Completed' && data?.sela_co_report_submit === true))) )"
+                          (click)="openAddReportPopup(addReportPopup, data,'view')">
+                          {{ api.currentLanguage === 'en' ? 'View Report' : 'عرض التقرير' }}
+                        </button> -->
+                    <!-- <button class="btn min-width-auto text-white py-1 px-2 font-CircularStd view_details">
+                          {{ api.currentLanguage === 'en' ? 'Add Report' : 'إضافة تقرير' }}
+                        </button> -->
+                  </div>
+                </div>
+
+                <!-- PLAYER NAMES (ATHLETIC) Completed Games: dynamic group + sport (EN/AR); track shown in center only -->
+                <div class="col-12 px-0 mb-2 text-center" *ngIf="sportsTypeByStorage === 'athletic'">
+                  <p class="text-white mb-0 text-10 clamp clamp1" [attr.title]="getAthleticGroupSportHeading(data)">
+                    {{ getAthleticGroupSportHeading(data) }}
+                  </p>
+                  <!--  Start Scroll Box -->
+                  <div class="player-scroll-box" *ngIf="data?.sportType == 'athletic'">
+                    <div *ngFor="let player of data?.players">
+                      {{
+                      api.currentLanguage === 'en'
+                      ? player?.playerDetail?.fullName
+                      : player?.playerDetail?.arabicFullName
+                      }}
+                    </div>
+                  </div>
+                  <!--  End Scroll Box -->
+                </div>
+
+                <div class="team_details py-2 px-2">
+                  <!-- <div class="col-12 mx-auto"> -->
+                  <div class="row align-items-center justify-content-center no-gutters">
+                    <div class="col-lg-12 col-12">
+                      <ng-container
+                        *ngIf="shouldShowAthleticRankingCardLayout(data); else athleticCompletedPlayersThreeCol">
+                        <div class="athletic-card-top-three w-100 px-2">
+                          <div *ngFor="let r of getAthleticCardTopThree(data)" class="athletic-card-rank-row"
+                            [ngClass]="'athletic-card-rank-' + r.rank">
+                            <span class="athletic-card-rank-num">{{ r.rank }}</span>
+                            <span class="athletic-card-rank-name" [attr.title]="r.playerLabel">{{ r.playerLabel
+                              }}</span>
+                            <span class="athletic-card-rank-time">{{ r.timeDisplay }}</span>
+                          </div>
+                        </div>
+                      </ng-container>
+                      <ng-template #athleticCompletedPlayersThreeCol>
+                        <!-- Athletic: hide left/right ONLY when no result yet (avoid “--” placeholders). -->
+                        <ng-container *ngIf="sportsTypeByStorage === 'athletic' && !data?.isResultAdded; else completedTwoSideLayout">
+                          <div class="d-flex align-items-center justify-content-center w-100">
+                            <div class="col-12 text-center text-white px-0">
+                              <ng-container *ngIf="isWinnerBasedSportForCenterDisplay(); else athleticCompletedNonWinnerSports">
+                                <h5 *ngIf="!data?.isResultAdded && shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                  {{ getAthleticCardCenterTrackDisplayUppercase(data) }}
+                                </h5>
+                                <h5 *ngIf="!data?.isResultAdded && !shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                  {{ getMatchDurationDisplay(data) }}
+                                  <span *ngIf="data?.duration">{{ "LEAGUE.MINS" | translate }}</span>
+                                </h5>
+                                <h5 *ngIf="data?.isResultAdded">-</h5>
+                              </ng-container>
+                              <ng-template #athleticCompletedNonWinnerSports>
+                                <h5 *ngIf="isGameResultPending(data)">{{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}</h5>
+                                <h5 *ngIf="!isGameResultPending(data)">{{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}</h5>
+                              </ng-template>
+                            </div>
+                          </div>
+                        </ng-container>
+                        <ng-template #completedTwoSideLayout>
+                          <div class="d-flex align-items-center justify-content-center">
+
+                          <!-- TEAM A SCORE DETAILS -->
+                          <div class="col-lg-4 col-5 px-0">
+                            <div class="text-left">
+                              <!-- CROWN ICON: Approved winner rules OR lead matches player A id (completed list) -->
+                              <i class="px-2" *ngIf="completedCardHighlightPlayerA(data)">
+                                <img src="assets/images/crown.svg" alt="" />
+                              </i>
+
+                              <!-- <h6 style="cursor: pointer" class="d-inline-block clamp clamp1" 
+                                    [ngClass]="completedCardHighlightPlayerA(data)
+                                    ? 'text-orange' : data?.teamId_a_Info?.isMyTeam ? 'myTeams': ''"
+                                    (click)="openCenterModal(teamPlayers, data?.teamId_a_Info?._id )"
+                                    [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                                    [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')">
+
+                               
+                                  <label>
+                                    {{ getIndividualPlayerListLabel(data?.playerADetail) }}
+                                  </label>
+
+                                </h6> -->
+                              <h6 class="d-inline-block clamp" [ngClass]="[
+                                completedCardHighlightPlayerA(data)
+                                  ? 'text-orange'
+                                  : data?.teamId_a_Info?.isMyTeam ? 'myTeams': '',
+                                isActivityNameExpanded('completed', i, 'a', 'player') ? 'mb-2' : 'clamp1'
+                              ]"
+                                [title]="getIndividualPlayerListLabel(data?.playerADetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerADetail, data?.school_a_Info, 'A')"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('completed', i, 'a', 'player', $event)"
+                              >
+
+
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerADetail) }}
+                                </label>
+
+                              </h6>
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('completed', i, 'a', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('completed', i, 'a', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_a_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_a_Info)"
+                              >
+                                {{ api.currentLanguage == "en" ? data?.school_a_Info?.en : data?.school_a_Info?.ar }}
+                              </p>
+                            </div>
+                          </div>
+
+
+                          <div class="col-lg-4 col-2 text-center text-white">
+                            <!-- Taekwondo completed: always "vs" in center (not duration or "-") -->
+                            <ng-container *ngIf="shouldShowVsInCompletedTaekwondoCenter(); else completedWinnerSportCenter">
+                              <h5 class="mb-0">VS</h5>
+                            </ng-container>
+                            <ng-template #completedWinnerSportCenter>
+                            <!-- Athletic: duration before result; track for Running; '-' after result entry -->
+                            <ng-container *ngIf="isWinnerBasedSportForCenterDisplay(); else completedNonWinnerSports">
+                              <h5 *ngIf="!data?.isResultAdded && shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                {{ getAthleticCardCenterTrackDisplayUppercase(data) }}
+                              </h5>
+                              <h5
+                                *ngIf="!data?.isResultAdded && !shouldUseAthleticTrackInCenterInsteadOfDuration(data)">
+                                {{ getMatchDurationDisplay(data) }} <span *ngIf="data?.duration">{{ "LEAGUE.MINS" |
+                                  translate }}</span>
+                              </h5>
+                              <h5 *ngIf="data?.isResultAdded">-</h5>
+                            </ng-container>
+                            </ng-template>
+                            <ng-template #completedNonWinnerSports>
+                              <!-- When result status is Pending: show only score for all roles -->
+                              <h5 *ngIf="isGameResultPending(data)">
+                                {{ data?.teamId_a_count || "0" }} -
+                                {{ data?.teamId_b_count || "0" }}
+                              </h5>
+                              <!-- Show all scores for volleyball if any result is added (when not pending) -->
+                              <div
+                                *ngIf="!isGameResultPending(data) && sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data)">
+                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                  <h5 class="mb-0" style="font-size: 14px;">
+                                    {{ score.teamA }} - {{ score.teamB }}
+                                  </h5>
+                                </div>
+                              </div>
+
+                              <!-- Show regular score for other sports or volleyball without results (when not pending) -->
+                              <h5
+                                *ngIf="!isGameResultPending(data) && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data))">
+                                {{ data?.teamId_a_count || "0" }} -
+                                {{ data?.teamId_b_count || "0" }}
+                              </h5>
+                            </ng-template>
+                          </div>
+
+                          <!-- TEAM B SCORE DETAILS -->
+                          <div class="col-lg-4 col-5 px-0">
+                            <div class="text-right">
+                              <!-- CROWN ICON: Approved winner rules OR lead matches player B id (completed list) -->
+                              <i class="px-2" *ngIf="completedCardHighlightPlayerB(data)">
+                                <img src="assets/images/crown.svg" alt="" />
+                              </i>
+                              <!-- <h6 style="cursor: pointer" class="d-inline-block clamp clamp1" 
+                                [ngClass]="completedCardHighlightPlayerB(data) ? 'text-orange' : data?.teamId_b_Info?.isMyTeam ? 'myTeams' : ''"
+                                    (click)="openCenterModal(teamPlayers,data?.teamId_b_Info?._id)"
+                                    [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                                    [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')">
+
+                                  <label>
+                                    {{ getIndividualPlayerListLabel(data?.playerBDetail) }}
+                                  </label>
+                                   
+                                </h6> -->
+                              <h6 class="d-inline-block clamp"
+                                [ngClass]="[
+                                  completedCardHighlightPlayerB(data) ? 'text-orange' : data?.teamId_b_Info?.isMyTeam ? 'myTeams' : '',
+                                  isActivityNameExpanded('completed', i, 'b', 'player') ? 'mb-2' : 'clamp1'
+                                ]"
+                                [title]="getIndividualPlayerListLabel(data?.playerBDetail)"
+                                [dir]="getIndividualPlayerListTeamNameDirection(data?.playerBDetail, data?.school_b_Info, 'B')"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('completed', i, 'b', 'player', $event)"
+                              >
+
+                                <label>
+                                  {{ getIndividualPlayerListLabel(data?.playerBDetail) }}
+                                </label>
+
+                              </h6>
+
+
+                              <p class="text-white clamp"
+                                [ngClass]="isActivityNameExpanded('completed', i, 'b', 'school') ? 'mb-2' : 'clamp1'"
+                                style="cursor: pointer;"
+                                (click)="toggleActivityNameExpansion('completed', i, 'b', 'school', $event)"
+                                [title]="getFullSchoolName(data?.school_b_Info)"
+                                [dir]="getSchoolNameDirection(data?.school_b_Info)"
+                              >
+                                {{api.currentLanguage == "en" ? data?.school_b_Info?.en : data?.school_b_Info?.ar}}
+                              </p>
+
+                            </div>
+                          </div>
+                        </div>
+                        </ng-template>
+                      </ng-template>
+                      <!-- <div class="d-flex align-items-center justify-content-center" *ngIf="sportsTypeByStorage == 'volleyball'">
+                            <div class="col-lg-12 col-12 text-center text-white">
+                              <button class="btn min-width-auto text-white py-1 font-CircularStd view_details" *ngIf="
+                                  data?.isResultAdded == false &&
+                                  api.hasRoleAccessToAddResults(userData)
+                                " (click)="
+                                  openModelCenter(
+                                    gameResultPopup,
+                                    data,
+                                    'a',
+                                    'Completed'
+                                  )
+                                ">
+                                {{ "GAME.ADD_RESULT" | translate }}
+                              </button>
+                              <button class="btn min-width-auto text-white py-1 font-CircularStd view_details"
+                                *ngIf="data?.isResultAdded == true" (click)="
+                                  openModelCenter(
+                                    gameResultPopup,
+                                    data,
+                                    'a',
+                                    'Completed'
+                                  )
+                                ">
+                                {{ "GAME.VIEW_RESULT" | translate }}
+                              </button>
+                            </div>
+                          </div> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <!-- Not Found Data -->
+          <div *ngIf="!completedDataList?.allData?.length" colspan="100%" class="text-center">
+            {{ "COMMON.NO_DATA_FOUND" | translate }}
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="container-fluid">
+          <div class="row pagi-position report" *ngIf="completedDataList?.allData?.length">
+            <div class="col-lg-4 showing-text">
+              {{ "LEAGUE.SHOWING" | translate }}
+              {{ (completedDataList.currentPage - 1) * 3 + 1 }}
+              {{ "LEAGUE.TO" | translate }}
+              {{
+              (completedDataList.currentPage - 1) * 3 +
+              completedDataList.allData.length
+              }}
+              {{ "LEAGUE.OF" | translate }} {{ completedDataList.totalItems }}
+              {{ "LEAGUE.RECORDS" | translate }}
+            </div>
+            <div class="col-lg-8">
+              <pagination [totalItems]="completedDataList?.totalItems" (pageChanged)="pageChangedOfCompleted($event)"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="3">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #teamPlayers>
+  <!-- <app-team-players [inputFromParent]="myTeam"></app-team-players> -->
+</ng-template>
+
+<ng-template #mapLocation>
+  <app-view-field-location-map [data]="groupArrangementData" [centerOnField]="true"></app-view-field-location-map>
+</ng-template>
+
+<ng-template #addRefereePopup>
+  <!-- <app-add-referee-popup [gameData]="selectedGameData" (submitEvent)="onRefereeSubmit($event)"></app-add-referee-popup> -->
+</ng-template>
+
+<ng-template #addRefereePopup>
+  <!-- <app-add-referee-popup [gameData]="selectedGameData" (submitEvent)="onRefereeSubmit($event)"></app-add-referee-popup> -->
+</ng-template>
+
+<ng-template #addRefereePopup>
+  <!-- <app-add-referee-popup [gameData]="selectedGameData" (submitEvent)="onRefereeSubmit($event)"></app-add-referee-popup> -->
+</ng-template>
+
+<ng-template #addReportPopup>
+  <!-- <app-add-report-popup [matchData]="selectedTeamData" [input]="input" (uploadReport)="handleUploadReport($event)"
+    (uploadScoutReport)="handleUploadScoutReport($event)" (openMatchReport)="onOpenMatchReport()" (reportSubmitted)="getSchoolLeagueActivities()"></app-add-report-popup> -->
+</ng-template>
+<ng-template #confirmation>
+  <app-confirmation (afterConfirm)="afterConfirm($event)" [role]="role"></app-confirmation>
+</ng-template>
+
+<!-- Add Edit Report Popup -->
+<ng-template #addEditReportPopup>
+  <!-- <app-add-edit-report-popup [matchData]="selectedTeamData" [viewMode]="isViewMatchReport" (reportSubmitted)="handleReportSubmitted($event)" (reportDeleted)="handleReportDeleted($event)"></app-add-edit-report-popup> -->
+</ng-template>
+
+<!-- Add Winner Result Popup (Taekwondo) -->
+<ng-template #winnerResultPopup>
+  <div class="winner-popup-wrapper">
+    <div class="winner-popup-header">
+      <h3 class="winner-popup-title">
+        {{ api.currentLanguage === 'en' ? 'Select Winner' : 'اختر الفائز' }}
+      </h3>
+      <button type="button" class="winner-close-btn" (click)="closeWinnerPopup()" aria-label="Close popup">
+        <span class="winner-close-mark">&times;</span>
+      </button>
+    </div>
+
+    <form [formGroup]="winnerForm">
+      <div class="winner-options">
+
+        <label class="winner-option">
+          <input type="radio" name="selectedWinnerTeamId" value="A" formControlName="selectedWinnerTeamId"
+            (change)="onWinnerTeamIdChanged('A')" />
+          <span class="winner-avatar">
+            <i class="bi bi-person"></i>
+          </span>
+          <span class="winner-name">
+            {{ getIndividualPlayerDisplayLabel(selectedGameData?.playerADetail, 'A') }}
+          </span>
+        </label>
+
+        <label class="winner-option">
+          <input type="radio" name="selectedWinnerTeamId" value="B" formControlName="selectedWinnerTeamId"
+            (change)="onWinnerTeamIdChanged('B')" />
+          <span class="winner-avatar">
+            <i class="bi bi-person"></i>
+          </span>
+          <span class="winner-name">
+            {{ getIndividualPlayerDisplayLabel(selectedGameData?.playerBDetail, 'B') }}
+          </span>
+        </label>
+
+        <div class="winner-reason-wrap" *ngIf="isWinnerPlayerSelected()">
+          <label class="winner-reason-label" for="winnerWinReason">
+            {{ api.currentLanguage === 'en' ? 'Select reason' : 'اختر السبب' }}
+          </label>
+          <select id="winnerWinReason" class="form-select winner-reason-select" formControlName="winReason">
+            <option value="" disabled>
+              {{ api.currentLanguage === 'en' ? 'Select reason' : 'اختر السبب' }}
+            </option>
+            <option value="Withdraw">
+              {{ api.currentLanguage === 'en' ? 'Withdraw' : 'انسحاب' }}
+            </option>
+            <option value="RegularWin">
+              {{ api.currentLanguage === 'en' ? 'Regular Win' : 'فوز عادي' }}
+            </option>
+          </select>
+        </div>
+
+        <label class="winner-option">
+          <input type="radio" name="selectedWinnerTeamId" value="Both" formControlName="selectedWinnerTeamId"
+            (change)="onWinnerTeamIdChanged('Both')" />
+          <span class="winner-avatar">
+            <i class="bi bi-people"></i>
+          </span>
+          <span class="winner-name">
+            {{ api.currentLanguage === 'en' ? 'Both Player Withdraw' : 'انسحاب كلا اللاعبين' }}
+          </span>
+        </label>
+
+      </div>
+    </form>
+
+    <div class="winner-submit-wrap">
+      <button type="button" class="btn winner-submit-btn" [disabled]="!canSubmitWinnerSelection()"
+        (click)="submitWinnerSelection()">
+        {{ api.currentLanguage === 'en' ? 'Submit' : 'إرسال' }}
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- View Result Popup (read-only, derived from `lead` + `zero_case_match`) (Taekwondo) -->
+<ng-template #viewResultPopup>
+  <div class="winner-popup-wrapper winner-view-popup-wrapper">
+    <div class="winner-popup-header">
+      <h3 class="winner-popup-title">
+        {{ api.currentLanguage === 'en' ? 'View Result' : 'عرض النتيجة' }}
+      </h3>
+      <button type="button" class="winner-close-btn" (click)="closeWinnerPopup()" aria-label="Close popup">
+        <span class="winner-close-mark">&times;</span>
+      </button>
+    </div>
+
+    <div class="winner-options winner-view-options">
+      <!-- Show only the selected option -->
+      <label class="winner-option winner-view-option" *ngIf="viewSelectedWinnerTeamId === 'A'">
+        <input type="radio" name="viewWinner" disabled checked />
+        <span class="winner-avatar">
+          <i class="bi bi-person"></i>
+        </span>
+        <span class="winner-name">
+          {{ getIndividualPlayerDisplayLabel(selectedGameData?.playerADetail, 'A') }}
+        </span>
+      </label>
+
+      <label class="winner-option winner-view-option" *ngIf="viewSelectedWinnerTeamId === 'B'">
+        <input type="radio" name="viewWinner" disabled checked />
+        <span class="winner-avatar">
+          <i class="bi bi-person"></i>
+        </span>
+        <span class="winner-name">
+          {{ getIndividualPlayerDisplayLabel(selectedGameData?.playerBDetail, 'B') }}
+        </span>
+      </label>
+
+      <label class="winner-option winner-view-option" *ngIf="viewSelectedWinnerTeamId === 'Both'">
+        <input type="radio" name="viewWinner" disabled checked />
+        <span class="winner-avatar">
+          <i class="bi bi-people"></i>
+        </span>
+        <span class="winner-name">
+          {{ api.currentLanguage === 'en' ? 'Both Player Withdraw' : 'انسحاب كلا اللاعبين' }}
+        </span>
+      </label>
+    </div>
+
+    <div class="winner-view-reason-wrap" *ngIf="shouldShowTaekwondoViewResultReason()">
+      <div class="winner-view-reason-label">
+        {{ api.currentLanguage === 'en' ? 'Selected reason' : 'السبب المختار' }}
+      </div>
+      <div class="winner-view-reason-value">
+        {{ getTaekwondoViewResultReasonDisplay() }}
+      </div>
+    </div>
+
+    <div class="winner-submit-wrap">
+      <button type="button" class="btn winner-submit-btn winner-update-btn" *ngIf="canUpdateResultFromView()"
+        (click)="onUpdateResultFromView(winnerResultPopup)">
+        {{ api.currentLanguage === 'en' ? 'Update Result' : 'تحديث النتيجة' }}
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Athletic: View Result — GROUP Ranking (read-only); Edit opens Add Result with API data -->
+<ng-template #athleticViewResultPopup>
+  <div class="winner-popup-wrapper athletic-view-result-wrapper">
+    <div class="athletic-view-top">
+      <div class="athletic-view-title-row">
+        <button type="button" class="athletic-view-back" (click)="closeWinnerPopup()" aria-label="Back">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <h3 class="winner-popup-title athletic-view-main-title">
+          {{ api.currentLanguage === 'en' ? 'View Result' : 'عرض النتيجة' }}
+        </h3>
+      </div>
+      <button type="button" class="winner-close-btn athletic-view-close-corner" (click)="closeWinnerPopup()"
+        aria-label="Close popup">
+        <span class="winner-close-mark">&times;</span>
+      </button>
+    </div>
+    <div class="athletic-result-match-details px-3 mb-3" *ngIf="selectedGameData">
+      <p class="athletic-heat-popup-subtitle text-center mb-2">
+        {{ getAthleticGroupSportHeading(selectedGameData) }}
+      </p>
+      <div class="athletic-md-row">
+        <span class="athletic-md-label">{{ "LEAGUE.ATHLETICS_MATCH_DETAIL_SUB_SPORT" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticSubSportDisplay(selectedGameData) }}</span>
+      </div>
+      <div class="athletic-md-row">
+        <span class="athletic-md-label">{{ "LEAGUE.ATHLETICS_MATCH_DETAIL_CATEGORY" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticMatchEducationCategoryDisplay(selectedGameData) }}</span>
+      </div>
+      <div class="athletic-md-row" *ngIf="shouldShowAthleticRunningTrackDistanceRow(selectedGameData)">
+        <span class="athletic-md-label">{{ "REGISTER.TRACK_CATEGORY" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticRunningTrackDistanceDisplay(selectedGameData) }}</span>
+      </div>
+    </div>
+
+    <div class="athletic-view-rank-list" *ngIf="athleticViewRankingRows.length">
+      <div class="athletic-view-rank-row" *ngFor="let row of athleticViewRankingRows">
+        <span class="athletic-view-rank-num">{{ row.rank }}</span>
+        <span class="winner-avatar athletic-view-rank-avatar">
+          <i class="bi bi-person"></i>
+        </span>
+        <span class="athletic-view-rank-name" [attr.title]="row.playerLabel">{{ row.playerLabel }}</span>
+        <span class="athletic-view-rank-time">{{ row.timeDisplay }}</span>
+      </div>
+    </div>
+    <p *ngIf="!athleticViewRankingRows.length" class="text-center mb-3 px-2 athletic-heat-empty">
+      {{ api.currentLanguage === 'en' ? 'No ranking data for this activity.' : 'لا توجد بيانات ترتيب لهذا النشاط.' }}
+    </p>
+
+    <div class="winner-submit-wrap">
+      <button type="button" class="btn athletic-view-edit-result-btn"
+        *ngIf="canEditAthleticResultFromView()"
+        (click)="onEditAthleticResultFromView(athleticHeatResultPopup)">
+        {{ api.currentLanguage === 'en' ? 'Edit Result' : 'تعديل النتيجة' }}
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Athletic: Add Result — same shell as Taekwondo winner; one row per API `players[]` with MIN / SC / MS -->
+<ng-template #athleticHeatResultPopup>
+  <div class="winner-popup-wrapper athletic-heat-popup-wrapper">
+    <div class="winner-popup-header">
+      <h3 class="winner-popup-title">
+        {{ athleticHeatResultIsEdit
+        ? (api.currentLanguage === 'en' ? 'Edit Result' : 'تعديل النتيجة')
+        : (api.currentLanguage === 'en' ? 'Add Result' : 'إضافة النتيجة')
+        }}
+      </h3>
+      <button type="button" class="winner-close-btn" (click)="closeWinnerPopup()" aria-label="Close popup">
+        <span class="winner-close-mark">&times;</span>
+      </button>
+    </div>
+
+    <div class="athletic-result-match-details px-3 mb-3" *ngIf="selectedGameData">
+      <p class="athletic-heat-popup-subtitle text-center mb-2">
+        {{ getAthleticGroupSportHeading(selectedGameData) }}
+      </p>
+      <div class="athletic-md-row">
+        <span class="athletic-md-label">{{ "LEAGUE.ATHLETICS_MATCH_DETAIL_SUB_SPORT" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticSubSportDisplay(selectedGameData) }}</span>
+      </div>
+      <div class="athletic-md-row">
+        <span class="athletic-md-label">{{ "LEAGUE.ATHLETICS_MATCH_DETAIL_CATEGORY" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticMatchEducationCategoryDisplay(selectedGameData) }}</span>
+      </div>
+      <div class="athletic-md-row" *ngIf="shouldShowAthleticRunningTrackDistanceRow(selectedGameData)">
+        <span class="athletic-md-label">{{ "REGISTER.TRACK_CATEGORY" | translate }}</span>
+        <span class="athletic-md-value">{{ getAthleticRunningTrackDistanceDisplay(selectedGameData) }}</span>
+      </div>
+    </div>
+
+    <p *ngIf="athleticHeatLanes.length === 0" class="text-center mb-3 px-2 athletic-heat-empty">
+      {{ api.currentLanguage === 'en' ? 'No players were returned for this activity.' : 'لم يتم إرجاع لاعبين لهذا
+      النشاط.' }}
+    </p>
+
+    <form [formGroup]="athleticHeatForm">
+      <div formArrayName="lanes" class="athletic-heat-lanes">
+        <div *ngFor="let lane of athleticHeatLanes.controls; let i = index" [formGroupName]="i"
+          class="athletic-heat-row">
+          <span class="winner-avatar athletic-heat-avatar">
+            <i class="bi bi-person"></i>
+          </span>
+          <span class="winner-name athletic-heat-name" [attr.title]="getAthleticHeatPlayerTitle(i)">
+            {{ getAthleticHeatPlayerTitle(i) }}
+          </span>
+          <ng-container *ngIf="!isAthleticDistanceFieldSport(selectedGameData); else athleticDistanceInputs">
+            <div class="athletic-heat-times">
+              <label class="athletic-time-field">
+                <span class="athletic-time-label">{{ api.currentLanguage === 'en' ? 'MIN' : 'دقيقة' }}</span>
+                <input type="text" class="form-control athletic-time-input" formControlName="min" inputmode="numeric"
+                  pattern="[0-9]*" autocomplete="off" maxlength="2"
+                  (input)="onAthleticHeatTimePartInput(i, 'min', $event)" />
+              </label>
+              <label class="athletic-time-field">
+                <span class="athletic-time-label">{{ api.currentLanguage === 'en' ? 'SC' : 'ثانية' }}</span>
+                <input type="text" class="form-control athletic-time-input" formControlName="sec" inputmode="numeric"
+                  pattern="[0-9]*" autocomplete="off" maxlength="2"
+                  (input)="onAthleticHeatTimePartInput(i, 'sec', $event)" />
+              </label>
+              <label class="athletic-time-field">
+                <span class="athletic-time-label">{{ api.currentLanguage === 'en' ? 'MS' : 'ميلي ثانية' }}</span>
+                <input type="text" class="form-control athletic-time-input" formControlName="ms" inputmode="numeric"
+                  pattern="[0-9]*" autocomplete="off" maxlength="2"
+                  (input)="onAthleticHeatTimePartInput(i, 'ms', $event)" />
+              </label>
+            </div>
+          </ng-container>
+          <ng-template #athleticDistanceInputs>
+            <div class="athletic-heat-times athletic-heat-distance-row">
+              <label class="athletic-time-field">
+                <span class="athletic-time-label">{{ "LEAGUE.ATHLETICS_METERS_ABBR" | translate }}</span>
+                <input type="text" class="form-control athletic-time-input athletic-dist-input" formControlName="distM"
+                  inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"
+                  (input)="onAthleticHeatDistancePartInput(i, 'distM', $event)" />
+              </label>
+              <span class="athletic-dist-colon" aria-hidden="true">:</span>
+              <label class="athletic-time-field">
+                <span class="athletic-time-label">{{ "LEAGUE.ATHLETICS_CM_ABBR" | translate }}</span>
+                <input type="text" class="form-control athletic-time-input athletic-dist-input" formControlName="distCm"
+                  inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2"
+                  (input)="onAthleticHeatDistancePartInput(i, 'distCm', $event)" />
+              </label>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </form>
+
+    <div class="winner-submit-wrap">
+      <button type="button" class="btn winner-submit-btn" [disabled]="!canSubmitAthleticHeat()"
+        (click)="submitAthleticHeatResult()">
+        {{ api.currentLanguage === 'en' ? 'Submit' : 'إرسال' }}
+      </button>
+    </div>
+  </div>
+</ng-template>

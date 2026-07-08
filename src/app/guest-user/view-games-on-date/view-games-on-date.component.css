@@ -1,0 +1,227 @@
+.on_date li {
+    border: 1px solid #01AB9E;
+    background: #fff;
+    margin-bottom: 0;
+}
+
+.on_date .cross_img {
+    position: absolute;
+    right: -9px;
+    top: -7px;
+    cursor: pointer;
+    z-index: 999999;
+}
+
+.team_details h6 {
+    color: black !important;
+}
+
+.on_date li .locationblock {
+    background: #F2FBFA;
+    border-radius: 15px 15px 0 0 !important;
+    width: 100%;
+    border: none;
+    text-align: center;
+    display: flex;
+}
+
+.gamescheduleinfo h6 {
+    font-size: 15px !important;
+}
+
+.gamescheduleinfo p,
+.gamescheduleinfo h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0;
+}
+
+.gamescheduleinfo h6:hover,
+.gamescheduleinfo p:hover {
+    text-decoration: none;
+}
+
+/* Team name expandable styles */
+.gamescheduleinfo h6.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 14px;
+    color: black !important;
+}
+
+.gamescheduleinfo h6.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.gamescheduleinfo h6.clamp.expanded {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: break-word;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 4px;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+}
+
+.gamescheduleinfo h6.clamp .expand-ellipsis {
+    color: rgba(0, 0, 0, 0.5) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline-block !important;
+    margin-left: 2px;
+}
+
+.gamescheduleinfo h6.clamp .expand-ellipsis:hover {
+    color: rgba(0, 0, 0, 0.8) !important;
+    text-decoration: underline !important;
+}
+
+/* School name expandable styles */
+.gamescheduleinfo p.clamp {
+    text-overflow: ellipsis;
+    width: auto;
+    white-space: normal;
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    font-size: 14px;
+    color: #646464;
+}
+
+.gamescheduleinfo p.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+}
+
+.gamescheduleinfo p.clamp.expanded {
+    white-space: normal !important;
+    overflow: visible !important;
+    word-break: break-word;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 4px;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+}
+
+.gamescheduleinfo p.clamp .expand-ellipsis {
+    color: rgba(100, 100, 100, 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline-block !important;
+    margin-left: 2px;
+}
+
+.gamescheduleinfo p.clamp .expand-ellipsis:hover {
+    color: rgba(100, 100, 100, 1) !important;
+    text-decoration: underline !important;
+}
+
+/* Ensure elements are clickable when they contain truncated text */
+.gamescheduleinfo h6.clamp:has(.expand-ellipsis),
+.gamescheduleinfo p.clamp:has(.expand-ellipsis) {
+    cursor: pointer;
+}
+
+/* .on_date .team_details h6 {
+    color: #000;
+} */
+
+.on_date .locationblock p {
+    color: #01AB9E;
+}
+
+.on_date .location-details {
+    margin: 0;
+}
+
+.on_date p {
+    color: #222C89;
+}
+
+.date_on {
+    width: 410px;
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid #01AB9E;
+    max-height: 394px;
+    overflow-y: auto;
+    z-index: 9999;
+    position: relative;
+}
+
+.on_date ul {
+    max-height: 394px;
+    overflow-y: auto;
+    z-index: 9999;
+    position: relative;
+}
+
+.on_date ul:last-child {
+    margin-bottom: 0;
+}
+
+/* Stack player + school vertically; float:left caused the school line to sit beside
+   the name and disappear under an expanded multi-line player name. */
+.on_date .eng_arb {
+    text-align: left;
+    float: none;
+    width: 100%;
+}
+
+.on_date .eng_arb h6,
+.on_date .eng_arb p {
+    text-align: left;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.on_date span img {
+    cursor: pointer;
+    position: relative;
+    top: -11px;
+    right: -12px;
+}
+
+.arb_eng h6,
+.arb_eng p {
+    text-align: right !important;
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.gamescheduleinfo .eng_eng p.clamp.expanded{
+ /* float: right; */
+}
+.gamescheduleinfo .arb_eng p.clamp.expanded{
+    /* float: left; */
+}
+
+:host ::ng-deep.on_date .gamescheduleinfo .team_details .eng_arb .clamp1 {
+    float: unset;
+}

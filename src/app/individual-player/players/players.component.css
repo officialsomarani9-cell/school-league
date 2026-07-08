@@ -1,0 +1,269 @@
+/* Profile view tabs styling - using login user color code */
+.profileview .nav-tabs {
+    gap: 20px;
+}
+
+.profileview .nav-tabs li button:disabled {
+    opacity: 0.4;
+}
+
+.profileview .nav-tabs li button.active {
+    background: rgba(var(--primarycolor));
+    color: rgba(var(--white));
+}
+
+.profileview .nav-tabs li button {
+    background: rgba(var(--white));
+    color: rgba(var(--primarycolor));
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 10px 25px;
+    border: 1px solid rgba(var(--primarycolor));
+    transition: all 0.3s ease;
+}
+
+.profileview .nav-tabs li button:hover:not(.active) {
+    background: rgba(var(--primarycolor), 0.1);
+}
+
+/* My team container styling */
+.my-team .table-responsive {
+    border-radius: 12px;
+    border: 0.5px solid #979797;
+    min-height: 100px;
+}
+
+/* Filter selection styling - matching my-teams component */
+/* .filter_selection {
+    display: flex;
+    align-items: center;
+} */
+    
+.filter_selection .btn_style {
+    position: relative;
+    width: 120px;
+    height: 38px;
+}
+
+/* Sport type button: slightly wider so text stays on one line */
+.myteamfilter .btn_style {
+    width: 150px;
+}
+
+.filter_selection .btn_style button {
+    background: transparent;
+    border: 1px solid rgb(var(--primarycolor));
+    color: rgb(var(--primarycolor));
+    font-size: 14px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    height: 38px;
+    font-weight: 400;
+}
+
+.filter_selection .mat-mdc-select-trigger {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 150px;
+    border-radius: 14px;
+    height: 38px;
+    opacity: 0;
+}
+
+body[dir="rtl"] .filter_selection .mat-mdc-select-trigger {
+    right: 0;
+    left: auto;
+}
+
+/* Ensure filter is positioned correctly on the right side */
+.profileview .row .col-md-3.ml-auto {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.create_myteam .filter_selection .btn_style {
+    margin-left: auto;
+}
+
+body[dir="rtl"] .create_myteam .filter_selection .btn_style {
+    margin-right: auto;
+    margin-left: inherit;
+}
+
+/* In filter box header, keep Close button aligned to the left instead of auto-right */
+.filterBox .filter_selection .btn_style {
+    margin-left: 0;
+}
+
+body[dir="rtl"] .filterBox .filter_selection .btn_style {
+    margin-right: 0;
+}
+
+/* Action button styling with user color */
+.player_titleleagues button {
+    background: rgba(var(--primarycolor)) !important;
+    color: rgba(var(--white)) !important;
+    border: 1px solid rgba(var(--primarycolor)) !important;
+}
+
+.player_titleleagues button:hover {
+    background: rgba(var(--primarycolor), 0.9) !important;
+    border-color: rgba(var(--primarycolor), 0.9) !important;
+}
+
+/* Make the add player icon white */
+.add-player-btn .add-player-icon {
+    filter: brightness(0) invert(1);
+}
+
+/* Breadcrumb styling */
+.breadcrumb-item a.text-primary {
+    color: rgba(var(--primarycolor)) !important;
+}
+
+.breadcrumb-item.active {
+    color: rgba(var(--textsecondary, 1, 171, 158)) !important;
+}
+
+/* Back button styling */
+.dashb-btn {
+    color: rgba(var(--primarycolor));
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.dashb-btn:hover {
+    color: rgba(var(--primarycolor), 0.8);
+    text-decoration: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .profileview .nav-tabs {
+        gap: 10px;
+    }
+
+    .profileview .nav-tabs li button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+
+/* Legacy table styles - kept for compatibility */
+.player_teams table thead th{
+    padding: 20px 10px !important;
+    font-family: "CircularStd" !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: rgba(var(--black));
+}
+.player_teams .table-responsive table{
+    margin-bottom: 0;
+}
+.player_teams .table-responsive {
+    border-radius: 12px;
+    border: 0.5px solid #979797;
+    width: 100%;
+    overflow-x: auto;
+}
+.player_teams .table-responsive table {
+    width: 100%;
+    table-layout: auto;
+}
+.player_teams table thead{
+    padding: 20px !important;
+}
+.player_teams table td p{
+    margin-bottom: 0;
+}
+.player_teams table td,
+.player_teams table th{
+    min-width: 110px;
+    font-size: 14px;
+    padding: 14px 10px;
+}
+.player_teams table td:nth-child(1),
+.player_teams table th:nth-child(1){
+    min-width: 70px;width: 70px;
+}
+
+/* Arabic (RTL): table covers full space and text aligns right */
+body[dir="rtl"] .player_teams .table-responsive {
+    width: 100%;
+}
+body[dir="rtl"] .player_teams .table-responsive table {
+    width: 100%;
+}
+body[dir="rtl"] .player_teams table th,
+body[dir="rtl"] .player_teams table td {
+    text-align: right;
+}
+body[dir="rtl"] .player_teams table th.text-center,
+body[dir="rtl"] .player_teams table td.text-center {
+    text-align: center;
+}
+body[dir="rtl"] .player_teams .player-name-cell .d-flex {
+    justify-content: flex-end;
+}
+body[dir="rtl"] .player_teams .player-name-link {
+    text-align: right;
+}
+#dropdown-animated{
+    min-width: auto
+}
+
+/* Player name link (expanded detail – like football My Team) */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Player name cell – allow long names to wrap to next row */
+.player_teams .player-name-cell {
+  max-width: 200px;
+  min-width: 120px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  vertical-align: top;
+}
+
+.player_teams .player-name-link {
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  display: inline;
+}
+
+/* Remove extra spacing below player table */
+.btm-line.my-team {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.btm-line.my-team .pagi-position.report {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 991px) {
+    .profileview .nav-tabs {
+        gap: 10px;
+    }
+
+    .profileview .nav-tabs li button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}
+

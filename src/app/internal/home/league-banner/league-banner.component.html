@@ -1,0 +1,176 @@
+<div class="trofy_top" *ngIf="leagueData?.routeLeagueType">
+  <i>
+    <img src="assets/images/{{sportType}}/img_1.png" alt="" *ngIf="leagueData?.routeLeagueType == 'generalLeague'" />
+    <img src="assets/images/{{sportType}}/img_2.png" alt="" *ngIf="leagueData?.routeLeagueType == 'regionalLeague'" />
+    <img src="assets/images/{{sportType}}/img_3.png" alt="" *ngIf="leagueData?.routeLeagueType == 'eliteLeague'" />
+  </i>
+</div>
+<div class="text-center py-5 home_edu_level position-relative overflow-hidden" *ngIf="leagueData?._id">
+
+  <div class="row align-items-center justify-content-between no-gutters mb-3">
+
+    <div class="col-12">
+      <h3 class="text-white" *ngIf="leagueData?.leagueType == 'home'">{{leagueData?.name ? leagueData?.name : '-'}} -
+        {{leagueData?.gender == 'boy' ? ('REGISTER.BOY_PLAYER' | translate) : ('REGISTER.GIRL_PLAYER' | translate) }}
+      </h3>
+
+      <h3 class="text-white" *ngIf="leagueData?.name">{{leagueData?.name ? leagueData?.name : ''}}</h3>
+      <h6 class="text-white" *ngIf="leagueData?.eduAdminInfo">
+        <p class="d-flex align-items-center justify-content-lg-center justify-content-start" style="cursor: pointer;" (click)="userRole === 'play_ground_co' && onFieldLocationClick()"><i class="d-flex">
+            <img src="../../../assets/images/ic_post_location.svg" alt="" class="" /></i>
+          <span class="mx-2">{{ api.currentLanguage == 'en' ? leagueData?.eduAdminInfo?.en :
+            leagueData?.eduAdminInfo?.ar}}</span>
+        </p>
+      </h6>
+      <h6 class="text-white" *ngIf="shouldShowSubEduAdminBannerLine()">
+        {{ api.currentLanguage == 'en' ? leagueData?.subEduAdminInfo?.en :
+        leagueData?.subEduAdminInfo?.ar}}
+      </h6>
+      <h6 class="text-white" *ngIf="leagueData?.officeInfo">
+        {{ api.currentLanguage == 'en' ? leagueData?.officeInfo?.en :
+        leagueData?.officeInfo?.ar}}
+      </h6>
+
+      <h6 class="text-white" *ngIf="leagueData?.educationLevelMaleInfo && leagueData?.gender == 'boy'">
+        {{ api.currentLanguage == 'en' ? leagueData?.educationLevelMaleInfo?.admin_en :
+        leagueData?.educationLevelMaleInfo?.admin_ar}}
+      </h6>
+      <h6 class="text-white" *ngIf="leagueData?.educationLevelFemaleInfo && leagueData?.gender == 'girl'">
+        {{ api.currentLanguage == 'en' ? leagueData?.educationLevelFemaleInfo?.admin_en :
+        leagueData?.educationLevelFemaleInfo?.admin_ar}}
+      </h6>
+      <h6></h6>
+    </div>
+    <div class="col-9">
+
+      <div class="row align-items-start justify-content-center mx-0">
+        <div class="col-lg-6 col-12">
+          <ul class="list-style-none col-lg-8 col-6 text-white text-left mb-0">
+
+            <li>
+              <div claas="col-12">
+                <label>{{'LEAGUE.LEAGUE_START_DATE' | translate}}</label>
+                <p>{{leagueData?.startDate ? (leagueData?.startDate | date :'dd-MMM-yyyy') : ('LEAGUE.NOT_SPECIFIED' |
+                  translate)}}</p>
+              </div>
+            </li>
+
+            <li>
+              <div claas="col-12">
+                <label>{{'LEAGUE.LEAGUE_END_DATE' | translate}}</label>
+                <p>{{leagueData?.endDate ? (leagueData?.endDate | date :'dd-MMM-yyyy') : ('LEAGUE.NOT_SPECIFIED' |
+                  translate)}}</p>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+        <div class="col-lg-6 col-12 align-items-center justify-content-lg-center">
+          <ul class="list-style-none col-lg-8 col-6 text-white text-lg-center mb-0 text-left">
+            <!-- <li>
+              <div claas="col-12">
+                <label>Age Group</label>
+                <p>15 yrs</p>
+              </div>
+            </li> -->
+
+            <li>
+              <!-- <div claas="col-12">
+                <p class="d-flex align-items-center justify-content-lg-center justify-content-start"><i class="d-flex">
+                    <img src="../../../assets/images/ic_post_location.svg" alt="" class="" /></i>
+                  <span class="mx-2">{{ api.constants.version == 'v2' ? (api.currentLanguage == 'en' ? leagueData?.subEduAdminInfo?.en :
+                    leagueData?.subEduAdminInfo?.ar) : (api.currentLanguage == 'en' ? leagueData?.cityInfo?.en :
+                    leagueData?.cityInfo?.ar)}}</span>
+                </p>
+              </div> -->
+            </li>
+
+            <li *ngIf="leagueData?.fieldInfo && userRole == 'play_ground_co'">
+              <div claas="col-12">
+                <p
+                  class="d-flex  align-items-start justify-content-center cursor-pointer"
+                  (click)="onFieldLocationClick()">
+                  <i class="d-flex" style="margin-top:6px;" *ngIf="leagueData?.fieldInfo?.en || leagueData?.fieldInfo?.ar">
+                    <img src="../../../assets/images/field_name.svg" alt="" class="" />
+                  </i>
+                  <span class="mx-2">
+                    <ng-container *ngIf="leagueData?.fieldInfo; else profileFieldName">
+                      {{ api.currentLanguage == 'en' ? leagueData?.fieldInfo?.en : leagueData?.fieldInfo?.ar }}
+                    </ng-container>
+                    <ng-template #profileFieldName>
+                      {{ api.currentLanguage == 'en' ? details?.en : details?.ar }}
+                    </ng-template>
+                  </span>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="offset-xl-1 col-lg-2 col-3 right-content">
+      <div class=" ">
+        <ul class="list-style-none col-12 text-white text-right mb-0 pr-0">
+          <li *ngIf="api.constants.version != 'v2'">
+            <div claas="col-12">
+              <label>{{'LEAGUE.REGIONS' | translate}}</label>
+              <p>{{leagueData?.region || '0'}}</p>
+            </div>
+          </li>
+          <li>
+            <div claas="col-12">
+              <label>{{'LEAGUE.PARTICIPATED_SCHOOLS' | translate}}</label>
+              <p>{{leagueData?.noOfSchools ? leagueData?.noOfSchools : '0' }}</p>
+            </div>
+          </li>
+          <li>
+            <div claas="col-12">
+              <label>{{'LEAGUE.PARTICIPATED_TEAMS' | translate}}</label>
+              <p>{{leagueData?.noOfJoinedTeams ? leagueData?.noOfJoinedTeams : 0}}</p>
+            </div>
+          </li>
+          <li>
+            <div claas="col-12">
+              <label>{{'LEAGUE.PARTICIPATED_PLAYERS' | translate}}</label>
+              <p>{{leagueData?.noOfPlayers ? leagueData?.noOfPlayers : 0}}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer_onboard position-absolute">
+    <!-- <app-footer> -->
+    <footer>
+      <img src="{{leagueData?.sponsors[0]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length != 2">
+      <img src="{{leagueData?.sponsors[1]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length > 2">
+      <img src="assets/images/footer_logo.png" alt="">
+      <img src="assets/images/footer_logo1.png" alt="">
+      <img src="assets/images/footer_logo2.png" alt="" *ngIf="sportType === 'football'">
+      <img src="assets/images/footer_logo3.png" alt="" *ngIf="sportType !== 'football'">
+      <img src="{{leagueData?.sponsors[1]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length == 2">
+      <img src="{{leagueData?.sponsors[2]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length >= 3">
+      <img src="{{leagueData?.sponsors[3]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length >= 4">
+      <img src="{{leagueData?.sponsors[4]?.thumbnail}}"
+        *ngIf="leagueData?.sponsors?.length > 0 && leagueData?.sponsors?.length == 5">
+    </footer>
+    <!-- </app-footer> -->
+  </div>
+
+</div>
+<div class="text-center py-5 bg-white position-relative overflow-hidden not-registered" style="border-radius: 12px;"
+  *ngIf="!leagueData?._id">
+  <div class="col-lg-7 col-12 mx-auto">
+    <div class="row align-items-center justify-content-between no-gutters flex-column mb-3 notregistered">
+      <figure class="mb-0">
+        <img src="assets/images/{{sportType}}/ball.svg" alt="" />
+      </figure>
+      <p>{{'LEAGUE.NO_MATCHES_LEAGUE' | translate}}</p>
+    </div>
+  </div>
+</div>

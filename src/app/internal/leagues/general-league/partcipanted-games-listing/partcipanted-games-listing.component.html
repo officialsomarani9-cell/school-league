@@ -1,0 +1,87 @@
+<div class="dashb-main">
+  <div class="container-fluid btm-line my-team">
+
+    <nav aria-label="breadcrumb" class="bg-transparent">
+      <ol class="breadcrumb bg-transparent px-0 pb-4 mb-0">
+        <li class="breadcrumb-item"><a class="text-primary" (click)="api.goBack()">{{'REGISTER.FINANCIAL_DETAILS' |
+            translate}} </a></li>
+        <li class="breadcrumb-item active text-secondary">{{'LEAGUE.PARTICIPATED_GAMES' | translate}}</li>
+
+      </ol>
+    </nav>
+    <div class="table-responsive">
+      <table class="table">
+        <thead class="bg-gradient">
+          <tr>
+            <th>#</th>
+            <th>{{'LEAGUE.LEAGUE_NAME' | translate}}</th>
+            <th class="text-center">{{'LEAGUE.TOURNAMNENT' | translate}}</th>
+            <th class="text-center">{{'REGISTER.GAME_START_DATE' | translate}}</th>
+            <th class="text-center">{{'REGISTER.GAME_TIME' | translate}}</th>
+            <th class="text-center">{{'REGISTER.ATTENDANCE_STATUS' | translate}}</th>
+            <th class="text-center">{{'REGISTER.CHECKED_IN' | translate}}</th>
+            <th class="text-center">{{'REGISTER.CHECKED_OUT' | translate}}</th>
+            <th class="text-center">{{'REGISTER.LEAGUE_STATUS' | translate}}</th>
+            <th class="text-center">
+              {{ "REGISTER.FIXED_AMOUNT" | translate }}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let member of myModel.allData; let i = index">
+            <td>{{ (myModel.currentPage - 1) * 10 + i + 1 }}.</td>
+            <td> <img src="assets/images/{{sportType}}/ball.svg" alt="" class="mr-2" width="16" height="16"><a
+                (click)="gotoLeague(member)">{{member?.leagueName || '--'}}</a></td>
+            <td class="text-center">{{member?.tournament || '--'}}</td>
+            <td class="text-center">{{member?.gameDate ?( member?.gameDate | date) :'--' }}</td>
+            <td class="text-center">{{member?.gameTime ? (member?.gameTime | date:'shortTime'):'--' }}</td>
+            <td class="text-center">{{ member?.attendanceStatus ? member?.attendanceStatus == 'Present' ? ('LEAGUE.PRESENT' | translate) : member?.attendanceStatus == 'Absent' ? ('LEAGUE.ABSENT' | translate) : ('LEAGUE.PENDING' | translate) : '--' }}</td>
+            <td class="text-center">{{member?.checkedInDateTime ? (member?.checkedInDateTime | date: 'MMM d, y, hh:mm
+              a') : '--'}}</td>
+            <td class="text-center">{{member?.checkedOutDateTime ? (member?.checkedOutDateTime | date: 'MMM d, y, hh:mm
+              a') : '--'}}</td>
+            <td class="text-center">
+              <span *ngIf="member?.leagueStatus == 'Ongoing'">{{
+                "LEAGUE.ONGOING" | translate
+                }}</span>
+              <span *ngIf="member?.leagueStatus == 'Past'">{{
+                "LEAGUE.ENDED" | translate
+                }}</span>
+              <span *ngIf="member?.leagueStatus == 'Upcoming'">{{
+                "LEAGUE.UPCOMING" | translate
+                }}</span>
+              <span *ngIf="member?.leagueStatus == 'Cancelled'">{{
+                "LEAGUE.CANCELLED" | translate
+                }}</span>
+              <span *ngIf="member?.leagueStatus == 'Completed'">{{
+                "LEAGUE.COMPLETED" | translate
+                }}</span>
+            </td>
+            <td class="text-center">
+                {{
+                (member?.fixedAmount | number) || '--'
+                }} SAR
+              </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row pagi-position report" *ngIf="myModel?.allData?.length">
+      <div class="col-lg-4 showing-text">
+        {{ "LEAGUE.SHOWING" | translate }} {{ (myModel.currentPage - 1) * 10 + 1
+        }} {{ "LEAGUE.TO" | translate }}
+        {{ (myModel.currentPage - 1) * 10 + myModel.allData.length }} {{
+        "LEAGUE.OF" | translate }}
+        {{ myModel.totalItems }} {{ "LEAGUE.RECORDS" | translate }}
+      </div>
+      <div class="col-lg-8">
+        <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)" [boundaryLinks]="true"
+          [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+        </pagination>
+      </div>
+    </div>
+  </div>
+</div>

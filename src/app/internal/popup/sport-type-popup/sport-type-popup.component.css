@@ -1,0 +1,23 @@
+.rounded-0 {
+    border-radius: 0 !important;
+}
+
+.text-18 {
+    font-size: 18px;
+}
+
+.my_account_manager .mat-stepper-horizontal-line {
+    display: none;
+}
+
+.my_account_manager .mat-horizontal-stepper-header-container {
+    justify-content: center;
+}
+
+.my_account_manager .mat-horizontal-content-container {
+    padding: 0;
+}
+
+.my_account_manager .mat-step-icon.mat-step-icon-state-number.mat-step-icon-selected {
+    background-color: #01ab9e !important;
+}

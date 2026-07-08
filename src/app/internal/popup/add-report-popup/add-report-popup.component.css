@@ -1,0 +1,1003 @@
+.option-modal {
+    position: relative;
+}
+
+.option-modal.scout-right-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 520px;
+    max-width: 46vw;
+    height: 100vh;
+    margin-left: auto;
+    background: #fff;
+    border-radius: 0;
+    z-index: 1060;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+}
+
+::ng-deep body[dir="rtl"] .option-modal.scout-right-panel {
+    left: 0;
+    right: unset;
+}
+
+.option-modal.scout-right-panel .modal-header.game_schedule_info {
+    padding-top: 10px !important;
+}
+
+.option-modal.scout-right-panel .scout-form-body {
+    max-height: calc(100vh - 48px);
+}
+
+.viewDetail_profile.location_field .modal-header {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    font-family: CircularStd !important;
+}
+
+.modal-header.game_schedule_info {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+.location_field.viewDetail_profile {
+    border-radius: 12px;
+}
+
+.viewDetail_profile {
+    /* background: url(../../../../assets/images/player_bg.png) no-repeat center; */
+    /* background-size: cover; */
+    /* border: 2px solid #a0a0a0; */
+}
+
+.viewDetail_profile .game_schedule_info li {
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 10px;
+    /* background: #fff !important; */
+    width: 98%;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.team_details .viewDetail_profile{
+ background: rgb(var(--primarycolor));
+ color: #fff;
+}
+.viewDetail_profile .game_schedule_info li span h5 {
+    color: #1C1C1C !important;
+    font-size: 14px !important;
+}
+
+.viewDetail_profile .game_schedule_info li span p {
+    color: #808080 !important;
+    font-size: 12px !important;
+}
+
+
+.cross_icon_img {
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.cross_icon_img:hover {
+    opacity: 0.7;
+}
+
+/* Delete Button Styling */
+button[style*="background-color: #dc3545"]:hover {
+    background-color: #c82333 !important;
+    transition: background-color 0.3s ease;
+}
+
+.scout-form-body {
+    max-height: 82vh;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.scout-form-container {
+    padding: 4px 14px 20px 14px !important;
+}
+
+.scout-form-title {
+    font-size: 36px;
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+.scout-header-space {
+    margin-top: 4px;
+    margin-bottom: 12px !important;
+}
+
+.scout-match-header {
+    background: #f3f4fa;
+    border-radius: 14px;
+    padding: 14px 12px;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.match-teams-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.team-side {
+    text-align: center;
+    color: #3846a8;
+}
+
+.team-school {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.team-name {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.score-center {
+    font-size: 52px;
+    font-weight: 700;
+    color: #24338a;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.scout-match-header .age-category {
+    font-size: 13px;
+    color: #24338a;
+    font-weight: 600;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.scout-section {
+    border-top: 1px solid #ececf2;
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+.scout-fields-locked {
+    opacity: 0.72;
+    filter: blur(0.6px);
+    pointer-events: none;
+    user-select: none;
+    background-color: rgba(245, 245, 247, 0.65);
+    border-radius: 12px;
+    transition: opacity 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.scout-match-card.scout-fields-locked {
+    background-color: #ececef;
+}
+
+.scout-first-section {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.section-title {
+    font-size: 16px !important;
+    color: #1f1f1f !important;
+    margin-bottom: 12px !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+}
+
+.scout-form-container label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #313131;
+    display: block;
+    text-align: left;
+}
+
+.scout-form-container .form-control {
+    border-radius: 11px;
+    min-height: 48px;
+    margin-bottom: 12px;
+    border: 1px solid #e2e3ea;
+    box-shadow: none !important;
+    font-size: 14px;
+    padding: 10px 14px;
+}
+
+.scout-form-container select.scout-select {
+    pointer-events: auto;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235C5D5F' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
+    padding-right: 36px;
+    position: relative;
+    z-index: 2;
+}
+
+body[dir="rtl"] .scout-form-container select.scout-select {
+    background-position: left 14px center;
+    padding-right: 14px;
+    padding-left: 36px;
+}
+
+.scout-form-container select.scout-select:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+    background-color: #f5f5f7;
+}
+
+.scout-match-card {
+    background: #f3f4fa;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.card-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.card-row:last-child {
+    margin-bottom: 0;
+}
+
+.card-row span:first-child {
+    color: #7a7a86;
+}
+
+.card-row span:last-child {
+    color: #24338a;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.age-category-input {
+    max-width: 160px;
+    min-height: 34px !important;
+    margin-bottom: 0 !important;
+    text-align: right;
+    padding: 6px 10px !important;
+}
+
+.foot-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.foot-btn {
+    flex: 1;
+    border: 1px solid #dfe0e8;
+    border-radius: 12px;
+    min-height: 46px;
+    background: #fff;
+    color: #767676;
+    font-weight: 600;
+}
+
+.foot-btn.active {
+    background: rgb(var(--primarycolor));
+    color: #fff;
+    border-color: rgb(var(--primarycolor));
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rating-input {
+    width: 52px;
+    flex: 0 0 52px;
+    border: 0;
+    outline: 0;
+    text-align: center;
+    font-size: 16px;
+    color: #4f4f59;
+    font-weight: 600;
+    background: transparent;
+}
+
+.rating-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 122px;
+    height: 42px;
+    border: 1px solid #dfe0e8;
+    border-radius: 12px;
+    background: #fff;
+    padding: 0 12px;
+}
+
+.rating-input::-webkit-outer-spin-button,
+.rating-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.rating-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.rating-total {
+    min-width: 34px;
+    text-align: right;
+    font-size: 18px;
+    color: #8b8b95;
+    font-weight: 600;
+}
+
+textarea.form-control {
+    min-height: 78px !important;
+    resize: none;
+}
+
+.scout-entry-block {
+    border: 1px solid #e8e9f0;
+    border-radius: 12px;
+    padding: 14px 14px 4px;
+    margin-bottom: 16px;
+    background: #fafbfe;
+}
+
+.scout-entry-block.scout-first-section {
+    border-top: 0;
+    margin-top: 0;
+    padding-top: 0;
+    background: transparent;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 1px solid #ececf2;
+}
+
+.scout-entry-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.scout-entry-header .section-title {
+    flex: 1;
+}
+
+.entry-index {
+    font-weight: 500;
+    color: #7a7a86;
+    font-size: 14px;
+}
+
+.scout-entry-remove-btn {
+    flex-shrink: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    padding: 4px 10px;
+}
+
+.scout-entry-performance {
+    border-top: 1px solid #ececf2;
+    padding-top: 14px;
+    margin-top: 8px;
+}
+
+.scout-section-numbered {
+    background: #fff;
+    border: 1px solid #e8e9f0;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.scout-entry-block .scout-section-numbered {
+    background: #fff;
+}
+
+.scout-performance-group {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #f0f1f6;
+}
+
+.scout-performance-group:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.scout-performance-group .scout-notes-field {
+    margin-bottom: 0;
+}
+
+.scout-performance-group .scout-notes-field label {
+    margin-top: 10px;
+}
+
+.scout-performance-group .scout-notes-field textarea.form-control {
+    margin-bottom: 0;
+}
+
+.scout-general-notes-section {
+    margin-bottom: 8px;
+}
+
+.scout-player-info-section {
+    margin-top: 8px;
+}
+
+.scout-add-entry-row {
+    margin: 8px 0 16px;
+}
+
+.scout-add-entry-btn {
+    width: 100%;
+    border-radius: 10px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.scout-required {
+    color: #dc3545;
+    margin-left: 2px;
+    font-weight: 600;
+}
+
+.scout-form-container .scout-field-invalid-group select.scout-select,
+.scout-form-container .form-control.scout-field-invalid,
+.scout-form-container select.scout-select.scout-field-invalid,
+.scout-form-container textarea.scout-field-invalid,
+.scout-form-container .scout-date-input-wrap.scout-field-invalid .scout-date-input {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
+}
+
+.scout-form-container .scout-player-select-wrap.outline_players .mat-form-field {
+    margin-bottom: 0 !important;
+    width: 100%;
+}
+
+.scout-form-container .scout-player-select-wrap.outline_players .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.scout-form-container .scout-player-select-wrap.outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+}
+
+.scout-form-container .scout-player-select-wrap.outline_players .mat-form-field-flex {
+    min-height: 38px;
+    align-items: center;
+}
+
+.scout-form-container .scout-player-select.scout-field-invalid ::ng-deep .mat-form-field-outline,
+.scout-form-container .scout-player-select.scout-field-invalid ::ng-deep .mat-form-field-outline-thick {
+    color: #dc3545 !important;
+}
+
+.scout-form-container .scout-player-select.scout-field-invalid ::ng-deep .mat-form-field-flex {
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
+}
+
+.scout-form-container .rating-pill.scout-field-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
+}
+
+.scout-form-container .foot-buttons.scout-field-invalid {
+    outline: 1px solid #dc3545;
+    outline-offset: 2px;
+    border-radius: 12px;
+}
+
+.scout-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 4px;
+}
+
+.scout-actions .btn {
+    min-width: 120px;
+    border-radius: 10px;
+    height: 42px;
+}
+
+.scout-match-info-fields .scout-result-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scout-match-info-fields .scout-result-row.scout-field-invalid .form-control {
+    border-color: #dc3545 !important;
+}
+
+.scout-match-info-fields .scout-result-team-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.scout-match-info-fields .scout-result-team-label {
+    display: block;
+    width: 100%;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    text-align: start;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.scout-readonly-field,
+.scout-form-container input.scout-readonly-field[readonly],
+.scout-form-container input.scout-readonly-field:disabled,
+.scout-form-container select.scout-select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.scout-form-container input.scout-readonly-field[readonly],
+.scout-form-container input.scout-readonly-field:disabled {
+    pointer-events: none;
+}
+
+/* Scouter elite football — Arabic RTL */
+.scout-form-container.scout-form-rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl .section-title,
+.scout-form-container.scout-form-rtl label,
+.scout-form-container.scout-form-rtl .scout-form-title {
+    text-align: right !important;
+}
+
+.scout-form-container.scout-form-rtl .form-control,
+.scout-form-container.scout-form-rtl textarea.form-control {
+    text-align: right;
+    direction: rtl;
+}
+
+.scout-date-input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.scout-date-input-wrap .scout-date-input {
+    width: 100%;
+}
+
+.scout-date-input-wrap:not(.has-value):not(:focus-within) .scout-date-input::-webkit-datetime-edit {
+    color: transparent;
+}
+
+.scout-date-input-wrap:not(.has-value):not(:focus-within) .scout-date-input::-webkit-datetime-edit-fields-wrapper {
+    opacity: 0;
+}
+
+.scout-date-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: #9aa0a6;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.scout-date-input-wrap:focus-within .scout-date-placeholder,
+.scout-date-input-wrap.has-value .scout-date-placeholder {
+    display: none;
+}
+
+.scout-date-input-wrap.scout-field-invalid .scout-date-input {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
+}
+
+.scout-form-container.scout-form-rtl .scout-date-placeholder {
+    left: auto;
+    right: 14px;
+}
+
+.scout-form-container.scout-form-rtl input[type="date"].form-control,
+.scout-form-container.scout-form-rtl .scout-date-input {
+    direction: ltr;
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl input::placeholder,
+.scout-form-container.scout-form-rtl textarea::placeholder {
+    text-align: right;
+    direction: rtl;
+}
+
+.scout-form-container.scout-form-rtl select.scout-select {
+    background-position: left 14px center;
+    padding-right: 14px;
+    padding-left: 36px;
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl .rating-row {
+    flex-direction: row-reverse;
+}
+
+::ng-deep body[dir="rtl"] .scout-form-container.scout-form-rtl .scout-performance-group .rating-row {
+    flex-direction: row;
+}
+
+.scout-form-container.scout-form-rtl .rating-row label {
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl .rating-input {
+    text-align: center;
+    direction: ltr;
+}
+
+.scout-form-container.scout-form-rtl .card-row {
+    flex-direction: row-reverse;
+}
+
+::ng-deep body[dir="rtl"] .scout-form-container.scout-form-rtl .form-group .card-row {
+    flex-direction: row;
+}
+
+.scout-form-container.scout-form-rtl .card-row span:first-child {
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl .card-row span:last-child {
+    text-align: left;
+}
+
+.scout-form-container.scout-form-rtl .scout-match-info-fields .scout-result-row .form-control {
+    direction: ltr;
+    text-align: start;
+}
+
+.scout-form-container.scout-form-rtl .foot-buttons {
+    flex-direction: row-reverse;
+}
+
+.scout-form-container.scout-form-rtl .scout-entry-header {
+    flex-direction: row-reverse;
+}
+
+::ng-deep body[dir="rtl"] .scout-form-container.scout-form-rtl .scout-entry-block .scout-entry-header {
+    flex-direction: row;
+}
+
+.scout-form-container.scout-form-rtl .scout-required {
+    margin-left: 0;
+    margin-right: 2px;
+}
+
+.scout-form-container.scout-form-rtl .match-teams-row {
+    direction: rtl;
+}
+
+.scout-form-container.scout-form-rtl .scout-match-header .age-category {
+    text-align: center;
+}
+
+.scout-actions.scout-actions-rtl {
+    flex-direction: row-reverse;
+}
+
+.scout-form-container.scout-form-rtl .foot-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.rating-pill-scouter {
+    min-width: 100px;
+}
+
+.rating-input-scouter {
+    width: 80px;
+    flex: 1 1 auto;
+    min-width: 80px;
+}
+
+.rating-input-scouter::placeholder {
+    color: #8b8b95;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+@media (max-width: 991px) {
+    .option-modal.scout-right-panel {
+        width: 100vw;
+        max-width: 100vw;
+    }
+}
+
+/* Scouter elite football — read-only view report */
+.scout-view-report {
+    padding-bottom: 8px;
+}
+
+.scout-view-card {
+    background: #fff;
+    border: 1px solid #d8dce3;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+}
+
+.scout-view-section-title {
+    color: #1a3d7a;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.scout-view-subsection-title {
+    color: #1a3d7a;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 14px 0 10px;
+}
+
+.scout-view-matchup {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.scout-view-match-card .scout-view-matchup {
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: nowrap;
+}
+
+.scout-view-team-name {
+    color: #1f1f1f;
+    text-align: center;
+    word-break: break-word;
+}
+
+.scout-view-vs {
+    color: #8b8b95;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.scout-view-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eceef2;
+}
+
+.scout-view-row:last-child {
+    border-bottom: 0;
+}
+
+.scout-view-label {
+    color: #1f1f1f;
+    font-weight: 700;
+    font-size: 14px;
+    flex: 1 1 45%;
+    text-align: start;
+}
+
+.scout-view-value {
+    color: #1f1f1f;
+    font-size: 14px;
+    flex: 1 1 45%;
+    text-align: end;
+    word-break: break-word;
+}
+
+.scout-view-players-banner {
+    background: #eef4fc;
+    border-left: 4px solid #1a3d7a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    color: #1a3d7a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.scout-form-container.scout-form-rtl .scout-view-players-banner {
+    border-left: 0;
+    border-right: 4px solid #1a3d7a;
+}
+
+.scout-view-player-card {
+    margin-bottom: 18px;
+}
+
+.scout-view-player-accordion {
+    border: 1px solid #e6e8ef;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.scout-view-player-accordion.is-expanded {
+    border-color: #cfd6e6;
+}
+
+.scout-view-player-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: #f7f8fc;
+    border: 0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.scout-view-player-toggle:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(26, 61, 122, 0.25);
+}
+
+.scout-view-player-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.scout-view-player-panel {
+    padding: 12px 16px 16px;
+    border-top: 1px solid #e6e8ef;
+}
+
+.scout-view-arrow {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid #1a3d7a;
+    border-bottom: 2px solid #1a3d7a;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+    margin-inline-start: 12px;
+}
+
+.scout-view-arrow.is-open {
+    transform: rotate(-135deg);
+}
+
+.scout-view-player-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.scout-view-player-index {
+    color: #1a3d7a;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: start;
+    word-break: break-word;
+}
+
+.scout-form-container.scout-form-rtl .scout-view-player-index {
+    text-align: right;
+}
+
+.scout-view-player-badge {
+    background: #1a3d7a;
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.scout-view-player-name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f1f1f;
+    margin: 0 0 4px;
+}
+
+.scout-view-player-subtitle {
+    color: #8b8b95;
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.scout-view-section-card {
+    margin-top: 10px;
+}
+
+.scout-actions.scout-actions-view {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.scout-actions.scout-actions-view .scout-view-btn-outline,
+.scout-actions.scout-actions-view .scout-view-btn-edit,
+.scout-actions.scout-actions-view .scout-view-btn-delete {
+    margin: 0;
+    border-radius: 10px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.scout-view-btn-edit {
+    background-color: #00a896;
+    border-color: #00a896;
+}
+
+.scout-view-btn-edit:hover,
+.scout-view-btn-edit:focus {
+    background-color: #008f7f;
+    border-color: #008f7f;
+}
+
+.scout-view-btn-delete {
+    color: #dc3545;
+    border-color: #dc3545;
+    background: #fff;
+}
+
+.scout-form-container.scout-form-rtl .scout-view-label {
+    text-align: right;
+}
+
+.scout-form-container.scout-form-rtl .scout-view-value {
+    text-align: left;
+}

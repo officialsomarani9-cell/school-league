@@ -1,0 +1,549 @@
+footer {
+    display: flex;
+    gap: 40px;
+    bottom: 0;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    left: 50%;
+}
+
+.school_tour {
+    max-width: 560px;
+    width: 100%;
+    margin: 0px auto;
+    /* height: calc(100vh - 130px); */
+    /* align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    display: flex; */
+}
+
+.school_tour h4 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.school_tour h5 {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.school_tour h5 span {
+    color: #7BF74F;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.school_tour p {
+    font-size: 16px;
+    font-weight: 450;
+    padding-top: 6px;
+}
+
+.school_tour hr {
+    border: 1px solid rgba(var(--white), 0.10);
+    margin: 10px 0;
+}
+
+.partti_logo img {
+    position: absolute;
+    left: 50%;
+    top: -6px;
+    transform: translate(-50%, -50%);
+    background: rgba(var(--white));
+    border-radius: 50%;
+    padding: 5px 11px;
+    width: 45px;
+    height: 45px;
+    box-shadow: 0px 0px 10px -1px rgba(0, 0, 0, 0.169);
+    object-fit: contain;
+}
+
+.partti_logo {
+    font-size: 16px;
+    border-radius: 8px;
+    background: rgba(var(--white));
+    padding: 15px 25px;
+    max-width: 350px;
+    width: 100%;
+    min-width: 290px;
+    position: relative;
+    display: inline-block;
+    margin: 0 auto;
+}
+
+a.partti_logo:before {
+    position: absolute;
+    background: rgba(var(--white));
+    background-image: url(../../../assets/images/football_logo.svg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 30px;
+    padding: 15px;
+    content: "";
+    width: 50px;
+    height: 50px;
+    top: -40%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    border-radius: 50%;
+}
+
+.par_logo {
+    font-size: 16px;
+    border-radius: 8px;
+    color: rgba(var(--white));
+    background: rgba(var(--white), 0.10);
+    padding: 5px 25px;
+    max-width: 350px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button_login {
+    /* margin: 100px 0 80px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.item.slick-slide.slick-current .info-text-label {
+    display: block;
+    color: rgba(var(--white));
+    margin-top: 0px;
+    font-size: 12px !important;
+}
+
+.item.slick-slide .info-text-label {
+    display: none;
+}
+
+.info-text {
+    display: none;
+}
+
+.sliderBlock img {
+    max-width: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    height: 55px;
+}
+
+.sliderBlock .slider {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.sliderBlock .slider .slick-list {
+    padding-top: 70px !important;
+    padding-bottom: 70px !important;
+}
+
+.sliderBlock .item {
+    margin: 20px auto;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.sliderBlock .item .image {
+    text-align: center;
+}
+
+.sliderBlock .item .image img {
+    opacity: 0.5;
+    transition: 0.3;
+    transform: scale(1);
+    padding: 5px;
+}
+
+.sliderBlock .item.slick-center {
+    transform: scale(1.2);
+}
+
+.sliderBlock .item.slick-center {
+    transform: scale(1.5);
+    opacity: 1;
+}
+
+.sliderBlock .item.slick-center .image img {
+    opacity: 1;
+}
+
+.onboarding[dataId='football'] {
+    background: url(../../../assets/images/welcome_bg.png) no-repeat bottom;
+    background-size: cover;
+}
+
+.onboarding[dataId='volleyball'] {
+    background: url(../../../assets/images/volleyball_bg.png) no-repeat bottom;
+    background-size: cover;
+}
+
+.onboarding[dataId='athletic'] {
+    background: url(../../../assets/images/athletic_bg.png) no-repeat bottom;
+    background-size: cover;
+}
+
+.onboarding[dataId='handball'] {
+    background: url(../../../assets/images/handball_bg.png) no-repeat bottom;
+    background-size: cover;
+}
+
+.onboarding[dataId='basketball'] {
+    background: url(../../../assets/images/basketball_bg.png) no-repeat bottom;
+    background-size: cover;
+}
+.onboarding[dataId='taekwondo'] {
+    background: url(../../../assets/images/taekwondo_bg.png) no-repeat bottom;
+    background-size: cover;
+    position: relative;
+    z-index: 1;
+}
+.onboarding[dataId='taekwondo']:before {
+    background: linear-gradient(180deg, rgba(188,32,38, 0.5) 23.21%, rgba(var(--black), 0.7) 93.64%);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    content: "";
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.onboarding[dataId='football']+.footer_onboard {
+    background: rgba(58, 58, 120, 0.756);
+}
+
+.onboarding[dataId='volleyball']+.footer_onboard {
+    background: rgba(28, 61, 29, 0.70);
+}
+
+.onboarding[dataId='athletic']+.footer_onboard {
+    background: rgba(115, 65, 48, 0.70);
+}
+
+.onboarding[dataId='handball']+.footer_onboard {
+    background: rgba(140, 131, 50, 0.70);
+}
+
+.onboarding[dataId='basketball']+.footer_onboard {
+    background: rgba(99, 42, 125, 0.70);
+}
+.onboarding[dataId='taekwondo']+.footer_onboard {
+    background: rgba(188, 32, 38, 0.70);
+}
+
+.onboarding[dataId='football'] a.partti_logo {
+    color: rgb(var(--primarycolor));
+}
+
+.onboarding[dataId='volleyball'] a.partti_logo {
+    color: rgb(28, 61, 29);
+}
+
+.onboarding[dataId='athletic'] a.partti_logo {
+    color: rgb(115, 65, 48);
+}
+
+.onboarding[dataId='handball'] a.partti_logo {
+    color: rgb(140, 131, 50);
+}
+
+.onboarding[dataId='basketball'] a.partti_logo {
+    color: rgb(99, 42, 125);
+}
+.onboarding[dataId='taekwondo'] a.partti_logo {
+    color:  #BC2026;
+}
+
+.football.card_football {
+    display: flex !important;
+}
+
+.onboarding[dataId='football'] a.partti_logo:before {
+    background-image: url(../../../assets/images/football/logo.svg);
+}
+
+.onboarding[dataId='volleyball'] a.partti_logo:before {
+    background-image: url(../../../assets/images/volleyball/logo.svg);
+}
+
+.onboarding[dataId='athletic'] a.partti_logo:before {
+    background-image: url(../../../assets/images/athletic/logo.svg);
+}
+
+.onboarding[dataId='handball'] a.partti_logo:before {
+    background-image: url(../../../assets/images/handball/logo.svg);
+}
+
+.onboarding[dataId='basketball'] a.partti_logo:before {
+    background-image: url(../../../assets/images/basketball/logo.svg);
+}
+.onboarding[dataId='taekwondo'] a.partti_logo:before {
+    background-image: url(../../../assets/images/taekwondo/logo.svg);
+}
+
+@media (max-width: 767px){
+    .sliderBlock img {
+       height: 35px;
+    }    
+}
+
+@media (max-width: 420px){
+.item.slick-slide.slick-current .info-text-label{
+    font-size: 9px !important;
+  }
+}
+
+/* Account Activation Modal Styles */
+.account-activation-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+.account-activation-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 24px 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 auto;
+  text-align: center;
+  flex: 1;
+  width: 100%;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0;
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.modal-close-btn:hover {
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+.modal-info-banner {
+  background-color: #d1fae5;
+  color: #065f46;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.modal-info-banner.success {
+  background-color: #10b981;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.modal-form {
+  padding: 24px;
+}
+
+.modal-form-group {
+  margin-bottom: 20px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.modal-input.error {
+  border-color: #ef4444;
+}
+
+.modal-input.error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrapper .modal-input {
+  padding-right: 48px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.password-toggle-btn:hover {
+  color: #374151;
+}
+
+.modal-error {
+  color: #ef4444;
+  font-size: 12px;
+  margin-top: 4px;
+  text-align: left !important;
+  direction: ltr;
+}
+
+body[dir="rtl"] .modal-error,
+body[dir="rtl"] .account-activation-modal .modal-error,
+[dir="rtl"] .modal-error,
+[dir="rtl"] .account-activation-modal .modal-error,
+.rtl-mode .modal-error,
+.rtl-mode .account-activation-modal .modal-error {
+  text-align: right !important;
+  direction: rtl;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.modal-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modal-btn-outline {
+  background: #ffffff;
+  color: #10b981;
+  border: 2px solid #10b981;
+}
+
+.modal-btn-outline:hover:not(:disabled) {
+  background: #f0fdf4;
+}
+
+.modal-btn-primary {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.modal-btn-primary:hover:not(:disabled) {
+  background: #059669;
+}
+
+/* Responsive styles for modal */
+@media (max-width: 768px) {
+  .account-activation-modal {
+    max-width: 100%;
+    margin: 20px;
+  }
+
+  .modal-header-section {
+    padding: 20px 20px 12px 20px;
+  }
+
+  .modal-form {
+    padding: 20px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+  }
+}

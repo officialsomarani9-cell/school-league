@@ -1,0 +1,34 @@
+<!-- <p *ngIf="parentApproval">
+    <img style="height: 20px; width: 20px; background-color: red;" *ngIf="parentApproval?.participationInSchoolLeague == true" src="assets/images/approved.svg" />
+    <img style="height: 20px; width: 20px;" *ngIf="parentApproval?.participationInSchoolLeague == false" src="assets/images/rejected.svg" />
+</p> -->
+
+<ul class="icon-list">
+    <li *ngIf="parentApproval?.participationInSchoolLeague == true">
+        <img style="height: 20px; width: 20px;" title="{{'REGISTER.ALLOW_PARTICIPATION'| translate}}" src="assets/images/{{sportType}}/approved.svg" />
+    </li>
+    <li *ngIf="parentApproval?.participationInSchoolLeague == false">
+        <img style="height: 20px; width: 20px;"  title="{{'REGISTER.DISALLOW_PARTICIPATION'| translate}}" src="assets/images/{{sportType}}/rejected.svg" />
+    </li>
+
+    <li *ngIf="photographeyQuestions?.length > 0 && photographeyQuestions[0]?.webIcon?.length > 0">
+        <ng-container *ngFor="let item of photographeyQuestions[0].webIcon">
+            <ng-container *ngFor="let pq of item | keyvalue">
+            <img style="height: 20px; width: auto;"
+                *ngIf="pq.key === sportType && photographeyQuestions[0]?.en != 'I do not agree to being photographed or to media appearances.'"
+                [src]="pq.value"
+                [title]="api.currentLanguage == 'en' ? photographeyQuestions[0]?.en :  photographeyQuestions[0]?.ar"
+            />
+            </ng-container>
+        </ng-container>
+        <!-- ONLY FOR A NEW QUESTION - ADDED ON 26-NOV-2025 --> 
+        <span *ngIf="photographeyQuestions[0]?.en == 'I do not agree to being photographed or to media appearances.'" [title]="api.currentLanguage == 'en' ? photographeyQuestions[0]?.en :  photographeyQuestions[0]?.ar">{{ 'APPROVALS.NO_FILMING' | translate}}</span>
+    </li>
+    <li *ngIf="parentApproval?.isTravellingAllowed == true">
+        <img style="height: 20px; width: 20px;" src="assets/images/{{sportType}}/allow_travel.svg" title="{{'REGISTER.TRAVELLING' | translate}}" />
+    </li>
+    <li *ngIf="parentApproval?.isTravellingAllowed == false" title="{{'REGISTER.DISALLOW_TRAVELLING' | translate}}">
+        <img style="height: 20px; width: 20px;" src="assets/images/{{sportType}}/no_travel.svg" />
+    </li>
+</ul>
+

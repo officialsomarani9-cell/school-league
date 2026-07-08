@@ -1,0 +1,873 @@
+<div class="option-modal location_field mobile_locationfiels" [ngClass]="{'scout-right-panel': showScoutForm}">
+    <div class="modal-header game_schedule_info">
+        <div class="position-relative col-12 px-0">
+            <button type="button" class="border-0 cross_icon_img" (click)="closeModal()">
+                <i><img src="assets/images/cross_icon_img.svg" alt="" /></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-body" *ngIf="!showScoutForm">
+        <div class="col-12 game_schedule_info completed_list" style="padding: 10px 20px;">
+            <!-- Title Section -->
+            <div class="text-center mb-4">
+                <h6 class="text-black mb-0" style="font-size: 18px; font-weight: 600;">
+                    {{ input == 'view' ? ("REGISTER.VIEW_REPORT" | translate) : ("REGISTER.ADD_REPORT" | translate) }}
+                </h6>
+            </div>
+
+            <!-- Report Options Section -->
+            <div class="team_details mt-4">
+                <!-- Hidden File Inputs -->
+                <input #reportFileInput type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    (change)="onReportFileSelected($event,'Report')" style="display: none;" />
+                <input #scoutReportFileInput type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    (change)="onReportFileSelected($event,'Scout')" style="display: none;" />
+                <input #selaReportFileInput type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    (change)="onReportFileSelected($event,'Sela')" style="display: none;" />
+
+                <ul class="list-unstyled">
+                    <!-- Report - Upload or Download/Delete based on state (technical_co) -->
+                    <li class="viewDetail_profile game_schedule_info report-option-item"
+                        *ngIf="!isScouterEliteFootballMatchContext() && !isSelaCoRole() && ( (!shouldShowOnlyDownload() || shouldShowDownloadDelete('Report')) || (isSelaRegTechCoRole() && matchData?.technical_co_report_submit) )"
+                        style="border: 0 !important; border-radius: 8px !important; padding: 15px; width: 100%; margin-bottom: 15px;"
+                        [style.cursor]="shouldShowUploadButton('Report') && !shouldShowOnlyDownload() ? 'pointer' : 'default'"
+                        (click)="shouldShowUploadButton('Report') && !shouldShowOnlyDownload() && onOpenMatchReport()">
+                        <!-- Upload Report State -->
+                        <div class="text-center d-flex align-items-center justify-content-center"
+                            *ngIf="shouldShowUploadButton('Report') && !shouldShowOnlyDownload()">
+                            <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                {{ matchData?.technical_co_report_submit ? ("MATCH_REPORT.VIEW_MATCH_REPORT" |
+                                translate) : ("MATCH_REPORT.MATCH_REPORT" | translate) }}
+                            </h6>
+                            <!-- Show Delete button under View Match Report when submit is true -->
+                        </div>
+                        <!-- RTC view-only tile when FTC submitted but no downloadable file yet -->
+                        <div class="text-center d-flex align-items-center justify-content-center"
+                            *ngIf="isSelaRegTechCoRole() && matchData?.technical_co_report_submit && !shouldShowDownloadDelete('Report')"
+                            (click)="onOpenMatchReport()" style="cursor: pointer;">
+                            <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                {{ "MATCH_REPORT.VIEW_MATCH_REPORT" | translate }}
+                            </h6>
+                        </div>
+                        <!-- <div class="text-center" *ngIf="shouldShowUploadButton('Report') && matchData?.technical_co_report_submit && !shouldShowOnlyDownload()">
+                            <div class="d-flex justify-content-center align-items-center" style="gap: 10px; margin-top: 10px;">
+                                <button type="button" class="btn btn-sm"
+                                    *ngIf="userData?.role!='sela_reg_tech_co'"
+                                    (click)="deleteReport('Report'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; gap: 5px; background-color: #dc3545; color: #ffffff;">
+                                    <i><img src="assets/images/delete.svg" alt="" width="16px" height="16px"
+                                            style="filter: brightness(0) invert(1);" /></i>
+                                    {{ api.currentLanguage == 'en' ? 'Delete' : 'حذف' }}
+                                </button>
+                            </div>
+                        </div> -->
+                        <!-- Report Uploaded - Show Download & Delete -->
+                        <div class="text-center" *ngIf="shouldShowDownloadDelete('Report')">
+                            <h6 style="font-size: 16px !important; margin: 0 0 10px 0; font-weight: 600;">
+                                {{ "REGISTER.REPORT_UPLOADED" | translate }}
+                            </h6>
+                            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+                                <!-- Open detailed view/edit drawer like FTC -->
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    (click)="onOpenMatchReport(); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <i><img src="assets/images/view.svg" alt="" width="16px" height="16px" /></i>
+                                    {{ "MATCH_REPORT.VIEW_MATCH_REPORT" | translate }}
+                                </button>
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    (click)="onDownloadReport('Report'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <i><img src="assets/images/download.png" alt="" width="16px" height="16px" /></i>
+                                    {{ "REGISTER.DOWNLOAD" | translate }}
+                                </button>
+                                <button type="button" class="btn btn-sm" *ngIf="userData?.role!='sela_reg_tech_co'"
+                                    (click)="onDeleteReport('Report'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; gap: 5px; background-color: #dc3545; color: #ffffff;">
+                                    <i><img src="assets/images/delete.svg" alt="" width="16px" height="16px"
+                                            style="filter: brightness(0) invert(1);" /></i>
+                                    {{ api.currentLanguage == 'en' ? 'Delete' : 'حذف' }}
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Scout Report - Scouter elite football: Add vs View + Download/Delete when report submitted -->
+                    <li class="viewDetail_profile game_schedule_info report-option-item"
+                        *ngIf="isScouterEliteFootballMatchContext() && !showScoutForm"
+                        style="border: 0 !important; border-radius: 8px !important; padding: 15px; width: 100%; margin-bottom: 15px;"
+                        [style.cursor]="!shouldShowViewScoutReport() ? 'pointer' : 'default'"
+                        (click)="!shouldShowViewScoutReport() && onScouterScoutReportMenuClick()">
+                        <div class="text-center d-flex align-items-center justify-content-center"
+                            *ngIf="!shouldShowViewScoutReport()" style="cursor: pointer;">
+                            <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                {{ "REQUEST_SCOUTER.ADD_SCOUT_REPORT" | translate }}
+                            </h6>
+                        </div>
+                        <ng-container *ngIf="shouldShowViewScoutReport()">
+                            <div class="text-center d-flex align-items-center justify-content-center"
+                                style="cursor: pointer; margin-bottom: 0px;"
+                                (click)="onScouterScoutReportMenuClick(); $event.stopPropagation()">
+                                <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                    {{ "REQUEST_SCOUTER.VIEW_SCOUT_REPORT" | translate }}
+                                </h6>
+                            </div>
+                        </ng-container>
+                    </li>
+
+                    <!-- Scout Report - FTC only (football): upload or download/delete; hidden for RTC (sela_reg_tech_co) -->
+                    <li class="viewDetail_profile game_schedule_info report-option-item"
+                        *ngIf="isScoutReportSportAllowed() && !isScouterEliteFootballMatchContext() && !isSelaCoRole() && !isSelaRegTechCoRole() && (shouldShowUploadButton('Scout') || shouldShowDownloadDelete('Scout'))"
+                        style="border: 0 !important; border-radius: 8px !important; padding: 15px; width: 100%; margin-bottom: 15px;"
+                        [style.cursor]="shouldShowUploadButton('Scout') && !shouldShowOnlyDownload() ? 'pointer' : 'default'"
+                        (click)="shouldShowUploadButton('Scout') && !shouldShowOnlyDownload() && onScoutReportTileClick()">
+                        <!-- Upload Scout Report State -->
+                        <div class="text-center d-flex align-items-center justify-content-center"
+                            *ngIf="shouldShowUploadButton('Scout') && !shouldShowOnlyDownload()">
+                            <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                {{ shouldShowViewScoutReport() ? ("REQUEST_SCOUTER.VIEW_SCOUT_REPORT" | translate) :
+                                ("REQUEST_SCOUTER.UPLOAD_SCOUT_REPORT" | translate) }}
+                            </h6>
+                        </div>
+                        <!-- Scout Report Uploaded - Show Download & Delete -->
+                        <div class="text-center" *ngIf="shouldShowDownloadDelete('Scout')">
+                            <h6 style="font-size: 16px !important; margin: 0 0 10px 0; font-weight: 600;">
+                                {{ "REGISTER.SCOUT_REPORT_UPLOADED" | translate }}
+                            </h6>
+                            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    (click)="onDownloadReport('Scout'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <i><img src="assets/images/download.png" alt="" width="16px" height="16px" /></i>
+                                    {{ "REGISTER.DOWNLOAD" | translate }}
+                                </button>
+                                <button type="button" class="btn btn-sm"
+                                    *ngIf="userData?.role!='sela_reg_tech_co' && isScoutReportCanBeEdited()"
+                                    (click)="onDeleteReport('Scout'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; gap: 5px; background-color: #dc3545; color: #ffffff;">
+                                    <i><img src="assets/images/delete.svg" alt="" width="16px" height="16px"
+                                            style="filter: brightness(0) invert(1);" /></i>
+                                    {{ "REGISTER.DELETE" | translate }}
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Sela Report - Upload or Download/Delete based on state (Only for sela_co role) -->
+                    <li class="viewDetail_profile game_schedule_info report-option-item" *ngIf="isSelaCoRole()"
+                        style="border: 0 !important; border-radius: 8px !important; padding: 15px; width: 100%; margin-bottom: 15px; cursor: pointer;"
+                        (click)="onOpenMatchReport()">
+                        <!-- Upload Sela Report State -->
+                        <div class="text-center d-flex align-items-center justify-content-center"
+                            *ngIf="shouldShowUploadButton('Sela')">
+                            <h6 style="font-size: 16px !important; margin: 0; font-weight: 600;">
+                                {{ matchData?.sela_co_report_submit ? ("MATCH_REPORT.VIEW_MATCH_REPORT" | translate) :
+                                ("MATCH_REPORT.MATCH_REPORT" | translate) }}
+                            </h6>
+                        </div>
+                        <!-- Show Delete button under View Match Report when sela report is submitted -->
+                        <!-- <div class="text-center" *ngIf="shouldShowUploadButton('Sela') && matchData?.sela_co_report_submit">
+                            <div class="d-flex justify-content-center align-items-center" style="gap: 10px; margin-top: 10px;">
+                                <button type="button" class="btn btn-sm"
+                                    *ngIf="userData?.role!='sela_reg_tech_co'"
+                                    (click)="deleteReport('Sela'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; gap: 5px; background-color: #dc3545; color: #ffffff;">
+                                    <i><img src="assets/images/delete.svg" alt="" width="16px" height="16px"
+                                            style="filter: brightness(0) invert(1);" /></i>
+                                    {{ api.currentLanguage == 'en' ? 'Delete' : 'حذف' }}
+                                </button>
+                            </div>
+                        </div> -->
+                        <!-- Sela Report Uploaded - Show Download & Delete -->
+                        <div class="text-center" *ngIf="shouldShowDownloadDelete('Sela')">
+                            <h6 style="font-size: 16px !important; margin: 0 0 10px 0; font-weight: 600;">
+                                {{ "REGISTER.SELA_REPORT_UPLOADED" | translate }}
+                            </h6>
+                            <div class="d-flex justify-content-center align-items-center" style="gap: 10px;">
+                                <button type="button" class="btn btn-sm btn-primary"
+                                    (click)="onDownloadReport('Sela'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <i><img src="assets/images/download.png" alt="" width="16px" height="16px" /></i>
+                                    {{ "REGISTER.DOWNLOAD" | translate }}
+                                </button>
+                                <button type="button" class="btn btn-sm" *ngIf="userData?.role!='sela_reg_tech_co'"
+                                    (click)="onDeleteReport('Sela'); $event.stopPropagation()"
+                                    style="padding: 5px 15px; border-radius: 6px; font-size: 14px; border: none; display: flex; align-items: center; gap: 5px; background-color: #dc3545; color: #ffffff;">
+                                    <i><img src="assets/images/delete.svg" alt="" width="16px" height="16px"
+                                            style="filter: brightness(0) invert(1);" /></i>
+                                    {{ "REGISTER.DELETE" | translate }}
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-body scout-form-body" *ngIf="showScoutForm && isScoutReportSportAllowed()">
+        <div class="col-12 game_schedule_info completed_list scout-form-container" [class.scout-form-rtl]="isScouterFootballRtlForm()">
+            <div class="text-center mb-3 scout-header-space">
+                <h6 class="text-black mb-0 scout-form-title">{{ "REQUEST_SCOUTER.SCOUT_REPORT_TITLE" | translate }}</h6>
+            </div>
+
+            <div class="scout-match-header">
+                <div class="match-teams-row">
+                    <div class="team-side">
+                        <div class="team-school">{{ getTeamADisplaySchool() || '-' }}</div>
+                        <div class="team-name">{{ getTeamADisplayName() || '-' }}</div>
+                    </div>
+                    <div class="score-center">{{ getTeamAScore() }} - {{ getTeamBScore() }}</div>
+                    <div class="team-side">
+                        <div class="team-school">{{ getTeamBDisplaySchool() || '-' }}</div>
+                        <div class="team-name">{{ getTeamBDisplayName() || '-' }}</div>
+                    </div>
+                </div>
+                <div class="age-category">{{ getAgeCategory() || '-' }}</div>
+            </div>
+
+
+            <ng-container *ngIf="isScouterEliteFootballMatchContext()">
+
+                <div *ngIf="isScouterEliteFootballViewMode()" class="scout-view-report">
+                    <div class="scout-view-card scout-view-match-card">
+                        <h6 class="scout-view-section-title">{{ "REQUEST_SCOUTER.MATCH_INFORMATION" | translate }}</h6>
+                        <div class="scout-view-matchup">
+                            <span class="scout-view-team-name">{{ getTeamADisplayName() || '-' }}</span>
+                            <span class="scout-view-vs">{{ "REQUEST_SCOUTER.VS" | translate }}</span>
+                            <span class="scout-view-team-name">{{ getTeamBDisplayName() || '-' }}</span>
+                        </div>
+                        <div class="scout-view-row">
+                            <span class="scout-view-label">{{ "REQUEST_SCOUTER.AGE_CATEGORY" | translate }}</span>
+                            <span class="scout-view-value">{{ getAgeCategory() || '-' }}</span>
+                        </div>
+                        <div class="scout-view-row">
+                            <span class="scout-view-label">{{ "REQUEST_SCOUTER.MATCH_DATE" | translate }}</span>
+                            <span class="scout-view-value">{{ getScouterViewMatchDate() }}</span>
+                        </div>
+                        <h6 class="scout-view-subsection-title">{{ "REQUEST_SCOUTER.MATCH_RESULT" | translate }}</h6>
+                        <div class="scout-view-row">
+                            <span class="scout-view-label">{{ getTeamADisplayName() || '-' }}</span>
+                            <span class="scout-view-value">{{ scouterMatchResultA }}</span>
+                        </div>
+                        <div class="scout-view-row">
+                            <span class="scout-view-label">{{ getTeamBDisplayName() || '-' }}</span>
+                            <span class="scout-view-value">{{ scouterMatchResultB }}</span>
+                        </div>
+                        <div class="scout-view-row">
+                            <span class="scout-view-label">{{ "REQUEST_SCOUTER.SCOUT_NAME" | translate }}</span>
+                            <span class="scout-view-value">{{ getScouterViewDisplayText(getScouterScoutName()) }}</span>
+                        </div>
+                    </div>
+
+                    <div class="scout-view-players-banner" *ngIf="scoutFormEntries.length > 0">
+                        {{ "REQUEST_SCOUTER.REPORT_INCLUDES_PLAYERS" | translate:{ count: scoutFormEntries.length } }}
+                    </div>
+
+                    <div class="scout-view-player-accordion"
+                        *ngFor="let entry of scoutFormEntries; let i = index; trackBy: trackScoutFormEntry"
+                        [class.is-expanded]="isScouterViewPlayerExpanded(i)">
+                        <button type="button" class="scout-view-player-toggle"
+                            (click)="toggleScouterViewPlayerSection(i)"
+                            [attr.aria-expanded]="isScouterViewPlayerExpanded(i)">
+                            <span class="scout-view-player-toggle-left">
+                                <span class="scout-view-player-index">{{ getScouterEntryPlayerViewName(entry) || (("REQUEST_SCOUTER.PLAYER_LABEL" | translate) + ' ' + (i + 1)) }}</span>
+                                <span class="scout-view-player-badge">{{ i + 1 }} / {{ scoutFormEntries.length }}</span>
+                            </span>
+                            <span class="scout-view-arrow" [class.is-open]="isScouterViewPlayerExpanded(i)"></span>
+                        </button>
+                        <div class="scout-view-player-panel" *ngIf="isScouterViewPlayerExpanded(i)">
+                        <p class="scout-view-player-subtitle">{{ "REQUEST_SCOUTER.PLAYER_DETAILS_SUBTITLE" | translate }}</p>
+
+                        <div class="scout-view-card scout-view-section-card">
+                            <h6 class="scout-view-section-title">{{ "REQUEST_SCOUTER.PLAYER_INFORMATION" | translate }}</h6>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.PLAYER_NAME" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(getScouterEntryPlayerViewName(entry)) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.POSITION" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.position) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.PREFERRED_FOOT" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterPreferredFootViewLabel(entry) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.NATIONALITY" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewNationality() }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.SCHOOL_NAME" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(getScouterEntrySchoolDisplayName(entry)) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.SELECT_DATE_OF_BIRTH" | translate }}</span>
+                                <span class="scout-view-value">{{ formatScouterViewDate(entry.dob) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.PLAYER_NUMBER" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.playerNumber) }}</span>
+                            </div>
+                        </div>
+
+                        <div class="scout-view-card scout-view-section-card">
+                            <h6 class="scout-view-section-title">{{ "REQUEST_SCOUTER.PERFORMANCE_EVALUATION" | translate }}</h6>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.TECHNICAL_LEVEL" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterRatingViewValue(entry, 'technicalRating') }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.TECHNICAL_NOTES" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.technicalNotes) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.TACTICAL_LEVEL" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterRatingViewValue(entry, 'tacticalRating') }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.TACTICAL_NOTES" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.tacticalNotes) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.PHYSICAL_LEVEL" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterRatingViewValue(entry, 'physicalRating') }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.PHYSICAL_NOTES" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.physicalNotes) }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.MENTAL_LEVEL" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterRatingViewValue(entry, 'mentalRating') }}</span>
+                            </div>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.MENTAL_NOTES" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.mentalNotes) }}</span>
+                            </div>
+                        </div>
+
+                        <div class="scout-view-card scout-view-section-card">
+                            <h6 class="scout-view-section-title">{{ "REQUEST_SCOUTER.GENERAL_NOTES" | translate }}</h6>
+                            <div class="scout-view-row">
+                                <span class="scout-view-label">{{ "REQUEST_SCOUTER.GENERAL_NOTES" | translate }}</span>
+                                <span class="scout-view-value">{{ getScouterViewDisplayText(entry.generalNotes) }}</span>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ng-container *ngIf="isScoutEditMode">
+                <div class="scout-entry-block scout-section"
+                    *ngFor="let entry of scoutFormEntries; let i = index; trackBy: trackScoutFormEntry"
+                    [class.scout-first-section]="i === 0">
+                    <div class="scout-entry-header">
+                        <h6 class="section-title mb-0">
+                            {{ "REQUEST_SCOUTER.SCOUT_REPORT_PLAYER_MATCH_PERFORMANCE" | translate }}
+                            <span *ngIf="scoutFormEntries.length > 1" class="entry-index">({{ i + 1 }})</span>
+                        </h6>
+                        <button type="button" class="btn btn-sm btn-outline-danger scout-entry-remove-btn"
+                            *ngIf="canRemoveScoutFormEntry()" (click)="removeScoutFormEntry(i)">
+                            {{ "REQUEST_SCOUTER.REMOVE_PLAYER_REPORT" | translate }}
+                        </button>
+                    </div>
+                    <div class="form-group" [class.scout-field-invalid-group]="isScouterScoutFieldInvalid(i, 'teamId')">
+                        <label>{{ "REGISTER.TEAM" | translate }}<span class="scout-required">*</span></label>
+                        <select class="form-control scout-select"
+                            [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'teamId')"
+                            [ngModel]="entry.teamId" [compareWith]="compareScoutSelectValues"
+                            (ngModelChange)="onScouterTeamChange(i, $event)"
+                            [disabled]="!canEditScouterScoutDropdowns()">
+                            <option [ngValue]="''">{{ "REGISTER.SELECT_TEAM" | translate }}</option>
+                            <option *ngFor="let team of scouterMatchTeams" [ngValue]="team._id">{{ team.name }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group outline_players scout-player-select-wrap" *ngIf="entry.teamId">
+                        <label>{{ "MATCH_REPORT.SELECT_PLAYER" | translate }}<span
+                                class="scout-required">*</span></label>
+                        <mat-form-field appearance="outline" class="w-100 school-dropdown-fix scout-player-select"
+                            [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'playerId')">
+                            <mat-select [ngModel]="entry.playerId" [compareWith]="compareScoutSelectValues"
+                                (ngModelChange)="onScouterPlayerChange(i, $event)"
+                                [placeholder]="'MATCH_REPORT.SELECT_PLAYER' | translate"
+                                [disabled]="!canEditScouterScoutDropdowns() || !entry.teamId || entry.loadingPlayers">
+                                <mat-option>
+                                    <ngx-mat-select-search [formControl]="entry.playerIdSearch"
+                                        [placeholderLabel]="'MATCH_REPORT.SELECT_PLAYER' | translate"
+                                        [noEntriesFoundLabel]="'COMMON.NO_RECORD_FOUND' | translate">
+                                    </ngx-mat-select-search>
+                                </mat-option>
+                                <mat-option *ngFor="let player of getScouterFilteredTeamPlayers(entry, i)"
+                                    [value]="player._id">
+                                    {{ player.scouterSelectLabel || getScouterPlayerDisplayName(player) }}
+                                </mat-option>
+                                <mat-option *ngIf="!entry.teamPlayers?.length" disabled>
+                                    {{ entry.loadingPlayers ? ("COMMON.LOADING" | translate) : ("COMMON.NO_RECORD_FOUND" | translate) }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                    <!-- MATCH INFORMATION -->
+                    <!-- Match information: date, result, scout name (first entry only) -->
+                    <div class="scout-section scout-match-info-fields" *ngIf="i === 0"
+                        [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                        <h6 class="section-title">{{ "REQUEST_SCOUTER.MATCH_INFORMATION" | translate }}</h6>
+                        <div class="form-group">
+
+                            <!-- Match title -->
+                            <div class="card-row">
+                                <!-- <span>{{ "REQUEST_SCOUTER.MATCH" | translate }}</span> -->
+                                <span style="color: #24338a; font-weight: 600;">{{ getMatchTitleA() || '-' }}</span>
+                                VS
+                                <span style="color: #24338a; font-weight: 600;">{{ getMatchTitleB() || '-' }}</span>
+                            </div>
+
+                            <!-- Match age category -->
+                            <div class="scout-match-card"
+                                [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                                <div class="card-row">
+                                    <span>{{ "REQUEST_SCOUTER.AGE_CATEGORY" | translate }}</span>
+                                    <span>{{ getAgeCategory() || '-' }}</span>
+                                </div>
+                            </div>
+
+                            <!-- Match date -->
+                            <label>{{ "REQUEST_SCOUTER.MATCH_DATE" | translate }}<span class="scout-required">*</span></label>
+                            <div class="scout-date-input-wrap" [class.has-value]="!!entry.date"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'date')">
+                                <input type="date" class="form-control scout-date-input"
+                                    [(ngModel)]="entry.date"
+                                    (ngModelChange)="onScouterMatchDateChange($event)"
+                                    [disabled]="!canEditScouterEntryFields(entry)" [max]="todayDate"
+                                    [attr.lang]="api.currentLanguage === 'ar' ? 'ar' : 'en'" />
+                                <span class="scout-date-placeholder" *ngIf="!entry.date">{{ "REQUEST_SCOUTER.DATE_PLACEHOLDER" | translate }}</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.RESULT" | translate }}<span class="scout-required">*</span></label>
+                            <div class="scout-result-row"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'matchResult')">
+                                <div class="scout-result-team-block">
+                                    <span class="scout-result-team-label">{{ getTeamADisplayName() || '-' }}</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control"
+                                        [(ngModel)]="scouterMatchResultA" (input)="sanitizeScouterMatchResultInput('A')"
+                                        (blur)="onScouterMatchResultBlur('A')"
+                                        [placeholder]="'REQUEST_SCOUTER.PLEASE_ADD_RESULT' | translate"
+                                        [readonly]="!canEditScouterEntryFields(entry)" appAllownumbersonly 
+                                        maxlength="3" />
+                                </div>
+                                <div class="scout-result-team-block">
+                                    <span class="scout-result-team-label">{{ getTeamBDisplayName() || '-' }}</span>
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control"
+                                        [(ngModel)]="scouterMatchResultB" (input)="sanitizeScouterMatchResultInput('B')"
+                                        (blur)="onScouterMatchResultBlur('B')"
+                                        [placeholder]="'REQUEST_SCOUTER.PLEASE_ADD_RESULT' | translate"
+                                        [readonly]="!canEditScouterEntryFields(entry)" appAllownumbersonly 
+                                        maxlength="3" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.SCOUT_NAME" | translate }}</label>
+                            <input type="text" class="form-control scout-readonly-field" [value]="getScouterScoutName()"
+                                readonly />
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+                    <!-- Player Information -->
+                    <div class="scout-section scout-player-info-section"
+                        [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                        <h6 class="section-title">{{ "REQUEST_SCOUTER.PLAYER_INFORMATION" | translate }}</h6>
+
+                        <!-- Player NAme -->
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.PLAYER_NAME" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <input class="form-control scout-readonly-field"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'playerName')"
+                                [value]="getScouterEntryPlayerViewName(entry)"
+                                [placeholder]="'REQUEST_SCOUTER.PLAYER_NAME' | translate"
+                                readonly tabindex="-1" />
+                        </div>
+
+                        <!-- Position -->
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.POSITION" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <input class="form-control"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'position')"
+                                [(ngModel)]="entry.position" [placeholder]="'REQUEST_SCOUTER.POSITION_PLACEHOLDER' | translate"
+                                [readonly]="!canEditScouterEntryFields(entry)" />
+                        </div>
+
+                        <!-- Preferred Foot -->
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.PREFERRED_FOOT" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <div class="foot-buttons"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'preferredFoot')">
+                                <button type="button" class="btn foot-btn"
+                                    [class.active]="entry.preferredFoot === 'left'"
+                                    [disabled]="!canEditScouterEntryFields(entry)"
+                                    (click)="canEditScouterEntryFields(entry) && (entry.preferredFoot = 'left')">{{
+                                    "REQUEST_SCOUTER.LEFT" | translate }}</button>
+                                <button type="button" class="btn foot-btn"
+                                    [class.active]="entry.preferredFoot === 'right'"
+                                    [disabled]="!canEditScouterEntryFields(entry)"
+                                    (click)="canEditScouterEntryFields(entry) && (entry.preferredFoot = 'right')">{{
+                                    "REQUEST_SCOUTER.RIGHT" | translate }}</button>
+                            </div>
+                        </div>
+                        <!-- Nationality -->
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.NATIONALITY" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <input class="form-control scout-readonly-field"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'nationality')"
+                                [value]="getScouterNationalityDisplay()"
+                                [placeholder]="'REQUEST_SCOUTER.NATIONALITY' | translate"
+                                readonly tabindex="-1" />
+                        </div>
+
+                        <!-- School -->
+
+                        <div class="form-group">
+                            <label>{{ "REQUEST_SCOUTER.SCHOOL_NAME" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <input type="text" class="form-control scout-readonly-field"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'schoolId')"
+                                [value]="getScouterEntrySchoolDisplayName(entry)"
+                                [placeholder]="'REQUEST_SCOUTER.SCHOOL_NAME' | translate"
+                                readonly tabindex="-1" />
+                        </div>
+
+                        <!-- Select Date of birth -->
+                        <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.SELECT_DATE_OF_BIRTH" | translate }}<span
+                                    class="scout-required">*</span></label>
+                            <div class="scout-date-input-wrap" [class.has-value]="!!entry.dob"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'dob')">
+                                <input type="date" class="form-control scout-date-input"
+                                    [class.scout-readonly-field]="isScouterEntryDobReadonly(entry)"
+                                    [(ngModel)]="entry.dob" [disabled]="isScouterEntryDobReadonly(entry)" [max]="todayDate"
+                                    [attr.lang]="api.currentLanguage === 'ar' ? 'ar' : 'en'" />
+                                <span class="scout-date-placeholder" *ngIf="!entry.dob">{{ "REQUEST_SCOUTER.DATE_PLACEHOLDER" | translate }}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Player Number -->
+                    <div class="form-group"
+                        [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                        <label>{{ "REQUEST_SCOUTER.PLAYER_NUMBER" | translate }}<span
+                                class="scout-required">*</span></label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control"
+                            [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'playerNumber')"
+                            [class.scout-readonly-field]="isScouterEntryPlayerNumberReadonly(entry)"
+                            [(ngModel)]="entry.playerNumber" (input)="sanitizePlayerNumberInput(i)"
+                            [placeholder]="'REQUEST_SCOUTER.PLAYER_NUMBER_PLACEHOLDER' | translate"
+                            [readonly]="isScouterEntryPlayerNumberReadonly(entry)"
+                            appAllownumbersonly />
+                    </div>
+
+                    <!-- Performance Evaluation -->
+                    <div class="scout-section scout-section-numbered scout-entry-performance"
+                        [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                        <h6 class="section-title">{{ "REQUEST_SCOUTER.SECTION_PERFORMANCE_EVALUATION" | translate }}
+                        </h6>
+                        <div class="scout-performance-group">
+                            <div class="rating-row">
+                                <label>{{ "REQUEST_SCOUTER.TECHNICAL_LEVEL" | translate }}<span
+                                        class="scout-required">*</span></label>
+                                <div class="rating-pill"
+                                    [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'technicalRating')">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"
+                                        class="rating-input rating-input-scouter"
+                                        [value]="getScouterRatingDisplayValue(entry, 'technicalRating', i)"
+                                        (input)="onScouterRatingInputChange('technicalRating', i, $event)"
+                                        (focus)="onScouterRatingFocus('technicalRating', i)"
+                                        (blur)="onScouterRatingBlur('technicalRating', i, $event)" [readonly]="!canEditScouterEntryFields(entry)"
+                                        [placeholder]="'REQUEST_SCOUTER.RATING_PLACEHOLDER' | translate" />
+                                </div>
+                            </div>
+                            <div class="form-group scout-notes-field">
+                                <label>{{ "REQUEST_SCOUTER.TECHNICAL_NOTES" | translate }}</label>
+                                <textarea class="form-control" rows="3"
+                                    [(ngModel)]="entry.technicalNotes"
+                                    [placeholder]="'REQUEST_SCOUTER.TECHNICAL_NOTES_PLACEHOLDER' | translate"
+                                    [readonly]="!canEditScouterEntryFields(entry)"></textarea>
+                            </div>
+                        </div>
+                        <div class="scout-performance-group">
+                            <div class="rating-row">
+                                <label>{{ "REQUEST_SCOUTER.TACTICAL_LEVEL" | translate }}<span
+                                        class="scout-required">*</span></label>
+                                <div class="rating-pill"
+                                    [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'tacticalRating')">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"
+                                        class="rating-input rating-input-scouter"
+                                        [value]="getScouterRatingDisplayValue(entry, 'tacticalRating', i)"
+                                        (input)="onScouterRatingInputChange('tacticalRating', i, $event)"
+                                        (focus)="onScouterRatingFocus('tacticalRating', i)"
+                                        (blur)="onScouterRatingBlur('tacticalRating', i, $event)" [readonly]="!canEditScouterEntryFields(entry)"
+                                        [placeholder]="'REQUEST_SCOUTER.RATING_PLACEHOLDER' | translate" />
+                                </div>
+                            </div>
+                            <div class="form-group scout-notes-field">
+                                <label>{{ "REQUEST_SCOUTER.TACTICAL_NOTES" | translate }}</label>
+                                <textarea class="form-control" rows="3"
+                                    [(ngModel)]="entry.tacticalNotes"
+                                    [placeholder]="'REQUEST_SCOUTER.TACTICAL_NOTES_PLACEHOLDER' | translate"
+                                    [readonly]="!canEditScouterEntryFields(entry)"></textarea>
+                            </div>
+                        </div>
+                        <div class="scout-performance-group">
+                            <div class="rating-row">
+                                <label>{{ "REQUEST_SCOUTER.PHYSICAL_LEVEL" | translate }}<span
+                                        class="scout-required">*</span></label>
+                                <div class="rating-pill"
+                                    [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'physicalRating')">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"
+                                        class="rating-input rating-input-scouter"
+                                        [value]="getScouterRatingDisplayValue(entry, 'physicalRating', i)"
+                                        (input)="onScouterRatingInputChange('physicalRating', i, $event)"
+                                        (focus)="onScouterRatingFocus('physicalRating', i)"
+                                        (blur)="onScouterRatingBlur('physicalRating', i, $event)" [readonly]="!canEditScouterEntryFields(entry)"
+                                        [placeholder]="'REQUEST_SCOUTER.RATING_PLACEHOLDER' | translate" />
+                                </div>
+                            </div>
+                            <div class="form-group scout-notes-field">
+                                <label>{{ "REQUEST_SCOUTER.PHYSICAL_NOTES" | translate }}</label>
+                                <textarea class="form-control" rows="3"
+                                    [(ngModel)]="entry.physicalNotes"
+                                    [placeholder]="'REQUEST_SCOUTER.PHYSICAL_NOTES_PLACEHOLDER' | translate"
+                                    [readonly]="!canEditScouterEntryFields(entry)"></textarea>
+                            </div>
+                        </div>
+                        <div class="scout-performance-group">
+                            <div class="rating-row">
+                                <label>{{ "REQUEST_SCOUTER.MENTAL_LEVEL" | translate }}<span
+                                        class="scout-required">*</span></label>
+                                <div class="rating-pill"
+                                    [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'mentalRating')">
+                                    <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="5"
+                                        class="rating-input rating-input-scouter"
+                                        [value]="getScouterRatingDisplayValue(entry, 'mentalRating', i)"
+                                        (input)="onScouterRatingInputChange('mentalRating', i, $event)"
+                                        (focus)="onScouterRatingFocus('mentalRating', i)"
+                                        (blur)="onScouterRatingBlur('mentalRating', i, $event)" [readonly]="!canEditScouterEntryFields(entry)"
+                                        [placeholder]="'REQUEST_SCOUTER.RATING_PLACEHOLDER' | translate" />
+                                </div>
+                            </div>
+                            <div class="form-group scout-notes-field">
+                                <label>{{ "REQUEST_SCOUTER.MENTAL_NOTES" | translate }}</label>
+                                <textarea class="form-control" rows="3"
+                                    [(ngModel)]="entry.mentalNotes"
+                                    [placeholder]="'REQUEST_SCOUTER.MENTAL_NOTES_PLACEHOLDER' | translate"
+                                    [readonly]="!canEditScouterEntryFields(entry)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="scout-section scout-section-numbered scout-general-notes-section"
+                        [class.scout-fields-locked]="!isScouterEntryPlayerSelected(entry)">
+                        <h6 class="section-title">{{ "REQUEST_SCOUTER.SECTION_GENERAL_NOTES" | translate }}</h6>
+                        <div class="form-group mb-0">
+                            <label>{{ "REQUEST_SCOUTER.GENERAL_NOTES" | translate }}</label>
+                            <textarea class="form-control" rows="4"
+                                [class.scout-field-invalid]="isScouterScoutFieldInvalid(i, 'generalNotes')"
+                                [(ngModel)]="entry.generalNotes"
+                                [placeholder]="'REQUEST_SCOUTER.GENERAL_NOTES_PLACEHOLDER' | translate"
+                                [readonly]="!canEditScouterEntryFields(entry)"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="scout-add-entry-row" *ngIf="isScoutEditMode && canAddScoutFormEntry()">
+                    <button type="button" class="btn btn-outline-primary btn-block scout-add-entry-btn"
+                        (click)="addScoutFormEntry()">
+                        {{ "REQUEST_SCOUTER.ADD_PLAYER_REPORT" | translate }}
+                    </button>
+                </div>
+                </ng-container>
+            </ng-container>
+
+            <ng-container *ngIf="!isScouterEliteFootballMatchContext()">
+                <div class="scout-section scout-first-section">
+                    <h6 class="section-title">{{ "REQUEST_SCOUTER.SCOUT_REPORT_PLAYER_MATCH_PERFORMANCE" | translate }}
+                    </h6>
+                    <div class="form-group" *ngIf="shouldShowScouterTeamPlayerDropdowns()">
+                        <label>{{ "REGISTER.TEAM" | translate }}</label>
+                        <select class="form-control scout-select" [(ngModel)]="scoutForm.teamId"
+                            (change)="onScouterTeamChange(0, scoutForm.teamId)"
+                            [disabled]="!canEditScouterScoutDropdowns()">
+                            <option value="">{{ "REGISTER.SELECT_TEAM" | translate }}</option>
+                            <option *ngFor="let team of scouterMatchTeams" [value]="team._id">{{ team.name }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group" *ngIf="shouldShowScouterTeamPlayerDropdowns()">
+                        <label>{{ "MATCH_REPORT.SELECT_PLAYER" | translate }}</label>
+                        <select class="form-control scout-select" [(ngModel)]="scoutForm.playerId"
+                            (change)="onScouterPlayerChange(0, scoutForm.playerId)"
+                            [disabled]="!canEditScouterScoutDropdowns() || !scoutForm.teamId || loadingScouterPlayers">
+                            <option value="">{{ "MATCH_REPORT.SELECT_PLAYER" | translate }}</option>
+                            <option *ngFor="let player of scouterTeamPlayers" [value]="player._id">{{
+                                getScouterPlayerDisplayName(player) }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.PLAYER_NUMBER" | translate }}</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control"
+                            [(ngModel)]="scoutForm.playerNumber" (input)="sanitizePlayerNumberInput()"
+                            [placeholder]="'REQUEST_SCOUTER.PLAYER_NUMBER_PLACEHOLDER' | translate" [readonly]="!isScoutEditMode" />
+                    </div>
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.DATE" | translate }}</label>
+                        <input type="date" class="form-control" [(ngModel)]="scoutForm.date"
+                            [disabled]="!isScoutEditMode" />
+                    </div>
+
+                    <div class="scout-match-card">
+                        <div class="card-row">
+                            <span>{{ "REQUEST_SCOUTER.MATCH" | translate }}</span>
+                            <span>{{ getMatchTitleA() || '-' }}</span>
+                            VS<span>{{ getMatchTitleB() || '-' }}</span>
+                        </div>
+                        <div class="card-row">
+                            <span>{{ "REQUEST_SCOUTER.AGE_CATEGORY" | translate }}</span>
+                            <span>{{ getAgeCategory() || '-' }}</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.POSITION" | translate }}</label>
+                        <input class="form-control" [(ngModel)]="scoutForm.position"
+                            [placeholder]="'REQUEST_SCOUTER.POSITION_PLACEHOLDER' | translate" [readonly]="!isScoutEditMode" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.PREFERRED_FOOT" | translate }}</label>
+                        <div class="foot-buttons">
+                            <button type="button" class="btn foot-btn"
+                                [class.active]="scoutForm.preferredFoot === 'left'"
+                                (click)="isScoutEditMode && (scoutForm.preferredFoot = 'left')">{{
+                                "REQUEST_SCOUTER.LEFT" | translate }}</button>
+                            <button type="button" class="btn foot-btn"
+                                [class.active]="scoutForm.preferredFoot === 'right'"
+                                (click)="isScoutEditMode && (scoutForm.preferredFoot = 'right')">{{
+                                "REQUEST_SCOUTER.RIGHT" | translate }}</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scout-section">
+                    <h6 class="section-title">{{ "REQUEST_SCOUTER.PERFORMANCE_EVALUATION" | translate }}</h6>
+                    <div class="rating-row">
+                        <label>{{ "REQUEST_SCOUTER.TECHNICAL_LEVEL" | translate }}</label>
+                        <div class="rating-pill">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="rating-input"
+                                [(ngModel)]="scoutForm.technicalRating" (input)="sanitizeRatingInput('technicalRating')"
+                                (blur)="onRatingBlur('technicalRating')" [readonly]="!isScoutEditMode" />
+                            <span class="rating-total">/10</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" rows="3" [(ngModel)]="scoutForm.technicalNotes"
+                        [placeholder]="'REQUEST_SCOUTER.TECHNICAL_NOTES_PLACEHOLDER' | translate"
+                        [readonly]="!isScoutEditMode"></textarea>
+
+                    <div class="rating-row">
+                        <label>{{ "REQUEST_SCOUTER.TACTICAL_LEVEL" | translate }}</label>
+                        <div class="rating-pill">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="rating-input"
+                                [(ngModel)]="scoutForm.tacticalRating" (input)="sanitizeRatingInput('tacticalRating')"
+                                (blur)="onRatingBlur('tacticalRating')" [readonly]="!isScoutEditMode" />
+                            <span class="rating-total">/10</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" rows="3" [(ngModel)]="scoutForm.tacticalNotes"
+                        [placeholder]="'REQUEST_SCOUTER.TACTICAL_NOTES_PLACEHOLDER' | translate"
+                        [readonly]="!isScoutEditMode"></textarea>
+
+                    <div class="rating-row">
+                        <label>{{ "REQUEST_SCOUTER.PHYSICAL_LEVEL" | translate }}</label>
+                        <div class="rating-pill">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="rating-input"
+                                [(ngModel)]="scoutForm.physicalRating" (input)="sanitizeRatingInput('physicalRating')"
+                                (blur)="onRatingBlur('physicalRating')" [readonly]="!isScoutEditMode" />
+                            <span class="rating-total">/10</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" rows="3" [(ngModel)]="scoutForm.physicalNotes"
+                        [placeholder]="'REQUEST_SCOUTER.PHYSICAL_NOTES_PLACEHOLDER' | translate"
+                        [readonly]="!isScoutEditMode"></textarea>
+
+                    <div class="rating-row">
+                        <label>{{ "REQUEST_SCOUTER.MENTAL_LEVEL" | translate }}</label>
+                        <div class="rating-pill">
+                            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="rating-input"
+                                [(ngModel)]="scoutForm.mentalRating" (input)="sanitizeRatingInput('mentalRating')"
+                                (blur)="onRatingBlur('mentalRating')" [readonly]="!isScoutEditMode" />
+                            <span class="rating-total">/10</span>
+                        </div>
+                    </div>
+                    <textarea class="form-control" rows="3" [(ngModel)]="scoutForm.mentalNotes"
+                        [placeholder]="'REQUEST_SCOUTER.MENTAL_NOTES_PLACEHOLDER' | translate"
+                        [readonly]="!isScoutEditMode"></textarea>
+                </div>
+
+                <div class="scout-section">
+                    <h6 class="section-title">{{ "REQUEST_SCOUTER.PLAYER_INFORMATION" | translate }}</h6>
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.NATIONALITY" | translate }}</label>
+                        <input class="form-control" [(ngModel)]="scoutForm.nationality"
+                            [placeholder]="'REQUEST_SCOUTER.NATIONALITY' | translate" [readonly]="!isScoutEditMode" />
+                    </div>
+                    <div class="form-group">
+                        <label>{{ "REQUEST_SCOUTER.SELECT_DATE_OF_BIRTH" | translate }}</label>
+                        <input type="date" class="form-control" [(ngModel)]="scoutForm.dob"
+                            [disabled]="!isScoutEditMode" />
+                    </div>
+                </div>
+
+                <div class="scout-section">
+                    <h6 class="section-title">{{ "REQUEST_SCOUTER.GENERAL_NOTES" | translate }}</h6>
+                    <textarea class="form-control" rows="3" [(ngModel)]="scoutForm.generalNotes"
+                        [placeholder]="'REQUEST_SCOUTER.GENERAL_NOTES_PLACEHOLDER' | translate"
+                        [readonly]="!isScoutEditMode"></textarea>
+                </div>
+
+            </ng-container>
+
+            <div class="scout-actions" [class.scout-actions-rtl]="isScouterFootballRtlForm()"
+                [class.scout-actions-view]="isScouterEliteFootballViewMode()">
+                <button *ngIf="!isScouterEliteFootballViewMode()" type="button"
+                    class="btn btn-outline-secondary scout-btn-back mr-2" (click)="closeScoutForm()">{{
+                    "REQUEST_SCOUTER.BACK" | translate }}</button>
+                <ng-container *ngIf="isScouterEliteFootballViewMode()">
+                    <button *ngIf="shouldShowScouterViewFormDownloadDelete()" type="button"
+                        class="btn btn-outline-primary scout-view-btn-outline w-100"
+                        (click)="onDownloadScoutFormReport()">{{ "REQUEST_SCOUTER.DOWNLOAD_SCOUT_REPORT" | translate }}</button>
+                    <button type="button" class="btn btn-primary scout-view-btn-edit w-100" *ngIf="scoutFormReportMeta?.isFormMatchReportCanBeEdited"
+                        (click)="enableScoutEditMode()">{{ "REQUEST_SCOUTER.EDIT_REPORT" | translate }}</button>
+                    <button *ngIf="shouldShowScouterViewFormDownloadDelete()" type="button"
+                        class="btn btn-outline-danger scout-view-btn-delete w-100"
+                        (click)="onDeleteScouterScoutFormReport($event)">{{ "REQUEST_SCOUTER.DELETE_REPORT" | translate }}</button>
+                </ng-container>
+                <ng-container *ngIf="!isScouterEliteFootballViewMode()">
+                    <button *ngIf="!isScoutEditMode" type="button" class="btn btn-outline-primary"
+                        (click)="onDownloadScoutFormReport()">{{ "REGISTER.DOWNLOAD" | translate }}</button>
+                    <button *ngIf="!isScoutEditMode" type="button" class="btn btn-primary"
+                        (click)="enableScoutEditMode()">{{ "EDIT" | translate }}</button>
+                    <button *ngIf="isScoutEditMode" type="button" class="btn btn-primary" [disabled]="submittingScoutForm"
+                        (click)="submitScoutForm()">{{ "REQUEST_SCOUTER.SUBMIT" | translate }}</button>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+</div>

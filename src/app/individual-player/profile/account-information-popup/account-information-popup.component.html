@@ -1,0 +1,113 @@
+<div class="vh-100 mx-auto">
+  
+  <div class="modal-header profile_header_pop">
+    <h4> 
+      <!-- <i aria-hidden="true" class="fa fa-chevron-left" (click)="api.hideModal()"></i>  -->
+      <i (click)="api.hideModal()"><img src ="../../../assets/images/arrow_left.svg" alt="" width="16px" height="16px"/></i> 
+      {{ 'REGISTER.ACC_INFO' | translate }}</h4>
+    <button class="d-flex align-items-center" (click)="enableAccountInfo()"><i class="mr-2"><img src="assets/images/edit_white.svg" alt="" class="img-fluid"/></i>{{ 'COMMON.EDIT' | translate }}</button>
+  </div>
+  <div class="modal-body bg-white" >
+<form [formGroup]="accountFormGroup">
+
+    <div class="register_step_profile_popup">
+
+    <div class="select_role mb-3">
+      <img class="object-fit-contain" src="assets/images/{{sportType}}/account_key.svg" alt="" />
+      <span>
+      <h6 class="mb-0">{{ "REGISTER.ACC_INFO" | translate }}</h6>
+      <!-- <label>{{ "REGISTER.ALLMOST_THERE" | translate }}</label> -->
+      </span>
+      
+    </div>
+
+   
+
+    <div class="form-group">
+      <label>{{ "REGISTER.PASS" | translate }}
+      <span
+        [ngClass]="{
+          'text-danger':
+            accountFormGroup.controls['password'].hasError('required') &&
+            accountFormGroup.controls['password'].touched
+        }"
+        >*</span></label>
+
+        <div id="password_icon" class="fr-grop position-relative">
+      <input
+        formControlName="password"
+        id="password"
+        type="{{passwordType}}"
+        class="form-control"
+        placeholder="{{ 'REGISTER.PASS_PH' | translate }}"
+        autocomplete="new-password"
+      />
+      <span class="lc-img" (click)="viewIconClick('password')" *ngIf="accountFormGroup.get('password')?.value.length>0">
+        <img *ngIf="passwordType == 'text'" src="assets/images/eye.svg" alt="">
+        <img *ngIf="passwordType == 'password'" src="assets/images/eye_cross.svg" alt="">
+      </span>
+      <div
+        class="text-danger"
+        *ngIf="
+          accountFormGroup.controls['password'].hasError('required') &&
+          accountFormGroup.controls['password'].touched
+        "
+      >
+        {{ "REGISTER.PASS_REQUIRED" | translate }}
+      </div>
+    </div>
+      <div
+        class="text-danger"
+        *ngIf="accountFormGroup.controls['password'].hasError('minlength')"
+      >
+        {{ "REGISTER.PASS_REQUIRED_LEN" | translate }}
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label>{{ "REGISTER.CONF_PASS" | translate }}
+      <span
+        [ngClass]="{
+          'text-danger':
+            accountFormGroup.controls['confirmPassword'].hasError('required') &&
+            accountFormGroup.controls['confirmPassword'].touched
+        }"
+        >*</span></label>
+
+        <div id="password_icon" class="fr-grop position-relative ">
+      <input
+        formControlName="confirmPassword"
+        id="confirmPassword"
+        type="{{confPasswordType}}"
+        class="form-control"
+        placeholder="{{ 'REGISTER.CONF_PH' | translate }}"
+      />
+
+      <span class="lc-img" (click)="viewIconClick('confPassword')" *ngIf="accountFormGroup.get('confirmPassword')?.value.length>0">
+        <img *ngIf="confPasswordType == 'text'" src="assets/images/eye.svg" alt="">
+        <img *ngIf="confPasswordType == 'password'" src="assets/images/eye_cross.svg" alt="">
+      </span>
+
+      
+    </div>
+    <div class="text-danger" *ngIf="accountFormGroup.hasError('notSame') && accountFormGroup.get('confirmPassword')?.value.length>0">
+      {{ "REGISTER.PASS_NOT_MATCHED" | translate }}
+    </div>
+    </div>
+
+
+  
+  <button *ngIf="isEditable" class="w-100 btn btn-primary btn-block" (click)="UpdateAccountInformationConfirm(confirmation)">
+    {{ 'COMMON.UPDATE' | translate }}
+  </button>
+
+</div>
+
+
+  </form>
+</div>
+</div>
+<ng-template #confirmation>
+  <app-confirmation (afterConfirm)="afterConfirm($event)" [role]="'update'"></app-confirmation>
+</ng-template>
+

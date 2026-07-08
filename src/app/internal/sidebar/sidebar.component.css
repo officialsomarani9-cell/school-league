@@ -1,0 +1,35 @@
+.sidebar {
+  position: relative;
+  width: 250px;
+  height: 100vh;
+  background: #ff2;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: row;
+}
+
+ul li {
+  padding: 10px 40px;
+}
+
+.desktop-togle i img{
+ background-color: rgba(var(--white));
+ width: 25px;
+ height: 25px;
+ border-radius: 50%;
+ padding: 5px;
+}
+header {
+  background: red;
+  color: rgba(var(--white));
+  padding: 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+header button {
+  margin-right: 20px;
+}

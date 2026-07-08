@@ -1,0 +1,267 @@
+<div class="">
+  <div class="winner_tag">
+    <h3>{{ "LEAGUE.WINNERS" | translate }}</h3>
+  </div>
+  <div class="team_winner position-relative">
+    <div class="new-heading text-center">
+      <div class="col-xl-3 col-12 mx-auto">
+        <i class="">
+          <img
+            src="assets/images/{{ sportType }}/img_1.png"
+            alt=""
+            class="img-fluid"
+            height="120"
+            width="120"
+            *ngIf="newleagugeType == 'generalLeague'"
+          />
+          <img
+            src="assets/images/{{ sportType }}/img_2.png"
+            alt=""
+            class="img-fluid"
+            height="120"
+            width="120"
+            *ngIf="newleagugeType == 'regionalLeague'"
+          />
+          <img
+            src="assets/images/{{ sportType }}/img_3.png"
+            alt=""
+            class="img-fluid"
+            height="120"
+            width="120"
+            *ngIf="newleagugeType == 'eliteLeague'"
+          />
+        </i>
+
+        <div class="pb-5">
+          <h1
+            class="mb-0 text-white"
+            title="{{ winTeam?.name ? winTeam?.name : '--' }}"
+          >
+            {{ winTeam?.name ? winTeam?.name : "--" }}
+          </h1>
+          <h6
+            class="mb-0 text-white opacity-50 mt-2"
+            title="{{
+              winTeam?.schoolInfo
+                ? api.currentLanguage == 'en'
+                  ? winTeam?.schoolInfo?.en
+                  : winTeam?.schoolInfo?.ar
+                : '--'
+            }}"
+          >
+            {{
+              winTeam?.schoolInfo
+                ? api.currentLanguage == "en"
+                  ? winTeam?.schoolInfo?.en
+                  : winTeam?.schoolInfo?.ar
+                : "--"
+            }}
+          </h6>
+          <h6 *ngIf="(newleagugeType == 'generalLeague' && playType == 'finalKnockout') || (newleagugeType == 'regionalLeague' && playType == 'FINAL_KNOCKOUT') || (newleagugeType == 'eliteLeague' && playType == 'FINAL_KNOCKOUT')"
+            class="mb-0 text-white opacity-50 mt-2"
+            title="{{
+              winTeam?.officeInfo
+                ? api.currentLanguage == 'en'
+                  ? winTeam?.officeInfo?.en
+                  : winTeam?.officeInfo?.ar
+                : '--'
+            }}"
+          >
+            {{
+              winTeam?.officeInfo
+                ? api.currentLanguage == "en"
+                  ? winTeam?.officeInfo?.en
+                  : winTeam?.officeInfo?.ar
+                : "--"
+            }}
+          </h6>
+          <h6
+            class="text-white opacity-50 mt-2"
+            title="{{
+              winTeam?.educationLevelInfo
+                ? api.currentLanguage == 'en'
+                  ? winTeam?.educationLevelInfo?.admin_en
+                  : winTeam?.educationLevelInfo?.admin_ar
+                : '--'
+            }}"
+          >
+            {{
+              winTeam?.educationLevelInfo
+                ? api.currentLanguage == "en"
+                  ? winTeam?.educationLevelInfo?.admin_en
+                  : winTeam?.educationLevelInfo?.admin_ar
+                : "--"
+            }}
+          </h6>
+           <button (click)="getKnockoutWinners('share')"
+            type="submit"
+            class="btn border border-white text-white"
+            style="
+              border-radius: 8px;
+              border-color: rgba(255, 255, 255, 0.5) !important;
+            "
+          >
+            Share<i class="mx-2"
+              ><img src="assets/images/share.svg" alt=""
+            /></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="team_winner_lanuage" 
+      *ngIf="(newleagugeType == 'generalLeague' && playType == 'finalKnockout') || (newleagugeType == 'regionalLeague' && playType == 'FINAL_KNOCKOUT') || (newleagugeType == 'eliteLeague' && playType == 'FINAL_KNOCKOUT')">
+        <h6 class="mb-0">{{'REGISTER.EDU_ADMIN' | translate}}</h6>
+        <label class="mb-0" title="{{
+          winTeam?.educationAdmin
+            ? api.currentLanguage == 'en'
+              ? winTeam?.educationAdmin?.en
+              : winTeam?.educationAdmin?.ar
+            : '--'
+        }}"
+      >
+        {{
+          winTeam?.educationAdmin
+            ? api.currentLanguage == "en"
+              ? winTeam?.educationAdmin?.en
+              : winTeam?.educationAdmin?.ar
+            : "--"
+        }}</label>
+
+        <h6 class="mt-3 mb-0">{{'REGISTER.SUB_EDU_ADMIN' | translate}}</h6>
+        <label class="mb-3"title="{{
+          winTeam?.subEducationAdmin
+            ? api.currentLanguage == 'en'
+              ? winTeam?.subEducationAdmin?.en
+              : winTeam?.subEducationAdmin?.ar
+            : '--'
+        }}"
+      >
+        {{
+          winTeam?.subEducationAdmin
+            ? api.currentLanguage == "en"
+              ? winTeam?.subEducationAdmin?.en
+              : winTeam?.subEducationAdmin?.ar
+            : "--"
+        }}</label>
+
+        <span *ngIf="newleagugeType == 'regionalLeague' && playType == 'FINAL_KNOCKOUT'">
+        <h6 class="mb-0">{{'LEAGUE.REGION' | translate}}</h6>
+        <label title="{{
+          winTeam?.regionInfo
+            ? api.currentLanguage == 'en'
+              ? winTeam?.regionInfo?.admin_en
+              : winTeam?.regionInfo?.admin_ar
+            : '--'
+        }}"
+      >
+        {{
+          winTeam?.regionInfo
+            ? api.currentLanguage == "en"
+              ? winTeam?.regionInfo?.admin_en
+              : winTeam?.regionInfo?.admin_ar
+            : "--"
+        }} {{winTeam?.regionInfo ? ('LEAGUE.CHAMPION' | translate) : ''}}</label>
+        </span>
+
+        <span *ngIf="newleagugeType == 'eliteLeague' && playType == 'FINAL_KNOCKOUT'">
+          <label>
+          {{'LEAGUE.ELITE_CHAMPION' | translate}}</label>
+          </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row align-items-center">
+    <div class="col-12 py-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <h4 class="text-16">{{ "LEAGUE.PLAYERS" | translate }}</h4>
+      </div>
+      <div class="activity_block">
+        <ul
+          class="list-style-none row align-items-center border-radius-12 toprankinglisting px-0"
+          *ngIf="winTeam?.players?.length > 0"
+        >
+          <li class="col-lg-3" *ngFor="let player of winTeam?.players">
+            <div class="mb-4 bg-white border-radius-12 border p-2">
+              <div class="d-flex align-items-center">
+                <i
+                  ><img
+                    [src]="player?.isReplacedFrom == false ?
+                                  (player?.profileImage?.thumbnail
+                                                                      ? player?.profileImage?.thumbnail
+                                                                      : player?.gender == 'boy'
+                                                                      ? api.malePlaceholder
+                                                                      : api.femalePlaceholder)
+                                                                      : (player?.replacePlayerInfo[0]?.newPlayerDetails?.profileImage?.thumbnail
+                                                                      ? player?.replacePlayerInfo[0]?.newPlayerDetails?.profileImage?.thumbnail
+                                                                      : player?.gender == 'boy'
+                                                                      ? api.malePlaceholder
+                                                                      : api.femalePlaceholder)"
+                    alt=""
+                    width="43px"
+                    height="43px"
+                /></i>
+                <span class="mx-2 text-left">
+                  <h5
+                                            class="mb-0 text-14 clamp clamp1" [ngClass]="player?.isReplacedFrom == true ? 'line-over' : ''"
+                                            title="{{
+                                              api.currentLanguage == 'en'
+                                                ? player?.fullName
+                                                : player?.arabicFullName
+                                            }}"
+                                          >
+                                            {{
+                                              api.currentLanguage == "en"
+                                                ? player?.fullName
+                                                : player?.arabicFullName
+                                            }}
+                                          </h5>
+                                            <h5 *ngIf="player?.isReplacedFrom == true"
+                                              class="mb-0 text-14 clamp clamp1"
+                                              title='{{ api.currentLanguage == "en"
+                                                                ? player?.replacePlayerInfo[0]?.newPlayerDetails?.fullName
+                                                                : player?.replacePlayerInfo[0]?.newPlayerDetails?.arabicFullName
+                                }}'
+                                            >
+                                              {{ api.currentLanguage == "en"
+                                                                ? player?.replacePlayerInfo[0]?.newPlayerDetails?.fullName
+                                                                : player?.replacePlayerInfo[0]?.newPlayerDetails?.arabicFullName
+                                }}
+                                            </h5>
+                  <p
+                                            class="mb-0 clamp clamp1 text-secondary"
+                                            *ngIf="player?.positionInfo"
+                                            title="{{player?.isReplacedFrom == false ?
+                                                (this.api.currentLanguage == 'en' ? player?.positionInfo?.en : player?.positionInfo?.ar)
+                                                : (this.api.currentLanguage == 'en' ? player?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.en : player?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.ar)
+                                              }}"
+                                          >
+                                            {{player?.isReplacedFrom == false ?
+                                                (this.api.currentLanguage == 'en' ? player?.positionInfo?.en : player?.positionInfo?.ar)
+                                                : (this.api.currentLanguage == 'en' ? player?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.en : player?.replacePlayerInfo[0]?.newPlayerDetails?.positionInfo?.ar)
+                                              }}
+                                          </p>
+                  <p
+                    class="mb-0 text-grey font-weight-normal"
+                    *ngIf="!player?.position"
+                  >
+                    -
+                  </p>
+                </span>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <div
+          colspan="100%"
+          class="text-center ng-star-inserted"
+          *ngIf="winTeam?.players?.length == 0"
+        >
+          {{ "COMMON.NO_DATA_FOUND" | translate }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

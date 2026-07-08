@@ -1,0 +1,11 @@
+/* Wrapper specific to Individual Player combined team + player registration popup. */
+
+.report.creat_teamnew.custom-team-class {
+  background: rgba(var(--white));
+}
+
+/* Ensure inner existing popups still layout correctly inside mat-stepper */
+mat-stepper {
+  background: transparent;
+}
+

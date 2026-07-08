@@ -1,0 +1,108 @@
+<div class="dashb-main dashb-cmn dashboard-cards competition_cards" dataId="athletic">
+
+    <div class="container-fluid">
+        <div class="header_back">
+            <a class="dashb-btn w-25 text-white" (click)="goBack()">
+                <i><img src="../../../assets/images/arrow_left.svg" alt="" width="16px" height="16px" /></i>
+                <span>{{ "LOGIN.BACK" | translate }}</span>
+            </a>
+            <div class="d-none d-sm-block w-50">
+                <h4 class="text-white text-center mb-2">{{ "INDIVIDUAL_PLAYER_REGISTRATION.SELECT_CATEGORY" | translate }}</h4>
+                <p class="text-white text-center mb-0 text-14">{{ "INDIVIDUAL_PLAYER_REGISTRATION.ATHLETIC_CATEGORY_DESC" | translate }}</p>
+            </div>
+
+            <div class="language_login d-flex justify-content-end w-25">
+                <button class="text-white border-0 rounded"
+                    style="background: rgb(var(--white), .133); padding: 6px 23px;" routerLink="/login">{{ "LOGIN.LOGIN" | translate }}</button>
+            </div>
+        </div>
+
+        <div class="mt-3 d-block d-sm-none text-center">
+            <h4 style="font-size: 20px;" class="text-white text-center mb-2">{{ "INDIVIDUAL_PLAYER_REGISTRATION.SELECT_CATEGORY" | translate }}</h4>
+            <h6 style="font-size: 14px;" class="text-white text-center mb-4">{{ "INDIVIDUAL_PLAYER_REGISTRATION.ATHLETIC_CATEGORY_DESC" | translate }}</h6>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="col-lg-11 col-12 mx-auto">
+            <div class="home-box competition pb-5">
+                <div class="row justify-content-center">
+                    <div class="col-xl-10 col-lg-11 col-md-12 col-12">
+                        <div class="category-selection-container">
+                            
+                            <!-- Main Categories Section -->
+                            <div class="category-section">
+                                <h3 class="section-title text-white mb-4">{{ "INDIVIDUAL_PLAYER_REGISTRATION.SELECT_CATEGORIES" | translate  }}</h3>
+                                <p class="section-note text-white mb-4">{{ "INDIVIDUAL_PLAYER_REGISTRATION.MULTIPLE_CATEGORIES_NOTE" | translate  }}</p>
+                                
+                                <div class="category-grid">
+                                    <div 
+                                        *ngFor="let category of mainCategories" 
+                                        class="category-card"
+                                        [ngClass]="{'selected': isCategorySelected(category.id)}"
+                                        (click)="toggleCategory(category)">
+                                        <div class="category-icon">
+                                            <img [src]="category.icon" alt="" class="category-icon-img">
+                                        </div>
+                                        <h4 class="category-title">
+                                            {{ api.currentLanguage === 'ar' ? category.ar : category.en }}
+                                        </h4>
+                                        <div class="check-indicator" *ngIf="isCategorySelected(category.id)">
+                                            <i class="checkmark">✓</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Running Distance Selection (shown when Running is selected) -->
+                            <div class="distance-section mt-5" *ngIf="showRunningDistances">
+                                <h3 class="section-title text-white mb-4">{{ "INDIVIDUAL_PLAYER_REGISTRATION.SELECT_RUNNING_DISTANCE" | translate  }}</h3>
+                                
+                                <div class="distance-grid">
+                                    <div 
+                                        *ngFor="let distance of runningDistances" 
+                                        class="distance-card"
+                                        [ngClass]="{'selected': selectedRunningDistance === distance.id}"
+                                        (click)="selectRunningDistance(distance)">
+                                        <h4 class="distance-title">
+                                            {{ api.currentLanguage === 'ar' ? distance.ar : distance.en }}
+                                        </h4>
+                                        <div class="check-indicator" *ngIf="selectedRunningDistance === distance.id">
+                                            <i class="checkmark">✓</i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Selected Categories Summary -->
+                            <div class="selected-summary mt-4" *ngIf="selectedCategories.length > 0">
+                                <h5 class="text-white mb-3">{{ "INDIVIDUAL_PLAYER_REGISTRATION.SELECTED_CATEGORIES" | translate  }}</h5>
+                                <div class="selected-tags">
+                                    <span 
+                                        *ngFor="let cat of selectedCategories" 
+                                        class="selected-tag">
+                                        {{ api.currentLanguage === 'ar' ? cat.ar : cat.en }}
+                                        <span *ngIf="cat.id === 'running' && selectedRunningDistance" class="distance-tag">
+                                            - {{ getRunningDistanceText() }}
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Proceed Button -->
+                            <div class="text-center mt-5">
+                                <button 
+                                    class="btn btn-primary proceed-btn"
+                                    [disabled]="!canProceed()"
+                                    (click)="proceedToRoleSelection()"
+                                    [ngClass]="{'disabled': !canProceed()}">
+                                    {{ "INDIVIDUAL_PLAYER_REGISTRATION.PROCEED" | translate}}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

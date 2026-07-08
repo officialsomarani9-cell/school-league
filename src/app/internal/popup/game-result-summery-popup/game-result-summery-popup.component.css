@@ -1,0 +1,53 @@
+.viewDetail_profile.location_field .modal-header {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    font-family: CircularStd !important;
+}
+
+.modal-header.game_schedule_info {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+.location_field.viewDetail_profile {
+    border-radius: 12px;
+}
+
+.viewDetail_profile {
+    background: url(../../../../assets/images/player_bg.png) no-repeat center;
+    background-size: cover;
+    border: 2px solid #a0a0a0;
+}
+
+.viewDetail_profile .game_schedule_info li {
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 10px;
+    background: #fff !important;
+    width: 98%;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.team_details.expand_title h6{
+      text-overflow: unset !important;
+}
+.viewDetail_profile .game_schedule_info li span h5 {
+    color: #1C1C1C !important;
+    font-size: 14px !important;
+}
+
+.viewDetail_profile .game_schedule_info li span p {
+    color: #808080 !important;
+    font-size: 12px !important;
+}
+
+@media (max-width:991px) {
+   
+}

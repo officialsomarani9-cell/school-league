@@ -1,0 +1,30 @@
+.modal-content {
+    border-radius: 8px;
+    overflow: visible !important;
+}
+.profileview .nav-tabs{
+    gap: 20px;
+}
+.profileview .nav-tabs li button.active{
+    background: rgba(var(--primarycolor));
+    color: rgba(var(--white));
+}
+.profileview .nav-tabs li button{
+    background: rgba(var(--white));
+    color: rgba(var(--primarycolor));
+    font-size: 16px;
+    border-radius: 10px;
+    padding: 15px 25px;
+    border: 1px solid rgba(var(--primarycolor));
+}
+
+.profileview .nav-tabs li button#disabled-tab {
+    opacity: 0.5;
+}
+
+@media (max-width: 991px){
+    .profileview .nav-tabs li button{
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+}

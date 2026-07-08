@@ -1,0 +1,30 @@
+.bg-light-green p span p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 90px;
+}
+
+.radiobtn.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.col-sm-4.col-12.form-group.edu.disabled:hover {
+  cursor: not-allowed !important;
+}
+
+.suggested-name {
+  color: rgba(1, 171, 158);
+  font-weight: bold;
+  width: 100%;
+  display: inline-block;
+  white-space: nowrap;
+  /* prevent line break */
+  overflow: hidden;
+  /* hide overflow text */
+  text-overflow: ellipsis;
+  /* show ... when overflowing */
+  vertical-align: middle;
+}

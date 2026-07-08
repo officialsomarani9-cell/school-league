@@ -1,0 +1,920 @@
+<div class="dashb-main">
+  <div class="container-fluid container-xxl">
+    <!-- Header -->
+    <!-- <header class="page-top-images">
+            <div class="userInfo mb-5 playerInfo">
+
+            </div>
+        </header> -->
+    <!-- Main -->
+
+    <main class="bg-surface-secondary dashboard-outer">
+      <div class="container-fluid">
+        <div>
+          <div class="bck-top mb-3" style="margin-bottom: 40px">
+            <a class="dashb-btn" (click)="api.goBack()">
+              <i aria-hidden="true" class=""><img src="assets/images/arrow-left.svg" alt="" width="15"
+                  height="15" /></i>
+              <span class="text-black">{{ "LOGIN.BACK" | translate }}</span></a>
+          </div>
+          <nav aria-label="breadcrumb" class="bg-transparent">
+            <ol class="breadcrumb bg-transparent px-0 pb-4" *ngIf="winners == 'winners'">
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "COMMON.HOME" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "REGISTER.SCHOOL_TOURNAMENT" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "LEAGUE.GENERAL" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "LEAGUE.Office_tournament_grouping_stage" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page">
+                {{ "LEAGUE.WINNERS" | translate }}
+              </li>
+            </ol>
+
+            <ol class="breadcrumb bg-transparent px-0 pb-4" *ngIf="winners != 'winners'">
+              <li class="breadcrumb-item">
+                <a class="text-primary" routerLink="/home">{{
+                  "COMMON.HOME" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary" (click)="api.goBack()">{{
+                  "REGISTER.SCHOOL_TOURNAMENT" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item" aria-current="page" *ngIf="newleagugeType == 'generalLeague'">
+                <a class="text-primary">
+                  {{'LEAGUE.GENERAL' |
+                  translate}}</a>
+              </li>
+
+              <li class="breadcrumb-item" aria-current="page" *ngIf="newleagugeType == 'eliteLeague'">
+                <a class="text-primary">
+                  {{'LEAGUE.ELITE' |
+                  translate}}</a>
+              </li>
+              <li class="breadcrumb-item">
+                <a class="text-primary">{{
+                  "REGISTER.GROUPING_STAGE" | translate
+                  }}</a>
+              </li>
+              <li class="breadcrumb-item active text-secondary" aria-current="page">
+                {{ "REGISTER.Groups" | translate }}
+              </li>
+            </ol>
+          </nav>
+        </div>
+
+        <div class="homebox gameSchedule">
+          <div class="row justify-content-center gap-5 no-gutters">
+            <div class="col-lg-12 col-12 px-0">
+              <app-info-box [allData]="allData"></app-info-box>
+              <div class="homeedu_tabs gap-0">
+                <div class="tab-content mt-5" id="pills-tabContent">
+                  <div class="tab-pane fade show active" id="pills-home" role="tabpanel"
+                    aria-labelledby="pills-home-tab">
+                    <div class="">
+                      <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample"
+                        *ngIf="allData?.length > 0">
+                        <li class="col-lg-4 col-12 mb-4" *ngFor="let group of allData; let i = index">
+                          <div class="card">
+                            <div class="card-header" id="heading{{ i }}">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button (click)="getGroupDetail(i, group)"
+                                    class="btn btn-link btn-block text-left w-auto">
+                                    <i>
+                                      <img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" *ngIf="leagueGender == 'boy'" />
+                                      <img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_girl.svg" alt="" *ngIf="leagueGender == 'girl'" />
+                                    </i>
+                                    {{ "REGISTER.GROUP" | translate }}
+                                    {{ i + 1 }}
+                                  </button>
+                                  <i data-toggle="collapse" [attr.data-target]="'#collapse' + i" aria-expanded="true"
+                                    [attr.aria-controls]="'collapse' + i">
+                                    <img src="assets/images/arrow_accrodian.svg" alt="" />
+                                  </i>
+                                </div>
+                              </h2>
+                            </div>
+
+                            <div [id]="'collapse' + i" class="collapse" [class.show]="i === i">
+                              <div class="card-body winner_collapse" *ngIf="group?.teams?.length > 0"
+                                style="height: 200px; overflow: auto">
+                                <ul [ngClass]="{ winner_collapse: winners }">
+                                  <li [ngClass]="
+                                  group?.winnerTeamInfo?.winnerTeam[0]?._id == team?.teamInfo?._id
+                                    ? 'winnerActive'
+                                    : team?.teamInfo?.isMyTeam
+                                    ? 'myTeamColor'
+                                    : ''
+                                " *ngFor="
+                                      let team of group?.teams;
+                                      let j = index
+                                    ">
+                                    <label class="d-flex mb-0">
+                                      <span>{{ j + 1 }}.</span>&nbsp;
+                                      <h6 class="mb-0" [title]="getFullTeamName(team?.teamInfo?.name)"
+                                        [dir]="getTeamNameDirection(team?.teamInfo?.name, team?.schoolInfo)">
+                                        {{
+                                        team?.teamInfo?.name
+                                        ? api.fixTeamName(team?.teamInfo?.name)
+                                        : "--"
+                                        }}
+                                      </h6>
+
+                                      <span *ngIf="
+                                          group?.winnerTeamInfo?.winnerTeam[0]
+                                            ?._id == team?.teamInfo?._id
+                                        " style="margin-left: 10px"><img src="assets/images/crown.svg" alt="" /></span>
+                                    </label>
+                                  </li>
+                                </ul>
+                              </div>
+                              <div *ngIf="winners">
+                                <div class="card-footer" *ngFor="
+                                    let data of group?.winnerTeamInfo
+                                      ?.winnerTeam;
+                                    let i = index
+                                  " style="margin-top: -20px">
+                                  <i><img src="assets/images/crown.svg" alt="Crown icon" /></i>
+                                  <p class="mb-0">
+                                    {{
+                                    api.currentLanguage == "en"
+                                    ? data?.schoolId?.en
+                                    : data?.schoolId?.ar
+                                    }}
+                                    / {{ data?.name }}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="pills-games" role="tabpanel" aria-labelledby="pills-profile-tab">
+                    <div class="games_type_block">
+                      <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample">
+                        <li class="col-lg-3 col-12">
+                          <div class="card pr-lg-5">
+                            <div class="card-body" style="height: 200px; overflow: auto">
+                              <div class="row align-items-start flex-column py-4 no-gutters">
+                                <div class="col-12">
+                                  <h5 class="mb-2">
+                                    <span class="mr-2">1.</span>Team Name
+                                  </h5>
+                                  <p class="d-flex align-items-center justify-content-between ml-4">
+                                    School name<span>16 Players</span>
+                                  </p>
+                                </div>
+                                <div class="col-12 px-0 text-right py-2 text-decoration-linethrough">
+                                  <h3 class="text-black font-circular-bold mb-0">
+                                    VS
+                                  </h3>
+                                </div>
+                                <div class="col-12">
+                                  <h5 class="mb-2">
+                                    <span class="mr-2">2.</span>Team Name
+                                  </h5>
+                                  <p class="d-flex align-items-center justify-content-between ml-4">
+                                    School name<span>16 Players</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-6 col-12 game_schedule_info gamescheduleinfo">
+                          <div class="position-relative">
+                            <div class="location-details">
+                              <div class="locationblock">
+                                <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                <p class="mb-0">
+                                  Riyadh | Sunday, Feb 01, 2021 | 8:00PM
+                                </p>
+                              </div>
+                            </div>
+                            <div class="col-12 d-flex align-items-center justify-content-between"
+                              style="margin-top: -10px">
+                              <p
+                                class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                Ongoing
+                                <span class="bg-danger rounded-circle d-inline-block" style="
+                                    width: 5px;
+                                    height: 5px;
+                                    margin-left: 5px;
+                                  "></span>
+                              </p>
+                              <p class="text-white mb-0">
+                                <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                    height="22px" /></i>
+                                <span class="text-decoration-underline cursor-pointer">Field name</span>
+                              </p>
+                            </div>
+                            <div class="team_details py-3">
+                              <div class="col-lg-11 col-12 mx-auto">
+                                <div class="row align-items-center justify-content-center">
+                                  <div class="col-4">
+                                    <div class="text-right">
+                                      <h6 class="cursor-pointer">
+                                        1A Team name
+                                      </h6>
+                                      <p>School name</p>
+                                    </div>
+                                  </div>
+                                  <div class="col-4 text-center text-white">
+                                    <h5>00:25</h5>
+                                  </div>
+                                  <div class="col-4">
+                                    <div class="">
+                                      <h6 class="cursor-pointer">
+                                        1A Team name
+                                      </h6>
+                                      <p>School name</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 mx-auto ongoing-field">
+                                <div class="row align-items-center justify-content-between no-gutters py-2">
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">Media co.: Majad allu</span>
+                                    </p>
+                                  </div>
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">SELA co.: Majad allu</span>
+                                    </p>
+                                  </div>
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">Referee: Majad allu</span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 mx-auto text-center mt-2 pt-4">
+                                <p class="text-orange text-decoration-underline d-inline-block">
+                                  Check In Location
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-3 col-12 winner_tab">
+                          <div class="card pl-lg-5">
+                            <div class="card-body text-center">
+                              <p class="d-flex align-items-center justify-content-center">
+                                Winner
+                              </p>
+
+                              <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                      <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample">
+                        <li class="col-lg-3 col-12">
+                          <div class="card pr-lg-5">
+                            <div class="card-body" style="height: 200px; overflow: auto">
+                              <div class="row align-items-start flex-column py-4 no-gutters">
+                                <div class="col-12">
+                                  <h5 class="mb-2">
+                                    <span class="mr-2">1.</span>Team Name
+                                  </h5>
+                                  <p class="d-flex align-items-center justify-content-between ml-4">
+                                    School name<span>16 Players</span>
+                                  </p>
+                                </div>
+                                <div class="col-12 px-0 text-right py-2 text-decoration-linethrough">
+                                  <h3 class="text-black font-circular-bold mb-0 mr-4">
+                                    VS
+                                  </h3>
+                                </div>
+                                <div class="col-12">
+                                  <h5 class="mb-2">
+                                    <span class="mr-2">2.</span>Team Name
+                                  </h5>
+                                  <p class="d-flex align-items-center justify-content-between ml-4">
+                                    School name<span>16 Players</span>
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-6 col-12 game_schedule_info gamescheduleinfo">
+                          <div class="position-relative">
+                            <div class="location-details">
+                              <div class="locationblock">
+                                <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                <p class="mb-0">
+                                  Riyadh | Sunday, Feb 01, 2021 | 8:00PM
+                                </p>
+                              </div>
+                            </div>
+                            <div class="col-12 d-flex align-items-center justify-content-between"
+                              style="margin-top: -10px">
+                              <p
+                                class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                Ongoing
+                                <span class="bg-danger rounded-circle d-inline-block" style="
+                                    width: 5px;
+                                    height: 5px;
+                                    margin-left: 5px;
+                                  "></span>
+                              </p>
+                              <p class="text-white mb-0">
+                                <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                    height="22px" /></i>
+                                <span class="text-decoration-underline cursor-pointer">Field name</span>
+                              </p>
+                            </div>
+                            <div class="team_details py-3">
+                              <div class="col-lg-11 col-12 mx-auto">
+                                <div class="row align-items-center justify-content-center">
+                                  <div class="col-4">
+                                    <div class="text-right">
+                                      <h6 class="cursor-pointer">
+                                        1A Team name
+                                      </h6>
+                                      <p>School name</p>
+                                    </div>
+                                  </div>
+                                  <div class="col-4 text-center text-white">
+                                    <h5>00:25</h5>
+                                  </div>
+                                  <div class="col-4">
+                                    <div class="">
+                                      <h6 class="cursor-pointer">
+                                        1A Team name
+                                      </h6>
+                                      <p>School name</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 mx-auto ongoing-field">
+                                <div class="row align-items-center justify-content-between no-gutters py-2">
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">Media co.: Majad allu</span>
+                                    </p>
+                                  </div>
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">SELA co.: Majad allu</span>
+                                    </p>
+                                  </div>
+                                  <div class="col-lg-4 col-6">
+                                    <p class="text-white mb-0 text-right text-14">
+                                      <i class="mx-2"><img src="assets/images/refree.svg" alt="" /></i>
+                                      <span class="">Referee: Majad allu</span>
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="col-12 mx-auto text-center mt-2 pt-4">
+                                <p class="text-orange text-decoration-underline d-inline-block">
+                                  Check In Location
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-3 col-12 winner_tab">
+                          <div class="card pl-lg-5">
+                            <div class="card-body text-center">
+                              <p class="d-flex align-items-center justify-content-center">
+                                Winner
+                              </p>
+
+                              <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="pills-winners" role="tabpanel" aria-labelledby="pills-contact-tab">
+                    <div class="">
+                      <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample">
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingOne">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button routerLink="/groupDetail/12" class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group A
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                                    aria-controls="collapseOne"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+
+                            <div id="collapseOne" class="collapse show">
+                              <div class="card-body" style="height: 200px; overflow: auto">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                    <i class="mx-2"><img src="assets/images/crown.svg" alt="" /></i>
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingTwo">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group B
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
+                                    aria-controls="collapseTwo"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseTwo" class="collapse show">
+                              <div class="card-body" style="height: 200px; overflow: auto">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingThree">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseThree" aria-expanded="true"
+                                    aria-controls="collapseThree"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseThree" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingFive">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseFive" aria-expanded="true"
+                                    aria-controls="collapseFive"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseFive" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingSix">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseSix" aria-expanded="true"
+                                    aria-controls="collapseSix"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseSix" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingSix">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseSix" aria-expanded="true"
+                                    aria-controls="collapseSix"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseSix" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                              <div class="card-footer" style="margin-top: -20px">
+                                <i><img src="assets/images/crown.svg" alt="" /></i>
+                                <p class="mb-0">1 A School name / Team name</p>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="tab-pane fade" id="pills-topranking" role="tabpanel" aria-labelledby="pills-contact-tab">
+                    <div class="">
+                      <ul class="accordion row align-items-start px-0 list-style-none" id="accordionExample">
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingOne">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button routerLink="/groupDetail/12" class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group A
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseOne" aria-expanded="true"
+                                    aria-controls="collapseOne"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+
+                            <div id="collapseOne" class="collapse show">
+                              <div class="card-body" style="height: 200px; overflow: auto">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                    <i class="mx-2"><img src="assets/images/crown.svg" alt="" /></i>
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingTwo">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group B
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
+                                    aria-controls="collapseTwo"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseTwo" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingThree">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseThree" aria-expanded="true"
+                                    aria-controls="collapseThree"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseThree" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingFive">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseFive" aria-expanded="true"
+                                    aria-controls="collapseFive"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseFive" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="col-lg-4 col-12 mb-4">
+                          <div class="card">
+                            <div class="card-header" id="headingSix">
+                              <h2 class="mb-0">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <button class="btn btn-link btn-block text-left w-auto">
+                                    <i><img src="assets/images/{{
+                                          sportType
+                                        }}/group_a_boy.svg" alt="" /></i>Group C
+                                  </button>
+                                  <i data-toggle="collapse" data-target="#collapseSix" aria-expanded="true"
+                                    aria-controls="collapseSix"><img src="assets/images/arrow_accrodian.svg"
+                                      alt="" /></i>
+                                </div>
+                              </h2>
+                            </div>
+                            <div id="collapseSix" class="collapse show">
+                              <div class="card-body">
+                                <ul>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                  <li>
+                                    <span>1.</span>1 A School name / Team name -
+                                    16 Players
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- <div class="tab-content" id="myTabContent">
+                                <div class="tab-pane fade show active" id="home" role="tabpanel"
+                                    aria-labelledby="home-tab">...</div>
+                                <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                                    ...</div>
+                                <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                                    ...</div>
+                            </div> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

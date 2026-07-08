@@ -1,0 +1,2656 @@
+<div class="d-flex flex-row bg-surface-secondary">
+  <app-sidebar class="page-side-bar" [sportType]="sportType"></app-sidebar>
+  <div class="right-sidebar">
+    <app-top-nav [sportType]="sportType"></app-top-nav>
+    <!-- <router-outlet class="page-routs"></router-outlet>
+           <ngx-loading [show]="loadings" style="z-index: 99999999999999"></ngx-loading> -->
+    <div class="dashb-main">
+      <div class="container-fluid">
+        <div class="bck-top">
+          <ul class="breadcrump">
+            <li>
+              <a routerLink="/sportType" class="dashb-btn">
+                <i aria-hidden="true" class="fa fa-chevron-left"></i>
+                <span>{{ 'LOGIN.BACK' | translate }}</span>
+              </a>
+
+            </li>
+          </ul>
+        </div>
+        <div class="filter-set select-qual-filt" [ngStyle]="{ display: isFilterOpen == true ? 'none' : 'block' }">
+          <div class="row align-items-end align-items-lg-center">
+            <div class="col-6 col-lg-3 col-xl-6 justify-content-start" style="gap: 10px">
+              <div class="filter-btn">
+                <button class="btn btn-primary" (click)="filterBtnClicked()">
+                  <img class="mr-2 ml-2" src="assets/images/filter.svg" />
+                  <h4>{{ "LEAGUE.FILTER" | translate }}</h4>
+                </button>
+              </div>
+
+              <div class="userInfo mb-2 playerInfo filter_selection position-relative" style="z-index: 9999">
+                <div class="btn_style">
+                  <!-- <button class="btn" *ngIf="api.constants.version != 'v2'">
+                    <i class="mr-2"
+                      ><img
+                        src="assets/images/{{ sportType }}/filter_blue.svg"
+                        alt="" /></i
+                    >{{ "LEAGUE.SPORT_TYPE" | translate }}
+                  </button> -->
+                </div>
+
+                <!-- <mat-select
+                  placeholder="{{ 'REGISTER.SELECT_EDU_LEVEL' | translate }}"
+                  [(ngModel)]="sportType"
+                  (ngModelChange)="onChangeSport($event)"
+                >
+                  <mat-option
+                    *ngFor="let sport of sportsTypeList"
+                    [value]="sport._id"
+                  >
+                    {{
+                      api.currentLanguage == "en" ? sport.en : sport.ar
+                    }}l</mat-option
+                  >
+                </mat-select> -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filterBox" [ngClass]="{ filterBoxOpen: isFilterOpen == true }">
+          <form [formGroup]="form" (ngSubmit)="applyFilters(gridview)">
+            <div class="filter-set">
+              <div class="row align-items-center">
+                <div class="col-4">
+                  <div class="filter-btn">
+                    <button class="btn btn-primary" (click)="filterBtnClicked()">
+                      <img class="mr-2 ml-2" src="assets/images/filter.svg" />
+                      {{ "LEAGUE.Close" | translate }}
+                    </button>
+                    <i class="bi bi-caret-down-fill" *ngIf="isFilterOpen == true"></i>
+                  </div>
+                </div>
+                <div class="col-8"></div>
+              </div>
+            </div>
+
+            <div class="filterOuter filterTryout">
+              <div class="filterInside">
+                <div class="filterClose d-md-none" (click)="filterBtnClicked()">
+                  <i class="bi bi-x"></i>
+                </div>
+
+                <div class="row reset-apply">
+                  <div class="col-12 ml-auto">
+                    <div class="rightButtons">
+                      <button class="btn-outline-primary mr-1 mr-sm-2" type="reset" (click)="resetForm()">
+                        {{ "LEAGUE.RESET" | translate }}
+                      </button>
+                      <button class="btn-outline-primary m-0" type="submit">
+                        {{ "LEAGUE.APPLY_FILTER" | translate }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="filterList">
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="row myactivityform">
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="api.constants.version != 'v2'">
+                          <label>{{ "REGISTER.EDU_ADMIN" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.EDU_ADMIN_PH' | translate
+                            }}" [data]="eduArrayAll" [settings]="dropdownSettings" formControlName="educationAdmin"
+                            (onSelect)="onEducationAdminStatusSelect()" (onDeSelect)="onEducationAdminStatusSelect()"
+                            (onSelectAll)="onEducationAdminStatusSelect()"
+                            (onDeSelectAll)="onEducationAdminStatusSelect()">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group">
+                          <label>{{ "REGISTER.GENDER" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.SELECT_GENDER' | translate
+                            }}" [data]="genderArray" [settings]="genderDropdownSetting" formControlName="genders"
+                            (onSelect)="
+                              onGenderAdminStatusSelect($event, 'select')
+                            " (onDeSelect)="
+                              onGenderAdminStatusSelect($event, 'deSelect')
+                            " (onSelectAll)="
+                              onGenderAdminStatusSelect($event, '')
+                            " (onDeSelectAll)="
+                              onGenderAdminStatusSelect($event, '')
+                            ">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" [style.display]="
+                            form.get('genders')?.value?.length == 2 ||
+                            form.get('genders')?.value?.length == 1
+                          ">
+                          <label>{{ "LEAGUE.EDU_LEVEL" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.SELECT_EDU_MALE_LEVEL' | translate
+                            }}" [data]="educationLevelBoyslist" [settings]="edulevelDropdownSetting"
+                            formControlName="educationLevelMale" (onSelect)="loadGuestTaekwondoWeightCategories()"
+                            (onDeSelect)="loadGuestTaekwondoWeightCategories()"
+                            (onSelectAll)="loadGuestTaekwondoWeightCategories()"
+                            (onDeSelectAll)="loadGuestTaekwondoWeightCategories()">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="guestShowFootballSubEducationAdminFilter()">
+                          <label>{{
+                            "REGISTER.SUB_EDU_ADMIN" | translate
+                            }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.SUB_EDUCATION_ADMIN_PH' | translate
+                            }}" [data]="subEduArray" [settings]="dropdownSettings2" formControlName="subEduAdminId"
+                            (onSelect)="onsubEducationAdminStatusSelect()"
+                            (onDeSelect)="onsubEducationAdminStatusSelect()"
+                            (onSelectAll)="onsubEducationAdminStatusSelect()"
+                            (onDeSelectAll)="onsubEducationAdminStatusSelect()">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" [style.display]="
+                            form.get('genders')?.value?.length == 2 ||
+                            form.get('genders')?.value?.length == 1
+                          ">
+                          <label>{{
+                            "LEAGUE.EDU_FEMAIL_LEVEL" | translate
+                            }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.SELECT_EDU_FEMALE_LEVEL' | translate
+                            }}" [data]="educationLevelGirllist" [settings]="edulevelDropdownSetting"
+                            formControlName="educationLevelFemale" (onSelect)="loadGuestTaekwondoWeightCategories()"
+                            (onDeSelect)="loadGuestTaekwondoWeightCategories()"
+                            (onSelectAll)="loadGuestTaekwondoWeightCategories()"
+                            (onDeSelectAll)="loadGuestTaekwondoWeightCategories()">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="isGuestAthleticSport()">
+                          <label>{{ "REGISTER.ATHLETIC_CATEGORY" | translate }}</label>
+                          <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                            <mat-select formControlName="athleticCategory" [placeholder]="'Athletics Category'"
+                              (selectionChange)="onGuestAthleticCategoryChange()">
+                              <mat-option *ngFor="let item of getAthleticCategoryOptions()" [value]="item?._id">
+                                {{ api.currentLanguage == 'en' ? item?.en : item?.ar }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group"
+                          *ngIf="isGuestAthleticSport() && athleticRunningCategoryEnabled">
+                          <label>{{ "REGISTER.TRACK_CATEGORY" | translate }}</label>
+                          <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                            <mat-select formControlName="runningCategory" [placeholder]="'Running Category'">
+                              <mat-option *ngFor="let item of getRunningCategoryOptions()" [value]="item?._id">
+                                {{ api.currentLanguage == 'en' ? item?.en : item?.ar }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="isGuestAthleticSport()">
+                          <label>{{ "REGISTER.PLAYER_NAME" | translate }}</label>
+                          <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                            <mat-select [formControlName]="'athleticPlayerId'"
+                              placeholder="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}">
+                              <mat-option>
+                                <ngx-mat-select-search [formControl]="athleticPlayerSearch"
+                                  placeholderLabel="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}"
+                                  noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                </ngx-mat-select-search>
+                              </mat-option>
+                              <mat-option *ngFor="let p of athleticPlayerOptions" [value]="p._id">
+                                {{ api.currentLanguage == "en" ? p.fullName : p.arabicFullName }}
+                              </mat-option>
+                              <mat-option *ngIf="shouldShowGuestPlayerListEmpty('athletic')">
+                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group"
+                          *ngIf="(sportType || '').toLowerCase() === 'taekwondo'">
+                          <label>{{ "REGISTER.WEIGHT" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" [placeholder]="'REGISTER.WEIGHT' | translate"
+                            [data]="weightCategoryListFromApi || []" [settings]="weightCategoryDropdownSettings"
+                            formControlName="weightClass">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="isGuestTaekwondoSport()">
+                          <label>{{ "REGISTER.PLAYER_NAME" | translate }}</label>
+                          <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                            <mat-select [formControlName]="'taekwondoPlayerId'"
+                              placeholder="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}">
+                              <mat-option>
+                                <ngx-mat-select-search [formControl]="taekwondoPlayerSearch"
+                                  placeholderLabel="{{'REGISTER.SEARCH_PLAYER_NAME' | translate}}"
+                                  noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                </ngx-mat-select-search>
+                              </mat-option>
+                              <mat-option *ngFor="let p of taekwondoPlayerOptions" [value]="p._id">
+                                {{ api.currentLanguage == "en" ? p.fullName : p.arabicFullName }}
+                              </mat-option>
+                              <mat-option *ngIf="shouldShowGuestPlayerListEmpty('taekwondo')">
+                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+
+
+
+
+                        <!-- <di class="col-md-12 col-lg-4 form-group">
+                          <label>{{
+                            "LEAGUE.LEAGUGE_STAGE" | translate
+                          }}</label>
+                          <ng-multiselect-dropdown
+                            class="input-sm"
+                            placeholder="{{
+                              'LEAGUE.LEAGUGE_PLACEHOLDER' | translate
+                            }}"
+                            [data]="leagueStage"
+                            [settings]="dropdownSettings2"
+                            formControlName="leagueStage"
+                          >
+                          </ng-multiselect-dropdown>
+                        </di> -->
+
+                        <div class="col-md-12 col-lg-4 form-group" *ngIf="api.constants.version != 'v2'">
+                          <label>{{ "LEAGUE.GAME_STATUS" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'LEAGUE.SELECT_GAME_STATUS' | translate
+                            }}" [data]="gameStatus" [settings]="leagueStatusSettings" formControlName="gameStatus">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+                        <!-- SCHOOL DROPDOWN WITH SEARCH (when office is hidden) -->
+                        <div class="col-md-12 col-lg-4 form-group outline_players" [formGroup]="form"
+                          *ngIf="api.constants.hideFields['office'] == false && !isGuestAthleticSport() && !isGuestTaekwondoSport()">
+                          <label>{{ "REGISTER.SCHOOL_NAME" | translate }}</label>
+                          <mat-form-field appearance="outline" class="w-100 school-dropdown-fix">
+                            <mat-select #schoolSelect [formControlName]="'schoolId'"
+                              placeholder="{{'REGISTER.SCHOOL_NAME_PH' | translate}}"
+                              (openedChange)="onSelectOpened($event)">
+                              <mat-option>
+                                <ngx-mat-select-search [formControl]="schoolIdSearch"
+                                  placeholderLabel="{{'REGISTER.EDU_ADMIN_SEARCH' | translate}}"
+                                  noEntriesFoundLabel="{{'COMMON.NO_RECORD_FOUND' | translate}}">
+                                </ngx-mat-select-search>
+                              </mat-option>
+                              <mat-option *ngFor="let school of schoolArray" [value]="school._id">
+                                {{api.currentLanguage == "en" ? school.en : school.ar }}
+                              </mat-option>
+                              <mat-option *ngIf="!schoolArray || schoolArray.length === 0">
+                                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+                              </mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                        </div>
+
+                        <div class="col-md-12 col-lg-4 form-group outline_players">
+                          <label>{{ "REGISTER.FIELD_NAME" | translate }}</label>
+                          <ng-multiselect-dropdown class="input-sm" placeholder="{{
+                              'REGISTER.FIELD_PLACE' | translate
+                            }}" [data]="fieldsArrayAll" [settings]="fieldDropdownSettings" formControlName="fieldId">
+                          </ng-multiselect-dropdown>
+                        </div>
+
+
+
+
+                        <!-- 
+                        <div
+                          class="col-md-12 col-lg-4 form-group"
+                          *ngIf="api.constants.version != 'v2'"
+                        >
+                          <label>{{ "REGISTER.OFFICES" | translate }}</label>
+                          <ng-multiselect-dropdown
+                            class="input-sm"
+                            placeholder="{{
+                              'REGISTER.OFFICES_PH' | translate
+                            }}"
+                            [data]="offices"
+                            [settings]="dropdownSettings"
+                            formControlName="officeId"
+                          >
+                          </ng-multiselect-dropdown>
+                        </div> -->
+
+                        <!-- <div class="col-md-12 col-lg-4 form-group" *ngIf="api.constants.version != 'v2'">
+                          <label>{{
+                            "LEAGUE.LEAGUE_START_DATE" | translate
+                          }}</label>
+                          <div class="icon-space">
+                            <ngx-datepicker
+                              class="form-control"
+                              [options]="options1"
+                              formControlName="leagueDate"
+                            ></ngx-datepicker>
+                            <img src="assets/images/date.svg" alt="" />
+                          </div>
+                        </div> -->
+
+
+                        <!-- 
+                            <divx class="col-md-12 col-lg-4 form-group">
+                              <label>{{ "LEAGUE.LEAGUE_END_DATE" | translate }}</label>
+                              <div class="icon-space">
+                                <ngx-datepicker class="form-control" [options]="options2"
+                                  formControlName="endDate"></ngx-datepicker>
+                                <img src="assets/images/date.svg" alt="" />
+                              </div>
+                            </divx> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="container-fluid" #gridview>
+        <div class="row align-items-center"></div>
+      </div>
+
+      <div class="container-fluid container-xxl">
+        <div class="bg-surface-secondary dashboard-outer">
+          <div class="container-fluid">
+            <div class="homebox">
+              <div class="row justify-content-center gap-5 no-gutters">
+                <div class="col-lg-8 col-12 px-0">
+                  <div class="homeedu" [ngClass]="leagueData?._id ? '' : 'norecordfound'">
+                    <ng-container *ngFor="let _ of [leagueBannerRefreshKey]; trackBy: trackBannerRefresh">
+                      <app-league-banner *ngIf="leagueData" [leagueData]="leagueData" [sportType]="sportType"
+                        (fieldLocationClick)="openViewMapLocation(mapLocation, $event)">
+                      </app-league-banner>
+                    </ng-container>
+                    <div class="text-center py-5 bg-white position-relative overflow-hidden not-registered"
+                      style="border-radius: 12px;"
+                      *ngIf="!leagueData && (isGuestAthleticSport() || isGuestTaekwondoSport())">
+                      <div class="col-lg-7 col-12 mx-auto">
+                        <div
+                          class="row align-items-center justify-content-between no-gutters flex-column mb-3 notregistered">
+                          <figure class="mb-0">
+                            <img src="assets/images/{{sportType}}/ball.svg" alt="" style="width: 100px;">
+                          </figure>
+                          <p>{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                        </div>
+                      </div>
+                    </div>
+
+
+
+                    <div class="homeedu_tabs pt-5 mt-4" *ngIf="leagueData?._id">
+                      <ul class="nav nav-pills mb-3 px-0" id="pills-tab" role="tablist">
+
+                        <li class="nav-item" role="presentation"
+                          [ngClass]="sportType == 'football' ? 'col-4' : 'col-6'">
+                          <button class="nav-link" id="pills-home-tab" data-toggle="pill" data-target="#pills-home"
+                            type="button" role="tab" aria-controls="pills-home" aria-selected="true"
+                            [disabled]="isGuestGeneralLeagueButtonDisabled()"
+                            [ngClass]="guestEffectiveLeagueType() === 'GENERAL' ? 'active' : ''"
+                            (click)="selectLeagueType('GENERAL')">
+                            <i><img src="assets/images/{{ sportType }}/img_1.png" alt="" class="img-fluid" /></i>
+                            {{ "LEAGUE.GENERAL" | translate }}
+                          </button>
+                          <div class="timer text-center d-lg-block d-none">
+                            <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                                isGuestAthleticSport() &&
+                                guestEffectiveLeagueType() === 'GENERAL' &&
+                                (leagueData?.status == 'Ongoing' ||
+                                  leagueData?.status == 'Upcoming' ||
+                                  leagueData?.status == 'Completed')
+                              ">
+                              {{ "LEAGUE.ATHLETICS_GENERAL_LEAGUE_PRELIMINARY_QUALIFIERS" | translate }}
+                            </span>
+                            <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                                isGuestTeamSportDualGroupingBadge() &&
+                                !isGuestAthleticSport() &&
+                                leagueData?.status == 'Ongoing'
+                              ">
+                              {{ "LEAGUE.ONGOING_GROUPPING" | translate }}
+                            </span>
+                          </div>
+                        </li>
+
+                        <li class="col-4 nav-item {{ guestEffectiveLeagueType() === 'REGIONAL' ? 'active' : '' }}"
+                          role="presentation" *ngIf="sportType == 'football'">
+                          <button class="nav-link" id="pills-profile-tab" data-toggle="pill"
+                            data-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile"
+                            aria-selected="false" [disabled]="isGuestRegionalLeagueButtonDisabled()"
+                            [ngClass]="guestEffectiveLeagueType() === 'REGIONAL' ? 'active' : ''"
+                            (click)="selectLeagueType('REGIONAL')">
+                            <i><img src="assets/images/{{ sportType }}/img_2.png" alt="" class="img-fluid" /></i>
+                            {{ "LEAGUE.CITY" | translate }}
+                          </button>
+                          <div class="timer text-center d-lg-block d-none">
+                            <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                                leagueData?.status == 'Ongoing' &&
+                                leagueData?.leagueType == 'REGIONAL'
+                              ">{{ "LEAGUE.ONGOING_KNOCKOUT" | translate }}</span>
+                          </div>
+                        </li>
+
+                        <li class="nav-item {{ guestEffectiveLeagueType() === 'ELITE' ? 'active' : '' }}"
+                          role="presentation" [ngClass]="sportType == 'football' ? 'col-4' : 'col-6'">
+                          <button class="nav-link" id="pills-contact-tab" data-toggle="pill"
+                            data-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact"
+                            aria-selected="false" [disabled]="isGuestEliteLeagueButtonDisabled()"
+                            [ngClass]="guestEffectiveLeagueType() === 'ELITE' ? 'active' : ''"
+                            (click)="selectLeagueType('ELITE')">
+                            <i><img src="assets/images/{{ sportType }}/img_3.png" alt="" class="img-fluid" /></i>
+                            {{ "LEAGUE.ELITE" | translate }}
+                          </button>
+                          <div class="timer text-center d-lg-block d-none">
+                            <span class="badge bg-yellow text-primary rounded-pill px-2 py-1" *ngIf="
+                                isGuestTeamSportDualGroupingBadge() &&
+                                leagueData?.status == 'Ongoing'
+                              ">{{ "LEAGUE.ONGOING_GROUPPING" | translate }}</span>
+                          </div>
+                        </li>
+
+                      </ul>
+                    </div>
+                    <!-- City league stage tabs: GENERAL = grouping + knockout; REGIONAL guest = knockout only -->
+                    <div class="homeedu_tabs pt-3 mt-3" *ngIf="leagueData?._id && guestUsesCityStageTabs()">
+                      <ul class="nav nav-pills mb-3 px-0 regional_league" role="tablist">
+                        <li class="nav-item col-6" role="presentation" *ngIf="guestShowCityGroupingStageTab()">
+                          <button type="button" class="nav-link"
+                            [ngClass]="isGuestGroupingStageButtonActive() ? 'active' : ''"
+                            [attr.title]="guestGroupingStageLabelKey() | translate"
+                            (click)="onSelectStage('GROUPING_STAGE')">
+                            {{ guestGroupingStageLabelKey() | translate }}
+                          </button>
+                        </li>
+                        <!-- [disabled]="guestKnockoutStageTabDisabled()" -->
+                        <li class="nav-item" role="presentation"
+                          [ngClass]="guestShowCityGroupingStageTab() ? 'col-6' : 'col-12'">
+                          <button type="button" class="nav-link"
+                            [ngClass]="isGuestKnockoutStageButtonActive() ? 'active' : ''"
+                            [attr.title]="guestKnockoutStageLabelKey() | translate"
+                            (click)="onSelectStage('FINAL_KNOCKOUT')">
+                            {{ guestKnockoutStageLabelKey() | translate }}
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <!-- Inline FINAL_KNOCKOUT view (disabled here; rendered outside grey card) -->
+                    <div class="mt-3" *ngIf="false">
+                      <div class="homebox gameSchedule">
+                        <!-- Round tabs (Round 1, Round 2, Semi final, Final) -->
+                        <app-guest-round-info (updateIndex)="onKnockoutRoundChanged($event)" [allData]="knockoutRounds"
+                          [showSummary]="false">
+                        </app-guest-round-info>
+
+                        <!-- Ongoing matches -->
+                        <div class="col-lg-12 col-12 px-0 mt-4 pt-4" *ngIf="knockoutOngoingMatches.length">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-games">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none mb-5"
+                                  id="accordionOngoing" *ngFor="let data of knockoutOngoingMatchesPaged; let i = index">
+                                  <!-- <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                                    {{
+                                    data?.matchType == "WINNER"
+                                    ? ("LEAGUE.FINAL" | translate)
+                                    : data?.matchType == "LOSER"
+                                    ? ("LEAGUE.LOSER" | translate)
+                                    : ""
+                                    }}
+                                  </span> -->
+                                  <!-- Center match card (scaled wider likee internal UI) -->
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">
+                                            {{ getGuestMatchCityName(data) }}
+                                            | {{ getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' |
+                                            translate) }}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="col-12 my-2 d-flex align-items-center justify-content-between px-0 flex-wrap">
+                                        <div class="col-6 " *ngIf="data?.matchType">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{
+                                            data?.matchType == "WINNER"
+                                            ? ("LEAGUE.FINAL" | translate)
+                                            : data?.matchType == "LOSER"
+                                            ? ("LEAGUE.LOSER" | translate)
+                                            : ""
+                                            }}
+                                          </p>
+                                        </div>
+                                        <div class="col-6 d-flex justify-content-end align-items-center"
+                                          [ngClass]="{ 'order-3': !data?.matchType }">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ "LEAGUE.ONGOING" | translate }}
+                                            <span class="bg-danger rounded-circle d-inline-block"
+                                              style="width: 5px; height: 5px; margin-left: 5px"></span>
+                                          </p>
+                                        </div>
+                                        <div class="col-6 mt-2">
+                                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                                height="22px" /></i>
+                                            <span class="text-decoration-underline cursor-pointer">
+                                              {{
+                                              api.currentLanguage == "en"
+                                              ? data?.fieldInfo?.en
+                                              : data?.fieldInfo?.ar
+                                              }}</span>
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-lg-11 col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center">
+                                            <div class="col-4" [ngClass]="
+                                                isGuestWinnerSide(data, 'a')
+                                                  ? 'winnerActive'
+                                                  : data?.teamId_a_Info?.isMyTeam
+                                                  ? 'myTeamColor'
+                                                  : ''
+                                              ">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer" (click)="openCenterModal(
+                                                      teamPlayers,
+                                                      data?.teamId_a_Info?._id
+                                                    )" [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                                  [dir]="getTeamNameDirection({ name: data?.teamId_a_Info?.name, userId: { schoolId: data?.teamId_a_SchoolInfo } })">
+                                                  {{
+                                                  (isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'a') :
+                                                  (api.fixTeamName(data?.teamId_a_Info?.name) || "--"))
+                                                  }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" title="{{
+                                                      api.currentLanguage == 'en'
+                                                        ? data?.teamId_a_SchoolInfo?.en
+                                                        : data?.teamId_a_SchoolInfo?.ar
+                                                    }}">
+                                                  {{
+                                                  api.currentLanguage == "en"
+                                                  ? data?.teamId_a_SchoolInfo?.en
+                                                  : data?.teamId_a_SchoolInfo?.ar
+                                                  }}
+                                                </p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'a')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'a') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <div
+                                                *ngIf="hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                                  <h5 class="mb-0" style="font-size: 14px;">
+                                                    {{ score.teamA }} - {{ score.teamB }}
+                                                  </h5>
+                                                </div>
+                                              </div>
+                                              <h5
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+                                              <ng-container
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && !isGuestResultApproved(data)">
+                                                <h5>{{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                  translate) }}</h5>
+                                              </ng-container>
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                            </div>
+                                            <div class="col-4 arabic_engl" [ngClass]="
+                                                isGuestWinnerSide(data, 'b')
+                                                  ? 'winnerActive'
+                                                  : data?.teamId_b_Info?.isMyTeam
+                                                  ? 'myTeamColor'
+                                                  : ''
+                                              ">
+                                              <div>
+                                                <h6 class="cursor-pointer" (click)="openCenterModal(
+                                                      teamPlayers,
+                                                      data?.teamId_b_Info?._id
+                                                    )" [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                                  [dir]="getTeamNameDirection({ name: data?.teamId_b_Info?.name, userId: { schoolId: data?.teamId_b_SchoolInfo } })">
+                                                  {{
+                                                  (isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'b') :
+                                                  (api.fixTeamName(data?.teamId_b_Info?.name) || "--"))
+                                                  }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" title="{{
+                                                      api.currentLanguage == 'en'
+                                                        ? data?.teamId_b_SchoolInfo?.en
+                                                        : data?.teamId_b_SchoolInfo?.ar
+                                                    }}">
+                                                  {{
+                                                  api.currentLanguage == "en"
+                                                  ? data?.teamId_b_SchoolInfo?.en
+                                                  : data?.teamId_b_SchoolInfo?.ar
+                                                  }}
+                                                </p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'b')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'b') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div class="card-body text-center">
+                                        <ng-container
+                                          *ngIf="getGuestWinnerSide(data) as winnerSide; else winnerPlaceholderOngoing">
+                                          <p class="d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <p
+                                            class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                            {{ getGuestWinnerName(data) }}
+                                            <i class="mx-2 mt-1">
+                                              <img alt="" width="20px" height="20px"
+                                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                            </i>
+                                          </p>
+                                          <p class="mb-0" [title]="getGuestWinnerSchoolName(data)">
+                                            {{ getGuestWinnerSchoolName(data) }}
+                                          </p>
+                                        </ng-container>
+                                        <ng-template #winnerPlaceholderOngoing>
+                                          <p class="d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                                        </ng-template>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Pagination for ongoing (always rendered; controls handle disabled state) -->
+                          <div class="row align-items-center mt-3 mb-2 pagi-position">
+                            <div class="col-lg-4 showing-text">
+                              {{ "LEAGUE.SHOWING" | translate }}
+                              {{ (knockoutOngoingPage - 1) * knockoutPageSize + 1 }}
+                              {{ "LEAGUE.TO" | translate }}
+                              {{
+                              (knockoutOngoingPage * knockoutPageSize) > knockoutOngoingMatches.length
+                              ? knockoutOngoingMatches.length
+                              : (knockoutOngoingPage * knockoutPageSize)
+                              }}
+                              {{ "LEAGUE.OF" | translate }} {{ knockoutOngoingMatches.length }}
+                              {{ "LEAGUE.RECORDS" | translate }}
+                            </div>
+                            <div class="col-lg-8">
+                              <pagination [totalItems]="knockoutOngoingMatches.length" [itemsPerPage]="knockoutPageSize"
+                                [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                (pageChanged)="onKnockoutOngoingPageChanged($event)">
+                              </pagination>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Upcoming matches -->
+                        <div class="col-lg-12 col-12 px-0 mt-4 pt-4" *ngIf="knockoutUpcomingMatches.length">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-upcoming">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none"
+                                  id="accordionUpcoming"
+                                  *ngFor="let data of knockoutUpcomingMatchesPaged; let i = index">
+                                  <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                                    {{ data?.matchType == "WINNER" ? ("LEAGUE.FINAL" | translate) : data?.matchType ==
+                                    "LOSER" ? ("LEAGUE.LOSER" | translate) : "" }}
+                                  </span>
+                                  <!-- Center match card (scaled wider like internal UI) -->
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">{{ getGuestMatchCityName(data) }} | {{
+                                            getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' | translate)
+                                            }}</p>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 d-flex align-items-center justify-content-between"
+                                        style="margin-top: -5px">
+                                        <p
+                                          class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                          {{ "LEAGUE.UPCOMING" | translate }}<span
+                                            class="bg-danger rounded-circle d-inline-block"
+                                            style="width: 5px; height: 5px; margin-left: 5px"></span></p>
+                                        <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                          <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                              height="22px" /></i>
+                                          <span class="text-decoration-underline cursor-pointer">{{ api.currentLanguage
+                                            == "en" ? data?.fieldInfo?.en : data?.fieldInfo?.ar }}</span>
+                                        </p>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-lg-11 col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center">
+                                            <div class="col-4"
+                                              [ngClass]="isGuestWinnerSide(data, 'a') ? 'winnerActive' : data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_a_Info?._id)"
+                                                  [title]="isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'a') : getFullTeamName(data?.teamId_a_Info?.name)"
+                                                  [dir]="isGuestTaekwondoSport() ? getGuestMatchParticipantDirection(data, 'a') : getTeamNameDirection({ name: data?.teamId_a_Info?.name, userId: { schoolId: data?.teamId_a_SchoolInfo } })">
+                                                  {{ isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'a') :
+                                                  (api.fixTeamName(data?.teamId_a_Info?.name) || "--") }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0"
+                                                  [title]="api.currentLanguage == 'en' ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar">
+                                                  {{ api.currentLanguage == "en" ? data?.teamId_a_SchoolInfo?.en :
+                                                  data?.teamId_a_SchoolInfo?.ar }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'a')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'a') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <div
+                                                *ngIf="hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                                  <h5 class="mb-0" style="font-size: 14px;">
+                                                    {{ score.teamA }} - {{ score.teamB }}
+                                                  </h5>
+                                                </div>
+                                              </div>
+                                              <h5
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+                                              <ng-container
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && !isGuestResultApproved(data)">
+                                                <h5>{{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                  translate) }}</h5>
+                                              </ng-container>
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                            </div>
+                                            <div class="col-4 arabic_engl"
+                                              [ngClass]="isGuestWinnerSide(data, 'b') ? 'winnerActive' : data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div>
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_b_Info?._id)"
+                                                  [title]="isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'b') : getFullTeamName(data?.teamId_b_Info?.name)"
+                                                  [dir]="isGuestTaekwondoSport() ? getGuestMatchParticipantDirection(data, 'b') : getTeamNameDirection({ name: data?.teamId_b_Info?.name, userId: { schoolId: data?.teamId_b_SchoolInfo } })">
+                                                  {{ isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'b') :
+                                                  (api.fixTeamName(data?.teamId_b_Info?.name) || "--") }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0"
+                                                  [title]="api.currentLanguage == 'en' ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar">
+                                                  {{ api.currentLanguage == "en" ? data?.teamId_b_SchoolInfo?.en :
+                                                  data?.teamId_b_SchoolInfo?.ar }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'b')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'b') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div class="card-body text-center">
+                                        <ng-container
+                                          *ngIf="getGuestWinnerSide(data) as winnerSide; else winnerPlaceholderUpcoming">
+                                          <p class="d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <p
+                                            class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                            {{ getGuestWinnerName(data) }}
+                                            <i class="mx-2 mt-1">
+                                              <img alt="" width="20px" height="20px"
+                                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                            </i>
+                                          </p>
+                                          <p class="mb-0" [title]="getGuestWinnerSchoolName(data)">
+                                            {{ getGuestWinnerSchoolName(data) }}
+                                          </p>
+                                        </ng-container>
+                                        <ng-template #winnerPlaceholderUpcoming>
+                                          <p class="d-flex align-items-center justify-content-center">{{ "LEAGUE.WINNER"
+                                            | translate }}</p>
+                                          <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                                        </ng-template>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- Forcefully visible pagination for upcoming knockout matches -->
+                        <div class="container-fluid">
+                          <div class="row pagi-position report">
+                            <div class="col-lg-4 showing-text">
+                              {{ "LEAGUE.SHOWING" | translate }}
+                              {{ (knockoutUpcomingPage - 1) * knockoutPageSize + 1 }}
+                              {{ "LEAGUE.TO" | translate }}
+                              {{
+                              (knockoutUpcomingPage * knockoutPageSize) > knockoutUpcomingMatches.length
+                              ? knockoutUpcomingMatches.length
+                              : (knockoutUpcomingPage * knockoutPageSize)
+                              }}
+                              {{ "LEAGUE.OF" | translate }} {{ knockoutUpcomingMatches.length }}
+                              {{ "LEAGUE.RECORDS" | translate }}
+                            </div>
+                            <div class="col-lg-8">
+                              <pagination [totalItems]="knockoutUpcomingMatches.length"
+                                [itemsPerPage]="knockoutPageSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                (pageChanged)="onKnockoutUpcomingPageChanged($event)">
+                              </pagination>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Completed matches -->
+                        <div class="col-lg-12 col-12 px-0 mt-4 pt-4" *ngIf="knockoutCompletedMatches.length">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-completed">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none mb-5"
+                                  id="accordionCompleted"
+                                  *ngFor="let data of knockoutCompletedMatchesPaged; let i = index">
+                                  <!-- Center match card (scaled wider like internal UI) -->
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">
+                                            {{ getGuestMatchCityName(data) }}
+                                            | {{ getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' |
+                                            translate) }}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="col-12 my-2 d-flex align-items-center justify-content-between px-0 flex-wrap">
+                                        <div class="col-6" *ngIf="data?.matchType">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ data?.matchType == "WINNER" ? ("LEAGUE.FINAL" | translate)
+                                            : data?.matchType == "LOSER" ? ("LEAGUE.LOSER" | translate) : "" }}
+                                          </p>
+                                        </div>
+                                        <div class="col-6 d-flex justify-content-end align-items-center"
+                                          [ngClass]="{ 'order-3': !data?.matchType }">
+                                          <p
+                                            class="btn bg-white text-success rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ "LEAGUE.COMPLETED" | translate }}
+                                          </p>
+                                        </div>
+                                        <div class="col-6 mt-2">
+                                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                                height="22px" /></i>
+                                            <span class="text-decoration-underline cursor-pointer">
+                                              {{ api.currentLanguage == "en" ? data?.fieldInfo?.en : data?.fieldInfo?.ar
+                                              }}</span>
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center border-bottom-0"
+                                            >
+                                            <div class="col-4"
+                                              [ngClass]="
+                                              isGuestWinnerSide(data, 'a') ? 'winnerActive' : data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_a_Info?._id)"
+                                                  [title]="getFullTeamName(data?.teamId_a_Info?.name)"
+                                                  [dir]="getTeamNameDirection({ name: data?.teamId_a_Info?.name, userId: { schoolId: data?.teamId_a_SchoolInfo } })">
+                                                  {{ isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'a') :
+                                                  (api.fixTeamName(data?.teamId_a_Info?.name) || "--") }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p
+                                                  [title]="api.currentLanguage == 'en' ? data?.teamId_a_SchoolInfo?.en : data?.teamId_a_SchoolInfo?.ar">
+                                                  {{ api.currentLanguage == "en" ? data?.teamId_a_SchoolInfo?.en :
+                                                  data?.teamId_a_SchoolInfo?.ar }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <h5 *ngIf="!isGuestTaekwondoSport() && isGuestResultApproved(data)">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+                                              <h5 *ngIf="!isGuestTaekwondoSport() && !isGuestResultApproved(data)">
+                                                {{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate) }}
+                                              </h5>
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                              <!-- <h5 *ngIf="sportType == 'volleyball'">0 - 0</h5> -->
+                                            </div>
+                                            <div class="col-4 arabic_engl"
+                                              [ngClass]="
+                                              isGuestWinnerSide(data, 'b') ? 'winnerActive' : data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div>
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_b_Info?._id)"
+                                                  [title]="getFullTeamName(data?.teamId_b_Info?.name)"
+                                                  [dir]="getTeamNameDirection({ name: data?.teamId_b_Info?.name, userId: { schoolId: data?.teamId_b_SchoolInfo } })">
+                                                  {{ isGuestTaekwondoSport() ? getGuestMatchParticipantName(data, 'b') :
+                                                  (api.fixTeamName(data?.teamId_b_Info?.name) || "--") }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p
+                                                  [title]="api.currentLanguage == 'en' ? data?.teamId_b_SchoolInfo?.en : data?.teamId_b_SchoolInfo?.ar">
+                                                  {{ api.currentLanguage == "en" ? data?.teamId_b_SchoolInfo?.en :
+                                                  data?.teamId_b_SchoolInfo?.ar }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <!-- Qualified card: approved and API provided a winner (`lead` resolves via getGuestWinnerSide) -->
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0"
+                                    *ngIf="data?.resultStatus === 'Approved' && getGuestWinnerSide(data)">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div class="card-body text-center bgreengredient">
+                                        <p class="d-flex align-items-center justify-content-center">
+                                          {{ "LEAGUE.WINNER" | translate }}
+                                        </p>
+                                        <p
+                                          class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                          {{ getGuestWinnerName(data) }}
+                                          <i class="mx-2 mt-1">
+                                            <img alt="" width="20px" height="20px" src="/assets/images/female_queen.svg"
+                                              class="rounded-circle" />
+                                          </i>
+                                        </p>
+                                        <p class="mb-2" *ngIf="getGuestWinnerSide(data)"
+                                          [title]="getGuestWinnerSchoolName(data)">
+                                          {{ getGuestWinnerSchoolName(data) }}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </li>
+
+                                  <!-- Empty winner card: not approved, or approved but no winner id yet (e.g. lead null) -->
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0"
+                                    *ngIf="data?.resultStatus !== 'Approved' || !getGuestWinnerSide(data)">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div class="card-body text-center">
+                                        <p class="d-flex align-items-center justify-content-center">
+                                          {{ "LEAGUE.WINNER" | translate }}
+                                        </p>
+                                        <i>
+                                          <img src="assets/images/crown_grey.svg" alt="" />
+                                        </i>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="row align-items-center mt-3 mb-2 pagi-position">
+                            <div class="col-lg-4 showing-text">
+                              {{ "LEAGUE.SHOWING" | translate }}
+                              {{ (knockoutCompletedPage - 1) * knockoutPageSize + 1 }}
+                              {{ "LEAGUE.TO" | translate }}
+                              {{
+                              (knockoutCompletedPage * knockoutPageSize) > knockoutCompletedMatches.length
+                              ? knockoutCompletedMatches.length
+                              : (knockoutCompletedPage * knockoutPageSize)
+                              }}
+                              {{ "LEAGUE.OF" | translate }} {{ knockoutCompletedMatches.length }}
+                              {{ "LEAGUE.RECORDS" | translate }}
+                            </div>
+                            <div class="col-lg-8">
+                              <pagination [totalItems]="knockoutCompletedMatches.length"
+                                [itemsPerPage]="knockoutPageSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                (pageChanged)="onKnockoutCompletedPageChanged($event)">
+                              </pagination>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Group tabs (only in Grouping stage) -->
+                    <ul class="nav nav-tabs groupstagegroups mt-4" id="guestGroupTab" role="tablist"
+                      *ngIf="!shouldUseAthleticParticipantsTable() && isGuestGroupingStageContentActive() && (allGroups && allGroups.length > 0) && (guestEffectiveLeagueType() === 'GENERAL' || guestEffectiveLeagueType() === 'ELITE')">
+                      <li role="presentation" class="nav-item" *ngFor="let group of allGroups; let i = index">
+                        <button type="button" role="tab" class="nav-link" [ngClass]="{ active: activeGroupIndex === i }"
+                          (click)="selectGroup(group._id, i)">
+                          {{ "REGISTER.GROUP" | translate }} {{ i + 1 }}
+                        </button>
+                      </li>
+                    </ul>
+                    <!-- Standing table (only in Grouping stage) -->
+                    <div class="mt-0 card-table overflow-hidden"
+                      *ngIf="!shouldUseAthleticParticipantsTable() && isGuestGroupingStageContentActive() && leagueData?._id && (guestEffectiveLeagueType() === 'GENERAL' || guestEffectiveLeagueType() === 'ELITE')">
+                      <div class="table-responsive-sm">
+                        <table class="table Participantsteam">
+                          <thead>
+                            <tr>
+                              <th scope="col"></th>
+                              <th scope="col">{{ "LEAGUE.TEAMS" | translate }}</th>
+                              <th scope="col">{{ "LEAGUE.MP" | translate }}</th>
+                              <th scope="col">{{ "LEAGUE.WIN" | translate }}</th>
+                              <th scope="col" *ngIf="sportType!='basketball' && sportType!='volleyball'">{{ "LEAGUE.LEA"
+                                | translate }}</th>
+                              <th scope="col">{{ "LEAGUE.DEL" | translate }}</th>
+                              <th scope="col">
+                                {{ sportType === 'basketball' || sportType === 'volleyball' ? ('LEAGUE.PF' | translate)
+                                : ('LEAGUE.GF' | translate) }}
+                              </th>
+                              <th scope="col">
+                                {{ sportType === 'basketball' || sportType === 'volleyball' ? ('LEAGUE.PA' | translate)
+                                : ('LEAGUE.GA' | translate) }}
+                              </th>
+                              <th scope="col" *ngIf="sportType !== 'volleyball'">
+                                {{ sportType === 'basketball' || sportType === 'volleyball' ? ('LEAGUE.PD' | translate)
+                                : ('LEAGUE.GD' | translate) }}
+                              </th>
+                              <th scope="col" *ngIf="sportType === 'volleyball'">{{ 'LEAGUE.PR' | translate }}</th>
+                              <th scope="col" *ngIf="sportType === 'volleyball'">{{ 'LEAGUE.SR' | translate }}</th>
+                              <th scope="col">{{ "LEAGUE.PTS" | translate }}</th>
+                            </tr>
+                          </thead>
+                          <tbody *ngIf="resultTableArray?.length > 0">
+                            <tr [ngStyle]="{ 'background-color': item?.color?.code }"
+                              *ngFor="let item of resultTableArray; let i = index"
+                              [ngClass]="item?.isKing == true ? 'yellowRowColor' : ''">
+                              <th>{{ i + 1 }}</th>
+                              <th scope="row">
+                                <div>
+                                  <h6 class="mb-0 clamp clamp1" [ngClass]="item?.isMyTeam == true ? 'myTeams' : ''"
+                                    [title]="getFullTeamName(item?.name)"
+                                    [dir]="getTeamNameDirection({ name: item?.name, userId: { schoolId: item?.teamId_a_school } })">
+                                    {{ api.fixTeamName(item?.name) }}
+                                    <img *ngIf="item?.isKing == true" alt="" width="20px" height="20px"
+                                      src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                  </h6>
+                                  <p class="mb-0 clamp clamp1"
+                                    [title]="api.currentLanguage == 'en' ? item?.teamId_a_school?.en : item?.teamId_a_school?.ar">
+                                    {{ api.currentLanguage == "en" ? item?.teamId_a_school?.en :
+                                    item?.teamId_a_school?.ar }}
+                                  </p>
+                                </div>
+                              </th>
+                              <td>{{ item?.mp }}</td>
+                              <td>{{ item?.win }}</td>
+                              <td *ngIf="sportType!='basketball' && sportType!='volleyball'">{{ item?.draw }}</td>
+                              <td>{{ item?.loose }}</td>
+                              <td>{{ item?.gf }}</td>
+                              <td>{{ item?.ga }}</td>
+                              <td *ngIf="sportType !== 'volleyball'">{{ item?.gd }}</td>
+                              <td *ngIf="sportType === 'volleyball'">{{ item?.pr }}</td>
+                              <td *ngIf="sportType === 'volleyball'">{{ item?.sr }}</td>
+                              <td>{{ item?.points }}</td>
+                            </tr>
+                          </tbody>
+                          <tbody *ngIf="resultTableArray?.length == 0">
+                            <tr>
+                              <td colspan="12">
+                                <h3 class="text-center text-20 my-2">{{ "GAME.NO_STANDING_TABLE" | translate }}</h3>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Athletic qualifier stages: show groups cards (GENERAL/ELITE) -->
+                  <div class="container-fluid mt-4" *ngIf="shouldUseAthleticParticipantsTable() && leagueData?._id">
+                    <ul class="nav nav-tabs groupstagegroups" role="tablist"
+                      *ngIf="(athleticQualifierGroups?.length || 0) > 0">
+                      <li role="presentation" class="nav-item"
+                        *ngFor="let group of athleticQualifierGroups; let i = index">
+                        <button type="button" role="tab" class="nav-link"
+                          [ngClass]="{ active: athleticQualifierActiveGroupIndex === i }"
+                          (click)="openAthleticQualifierGroup(group, i)">
+                          {{ "REGISTER.GROUP" | translate }} {{ group?.groupNumber || (i + 1) }}
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <!-- Athletic group cards on same page (no navigation) -->
+                  <div class="container-fluid mt-3"
+                    *ngIf="shouldUseAthleticParticipantsTable() && isGuestAthleticSport() && leagueData?._id">
+                    <div class="homebox gameSchedule">
+                      <div class="homeedu_tabs gap-0" style="margin-top: 20px">
+                        <div id="pills-games">
+                          <div class="games_type_block">
+                            <ng-container *ngFor="let data of athleticGroupCardsPaged">
+                              <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none">
+                                <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                  <div class="position-relative">
+                                    <div class="location-details">
+                                      <div class="locationblock">
+                                        <i class="mx-2 cursor-pointer"
+                                          (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()">
+                                          <img src="assets/images/ic_post_location_white.svg" alt="" />
+                                        </i>
+                                        <p class="mb-0">
+                                          {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                          ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                        </p>
+                                      </div>
+                                    </div>
+                                    <div class="col-12 d-flex align-items-center justify-content-between"
+                                      style="margin-top: -5px">
+                                      <p class="btn bg-white rounded-pill text-12 mb-0 text-10 font-weight-bold py-1"
+                                        [ngClass]="{
+                                          'text-danger': (data?.status || '').toLowerCase() === 'ongoing',
+                                          'text-primary': (data?.status || '').toLowerCase() === 'upcoming',
+                                          'text-success': (data?.status || '').toLowerCase() === 'completed'
+                                        }">
+                                        {{
+                                        (data?.status || '').toLowerCase() === 'completed'
+                                        ? ("LEAGUE.COMPLETED" | translate)
+                                        : (data?.status || '').toLowerCase() === 'upcoming'
+                                        ? ("LEAGUE.UPCOMING" | translate)
+                                        : ("LEAGUE.ONGOING" | translate)
+                                        }}
+                                        <span *ngIf="(data?.status || '').toLowerCase() === 'ongoing'"
+                                          class="bg-danger rounded-circle d-inline-block"
+                                          style="width: 5px; height: 5px; margin-left: 5px"></span>
+                                      </p>
+                                      <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                        <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                            height="22px" /></i>
+                                        <span class="text-decoration-underline cursor-pointer">
+                                          {{ api.currentLanguage == "en" ? data?.fieldInfo?.en : data?.fieldInfo?.ar }}
+                                        </span>
+                                      </p>
+                                    </div>
+                                    <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                      <div class="col-lg-11 col-12 mx-auto">
+                                        <div class="row align-items-center justify-content-center"
+                                          *ngIf="(data?.status || '').toLowerCase() !== 'completed'">
+                                          <div class="col-4"></div>
+                                          <div class="col-4 text-center text-white">
+                                            <h5>{{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                              translate) }}</h5>
+                                          </div>
+                                          <div class="col-4"></div>
+                                        </div>
+                                        <div class="row align-items-center justify-content-center pt-2">
+                                          <div class="col-12 text-center text-white">
+                                            <ng-container *ngFor="let player of (data?.athleticPlayers || [])">
+                                              <h6 class="mb-0">{{ player?.name || '--' }}</h6>
+                                              <p class="mb-2 small">{{ player?.school || '--' }}</p>
+                                            </ng-container>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </li>
+                              </ul>
+                            </ng-container>
+
+                            <div class="text-center p-5"
+                              *ngIf="!athleticRightOngoingMatches?.length && !athleticRightUpcomingMatches?.length && !athleticRightCompletedMatches?.length">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_FOUND" | translate }}</p>
+                            </div>
+                            <div class="container-fluid mt-2"
+                              *ngIf="athleticGroupCardsAll.length > athleticGroupCardPageSize">
+                              <div class="row align-items-center justify-content-between px-lg-3">
+                                <div class="col-lg-4 showing-text">
+                                  {{ "LEAGUE.SHOWING" | translate }}
+                                  {{ (athleticGroupCardPage - 1) * athleticGroupCardPageSize + 1 }}
+                                  {{ "LEAGUE.TO" | translate }}
+                                  {{ ((athleticGroupCardPage - 1) * athleticGroupCardPageSize) +
+                                  athleticGroupCardsPaged.length }}
+                                  {{ "LEAGUE.OF" | translate }}
+                                  {{ athleticGroupCardsAll.length }}
+                                  {{ "LEAGUE.RECORDS" | translate }}
+                                </div>
+                                <div class="col-lg-8 d-flex justify-content-end">
+                                  <pagination [(ngModel)]="athleticGroupCardPage"
+                                    [totalItems]="athleticGroupCardsAll.length"
+                                    (pageChanged)="onAthleticGroupCardsPageChanged($event)" [boundaryLinks]="true"
+                                    [maxSize]="5" [rotate]="true" [itemsPerPage]="athleticGroupCardPageSize">
+                                  </pagination>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+
+                  <!-- FINAL_KNOCKOUT view rendered outside grey league card (like internal process) -->
+                  <div class="container-fluid mt-4"
+                    *ngIf="!shouldUseAthleticParticipantsTable() && isGuestKnockoutStageContentActive() && guestUsesCityStageTabs()">
+                    <div class="homebox gameSchedule">
+                      <div *ngIf="knockoutRoundsFetchCompleted && (!knockoutRounds || knockoutRounds.length === 0)"
+                        class="text-center p-5">
+                        <p class="text-muted mb-0">{{ "COMMON.NO_DATA_FOUND" | translate }}</p>
+                      </div>
+
+                      <ng-container *ngIf="knockoutRounds?.length">
+                        <!-- Round tabs (Round 1, Round 2, Semi final, Final) -->
+                        <app-guest-round-info (updateIndex)="onKnockoutRoundChanged($event)" [allData]="knockoutRounds"
+                          [showSummary]="false">
+                        </app-guest-round-info>
+
+                        <div
+                          *ngIf="knockoutMatchesFetchCompleted && !knockoutOngoingMatches?.length && !knockoutUpcomingMatches?.length && !knockoutCompletedMatches?.length"
+                          class="text-center p-5">
+                          <p class="text-muted mb-0">{{ "COMMON.NO_DATA_FOUND" | translate }}</p>
+                        </div>
+
+                        <!-- Ongoing matches -->
+                        <div class="col-lg-12 col-12 px-0 pt-4" *ngIf="knockoutOngoingMatches.length">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-games">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none mb-5"
+                                  id="accordionOngoing" *ngFor="let data of knockoutOngoingMatchesPaged; let i = index">
+                                  <!-- <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                                  {{
+                                  data?.matchType == "WINNER"
+                                  ? ("LEAGUE.FINAL" | translate)
+                                  : data?.matchType == "LOSER"
+                                  ? ("LEAGUE.LOSER" | translate)
+                                  : ""
+                                  }}
+                                </span> -->
+                                  <!-- Center match card (scaled wider like internal UI) -->
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">
+                                            {{
+                                            getGuestMatchCityName(data)
+                                            }}
+                                            | {{ getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' |
+                                            translate) }}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="col-12 my-2 d-flex align-items-center justify-content-between px-0 flex-wrap">
+                                        <div class="col-6 " *ngIf="data?.matchType">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{
+                                            data?.matchType == "WINNER"
+                                            ? ("LEAGUE.FINAL" | translate)
+                                            : data?.matchType == "LOSER"
+                                            ? ("LEAGUE.LOSER" | translate)
+                                            : ""
+                                            }}
+                                          </p>
+                                        </div>
+                                        <div class="col-6 d-flex justify-content-end align-items-center"
+                                          [ngClass]="{ 'order-3': !data?.matchType }">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ "LEAGUE.ONGOING" | translate }}
+                                            <span class="bg-danger rounded-circle d-inline-block"
+                                              style="width: 5px; height: 5px; margin-left: 5px"></span>
+                                          </p>
+                                        </div>
+                                        <div class="col-6 mt-2">
+                                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                                height="22px" /></i>
+                                            <span class="text-decoration-underline cursor-pointer">
+                                              {{
+                                              api.currentLanguage == "en"
+                                              ? data?.fieldInfo?.en
+                                              : data?.fieldInfo?.ar
+                                              }}</span>
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-lg-11 col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center">
+                                            <div class="col-4" [ngClass]="
+                                              isGuestWinnerSide(data, 'a')
+                                                ? 'winnerActive'
+                                                : data?.teamId_a_Info?.isMyTeam
+                                                ? 'myTeamColor'
+                                                : ''
+                                            ">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer" (click)="openCenterModal(
+                                                    teamPlayers,
+                                                    data?.teamId_a_Info?._id
+                                                  )" [title]="getGuestMatchParticipantName(data, 'a')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'a')">
+                                                  {{
+                                                  getGuestMatchParticipantName(data, 'a')
+                                                  }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'a')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'a') }}
+                                                </p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'a')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'a') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <div
+                                                *ngIf="hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                                  <h5 class="mb-0" style="font-size: 14px;">
+                                                    {{ score.teamA }} - {{ score.teamB }}
+                                                  </h5>
+                                                </div>
+                                              </div>
+                                              <h5
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+                                              <ng-container
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && !isGuestResultApproved(data)">
+                                                <h5>{{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                  translate) }}</h5>
+                                              </ng-container>
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                            </div>
+                                            <div class="col-4 arabic_engl" [ngClass]="
+                                              isGuestWinnerSide(data, 'b')
+                                                ? 'winnerActive'
+                                                : data?.teamId_b_Info?.isMyTeam
+                                                ? 'myTeamColor'
+                                                : ''
+                                            ">
+                                              <div>
+                                                <h6 class="cursor-pointer" (click)="openCenterModal(
+                                                    teamPlayers,
+                                                    data?.teamId_b_Info?._id
+                                                  )" [title]="getGuestMatchParticipantName(data, 'b')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'b')">
+                                                  {{
+                                                  getGuestMatchParticipantName(data, 'b')
+                                                  }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'b')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'b') }}
+                                                </p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'b')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'b') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div class="card-body text-center d-flex justify-content-center flex-column">
+                                        <ng-container
+                                          *ngIf="getGuestWinnerSide(data) as winnerSide; else winnerPlaceholderOngoingUnified">
+                                          <p
+                                            class="winner-placeholder-text d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <p
+                                            class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                            {{ getGuestWinnerName(data) }}
+                                            <i class="mx-2 mt-1">
+                                              <img alt="" width="20px" height="20px"
+                                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                            </i>
+                                          </p>
+                                          <p class="mb-0" [title]="getGuestWinnerSchoolName(data)">
+                                            {{ getGuestWinnerSchoolName(data) }}
+                                          </p>
+                                        </ng-container>
+                                        <ng-template #winnerPlaceholderOngoingUnified>
+                                          <p
+                                            class="winner-placeholder-text d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                                        </ng-template>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Pagination for ongoing knockout (visible when there are ongoing matches) -->
+                          <div class="container-fluid" *ngIf="(knockoutOngoingMatches.length || 0) > 0">
+                            <div class="row pagi-position report">
+                              <div class="col-lg-4 showing-text">
+                                {{ "LEAGUE.SHOWING" | translate }}
+                                {{ (knockoutOngoingPage - 1) * knockoutPageSize + 1 }}
+                                {{ "LEAGUE.TO" | translate }}
+                                {{ (knockoutOngoingPage * knockoutPageSize) > (knockoutOngoingMatches.length || 0) ?
+                                (knockoutOngoingMatches.length || 0) : (knockoutOngoingPage * knockoutPageSize) }}
+                                {{ "LEAGUE.OF" | translate }} {{ knockoutOngoingMatches.length || 0 }}
+                                {{ "LEAGUE.RECORDS" | translate }}
+                              </div>
+                              <div class="col-lg-8">
+                                <pagination [totalItems]="knockoutOngoingMatches.length || 0"
+                                  [itemsPerPage]="knockoutPageSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                  [(ngModel)]="knockoutOngoingPage"
+                                  (pageChanged)="onKnockoutOngoingPageChanged($event)">
+                                </pagination>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Upcoming matches -->
+                        <div class="col-lg-12 col-12 px-0 pt-4" *ngIf="knockoutUpcomingMatches.length">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-upcoming">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none"
+                                  id="accordionUpcoming"
+                                  *ngFor="let data of knockoutUpcomingMatchesPaged; let i = index">
+                                  <span class="position-absolute top-0 start-0 match-type" *ngIf="data?.matchType">
+                                    {{
+                                    data?.matchType == "WINNER"
+                                    ? ("LEAGUE.FINAL" | translate)
+                                    : data?.matchType == "LOSER"
+                                    ? ("LEAGUE.LOSER" | translate)
+                                    : ""
+                                    }}
+                                  </span>
+                                  <!-- Center match card -->
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">{{ getGuestMatchCityName(data) }}
+                                            | {{ getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' |
+                                            translate) }}</p>
+                                        </div>
+                                      </div>
+                                      <div class="col-12 d-flex align-items-center justify-content-between"
+                                        style="margin-top: -5px">
+                                        <p
+                                          class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                          {{ "LEAGUE.UPCOMING" | translate }}<span
+                                            class="bg-danger rounded-circle d-inline-block"
+                                            style="width: 5px; height: 5px; margin-left: 5px"></span></p>
+                                        <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                          <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                              height="22px" /></i>
+                                          <span class="text-decoration-underline cursor-pointer">{{ api.currentLanguage
+                                            ==
+                                            "en" ? data?.fieldInfo?.en : data?.fieldInfo?.ar }}</span>
+                                        </p>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-lg-11 col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center">
+                                            <div class="col-4" [ngClass]="isGuestWinnerSide(data, 'a') ? 'winnerActive' :
+                                              data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_a_Info?._id)"
+                                                  [title]="getGuestMatchParticipantName(data, 'a')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'a')">
+                                                  {{ getGuestMatchParticipantName(data, 'a') }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'a')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'a') }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'a')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'a') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <div
+                                                *ngIf="hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                                  <h5 class="mb-0" style="font-size: 14px;">
+                                                    {{ score.teamA }} - {{ score.teamB }}
+                                                  </h5>
+                                                </div>
+                                              </div>
+                                              <h5
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && isGuestResultApproved(data)">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+                                              <ng-container
+                                                *ngIf="!isGuestTaekwondoSport() && !hasVolleyballResultAdded(data) && !isGuestResultApproved(data)">
+                                                <h5>{{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                  translate) }}</h5>
+                                              </ng-container>
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                            </div>
+                                            <div class="col-4 arabic_engl" [ngClass]="isGuestWinnerSide(data, 'b') ? 'winnerActive' :
+                                              data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div>
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_b_Info?._id)"
+                                                  [title]="getGuestMatchParticipantName(data, 'b')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'b')">
+                                                  {{ getGuestMatchParticipantName(data, 'b') }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'b')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'b') }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'b')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'b') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div
+                                        class="card-body text-center d-flex justify-content-center flex-column gap-2">
+                                        <ng-container
+                                          *ngIf="getGuestWinnerSide(data) as winnerSide; else winnerPlaceholderUpcomingUnified">
+                                          <p
+                                            class="winner-placeholder-text d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <p
+                                            class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                            {{ getGuestWinnerName(data) }}
+                                            <i class="mx-2 mt-1">
+                                              <img alt="" width="20px" height="20px"
+                                                src="/assets/images/female_queen.svg" class="rounded-circle" />
+                                            </i>
+                                          </p>
+                                          <p class="mb-0" [title]="getGuestWinnerSchoolName(data)">
+                                            {{ getGuestWinnerSchoolName(data) }}
+                                          </p>
+                                        </ng-container>
+                                        <ng-template #winnerPlaceholderUpcomingUnified>
+                                          <p
+                                            class="winner-placeholder-text d-flex align-items-center justify-content-center">
+                                            {{ "LEAGUE.WINNER" | translate }}
+                                          </p>
+                                          <i><img src="assets/images/crown_grey.svg" alt="" /></i>
+                                        </ng-template>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- Pagination for upcoming knockout (forcefully visible when more than one page) -->
+                          <div class="container-fluid" *ngIf="(knockoutUpcomingMatches.length || 0) > knockoutPageSize">
+                            <div class="row pagi-position report">
+                              <div class="col-lg-4 showing-text">
+                                {{ "LEAGUE.SHOWING" | translate }}
+                                {{ (knockoutUpcomingPage - 1) * knockoutPageSize + 1 }}
+                                {{ "LEAGUE.TO" | translate }}
+                                {{ (knockoutUpcomingPage * knockoutPageSize) > (knockoutUpcomingMatches.length || 0) ?
+                                (knockoutUpcomingMatches.length || 0) : (knockoutUpcomingPage * knockoutPageSize) }}
+                                {{ "LEAGUE.OF" | translate }} {{ knockoutUpcomingMatches.length || 0 }}
+                                {{ "LEAGUE.RECORDS" | translate }}
+                              </div>
+                              <div class="col-lg-8">
+                                <pagination [totalItems]="knockoutUpcomingMatches.length || 0"
+                                  [itemsPerPage]="knockoutPageSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                  [(ngModel)]="knockoutUpcomingPage"
+                                  (pageChanged)="onKnockoutUpcomingPageChanged($event)">
+                                </pagination>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Completed matches -->
+                        <div class="col-lg-12 col-12 px-0 pt-4" *ngIf="(knockoutCompletedMatches.length || 0) > 0">
+                          <div class="homeedu_tabs gap-0" style="margin-top: 30px">
+                            <div id="pills-completed">
+                              <div class="games_type_block">
+                                <ul class="accordion row align-items-stretch mx-0 px-0 list-style-none mb-5"
+                                  id="accordionCompleted"
+                                  *ngFor="let data of knockoutCompletedMatchesPaged; let i = index">
+                                  <li class="col-lg-9 col-12 game_schedule_info gamescheduleinfo">
+                                    <div class="position-relative">
+                                      <div class="location-details">
+                                        <div class="locationblock">
+                                          <i class="mx-2 cursor-pointer"
+                                            (click)="openViewMapLocation(mapLocation, data); $event.stopPropagation()"><img
+                                              src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                                          <p class="mb-0">{{ getGuestMatchCityName(data) }} | {{
+                                            getGuestMatchDateDisplay(data) || ('LEAGUE.DATE_NOT_AVAILABLE' | translate)
+                                            }}</p>
+                                        </div>
+                                      </div>
+                                      <div
+                                        class="col-12 my-2 d-flex align-items-center justify-content-between px-0 flex-wrap">
+                                        <div class="col-6" *ngIf="data?.matchType">
+                                          <p
+                                            class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ data?.matchType == "WINNER" ? ("LEAGUE.FINAL" | translate) :
+                                            data?.matchType ==
+                                            "LOSER" ? ("LEAGUE.LOSER" | translate) : "" }}
+                                          </p>
+                                        </div>
+                                        <div class="col-6 d-flex justify-content-end align-items-center" [ngClass]="{ 'order-3': !data?.matchType }">
+                                          <p
+                                            class="btn bg-white text-success rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                                            {{ "LEAGUE.COMPLETED" | translate }}</p>
+                                        </div>
+                                        <div class="col-6 mt-2">
+                                          <p class="text-white mb-0" (click)="openViewMapLocation(mapLocation, data)">
+                                            <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                                height="22px" /></i>
+                                            <span class="text-decoration-underline cursor-pointer">{{
+                                              api.currentLanguage
+                                              == "en" ? data?.fieldInfo?.en : data?.fieldInfo?.ar }}</span>
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div class="team_details py-3 mb-3" style="min-height: 180px">
+                                        <div class="col-12 mx-auto">
+                                          <div class="row align-items-center justify-content-center border-bottom-0"
+                                            >
+                                            <div class="col-4"
+                                              [ngClass]="isGuestWinnerSide(data, 'a') ? 'winnerActive' : data?.teamId_a_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div class="text-right">
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_a_Info?._id)"
+                                                  [title]="getGuestMatchParticipantName(data, 'a')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'a')">{{
+                                                  getGuestMatchParticipantName(data, 'a') }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'a')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'a')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'a') }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'a')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'a') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                            <div class="col-4 text-center text-white">
+                                              <!-- CASE 1: Volleyball with approved per-set results -->
+                                              <div
+                                                *ngIf="sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data) && data?.resultStatus === 'Approved'">
+                                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                                  <h5 class="mb-0" style="font-size: 14px;">
+                                                    {{ score.teamA }} - {{ score.teamB }}
+                                                  </h5>
+                                                </div>
+                                              </div>
+
+                                              <!-- CASE 2: Any sport with approved final result (no per-set display needed) -->
+                                              <h5
+                                                *ngIf="!isGuestTaekwondoSport() && data?.resultStatus === 'Approved' && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data))">
+                                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                                              </h5>
+
+                                              <!-- CASE 3: Taekwondo uses status-based center label -->
+                                              <h5 *ngIf="isGuestTaekwondoSport()">
+                                                {{
+                                                isGuestMatchCompletedStatus(data)
+                                                ? 'Vs'
+                                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate))
+                                                }}
+                                              </h5>
+                                              <h5 *ngIf="!isGuestTaekwondoSport() && data?.resultStatus !== 'Approved'">
+                                                {{ getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" |
+                                                translate) }}
+                                              </h5>
+                                            </div>
+                                            <div class="col-4 arabic_engl"
+                                              [ngClass]="isGuestWinnerSide(data, 'b') ? 'winnerActive' : data?.teamId_b_Info?.isMyTeam ? 'myTeamColor' : ''">
+                                              <div>
+                                                <h6 class="cursor-pointer"
+                                                  (click)="!isGuestTaekwondoSport() && openCenterModal(teamPlayers, data?.teamId_b_Info?._id)"
+                                                  [title]="getGuestMatchParticipantName(data, 'b')"
+                                                  [dir]="getGuestMatchParticipantDirection(data, 'b')">{{
+                                                  getGuestMatchParticipantName(data, 'b') }}
+                                                  <img *ngIf="isGuestWinnerSide(data, 'b')" alt="" width="20px"
+                                                    height="20px" src="/assets/images/female_queen.svg"
+                                                    class="rounded-circle" />
+                                                </h6>
+                                                <p class="mb-0" [title]="getGuestMatchParticipantSchoolName(data, 'b')">
+                                                  {{ getGuestMatchParticipantSchoolName(data, 'b') }}</p>
+                                                <p class="clamp clamp1 mb-0"
+                                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                                  *ngIf="data?.leagueType === 'ELITE' && getGuestMatchEducationAdminName(data, 'b')">
+                                                  {{ getGuestMatchEducationAdminName(data, 'b') }}
+                                                </p>
+                                              </div>
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </li>
+                                  <!-- Qualified card: approved and API provided a winner (`lead` resolves via getGuestWinnerSide) -->
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0"
+                                    *ngIf="data?.resultStatus === 'Approved' && getGuestWinnerSide(data)">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div
+                                        class="card-body text-center d-flex justify-content-center flex-column bgreengredient">
+                                        <p class="d-flex align-items-center justify-content-center">
+                                          {{ "LEAGUE.WINNER" | translate }}
+                                        </p>
+                                        <p
+                                          class="d-flex align-items-center justify-content-center text-orange text-16 mb-2 flex-column">
+                                          {{ getGuestWinnerName(data) }}
+                                          <i class="mx-2 mt-1">
+                                            <img alt="" width="20px" height="20px" src="/assets/images/female_queen.svg"
+                                              class="rounded-circle" />
+                                          </i>
+                                        </p>
+                                        <p class="mb-2" *ngIf="getGuestWinnerSide(data)"
+                                          [title]="getGuestWinnerSchoolName(data)">
+                                          {{ getGuestWinnerSchoolName(data) }}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </li>
+
+                                  <!-- Empty winner card: not approved, or approved but no winner id yet (e.g. lead null) -->
+                                  <li class="col-lg-3 col-12 winner_tab completedwinner pr-0"
+                                    *ngIf="data?.resultStatus !== 'Approved' || !getGuestWinnerSide(data)">
+                                    <div class="card pl-lg-5 h-100">
+                                      <div
+                                        class="card-body text-center d-flex justify-content-center flex-column gap-2">
+                                        <p class="d-flex align-items-center justify-content-center">
+                                          {{ "LEAGUE.WINNER" | translate }}
+                                        </p>
+                                        <i>
+                                          <img src="assets/images/crown_grey.svg" alt="" />
+                                        </i>
+                                      </div>
+                                    </div>
+                                  </li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="container-fluid" *ngIf="(knockoutCompletedMatches.length || 0) > 0">
+                            <div class="row pagi-position report">
+                              <div class="col-lg-4 showing-text">
+                                {{ "LEAGUE.SHOWING" | translate }}
+                                {{ (knockoutCompletedPage - 1) * knockoutPageSize + 1 }}
+                                {{ "LEAGUE.TO" | translate }}
+                                {{ (knockoutCompletedPage * knockoutPageSize) > (knockoutCompletedMatches.length || 0) ?
+                                (knockoutCompletedMatches.length || 0) : (knockoutCompletedPage * knockoutPageSize) }}
+                                {{ "LEAGUE.OF" | translate }} {{ knockoutCompletedMatches.length || 0 }}
+                                {{ "LEAGUE.RECORDS" | translate }}
+                              </div>
+                              <div class="col-lg-8">
+                                <pagination [totalItems]="knockoutCompletedMatches.length || 0"
+                                  [itemsPerPage]="knockoutPageSize" [boundaryLinks]="true" [maxSize]="5" [rotate]="true"
+                                  [(ngModel)]="knockoutCompletedPage"
+                                  (pageChanged)="onKnockoutCompletedPageChanged($event)">
+                                </pagination>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </div>
+
+
+                </div>
+                <div class="col-lg-4 col-12 d-lg-block d-none games_type mt-lg-0 mt-5 d-lg-block d-none"
+                  *ngIf="leagueData?._id">
+                  <div class="rightpanel">
+                    <div class="pl-lg-3">
+                      <div class="datepickercontainer">
+                        <div class="calendar mb-4 bg-gradient">
+                          <full-calendar [options]="calendarOptions" (click)="eventClick($event)"></full-calendar>
+                        </div>
+
+                        <div class="row align-items-start mx-0 no-gutters athletic-inline-schedule"
+                          *ngIf="isGuestAthleticSport()">
+                          <div class="col-lg-12 col-12 mb-4 ongoingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.ONGOING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(athleticRightOngoingMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of athleticRightOngoingMatches; let i = index">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="text-center w-100">
+                                    <div *ngFor="let player of (data?.athleticPlayers || [])" class="mb-2">
+                                      <h5 class="mb-0">{{ player?.name || '--' }}</h5>
+                                      <p class="mb-0 text-muted small">{{ player?.school || '--' }}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!athleticRightOngoingMatches || athleticRightOngoingMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.UPCOMING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(athleticRightUpcomingMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of athleticRightUpcomingMatches; let i = index">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/{{ sportType }}/ic_post_location_blue.svg"
+                                        alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="text-center w-100">
+                                    <div *ngFor="let player of (data?.athleticPlayers || [])" class="mb-2">
+                                      <h5 class="mb-0">{{ player?.name || '--' }}</h5>
+                                      <p class="mb-0 text-muted small">{{ player?.school || '--' }}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!athleticRightUpcomingMatches || athleticRightUpcomingMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.COMPLETED" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(athleticRightCompletedMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of athleticRightCompletedMatches; let i = index">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="text-center w-100">
+                                    <div *ngFor="let player of (data?.athleticPlayers || [])" class="mb-2">
+                                      <h5 class="mb-0">{{ player?.name || '--' }}</h5>
+                                      <p class="mb-0 text-muted small">{{ player?.school || '--' }}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!athleticRightCompletedMatches || athleticRightCompletedMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="row align-items-start mx-0 no-gutters taekwondo-inline-schedule"
+                          *ngIf="isGuestTaekwondoSport()">
+                          <div class="col-lg-12 col-12 mb-4 ongoingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.ONGOING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(guestTaekwondoRightOngoingMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of guestTaekwondoRightOngoingMatches">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="row align-items-center justify-content-center w-100 no-gutters">
+                                    <div class="col-5">
+                                      <div class="text-left">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'a') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'a') }}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                      <h5 class="mb-0 text-danger">
+                                        {{
+                                        isGuestMatchCompletedStatus(data)
+                                        ? 'Vs'
+                                        : (getGuestTaekwondoDurationDisplay(data) ?
+                                        (getGuestTaekwondoDurationDisplay(data) + ' ' + ('LEAGUE.MINS' | translate)) :
+                                        'VS')
+                                        }}
+                                      </h5>
+                                    </div>
+                                    <div class="col-5">
+                                      <div class="text-right">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'b') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'b') }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!guestTaekwondoRightOngoingMatches || guestTaekwondoRightOngoingMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.UPCOMING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(guestTaekwondoRightUpcomingMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of guestTaekwondoRightUpcomingMatches">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/taekwondo/ic_post_location_blue.svg"
+                                        alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="row align-items-center justify-content-center w-100 no-gutters">
+                                    <div class="col-5">
+                                      <div class="text-left">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'a') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'a') }}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                      <h5 class="mb-0 text-danger">
+                                        {{
+                                        isGuestMatchCompletedStatus(data)
+                                        ? 'Vs'
+                                        : (getGuestTaekwondoDurationDisplay(data) ?
+                                        (getGuestTaekwondoDurationDisplay(data) + ' ' + ('LEAGUE.MINS' | translate)) :
+                                        'VS')
+                                        }}
+                                      </h5>
+                                    </div>
+                                    <div class="col-5">
+                                      <div class="text-right">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'b') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'b') }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!guestTaekwondoRightUpcomingMatches || guestTaekwondoRightUpcomingMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.COMPLETED" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(guestTaekwondoRightCompletedMatches?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of guestTaekwondoRightCompletedMatches">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="row align-items-center justify-content-center w-100 no-gutters">
+                                    <div class="col-5">
+                                      <div class="text-left">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'a') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'a') }}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                      <h5 class="mb-0 text-danger">
+                                        {{
+                                        isGuestMatchCompletedStatus(data)
+                                        ? 'Vs'
+                                        : (getGuestTaekwondoDurationDisplay(data) ?
+                                        (getGuestTaekwondoDurationDisplay(data) + ' ' + ('LEAGUE.MINS' | translate)) :
+                                        'VS')
+                                        }}
+                                      </h5>
+                                    </div>
+                                    <div class="col-5">
+                                      <div class="text-right">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'b') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'b') }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="!guestTaekwondoRightCompletedMatches || guestTaekwondoRightCompletedMatches.length === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="row align-items-start mx-0 no-gutters default-inline-schedule"
+                          *ngIf="!isGuestAthleticSport() && !isGuestTaekwondoSport()">
+                          <div class="col-lg-12 col-12 mb-4 ongoingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.ONGOING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(getGuestHomeSidebarMatches('Ongoing')?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of getGuestHomeSidebarMatches('Ongoing')">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/ic_post_location_green.svg" alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="row align-items-center justify-content-center w-100 no-gutters">
+                                    <div class="col-5">
+                                      <div class="text-left">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'a') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'a') }}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                      <ng-container
+                                        *ngIf="sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data) && isGuestResultApproved(data); else ongoingSidebarDefaultScore">
+                                        <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                          <h5 class="mb-0 text-danger" style="font-size: 12px;">
+                                            {{ score.teamA }} - {{ score.teamB }}
+                                          </h5>
+                                        </div>
+                                      </ng-container>
+                                      <ng-template #ongoingSidebarDefaultScore>
+                                        <h5 class="mb-0 text-danger">
+                                          {{ isGuestResultApproved(data) ? ((data?.teamId_a_count || '0') + ' - ' +
+                                          (data?.teamId_b_count || '0')) : 'VS' }}
+                                        </h5>
+                                      </ng-template>
+                                    </div>
+                                    <div class="col-5">
+                                      <div class="text-right">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'b') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'b') }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="(getGuestHomeSidebarMatches('Ongoing')?.length || 0) === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+
+                          <div class="col-lg-12 col-12 mb-4 upcomingcards-api">
+                            <div class="new-heading">
+                              <h4>{{ "LEAGUE.UPCOMING_GAMES" | translate }}</h4>
+                            </div>
+                            <div class="ongoingcards-cards slider"
+                              *ngIf="(getGuestHomeSidebarMatches('Upcoming')?.length || 0) > 0">
+                              <div class="card mb-3" *ngFor="let data of getGuestHomeSidebarMatches('Upcoming')">
+                                <div class="card-head">
+                                  <p class="mb-0 p-2 text-center text-secondary rounded-4">
+                                    <i class="mx-2"><img src="assets/images/{{ sportType }}/ic_post_location_blue.svg"
+                                        alt="" /></i>
+                                    <span class="location-text">
+                                      {{ getGuestMatchCityName(data) }} | {{ getGuestMatchDateDisplay(data) ||
+                                      ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                                    </span>
+                                  </p>
+                                </div>
+                                <div class="card-body d-flex align-items-center justify-content-center">
+                                  <div class="row align-items-center justify-content-center w-100 no-gutters">
+                                    <div class="col-5">
+                                      <div class="text-left">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'a') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'a') }}</p>
+                                      </div>
+                                    </div>
+                                    <div class="col-2 text-center">
+                                      <ng-container
+                                        *ngIf="sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data) && isGuestResultApproved(data); else upcomingSidebarDefaultScore">
+                                        <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                          <h5 class="mb-0 text-danger" style="font-size: 12px;">
+                                            {{ score.teamA }} - {{ score.teamB }}
+                                          </h5>
+                                        </div>
+                                      </ng-container>
+                                      <ng-template #upcomingSidebarDefaultScore>
+                                        <h5 class="mb-0 text-danger">
+                                          {{ isGuestResultApproved(data) ? ((data?.teamId_a_count || '0') + ' - ' +
+                                          (data?.teamId_b_count || '0')) : 'VS' }}
+                                        </h5>
+                                      </ng-template>
+                                    </div>
+                                    <div class="col-5">
+                                      <div class="text-right">
+                                        <h5 class="mb-0">{{ getGuestMatchParticipantName(data, 'b') }}</h5>
+                                        <p class="mb-0 text-muted small">{{ getGuestMatchParticipantSchoolName(data,
+                                          'b') }}</p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="text-center p-3"
+                              *ngIf="(getGuestHomeSidebarMatches('Upcoming')?.length || 0) === 0">
+                              <p class="text-muted mb-0">{{ "COMMON.NO_DATA_AVAILABLE" | translate }}</p>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--grid-view-->
+
+      <div class="container-fluid mt-5"
+        *ngIf="!shouldUseAthleticParticipantsTable() && !(guestUsesCityStageTabs() && isGuestKnockoutStageContentActive())">
+        <div class="row align-items-center">
+          <div class="col-12 pb-4">
+            <div class="game_schedule_info activity_block">
+              <ul class="list-style-none px-0 row align-items-center justify-content-start">
+                <li class="col-xl-4 col-12 ng-star-inserted"
+                  *ngFor="let data of publicTeamMatches.allData; let i = index">
+                  <div class="position-relative col-12 px-0">
+                    <div class="location-details">
+                      <div class="locationblock">
+                        <i class="mx-2 cursor-pointer" (click)="openViewMapLocation(mapLocation, data)"><img
+                            src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                        <p class="mb-0">
+                          {{ getGuestMatchCityName(data) }}
+                          | {{ formatDate(data?.startTime) || ('LEAGUE.DATE_NOT_AVAILABLE' | translate) }}
+                        </p>
+                      </div>
+                    </div>
+                    <div class="team_details p-3">
+                      <div class="row align-items-center justify-content-center no-gutters">
+                        <div class=" col-12">
+                          <div class="row align-items-center justify-content-between mb-2 status_field">
+                            <div [ngSwitch]="data?.status" class="col-5 text-left">
+
+                              <!-- Ongoing -->
+                              <div *ngSwitchCase="'Ongoing'" class="">
+                                <button class="Completed" [ngClass]="sportType">
+                                  🔴&nbsp;{{ "REGISTER.ONGOING" | translate }}
+                                </button>
+
+                                <!-- <span class="live-badge"> {{"REGISTER.LIVE_GAME" | translate}}</span> -->
+                              </div>
+
+                              <!-- Completed -->
+                              <div *ngSwitchCase="'Completed'" class="">
+                                <button class="Completed" [ngClass]="sportType">
+                                  {{ "REGISTER.COMPLETED" | translate }}
+                                </button>
+                              </div>
+
+                              <!-- Upcoming -->
+                              <div *ngSwitchCase="'Upcoming'" class="">
+                                <button class="Completed" [ngClass]="sportType">
+                                  {{ "REGISTER.UPCOMING" | translate }}
+                                </button>
+                              </div>
+
+                            </div>
+                            <div class="col-7">
+                              <div (click)="openViewMapLocation(mapLocation, data)" class="cursor-pointer">
+
+                                <h6 class="text-right mb-0" style="text-decoration: none">
+                                  <i class="mx-2"><img src="assets/images/field_name.svg" alt="" width="22px"
+                                      height="22px" style="position: relative; margin-top: -2px;" /></i>
+                                  {{
+                                  api.currentLanguage == "en"
+                                  ? data?.fieldInfo
+                                  ?.en
+                                  : data?.fieldInfo
+                                  ?.ar || "--"
+                                  }}
+                                </h6>
+                              </div>
+                            </div>
+
+                          </div>
+
+                          <div class="col-6" *ngIf="data?.matchType">
+                            <p class="btn bg-white text-danger rounded-pill text-12 mb-0 text-10 font-weight-bold py-1">
+                              {{data?.matchType == 'WINNER' ? ('LEAGUE.FINAL' | translate) : data?.matchType == 'LOSER'
+                              ? ('LEAGUE.LOSER' | translate) : '' }}
+                              <span class="bg-danger rounded-circle d-inline-block"
+                                style="width: 5px; height: 5px; margin-left: 5px;">
+                              </span>
+                            </p>
+                          </div>
+
+                          <div class="d-flex align-items-center justify-content-center"
+                            [ngClass]="{ 'order-3': !data?.matchType }"
+                            [ngStyle]="{ 'border-bottom': data?.isPenaltyResultAdded === true ? '1px solid #fff' : '' }">
+                            <div class="col-lg-4 col-5 px-0">
+                              <div class="text-left">
+                                <h6 [ngClass]="
+                                    data?.resultStatus === 'Approved' && data?.lead == data?.teamId_a?._id && !data?.isPenaltyResultAdded
+                                      ? 'text-orange'
+                                      : ''
+                                  " class="d-inline-block" style="cursor: pointer">
+                                  <label class="clamp"
+                                    [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'a'), 'mb-2': isTeamNameExpanded(i, 'a')}"
+                                    [title]="getFullTeamName(data?.teamId_a?.name)"
+                                    [innerHTML]="getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 60)"
+                                    [dir]="getTeamNameDirection(data?.teamId_a?.name)"
+                                    (click)="toggleTeamNameExpansion(i, 'a', $event)"></label>
+
+
+                                  <i class="px-2"
+                                    *ngIf="data?.resultStatus === 'Approved' && data?.lead == data?.teamId_a?._id && !data?.isPenaltyResultAdded"><img
+                                      src="assets/images/crown.svg" alt="" /></i>
+                                </h6>
+                                <p class="clamp mb-0" [ngClass]="{'clamp1': !isSchoolNameExpanded(i, 'a')}"
+                                  [dir]="getSchoolNameDirection(data?.teamId_a?.schoolId)"
+                                  [title]="getFullSchoolName(data?.teamId_a?.schoolId)"
+                                  [innerHTML]="getSchoolNameDisplay(i, 'a', data?.teamId_a?.schoolId, 30)"
+                                  (click)="toggleSchoolNameExpansion(i, 'a', $event)" style="cursor: pointer;">
+                                </p>
+                                <p class="clamp mb-0 text-white"
+                                  [ngClass]="{'clamp1': !isEducationAdminNameExpanded(i, 'a')}"
+                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                  [innerHTML]="getEducationAdminNameDisplay(i, 'a', getGuestMatchEducationAdminName(data, 'a'), 30)"
+                                  (click)="toggleEducationAdminNameExpansion(i, 'a', $event)" style="cursor: pointer;"
+                                  *ngIf="isGuestEliteLeagueContext(data) && getGuestMatchEducationAdminName(data, 'a')">
+                                </p>
+                              </div>
+                            </div>
+                            <div class="col-lg-4 col-2 text-center text-white">
+                              <!-- Show all scores for volleyball if any result is added -->
+                              <div *ngIf="sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data)">
+                                <div *ngFor="let score of getAllVolleyballScores(data)" class="mb-1">
+                                  <h5 class="mb-0" style="font-size: 14px;">
+                                    {{ score.teamA }} - {{ score.teamB }}
+                                  </h5>
+                                </div>
+                              </div>
+                              <!-- <h5 *ngIf="data?.status == 'Pending'">VS</h5> -->
+                              <!-- <h5 *ngIf="data?.status != 'Pending'">
+                                {{ data?.teamId_a_count || "0" }} -
+                                {{ data?.teamId_b_count || "0" }}
+                              </h5> -->
+
+                              <!-- Show regular score for other sports or volleyball without results -->
+                              <h5
+                                *ngIf="!isGuestTaekwondoSport() && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data)) && isGuestResultApproved(data)">
+                                {{ data?.teamId_a_count || "0" }} - {{ data?.teamId_b_count || "0" }}
+                              </h5>
+                              <h5
+                                *ngIf="!isGuestTaekwondoSport() && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data)) && !isGuestResultApproved(data)">
+                                {{
+                                isElitePendingMatch(data)
+                                ? (getGuestMatchDurationDisplay(data) + " " + ("LEAGUE.MINS" | translate))
+                                : '0 - 0'
+                                }}
+                              </h5>
+                              <h5
+                                *ngIf="isGuestTaekwondoSport() && !(sportsTypeByStorage == 'volleyball' && hasVolleyballResultAdded(data))">
+                                {{
+                                isGuestMatchCompletedStatus(data)
+                                ? 'Vs'
+                                : (getGuestTaekwondoDurationDisplay(data) + " " + ("LEAGUE.MINS" | translate))
+                                }}
+                              </h5>
+
+                            </div>
+                            <div class="col-lg-4 col-5 px-0">
+                              <div class="text-right">
+                                <h6 [ngClass]="
+                                    data?.resultStatus === 'Approved' && data?.lead == data?.teamId_b?._id && !data?.isPenaltyResultAdded
+                                      ? 'text-orange'
+                                      : ''
+                                  " class="d-inline-block" style="cursor: pointer">
+                                  <label class="clamp"
+                                    [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'b'), 'mb-2': isTeamNameExpanded(i, 'b')}"
+                                    [title]="getFullTeamName(data?.teamId_b?.name)"
+                                    [innerHTML]="getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 60)"
+                                    [dir]="getTeamNameDirection(data?.teamId_b?.name)"
+                                    (click)="toggleTeamNameExpansion(i, 'b', $event)"></label>
+
+
+
+                                  <i class="px-2"
+                                    *ngIf="data?.resultStatus === 'Approved' && data?.lead == data?.teamId_b?._id && !data?.isPenaltyResultAdded"><img
+                                      src="assets/images/crown.svg" alt="" /></i>
+                                </h6>
+                                <p class="clamp mb-0" [ngClass]="{'clamp1': !isSchoolNameExpanded(i, 'b')}"
+                                  [dir]="getSchoolNameDirection(data?.teamId_b?.schoolId)"
+                                  [title]="getFullSchoolName(data?.teamId_b?.schoolId)"
+                                  [innerHTML]="getSchoolNameDisplay(i, 'b', data?.teamId_b?.schoolId, 30)"
+                                  (click)="toggleSchoolNameExpansion(i, 'b', $event)" style="cursor: pointer;">
+                                </p>
+                                <p class="clamp mb-0 text-white"
+                                  [ngClass]="{'clamp1': !isEducationAdminNameExpanded(i, 'b')}"
+                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                  [innerHTML]="getEducationAdminNameDisplay(i, 'b', getGuestMatchEducationAdminName(data, 'b'), 30)"
+                                  (click)="toggleEducationAdminNameExpansion(i, 'b', $event)" style="cursor: pointer;"
+                                  *ngIf="isGuestEliteLeagueContext(data) && getGuestMatchEducationAdminName(data, 'b')">
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="d-flex align-items-center justify-content-center"
+                            *ngIf="data?.isPenaltyResultAdded == true">
+                            <div class="col-lg-4 col-5 px-0">
+                              <div class="text-left">
+                                <h6 [ngClass]="
+                                    data?.resultStatus === 'Approved' && data?.lead == data?.teamId_a?._id
+                                      ? 'text-orange'
+                                      : ''
+                                  " class="d-inline-block clamp clamp1" style="cursor: pointer">
+                                  <label class="clamp"
+                                    [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'a'), 'mb-2': isTeamNameExpanded(i, 'a')}"
+                                    [title]="getFullTeamName(data?.teamId_a?.name)"
+                                    [innerHTML]="getTeamNameDisplay(i, 'a', data?.teamId_a?.name, 60)"
+                                    [dir]="getTeamNameDirection(data?.teamId_a?.name)"
+                                    (click)="toggleTeamNameExpansion(i, 'a', $event)"></label>
+
+
+
+                                  <i class="px-2"
+                                    *ngIf="data?.resultStatus === 'Approved' && data?.lead == data?.teamId_a?._id"><img
+                                      src="assets/images/crown.svg" alt="" /></i>
+                                </h6>
+                                <p class="text-white clamp mb-0" [ngClass]="{'clamp1': !isSchoolNameExpanded(i, 'a')}"
+                                  [dir]="getSchoolNameDirection(data?.teamId_a?.schoolId)"
+                                  [title]="getFullSchoolName(data?.teamId_a?.schoolId)"
+                                  [innerHTML]="getSchoolNameDisplay(i, 'a', data?.teamId_a?.schoolId, 30)"
+                                  (click)="toggleSchoolNameExpansion(i, 'a', $event)" style="cursor: pointer;">
+                                </p>
+                                <p class="clamp mb-0 text-white"
+                                  [ngClass]="{'clamp1': !isEducationAdminNameExpanded(i, 'a')}"
+                                  [title]="getGuestMatchEducationAdminName(data, 'a')"
+                                  [innerHTML]="getEducationAdminNameDisplay(i, 'a', getGuestMatchEducationAdminName(data, 'a'), 30)"
+                                  (click)="toggleEducationAdminNameExpansion(i, 'a', $event)" style="cursor: pointer;"
+                                  *ngIf="isGuestEliteLeagueContext(data) && getGuestMatchEducationAdminName(data, 'a')">
+                                </p>
+                              </div>
+                            </div>
+                            <div class="col-lg-4 col-2 text-center text-white">
+
+                              <span>{{'REGISTER.PENALTY_RESULT' | translate}}</span>
+                              <h5 *ngIf="data?.status == 'Pending'">VS</h5>
+                              <h5 *ngIf="data?.status != 'Pending'">
+                                {{ data?.teamId_a_penalty_count || "0" }} -
+                                {{ data?.teamId_b_penalty_count || "0" }}
+                              </h5>
+                            </div>
+                            <div class="col-lg-4 col-5 px-0">
+                              <div class="text-right">
+                                <h6 [ngClass]="
+                                    data?.resultStatus === 'Approved' && data?.lead == data?.teamId_b?._id
+                                      ? 'text-orange'
+                                      : ''
+                                  " class="d-inline-block" style="cursor: pointer">
+                                  <label class="clamp"
+                                    [ngClass]="{'clamp1': !isTeamNameExpanded(i, 'b'), 'mb-2': isTeamNameExpanded(i, 'b')}"
+                                    [title]="getFullTeamName(data?.teamId_b?.name)"
+                                    [innerHTML]="getTeamNameDisplay(i, 'b', data?.teamId_b?.name, 60)"
+                                    [dir]="getTeamNameDirection(data?.teamId_b?.name)"
+                                    (click)="toggleTeamNameExpansion(i, 'b', $event)"></label>
+
+
+
+                                  <i class="px-2"
+                                    *ngIf="data?.resultStatus === 'Approved' && data?.lead == data?.teamId_b?._id"><img
+                                      src="assets/images/crown.svg" alt="" /></i>
+                                </h6>
+                                <p class="text-white clamp mb-0" [ngClass]="{'clamp1': !isSchoolNameExpanded(i, 'b')}"
+                                  [dir]="getSchoolNameDirection(data?.teamId_b?.schoolId)"
+                                  [title]="getFullSchoolName(data?.teamId_b?.schoolId)"
+                                  [innerHTML]="getSchoolNameDisplay(i, 'b', data?.teamId_b?.schoolId, 30)"
+                                  (click)="toggleSchoolNameExpansion(i, 'b', $event)" style="cursor: pointer;">
+                                </p>
+                                <p class="clamp mb-0 text-white"
+                                  [ngClass]="{'clamp1': !isEducationAdminNameExpanded(i, 'b')}"
+                                  [title]="getGuestMatchEducationAdminName(data, 'b')"
+                                  [innerHTML]="getEducationAdminNameDisplay(i, 'b', getGuestMatchEducationAdminName(data, 'b'), 30)"
+                                  (click)="toggleEducationAdminNameExpansion(i, 'b', $event)" style="cursor: pointer;"
+                                  *ngIf="isGuestEliteLeagueContext(data) && getGuestMatchEducationAdminName(data, 'b')">
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- Not Found Data -->
+        <div *ngIf="!publicTeamMatches?.allData?.length" colspan="100%" class="text-center">
+          {{ "COMMON.NO_DATA_FOUND" | translate }}
+        </div>
+
+        <!-- Pagination -->
+        <div class="container-fluid">
+          <div class="row pagi-position report" *ngIf="publicTeamMatches?.allData?.length">
+            <div class="col-lg-4 showing-text">
+              {{ "LEAGUE.SHOWING" | translate }}
+              {{ (publicTeamMatches.currentPage - 1) * 10 + 1 }}
+              {{ "LEAGUE.TO" | translate }}
+              {{
+              (publicTeamMatches.currentPage - 1) * 10 +
+              publicTeamMatches.allData.length
+              }}
+              {{ "LEAGUE.OF" | translate }} {{ publicTeamMatches.totalItems }}
+              {{ "LEAGUE.RECORDS" | translate }}
+            </div>
+            <div class="col-lg-8">
+              <pagination [totalItems]="publicTeamMatches?.totalItems" (pageChanged)="pageChanged($event)"
+                [boundaryLinks]="true" [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-guest-view-games-on-date [sportType]="sportType" [inputFromparent]="calendarPopup" [scheduleDates]="allDateOriinal"
+  *ngIf="popupVisible" [left]="popupLeft" [top]="popupTop"
+  (closeDateInfo)="onCloseDateInfo($event)"></app-guest-view-games-on-date>
+
+<ng-template #teamPlayers>
+  <app-team-players [inputFromParent]="myTeam"></app-team-players>
+</ng-template>
+
+<ng-template #mapLocation>
+  <app-view-field-location-map [data]="groupArrangementData" [sportType]="sportType"
+    [centerOnField]="true"></app-view-field-location-map>
+</ng-template>

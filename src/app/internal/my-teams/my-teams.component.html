@@ -1,0 +1,427 @@
+<div class="dashb-main dashb-players create_myteam">
+  <div class="container-fluid">
+    <div class="bck-top mb-3" style="margin-bottom: 40px">
+      <a routerlink="/home" class="dashb-btn" ng-reflect-router-link="/home" href="/home">
+        <i aria-hidden="true"><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+        <span>{{ "LOGIN.BACK" | translate }}</span>
+      </a>
+    </div>
+    <!-- <div class="bck-top">
+      <ul class="breadcrump">
+        <li>
+          <a class="dashb-btn" routerLink="/home">
+            <i aria-hidden="true" class=""><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+            <span>{{ "LOGIN.BACK" | translate }}</span>
+          </a>
+        </li>
+      </ul>
+    </div> -->
+
+    <div class="bck-top headerNav">
+      <nav aria-label="breadcrumb" class="bg-transparent">
+        <ol class="breadcrumb bg-transparent px-0 pb-2 mb-0">
+          <li class="breadcrumb-item">
+            <a routerlink="/home" class="text-primary" ng-reflect-router-link="/home" href="/home">{{ "COMMON.HOME" |
+              translate }}</a>
+          </li>
+
+          <li aria-current="page" class="breadcrumb-item active text-secondary">
+            {{ "LEAGUE.MY_TEAMS" | translate }}
+          </li>
+        </ol>
+      </nav>
+      <div class="player_titleleagues mb-0" *ngIf="selectedTab == 'all'">
+        <button (click)="openModelSide(teams, 'add', null, null)" #myButton
+          class="font-CircularStd font-weight-normal text-14 bg-gradient border-0 bg-light px-3 text-primary">
+          <i class="mr-2"><img src="assets/images/{{ sportType }}/add_new_team.svg" alt="" /></i>
+          {{ "REGISTER.ADD_NEW_TEAM" | translate }}
+        </button>
+      </div>
+    </div>
+    <div class="profileview my-profile my-edit">
+      <div class="row align-items-center">
+        <div class="col-md-9 col-12">
+          <ul class="nav nav-tabs border-0 mb-4" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="personal-information" data-toggle="tab" data-target="#all"
+                (click)="selectTab('all')" type="button" role="tab" aria-controls="all" aria-selected="true">
+                {{ "COMMON.ALL" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="participation-details" data-toggle="tab" data-target="#general-league"
+                (click)="selectTab('generalLeague')" type="button" role="tab" aria-controls="general-league"
+                aria-selected="false">
+                {{ "LEAGUE.GENERAL" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation"
+              *ngIf="api.constants.version != 'v2' && (api.constants.version != 'v2.2' || sportType == 'football')">
+              <button class="nav-link" id="teams-players" data-toggle="tab" data-target="#regional-league" type="button"
+                (click)="selectTab('regional')" role="tab" aria-controls="regional-league" aria-selected="false">
+                {{ "LEAGUE.CITY" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="elite-league" data-toggle="tab" data-target="#elite-league" type="button"
+                (click)="selectTab('elite')" role="tab" aria-controls="elite-league" aria-selected="false">
+                {{ "LEAGUE.ELITE" | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-5 ml-auto">
+          <div class="userInfo mb-2 playerInfo filter_selection myteamfilter">
+            <div class="btn_style">
+              <button class="btn">
+                <i class="mr-2"><img src="assets/images/{{ sportType }}/filter_blue.svg" alt="" /></i>{{
+                "LEAGUE.SPORT_TYPE" | translate }}
+              </button>
+            </div>
+
+            <mat-select placeholder="{{ 'REGISTER.SELECT_EDU_LEVEL' | translate }}" [(ngModel)]="sportTypes"
+              (ngModelChange)="onChangeSportTYpe($event)">
+              <mat-option value="all">{{
+                api.currentLanguage == "en" ? sportList[0].en : sportList[0].ar
+                }}</mat-option>
+              <mat-option *ngFor="let sport of sporttypeArr" [value]="sport._id">
+                {{
+                api.currentLanguage == "en" ? sport.en : sport.ar
+                }}</mat-option>
+            </mat-select>
+          </div>
+        </div>
+      </div>
+      <div class="row align-items-center" *ngIf="selectedTab != 'all'">
+        <div class="col-md-9 col-12" *ngIf="selectedTab == 'generalLeague'">
+          <ul class="nav nav-pills border-0 mb-4 my-teams-general-stage-btns" id="myTabGeneralStage" role="tablist">
+            <li class="nav-item" role="presentation" *ngIf="showGroupingStageButton">
+              <button (click)="selectSubLeagueType('GROUPING_STAGE')" class="nav-link"
+                [class.active]="subLeagueType == 'GROUPING_STAGE'" type="button" role="tab"
+                aria-controls="general-league" aria-selected="subLeagueType == 'GROUPING_STAGE'">
+                {{ "LEAGUE.Office_tournament_grouping_stage" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation" *ngIf="showKnockoutStageButton">
+              <button (click)="selectSubLeagueType('KNOCKOUT')" class="nav-link"
+                [class.active]="subLeagueType == 'KNOCKOUT'" type="button" role="tab"
+                aria-controls="general-league-knockout" aria-selected="subLeagueType == 'KNOCKOUT'">
+                {{ "LEAGUE.Office_tournament_knockout" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation" *ngIf="showFinalKnockoutButton">
+              <button (click)="selectSubLeagueType('FINAL_KNOCKOUT')" class="nav-link"
+                [class.active]="subLeagueType == 'FINAL_KNOCKOUT'" type="button" role="tab"
+                aria-controls="general-league-knockout" aria-selected="subLeagueType == 'FINAL_KNOCKOUT'">
+                {{ "LEAGUE.Final_offices_tournament_knockout" | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Regional league / Elite: City league knockout stage (visibility from profile) -->
+        <div class="col-md-9 col-12" *ngIf="(selectedTab == 'regional' || selectedTab == 'elite') && showKnockoutStageButton">
+          <ul class="nav nav-pills border-0 mb-4 my-teams-general-stage-btns regional_league" id="myTabRegionalStage"
+            role="tablist">
+            <li class="nav-item" role="presentation">
+              <button (click)="selectSubLeagueType('KNOCKOUT')" class="nav-link"
+                 type="button" role="tab" [class.active]="subLeagueType == 'KNOCKOUT'"
+                aria-controls="regional-league-knockout" aria-selected="subLeagueType == 'KNOCKOUT'">
+                {{ "LEAGUE.Office_tournament_knockout" | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container-fluid btm-line my-team">
+      <div class="table-responsive">
+        <table class="table">
+          <thead class="bg-gradient" *ngIf="myModel.allData?.length > 0">
+            <tr>
+              <th class="text-center">#</th>
+              <th>{{ "REGISTER.TEAM_NAME" | translate }}</th>
+              <!-- <th class="text-center">{{ "REGISTER.TEAM_NO" | translate }}</th> -->
+              <th class="text-center">{{ "COMMON.PLAYERS" | translate }}</th>
+              <th class="text-center">{{ "REGISTER.GENDER" | translate }}</th>
+              <th class="text-center">
+                {{ "REGISTER.EDU_LEVEL" | translate }}
+              </th>
+              <th class="text-center">{{ "LEAGUE.SPORT_TYPE" | translate }}</th>
+              <th class="text-center">
+                {{ "COMMON.CREATED_DATE" | translate }}
+              </th>
+              <th class="text-center">
+                {{ "REGISTER.LEAGUE_STATUS" | translate }}
+              </th>
+              <th class="text-center">
+                {{ "REGISTER.WITHDRAW_REASON" | translate }}
+              </th>
+
+              <th class="text-center">{{ "LEAGUE.ACTION" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let team of myModel.allData; let i = index"
+              [ngClass]="{'removed-from-league': team?.leagueTeamsInfo?.length > 0 && team?.leagueTeamsInfo[0]?.requestStatus === 'removeFromLeague'}">
+              <td class="text-center">
+                {{ (myModel.currentPage - 1) * 10 + i + 1 }}.
+              </td>
+              <td>
+                <label class="team-name"
+                  [ngClass]="{'clamp1': !isTeamNameExpanded(i), 'expanded': isTeamNameExpanded(i)}"
+                  [title]="getFullTeamName(team?.name)" [innerHTML]="getTeamNameDisplay(i, team?.name, 40)"
+                  [dir]="getTeamNameDirection(team?.name)" (click)="toggleTeamNameExpansion(i, $event)"></label>
+
+
+                <br />
+
+                <span *ngIf="team?.isNeedUpdateForNewLeagueVersion === true" style="color: red;"
+                  [title]="'LEAGUE.EDIT_TEAM_REQ' | translate">
+                  {{ 'LEAGUE.EDIT_TEAM_REQ' | translate }}
+                </span>
+              </td>
+
+              <!-- <td class="text-center">
+                {{ team?.teamNo ? team?.teamNo : "-" }}
+              </td> -->
+              <td class="text-primary text-center" (click)="viewTeamPlayers(team)">
+                <p class="text-secondary border-bottom d-inline-block font-weight-bold cursor-pointer">
+                  {{ team?.noOfPlayers }}
+                  {{
+                    team?.noOfPlayers === 0 || team?.noOfPlayers === 1
+                      ? ("REGISTER.PLAYER" | translate)
+                      : ("REGISTER.PLAYERS" | translate)
+                  }}
+                </p>
+                
+              </td>
+              <td class="text-center">
+                {{
+                team?.gender
+                ? team?.gender == "boy" || team?.gender == "Boy"
+                ? ("REGISTER.TEAM_BOY" | translate)
+                : ("REGISTER.TEAM_GIRL" | translate)
+                : "--"
+                }}
+              </td>
+              <td class="text-center">
+                <div class="d-flex align-items-center">
+                  <i class=""><img src="{{ team?.educationLevelDetails[0]?.icon }}" alt="" class="mr-2" width="12px"
+                      height="auto" /></i>
+                  <!-- FOR BOYS -->
+                  <div *ngIf="team?.educationLevelDetails[0]?.gender == 'boys'">
+                    <!-- <p *ngIf="team?.educationLevelDetails[0]?.type == 'primary'" class="mb-0">{{"REGISTER.PRIMARY" |
+                      translate}} - {{api.currentLanguage == 'en' ? team?.educationLevelDetails[0]?.en :
+                      team?.educationLevelDetails[0]?.ar}}</p>
+                    <p *ngIf="team?.educationLevelDetails[0]?.type == 'secondary'" class="mb-0">{{"REGISTER.SECONDARY" |
+                      translate}} - {{api.currentLanguage == 'en' ? team?.educationLevelDetails[0]?.en :
+                      team?.educationLevelDetails[0]?.ar}}</p>
+                    <p *ngIf="team?.educationLevelDetails[0]?.type == 'highSchool'" class="mb-0">
+                      {{"REGISTER.HIGH_SCHOOL" | translate}} - {{api.currentLanguage == 'en' ?
+                      team?.educationLevelDetails[0]?.en : team?.educationLevelDetails[0]?.ar}}</p> -->
+                    <p>
+                      {{
+                      api.currentLanguage == "en"
+                      ? team?.educationLevelDetails[0]?.admin_en
+                      : team?.educationLevelDetails[0]?.admin_ar
+                      }}
+                    </p>
+                  </div>
+                  <!-- FOR GIRLS -->
+                  <div *ngIf="team?.educationLevelDetails[0]?.gender == 'girls'">
+                    <p>
+                      {{
+                      api.currentLanguage == "en"
+                      ? team?.educationLevelDetails[0]?.admin_en
+                      : team?.educationLevelDetails[0]?.admin_ar
+                      }}
+                    </p>
+                  </div>
+                </div>
+              </td>
+              <td class="text-center">
+                {{
+                api.currentLanguage == "en"
+                ? getSportType(team?.teamSportType)?.en
+                : getSportType(team?.teamSportType)?.ar
+                }}
+              </td>
+              <td class="text-center">
+                <p>{{ team.createdAt | date : "mediumDate" }}</p>
+              </td>
+
+              <td class="text-center">
+                <p>
+                  {{
+                  team?.leagueTeamsInfo?.length > 0
+                  ? team?.leagueTeamsInfo[0]?.requestStatus ==
+                  "removeFromLeague"
+                  ? ("REGISTER.REMOVED_FROM_LEAGUE" | translate)
+                  : team?.leagueTeamsInfo[0]?.requestStatus ==
+                  "Approved" ? ("REGISTER.IN_LEAGUE" | translate) : team?.leagueTeamsInfo[0]?.requestStatus ==
+                  "Withdraw" ? ("LEAGUE.WITHDRAW" | translate) : '--'
+                  : ("REGISTER.OUT_LEAGUE" | translate)
+                  }}
+                </p>
+              </td>
+
+              <td class="text-center" *ngIf="
+                  team?.leagueTeamsInfo[0]?.requestStatus == 'Withdraw' &&
+                  team?.leagueTeamsInfo?.length > 0
+                ">
+                <a (click)="
+                    openModal(
+                      team?.leagueTeamsInfo[0]?.reason,
+                      getWithdrawReasonDescriptionTitle(),
+                      details
+                    )
+                  ">{{
+                  api.currentLanguage == "en"
+                  ? team?.widthdrawStage?.en
+                  : team?.widthdrawStage?.ar
+                  }}</a>
+              </td>
+
+              <td class="text-center" *ngIf="team?.leagueTeamsInfo[0]?.requestStatus != 'Withdraw'">
+                --
+              </td>
+
+              <td class="text-center">
+                <div class="btn-group" dropdown>
+                  <button id="button-animated" dropdownToggle type="button" class="btn btn-blue dropdown-toggle"
+                    aria-controls="dropdown-animated">
+                    {{ "LEAGUE.ACTION" | translate }}
+                    <span class="caret"></span>
+                  </button>
+                  <ng-container *ngIf="
+                      (team?.isTeamCanEdit && team?.isTeamCanDelete) ||
+                      team?.isTeamCanDelete ||
+                      team?.isTeamCanEdit || team?.isNeedUpdateForNewLeagueVersion == true
+                      || team?.isEducationLevelUpdate == true
+                    ">
+                    <ul id="dropdown-animated" *dropdownMenu class="dropdown-menu py-0" role="menu"
+                      aria-labelledby="button-animated">
+                      <li role="menuitem">
+                        <a class="dropdown-item" *ngIf="
+                          (team?.isTeamCanEdit || team?.isEducationLevelUpdate == true ||
+                          team?.isNeedUpdateForNewLeagueVersion === true) &&
+                          team?.leagueTeamsInfo[0]?.requestStatus!= 'Approved' &&
+                          team?.isFinalApprovedForLeague !== true
+                        " (click)="openModelSide(teams, 'editTeam', team?._id, null)">
+                          {{ 'COMMON.EDIT' | translate }}
+                        </a>
+
+                      </li>
+                      <li role="menuitem">
+                        <a class="dropdown-item" *ngIf="
+                          (team?.isTeamCanDelete || team?.isEducationLevelUpdate == true) &&
+                          team?.isFinalApprovedForLeague !== true
+                        "
+                          (click)="
+                            confirmToDelete(team?._id, 'team', confirmation)
+                          ">{{ "COMMON.DELETE" | translate }}</a>
+                      </li>
+                      <li role="menuitem" *ngIf="
+                          team?.isGameStarted == false &&
+                          selectedTab != 'all' &&
+                          subLeagueType != ''
+                        ">
+                        <a [ngClass]="
+                            team?.leagues[0]?.leagueType == capsLeagueType &&
+                            team?.leagues[0]?.subLeagueType == subLeagueType &&
+                            team?.isGameStarted == false
+                              ? 'a-enanbled'
+                              : 'a-disabled'
+                          " class="dropdown-item" (click)="
+                            team?.leagues[0]?.leagueType == capsLeagueType &&
+                            team?.leagues[0]?.subLeagueType == subLeagueType &&
+                            team?.isGameStarted == false
+                              ? goToReplacePlayers(team?._id, 'team')
+                              : ''
+                          ">{{ "LEAGUE.REPLACE_PLAYER" | translate }}
+                        </a>
+                      </li>
+                    </ul>
+                  </ng-container>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!myModel?.allData?.length">
+              <td colspan="100%" class="text-center">
+                {{ "COMMON.NO_DATA_FOUND" | translate }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="container-fluid">
+      <div class="row pagi-position report" *ngIf="myModel?.allData?.length">
+        <div class="col-lg-4 showing-text">
+          {{ "LEAGUE.SHOWING" | translate }}
+          {{ (myModel.currentPage - 1) * 10 + 1 }}
+          {{ "LEAGUE.TO" | translate }}
+          {{ (myModel.currentPage - 1) * 10 + myModel.allData.length }}
+          {{ "LEAGUE.OF" | translate }} {{ myModel.totalItems }}
+          {{ "LEAGUE.RECORDS" | translate }}
+        </div>
+        <div class="col-lg-8">
+          <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)" [boundaryLinks]="true"
+            [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #teams>
+  <app-teams-and-players [role]="role" [recievedTeamId]="teamId" [totalTeams]="myModel.allData.length"
+    (finalSubmit)="getResponse($event)" (team)="getteamapi($event)"
+    (teamAdded)="getdata($event)"></app-teams-and-players>
+</ng-template>
+
+<ng-template #confirmation>
+  <div class="option-modal">
+    <div class="modal-header 12 my-4">
+      <h5 class="modal-title mb-0 text-center" *ngIf="itemToDelete == 'team'">
+        {{ "REGISTER.ARE_YOU_SURE_DELETE_TEAM" | translate }}
+      </h5>
+    </div>
+    <div class="modal-body d-flex align-items-center justify-content-center"
+      style="padding-bottom: 20px !important; gap: 12px">
+      <!-- <p>{{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</p>  -->
+      <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+        {{ "REGISTER.NO" | translate }}
+      </button>
+      <button type="button" class="btn btn-primary w-50" (click)="confirmYes()">
+        {{ "REGISTER.YES" | translate }}
+      </button>
+    </div>
+    <div class="modal-footer"></div>
+  </div>
+</ng-template>
+
+<ng-template #details>
+  <div class="medical-edit">
+    <button type="button" class="close pull-right" aria-label="Close" (click)="api.hideModal()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="modal-header">
+      <h4 class="modal-title">{{ label }}</h4>
+    </div>
+
+    <div class="modal-body">
+      <p>{{ text }}</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-light" (click)="api.modalRef.hide()">
+        {{ "LEAGUE.Close" | translate }}
+      </button>
+    </div>
+  </div>
+</ng-template>

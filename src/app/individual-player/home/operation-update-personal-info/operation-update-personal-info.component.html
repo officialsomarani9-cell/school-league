@@ -1,0 +1,31 @@
+<div class="update-personal-info-popup">
+  <div class="popup-overlay">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+      <!-- Personal Information: Athletics/Taekwondo → personal-information-individual-popup; Regular (football, handball, basketball, volleyball) → personal-information-popup -->
+      <div *ngIf="!showContractPopup && !showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <ng-container *ngIf="isAthleticOrTaekwondo(); else regularPersonalInfo">
+          <app-personal-information-individual-popup (afterSubmit)="afterPersonalInfoSubmit($event)"></app-personal-information-individual-popup>
+        </ng-container>
+        <ng-template #regularPersonalInfo>
+          <app-personal-information-popup (afterSubmit)="afterPersonalInfoSubmit($event)"></app-personal-information-popup>
+        </ng-template>
+      </div>
+
+      <!-- Contract Popup Component -->
+      <div *ngIf="showContractPopup && !showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <app-contract-popup
+          [updateView]="true"
+          [hideBackArrow]="true"
+          (finalSubmit)="onContractSubmit($event)">
+        </app-contract-popup>
+      </div>
+
+      <!-- Play Ground Details Popup Component -->
+      <div *ngIf="showPlayGroundDetailsPopup" class="personal-info-wrapper">
+        <!-- Note: Individual player play ground details popup can be added here if needed -->
+        <app-play-ground-details></app-play-ground-details>
+      </div>
+    </div>
+  </div>
+</div>
+

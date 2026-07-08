@@ -1,0 +1,4 @@
+.football-for li{
+    color: rgba(var(--primarycolor), 0.4);
+    font-size: 14px;
+}

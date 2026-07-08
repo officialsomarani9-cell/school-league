@@ -1,0 +1,588 @@
+.game_schedule_info li {
+    background: transparent !important;
+    border: 0;
+}
+.Completed {
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 6px;
+    padding: 5px 10px;
+    border: 1px solid #515DC2;
+}
+
+/* Football sport type */
+.Completed.football {
+    border: 1px solid #515DC2;
+    background: rgb(var(--white), 0.2)
+}
+
+/* Volleyball sport type */
+.Completed.volleyball {
+    border: 1px solid rgb(var(--primarycolor));
+     background: rgb(var(--white), 0.2)
+}
+
+/* Handball sport type */
+.Completed.handball {
+    border: 1px solid rgb(var(--yellow));
+     background: rgb(var(--white), 0.2)
+}
+
+/* Basketball sport type */
+.Completed.basketball {
+    border: 1px solid rgb(var(--primarycolor));
+     background: rgb(var(--white), 0.2)
+}
+.live-badge {
+    margin-left: 10px;
+    margin-right: 10px;
+    padding: 6px 18px;           
+    border: 1px solid #ff0000;
+    background: transparent;
+    color: #ff0000;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;         
+    display: inline-block;       
+  }
+  
+  
+  
+.game_schedule_info li>div {
+
+    /* background: linear-gradient( 0%, rgba(var(--primarycolor)) 100%); */
+    background: linear-gradient(180deg, rgba(var(--primarycolor), 0.89) 0%, rgba(var(--primarycolor)) 100%);
+
+    border: 1px solid #EAEAEA;
+    border-radius: 16px;
+}
+
+.team_details {
+    /* overflow-y: auto; */
+    min-height: 50px;
+    max-height: 160px;
+        overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.filter-btn h4 {
+    font-size: 15px !important;
+}
+
+.upcoming_button li {
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+}
+
+.team_details h6 {
+    font-size: 16px;
+    margin-bottom: 0;
+    line-height: 25px;
+    color: rgba(var(--white));
+    display: inline-block;
+}
+
+.team_details label {
+    position: relative;
+    cursor: pointer;
+}
+.team_details label:hover, .team_details h6:hover, .activity_block p span:hover {
+    text-decoration: underline;
+}
+/* 
+.team_details label:before {
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background: rgba(var(--white));
+    bottom: 0px;
+    width: 100%;
+    height: 1px;
+} */
+
+.team_details label {
+    text-overflow: ellipsis;
+    /* overflow: visible; */
+    width: auto;
+    white-space: normal;
+    /* max-width: 150px; */
+    word-break: break-word;
+    display: inline-block;
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    top: 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.team_details label .expand-ellipsis {
+    color: rgba(255, 255, 255, 0.7) !important;
+    cursor: pointer !important;
+    text-decoration: underline !important;
+    user-select: none;
+    pointer-events: auto;
+    display: inline;
+}
+
+.team_details label .expand-ellipsis:hover {
+    color: rgba(255, 255, 255, 1) !important;
+    text-decoration: underline !important;
+}
+
+/* Ensure label is clickable when it contains truncated text */
+.team_details label:has(.expand-ellipsis) {
+    cursor: pointer;
+}
+
+.upcoming_button li.active {
+    background-color: rgba(var(--primarycolor)) !important;
+}
+
+.filter-set .btn.btn-primary {
+    background: rgba(var(--primarycolor)) !important;
+    border: none !important;
+}
+
+.filter-btn .bi-caret-down-fill {
+    color: rgba(var(--primarycolor)) !important;
+}
+
+.game_schedule_info .team_details ul.list li>p {
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.team_details h6 {
+    font-size: 14px !important;
+    border-bottom: 1px solid rgba(var(--white), 0);
+}
+
+.text-decoration-underline:hover::before {
+    background: rgba(var(--textsecondary));
+}
+
+.game_schedule_info .location-details p {
+    font-size: 10px !important;
+}
+
+/* Match school dropdown height with other form controls (38px like multiselect-dropdown) */
+.filterBox .outline_players .mat-form-field,
+.outline_players .mat-form-field,
+.filterBox .form-group.outline_players .mat-form-field,
+.form-group.outline_players .mat-form-field {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    line-height: 1 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+/* Ensure form-group doesn't add extra spacing for outline_players */
+.filterBox .form-group.outline_players,
+.form-group.outline_players {
+    margin-bottom: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-wrapper,
+.outline_players .mat-form-field-wrapper,
+.filterBox .form-group.outline_players .mat-form-field-wrapper,
+.form-group.outline_players .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-subscript-wrapper,
+.outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-flex,
+.outline_players .mat-form-field-flex,
+.filterBox .form-group.outline_players .mat-form-field-flex,
+.form-group.outline_players .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-infix,
+.outline_players .mat-form-field-infix,
+.filterBox .form-group.outline_players .mat-form-field-infix,
+.form-group.outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-infix,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-select-trigger,
+.filterBox .outline_players .mat-mdc-select-trigger,
+.outline_players .mat-select-trigger,
+.outline_players .mat-mdc-select-trigger,
+.filterBox .form-group.outline_players .mat-select-trigger,
+.filterBox .form-group.outline_players .mat-mdc-select-trigger,
+.form-group.outline_players .mat-select-trigger,
+.form-group.outline_players .mat-mdc-select-trigger {
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+    line-height: 1.2 !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    top: 0 !important;
+    height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    border-width: 1px !important;
+    height: 38px !important;
+}
+
+.filterBox .mat-mdc-select-trigger {
+    height: 38px;
+    padding: 6px 10px;
+    box-sizing: border-box;
+}
+
+/* Force school dropdown to match multiselect-dropdown height in myactivityform */
+.myactivityform .outline_players .mat-form-field,
+.myactivityform .outline_players .mat-form-field-wrapper,
+.myactivityform .outline_players .mat-form-field-flex,
+.myactivityform .outline_players .mat-form-field-infix {
+    /* height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important; */
+}
+
+.myactivityform .outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    /* height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important; */
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-select-trigger,
+.myactivityform .outline_players .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+/* Athletic guest inline schedule below calendar */
+.athletic-inline-schedule {
+    margin-top: 12px;
+}
+
+.athletic-stage-block {
+    margin-bottom: 16px;
+}
+
+.athletic-stage-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 8px;
+    text-transform: none;
+}
+
+.athletic-match-card {
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+}
+
+.athletic-game-index {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #202124;
+}
+
+.athletic-match-meta {
+    border: 1px solid #07b4ad;
+    border-radius: 10px;
+    background: #eaf6f5;
+    color: #1a978f;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+}
+
+.athletic-match-meta i {
+    margin-right: 8px;
+    display: inline-flex;
+}
+
+.athletic-players-list {
+    max-height: 235px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.athletic-player-item {
+    margin-bottom: 8px;
+}
+
+.athletic-player-item h6 {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.athletic-player-item p {
+    font-size: 13px;
+    line-height: 18px;
+    color: #8a8a8a;
+    margin-bottom: 0;
+}
+
+/* Direct class targeting for school dropdown */
+.school-dropdown-fix {
+    /* height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important; */
+}
+
+.school-dropdown-fix .mat-form-field-wrapper {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-infix {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.school-dropdown-fix .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.school-dropdown-fix .mat-select-trigger,
+.school-dropdown-fix .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+    font-size: 12px !important;
+    box-sizing: border-box !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+
+/**/
+ .school-dropdown-fix > div >div >div +div{
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+  }
+/**/
+
+
+/* FullCalendar overrides: pierce encapsulation so styles apply to calendar DOM */
+:host ::ng-deep .fc-event.fc-event-start.fc-event-end.fc-event-past {
+    margin: 0;
+  }
+  :host ::ng-deep .fc-event-past.fc-event-end.fc-daygrid-event .fc-event-title,
+  :host ::ng-deep .fc-event-future.fc-event-end.fc-daygrid-event .fc-event-title {
+    top: -10px;
+    transform: translate(-50%, 0px);
+    left: 50%;
+    overflow: unset;
+  }
+  
+  /* Align calendar event balls with date numbers (same row as other dates) */
+  :host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame {
+    position: relative;
+  }
+  :host ::ng-deep .fc .fc-daygrid-body-balanced .fc-daygrid-day-frame .fc-daygrid-day-events {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    min-height: 0;
+  }
+  
+  :host ::ng-deep .fc-daygrid-body-balanced tr:has(.fc-daygrid-more-link) {
+    position: relative;
+    z-index: 2;
+  }
+
+/* Participants/standing table: truncate long team names with ellipsis; full name on hover via [title] */
+table.Participantsteam th[scope="row"] {
+    max-width: 200px;
+    overflow: hidden;
+}
+table.Participantsteam th[scope="row"] h6.clamp.clamp1,
+table.Participantsteam th[scope="row"] p.clamp.clamp1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+}
+
+.table-responsive-sm:has(.Participantsteam) {
+    max-height: 500px;
+}
+
+.homebox .card-table:has(.Participantsteam) {
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: 0.25rem;
+}
+
+.homebox .card-table .Participantsteam thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #f8f9fa;
+}
+
+.homebox .card-table .Participantsteam thead th {
+    color: #495057;
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    font-size: .675rem !important;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .025em;
+    padding: .75rem;
+}
+
+.homebox .card-table .Participantsteam thead th:first-child {
+    width: 60px;
+}
+
+.homebox .card-table .Participantsteam tbody tr:first-child td {
+    font-weight: 400;
+}
+
+.homebox .card-table .Participantsteam tbody tr td {
+    border: none !important;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+.gap-3 {
+    gap: 0.75rem;
+}

@@ -1,0 +1,22 @@
+{
+  "/player/v1/": {
+    "target": "https://mahd-apis.grintafy.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/folder/sub-folder/": "/new-folder/"
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+
+  },
+  "/common/v1/": {
+    "target": "https://mahd-apis.grintafy.com",
+    "secure": false,
+    "pathRewrite": {
+      "^/folder/sub-folder/": "/new-folder/"
+    },
+    "changeOrigin": true,
+    "logLevel": "debug"
+
+  }
+}

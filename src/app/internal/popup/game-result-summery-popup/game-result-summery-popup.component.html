@@ -1,0 +1,169 @@
+<div class="option-modal location_field mobile_locationfiels">
+    <div class="modal-header game_schedule_info">
+        <div class="position-relative col-12 px-0">
+            <!-- <div class="location-details">
+                <div class="locationblock">
+                    <i class="mx-2"><img src="assets/images/ic_post_location_white.svg" alt="" /></i>
+                    <p class="mb-0">
+                        {{ api.currentLanguage == 'en' ? 'Match Result Summary' : 'ملخص نتيجة المباراة' }}
+                    </p>
+                </div>
+            </div> -->
+            <button type="button" class="border-0 cross_icon_img" (click)="closeModal()">
+                <i><img src="assets/images/cross_icon_img.svg" alt="" /></i>
+            </button>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="col-12 game_schedule_info completed_list" style="padding: 10px 20px;">
+            <!-- Winner Banner -->
+            <div class="text-center mb-4" *ngIf="getWinnerTeam()"
+                style="padding: 15px; background: linear-gradient(135deg, #17A2B8 0%, #138496 100%); border-radius: 8px; margin-bottom: 20px;">
+                <!-- <i class="mx-2"><img src="assets/images/winners_game.svg" alt="" width="30px" height="30px" /></i> -->
+                <h6 class="text-white mb-1"
+                    style="font-size: 16px; font-weight: 700; margin: 5px 0;color: #E6900E !important;"
+                    [title]="getFullTeamName(getWinnerTeam()?.name)"
+                    [dir]="getTeamNameDirection(getWinnerTeam())">
+                    <span style="color: #fff">{{ api.currentLanguage == 'en' ? 'Winner' : 'الفائز' }}</span>: {{ api.fixTeamName(getWinnerTeam()?.name) || '--' }}
+                </h6>
+                <p class="text-white-50 mb-0 text-center" style="font-size: 18px !important;color: #fff !important;unicode-bidi: isolate;">
+                    {{ summaryData?.teamAWins || 0 }} - {{ summaryData?.teamBWins || 0 }}
+                </p>
+            </div>
+            <!-- Match Status based on zero_case_match -->
+            <div class="text-center mb-3" *ngIf="summaryData?.zero_case_match">
+                <span class="badge"
+                    [ngClass]="{
+                        'badge-warning': summaryData?.zero_case_match === 'Withdraw' || summaryData?.zero_case_match === 'WithdrawBoth',
+                        'badge-success': summaryData?.zero_case_match === 'RegularWin',
+                        'badge-info': summaryData?.zero_case_match === 'Draw',
+                        'badge-danger': summaryData?.zero_case_match === 'Loss'
+                    }"
+                    style="font-size: 14px; padding: 8px 16px;">
+                    {{
+                        summaryData?.zero_case_match === 'WithdrawBoth'
+                            ? (api.currentLanguage == 'en' ? 'Withdrawal - Both Teams' : 'انسحاب الفريقين')
+                            : summaryData?.zero_case_match === 'Withdraw'
+                                ? (api.currentLanguage == 'en' ? 'Withdrawal' : 'انسحاب')
+                                : summaryData?.zero_case_match === 'RegularWin'
+                                    ? (api.currentLanguage == 'en' ? 'Regular Win' : 'فوز عادي')
+                                    : summaryData?.zero_case_match === 'Draw'
+                                        ? (api.currentLanguage == 'en' ? 'Draw' : 'تعادل عادي')
+                                        : summaryData?.zero_case_match === 'Loss'
+                                            ? (api.currentLanguage == 'en' ? 'Loss' : 'خسارة')
+                                            : ''
+                    }}
+                </span>
+            </div>
+            <!-- Teams Section -->
+            <div class="team_details mt-5">
+                <div class="row justify-content-between align-items-center mx-0">
+                    <!-- Team A -->
+                    <div class="col-4 p-0 desktopversion_team1">
+                        <div class="text-left">
+                            <h6 class="cursor-pointer text-black" [title]="getFullTeamName(summaryData?.teamA?.name)"
+                                [dir]="getTeamNameDirection(summaryData?.teamA)">
+                                {{ api.fixTeamName(summaryData?.teamA?.name) || "--" }}
+                            </h6>
+                            <p class="text-black"
+                                [title]="getFullSchoolName(summaryData?.teamA?.schoolInfo)"
+                                [dir]="getSchoolNameDirection(summaryData?.teamA?.schoolInfo)">
+                                {{ api.currentLanguage == 'en'
+                                ? summaryData?.teamA?.schoolInfo?.en
+                                : summaryData?.teamA?.schoolInfo?.ar }}
+                            </p>
+                            <!-- <p style="color: #17A2B8; font-size: 12px; margin-top: 5px;">
+                                {{ summaryData?.teamAWins }} {{ api.currentLanguage == 'en' ? 'Wins' : 'انتصارات' }}
+                            </p> -->
+                        </div>
+                    </div>
+                    <!-- Score Separator -->
+                     <div class="col-1"></div>
+                    <span
+                        class="col-2 text-center text-white d-flex align-items-center justify-content-center number_zero">
+                        <p class="mb-0 text-center" style="font-size: 20px;">V/S</p>
+                    </span>
+ <div class="col-1"></div>
+                    <!-- Team B -->
+                    <div class="col-4 p-0 desktopversion_team1">
+                        <div class="text-right">
+                            <h6 class="cursor-pointer text-black" [title]="getFullTeamName(summaryData?.teamB?.name)"
+                                [dir]="getTeamNameDirection(summaryData?.teamB)">
+                                {{ api.fixTeamName(summaryData?.teamB?.name) || "--" }}
+                            </h6>
+                            <p class=" text-black"
+                                [title]="getFullSchoolName(summaryData?.teamB?.schoolInfo)"
+                                [dir]="getSchoolNameDirection(summaryData?.teamB?.schoolInfo)">
+                                {{ api.currentLanguage == 'en'
+                                ? summaryData?.teamB?.schoolInfo?.en
+                                : summaryData?.teamB?.schoolInfo?.ar }}
+                            </p>
+                            <!-- <p style="color: #17A2B8; font-size: 12px; margin-top: 5px;">
+                                {{ summaryData?.teamBWins }} {{ api.currentLanguage == 'en' ? 'Wins' : 'انتصارات' }}
+                            </p> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sets Results Section -->
+            <div class="team_details mt-4">
+                <h6 style="color: #000; font-size: 14px; font-weight: 400; margin-bottom: 15px;">
+                    {{ api.currentLanguage == 'en' ? 'Sets Results' : 'نتائج المجموعات' }}
+                </h6>
+                <ul class="list-unstyled">
+                    <li *ngFor="let set of summaryData?.sets; let i = index"
+                        class="viewDetail_profile game_schedule_info"
+                        style="border: 0 !important; border-radius: 8px !important; padding: 10px; background: #F2F2F2 !important; width: 98%; margin-bottom: 10px;">
+                        <div class="row justify-content-between align-items-center">
+                            <div class="col-5 p-0">
+                                <div class="text-right">
+                                    <!-- <h6 style="color: #1C1C1C !important; font-size: 14px !important; margin: 0;">
+                                        {{ summaryData?.teamA?.name }}
+                                    </h6> -->
+                                    <p style="color: #808080 !important; font-size: 15px !important; margin: 0;">
+                                        {{ api.currentLanguage == 'en' ? 'Set' : 'مجموعة' }} {{ set.setNumber }}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="col-5 col-lg-1 text-center d-flex align-items-center justify-content-center">
+                                <div class="text-center" style="unicode-bidi: isolate;">
+                                    <span style="color: #1C1C1C; font-size: 18px; font-weight: 700; unicode-bidi: isolate;">{{ set.teamA_count
+                                        }}</span>
+                                    <span style="color: #1C1C1C; margin: 0 5px;unicode-bidi: isolate;">-</span>
+                                    <span style="color: #1C1C1C; font-size: 18px; font-weight: 700;unicode-bidi: isolate;">{{ set.teamB_count
+                                        }}</span>
+                                </div>
+                            </span>
+                            <div class="col-4 p-0">
+                                <div>
+                                    <!-- <h6 style="color: #1C1C1C !important; font-size: 14px !important; margin: 0;">
+                                        {{ summaryData?.teamB?.name }}
+                                    </h6> -->
+                                    <!-- <p style="color: #808080 !important; font-size: 12px !important; margin: 0;">
+                                        <span *ngIf="set.teamA_count > set.teamB_count"
+                                            style="color: #28A745; font-weight: 600;">
+                                            {{ summaryData?.teamA?.name }} {{ api.currentLanguage == 'en' ? 'Won' :
+                                            'فاز' }}
+                                        </span>
+                                        <span *ngIf="set.teamB_count > set.teamA_count"
+                                            style="color: #28A745; font-weight: 600;">
+                                            {{ summaryData?.teamB?.name }} {{ api.currentLanguage == 'en' ? 'Won' :
+                                            'فاز' }}
+                                        </span>
+                                    </p> -->
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <!-- Close Button -->
+            <div class="text-center mt-4">
+                <button type="button" (click)="closeModal()"
+                    style=" background: rgb(var(--primarycolor));border-color: rgb(var(--primarycolor)); color: white; padding: 10px 30px; border-radius: 6px; border: none; cursor: pointer;">
+                    {{ api.currentLanguage == 'en' ? 'Close' : 'إغلاق' }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

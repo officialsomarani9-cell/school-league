@@ -1,0 +1,36 @@
+.player_teams table thead th{
+    padding: 20px 10px !important;
+    font-family: "CircularStd" !important;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: rgba(var(--black));
+}
+.player_teams .table-responsive table{
+    /* table-layout: fixed */
+    margin-bottom: 0;
+}
+.player_teams .table-responsive {
+    border-radius: 12px;
+    border: 0.5px solid #979797;
+    /* overflow: hidden; */
+}
+.player_teams table thead{
+    padding: 20px !important;
+}
+.player_teams table td p{
+    margin-bottom: 0;
+}
+.player_teams table td,
+.player_teams table th{
+    min-width: 110px;
+    font-size: 14px;
+    padding: 14px 10px;
+}
+.player_teams table td:nth-child(1),
+.player_teams table th:nth-child(1){
+    min-width: 70px;width: 70px;
+}
+#dropdown-animated{
+    min-width: auto
+}

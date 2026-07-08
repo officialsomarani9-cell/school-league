@@ -1,0 +1,151 @@
+<!-- Same UI structure as football team registration: header, sport type, education level (no team name/number). -->
+<div class="report creat_teamnew custom-team-class">
+  <div
+    class="modal-header profile_header_pop d-flex justify-content-between align-items-center"
+    *ngIf="!hideHeader"
+  >
+    <h4 class="mb-0">
+      <i>
+        <img
+          src="../../../assets/images/arrow_left.svg"
+          alt=""
+          (click)="api.hideModal()"
+          style="cursor: pointer"
+        />
+      </i>
+      {{ "REGISTER.PLAYERS_REG" | translate }}
+    </h4>
+    <small class="shut" aria-label="Close" (click)="api.hideModal()">
+      <img src="assets/images/close.svg" alt="" />
+      <img src="assets/images/details_cross.png" alt="" />
+    </small>
+  </div>
+
+  <div class="modal-body">
+    <div class="teamplayer form-fields">
+      <form [formGroup]="teamFormGroup">
+        <div id="add_scrollbar" class="col-lg-11 col-12 mx-auto text-left pt-4 team_regs">
+          <!-- Sport type (same as football) -->
+          <div class="form-group">
+            <label>{{ "LEAGUE.SPORT_TYPE" | translate }}
+              <span [ngClass]="{
+                'text-danger': teamFormGroup.controls['teamSportType'].hasError('required') && teamFormGroup.controls['teamSportType'].touched
+              }">*</span>
+            </label>
+            <ng-multiselect-dropdown
+              class="input-sm"
+              [placeholder]="'LEAGUE.PLEASE_SELECT_SPORT_NAME' | translate"
+              [data]="filteredSportsTypeList"
+              [settings]="leagueStatusSettings"
+              formControlName="teamSportType"
+              (onSelect)="onSportTypeChange()"
+              (onDeSelect)="onSportTypeChange()">
+            </ng-multiselect-dropdown>
+            <div class="text-danger" *ngIf="
+              teamFormGroup.controls['teamSportType'].hasError('required') && teamFormGroup.controls['teamSportType'].touched">
+              {{ "LEAGUE.PLEASE_SELECT_SPORT_NAME" | translate }}
+            </div>
+          </div>
+
+          <!-- Athletic category (Sport Name): mandatory single-select when Athletic is chosen -->
+          <div class="form-group" *ngIf="(sportType || '').toLowerCase() === 'athletic'">
+            <label>{{ "REGISTER.ATHLETIC_CATEGORY" | translate }}
+              <span [ngClass]="{
+                'text-danger': teamFormGroup.controls['sportName'].hasError('required') && teamFormGroup.controls['sportName'].touched
+              }">*</span>
+            </label>
+            <ng-multiselect-dropdown
+              class="input-sm"
+              [placeholder]="'REGISTER.SELECT_SPORT_NAME' | translate"
+              [data]="sportNameList"
+              [settings]="sportNameDropdownSettings"
+              formControlName="sportName"
+              (onSelect)="onSportNameChange()"
+              (onDeSelect)="onSportNameChange()">
+            </ng-multiselect-dropdown>
+            <div class="text-danger"
+              *ngIf="teamFormGroup.controls['sportName'].hasError('required') && teamFormGroup.controls['sportName'].touched">
+              {{ "REGISTER.ATHLETIC_CATEGORY" | translate }} {{ "COMMON.REQUIRED" | translate }}
+            </div>
+          </div>
+
+          <!-- Education level: same structure as football, with icons and correct year range (e.g. U15, U18) -->
+          <div class="form-group pb-2">
+            <label>{{ "REGISTER.EDU_LEVEL" | translate }}
+              <span [ngClass]="{
+                'text-danger': teamFormGroup.controls['schoolLevel'].hasError('required') && teamFormGroup.controls['schoolLevel'].touched
+              }">*</span>
+            </label>
+
+            <div>
+              <label *ngIf="girlsLevels.length > 0">{{ "REGISTER.GIRL_PLAYER" | translate }} </label>
+              <div class="row align-items-center education_level">
+                <div class="col-sm-4 col-12 form-group primary edu" *ngFor="let itemsGirls of girlsLevels; let i = index">
+                  <div class="radiobtn">
+                    <input type="radio" [value]="itemsGirls?._id" formControlName="schoolLevel" [id]="'itemsGirls' + i" />
+                    <label [for]="'itemsGirls' + i">
+                      <i><img [src]="getEducationLevelIcon(itemsGirls)" alt="" width="32" height="32" /></i>
+                      {{ api.currentLanguage == "en" ? itemsGirls?.en : itemsGirls?.ar }}
+                      <span class="text-12" style="opacity: 0.5">
+                        <small>{{ getEducationLevelYearRange(itemsGirls) }}</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <label *ngIf="boysLevels.length > 0">{{ "REGISTER.BOY_PLAYER" | translate }} </label>
+              <div class="row align-items-center education_level">
+                <div class="col-sm-4 col-12 form-group secondary edu" *ngFor="let itemsBoys of boysLevels; let i = index">
+                  <div class="radiobtn">
+                    <input type="radio" [value]="itemsBoys?._id" formControlName="schoolLevel" [id]="'itemsBoys' + i" />
+                    <label [for]="'itemsBoys' + i">
+                      <i><img [src]="getEducationLevelIcon(itemsBoys)" alt="" width="32" height="32" /></i>
+                      {{ api.currentLanguage == "en" ? itemsBoys?.en : itemsBoys?.ar }}
+                      <span class="text-12" style="opacity: 0.5">
+                        <small>{{ getEducationLevelYearRange(itemsBoys) }}</small>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-12 text-danger px-0" *ngIf="
+                teamFormGroup.controls['schoolLevel'].hasError('required') && teamFormGroup.controls['schoolLevel'].touched">
+                {{ "REGISTER.SELECT_EDU_LEVEL" | translate }}
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight (Taekwondo): show only when education level is selected (options load from API then) -->
+          <div class="form-group" *ngIf="(sportType || '').toLowerCase() === 'taekwondo' && teamFormGroup.controls['schoolLevel'].value">
+            <label>{{ "REGISTER.WEIGHT_CATEGORY" | translate }}<span>*</span></label>
+            <ng-multiselect-dropdown
+              class="input-sm"
+              [placeholder]="'REGISTER.SELECT_WEIGHT_CATEGORY' | translate"
+              [data]="weightCategoryListFromApi"
+              [settings]="weightDropdownSettings"
+              formControlName="weight">
+            </ng-multiselect-dropdown>
+            <div class="text-danger"
+              *ngIf="teamFormGroup.controls['weight'].hasError('required') && teamFormGroup.controls['weight'].touched">
+              {{ "REGISTER.WEIGHT_CATEGORY" | translate }} {{ "COMMON.REQUIRED" | translate }}
+            </div>
+          </div>
+        </div>
+        <div class="col-12 pb-4">
+          <div>
+            <button
+              mat-button
+              type="button"
+              class="btn btn-primary w-100 h-50 text-white py-3 font-weight-normal"
+              [disabled]="btnDisabled || teamFormGroup.invalid"
+              (click)="continueToPlayerRegistration()">
+              {{ "REGISTER.CONTI_PLAYER_REG" | translate }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

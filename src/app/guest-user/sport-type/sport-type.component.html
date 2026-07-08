@@ -1,0 +1,201 @@
+<div class="d-flex flex-row bg-surface-secondary">
+    <app-sidebar class="page-side-bar" [sportType]="sportType"></app-sidebar>
+    <div class="right-sidebar">
+        <app-top-nav [sportType]="sportType"></app-top-nav>
+        <main class="dashb-main dashboard-cards guest-cards" style="margin-top: 80px;">
+            <div class="container-fluid container-xl pt-0 pt-4">
+              <div class="home-box">
+                <div class="row justify-content-center">
+                  <div
+                   
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'football')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/Football_schedules.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/Football_schedules.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+          
+                        <span>
+                          <h5>{{ "SCHOOL.FOOTBALL_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+          
+                  <div 
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'volleyball')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/Volleyball_schedules.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/Volleyball_schedules.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+                        <span>
+                          <h5>{{ "SCHOOL.VOLLEYBALL_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+          
+                  <div 
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'basketball')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/BasketBall_schedules.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/BasketBall_schedules.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+                        <span>
+                          <h5>{{ "SCHOOL.BASKETBALL_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+          
+                  <div 
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'handball')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/Handball_schedules.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/Handball_schedules.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+                        <span>
+                          <h5>{{ "SCHOOL.HANDBALL_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'taekwondo')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/taekwondo/taekwondo.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/taekwondo/taekwondo.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+                        <span>
+                          <h5>{{ "SCHOOL.TAEKWONDO_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="col-xl-6 col-sm-6 col-12"
+                    (click)="goTo(page, 'athletic')"
+                  >
+                    <div class="card-body">
+                      <div
+                        class="d-flex justify-content-start align-items-center"
+                        style="gap: 20px"
+                      >
+                        <div class="card-icon">
+                          <label
+                            ><span
+                              ><img
+                                style="width: 70px"
+                                class="without-hover"
+                                src="assets/images/athleticcc.svg"
+                                alt="" /><img
+                                style="width: 70px"
+                                class="with-hover"
+                                src="assets/images/athleticcc.svg"
+                                alt="" /></span
+                          ></label>
+                        </div>
+                        <span>
+                          <h5>{{ "SCHOOL.ATHLETICS_SPORT" | translate }}</h5>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+  </div>
+
+  
+
+  
+
+  

@@ -1,0 +1,360 @@
+.game_schedule_info li {
+    background: transparent !important;
+    border: 0;
+    width: 46%;
+}
+.playerteam_pop{
+    margin-top: 100px;
+}
+.activity_block h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    /* text-overflow: ellipsis; */
+    /* width: 160px; */
+}
+
+.game_schedule_info li>div {
+    /* overflow: hidden; */
+    /* background: linear-gradient( 0%, rgba(var(--primarycolor)) 100%); */
+    background: linear-gradient(180deg, rgba(var(--primarycolor), 0.89) 0%, rgba(var(--primarycolor)) 100%);
+
+    border: 1px solid #EAEAEA;
+    border-radius: 16px;
+}
+
+.filter-btn h4 {
+    font-size: 15px !important;
+}
+
+.upcoming_button li {
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+}
+
+.team_details {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 130px;
+    max-height: 108px;
+}
+
+.team_details h6 {
+    font-size: 16px;
+    margin-bottom: 0;
+    line-height: 25px;
+    color: rgba(var(--white));
+    display: inline-block;
+}
+
+.team_details label {
+    position: relative;
+    cursor: pointer;
+}
+
+.team_details label:hover,
+.team_details h6:hover,
+.activity_block p span:hover {
+    text-decoration: underline;
+}
+
+/* 
+.team_details label:before {
+    position: absolute;
+    content: "";
+    left: 0;
+    right: 0;
+    background: rgba(var(--white));
+    bottom: 0px;
+    width: 100%;
+    height: 1px;
+} */
+
+#myActivites .team_details p {
+    text-overflow: ellipsis;
+}
+.team_details label {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 100%;
+    white-space: nowrap;
+    /* max-width: 100px; */
+    margin-bottom: 0;
+    line-height: 1.2;
+    position: relative;
+    top: 5px;
+}
+
+.upcoming_button li.active {
+    background-color: rgba(var(--primarycolor)) !important;
+}
+
+/* City league sub-stage buttons (Grouping / Final knockout) - spacing like General/Regional/Elite tabs */
+.city_league_sub_tabs .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.city_league_sub_tabs .nav-item {
+    position: relative;
+    flex: 0 0 auto;
+}
+.city_league_sub_tabs .nav-link {
+    font-size: 14px;
+    text-align: center;
+    width: auto;
+    white-space: nowrap;
+    border-radius: 8px;
+    padding: 8px 16px;
+    background: rgba(var(--white));
+    border: 1px solid #e6e6e6;
+    color: rgba(var(--primarycolor));
+}
+.city_league_sub_tabs .nav-link.active {
+    background: rgb(var(--primarycolor));
+    color: rgba(var(--white));
+    border: 2px solid rgb(var(--yellow)) !important;
+}
+
+.filter-set .btn.btn-primary {
+    background: rgba(var(--primarycolor)) !important;
+    border: none !important;
+}
+
+.filter-btn .bi-caret-down-fill {
+    color: rgba(var(--primarycolor)) !important;
+}
+
+.game_schedule_info .team_details ul.list li>p {
+    font-size: 12px !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.team_details h6 {
+    font-size: 14px !important;
+    border-bottom: 1px solid rgba(var(--white), 0);
+}
+
+.text-decoration-underline:hover::before {
+    background: rgba(var(--textsecondary));
+}
+
+.game_schedule_info .location-details p {
+    font-size: 10px !important;
+}
+
+.view_details {
+    background: #01ab9e;
+    font-size: 12px;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    /* text-overflow: ellipsis; */
+}
+
+/* School dropdown styling to match other filters */
+.filterBox .outline_players .mat-form-field,
+.outline_players .mat-form-field,
+.filterBox .form-group.outline_players .mat-form-field,
+.form-group.outline_players .mat-form-field {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    line-height: 1 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .form-group.outline_players,
+.form-group.outline_players {
+    margin-bottom: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-wrapper,
+.outline_players .mat-form-field-wrapper,
+.filterBox .form-group.outline_players .mat-form-field-wrapper,
+.form-group.outline_players .mat-form-field-wrapper {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-subscript-wrapper,
+.outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-flex,
+.outline_players .mat-form-field-flex,
+.filterBox .form-group.outline_players .mat-form-field-flex,
+.form-group.outline_players .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+}
+
+.filterBox .outline_players .mat-form-field-infix,
+.outline_players .mat-form-field-infix,
+.filterBox .form-group.outline_players .mat-form-field-infix,
+.form-group.outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-select-trigger,
+.filterBox .outline_players .mat-mdc-select-trigger,
+.outline_players .mat-select-trigger,
+.outline_players .mat-mdc-select-trigger,
+.filterBox .form-group.outline_players .mat-select-trigger,
+.filterBox .form-group.outline_players .mat-mdc-select-trigger,
+.form-group.outline_players .mat-select-trigger,
+.form-group.outline_players .mat-mdc-select-trigger {
+    min-height: 38px !important;
+    height: 38px !important;
+    max-height: 38px !important;
+    line-height: 1.2 !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 10px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-infix,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    top: 0 !important;
+    height: 38px !important;
+}
+
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.filterBox .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    border-width: 1px !important;
+    height: 38px !important;
+}
+
+.myactivityform .outline_players .mat-form-field-subscript-wrapper {
+    display: none !important;
+    padding: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-infix {
+    padding: 0 !important;
+    border-top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-select-trigger,
+.myactivityform .outline_players .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.myactivityform .outline_players .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+.school-dropdown-fix .mat-form-field-wrapper {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-flex {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    align-items: center !important;
+    padding: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-infix {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border-top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-subscript-wrapper {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+}
+
+.school-dropdown-fix .mat-select-trigger,
+.school-dropdown-fix .mat-mdc-select-trigger {
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 6px 10px !important;
+    line-height: 1.2 !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-start,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-end,
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-gap {
+    height: 38px !important;
+}
+
+.school-dropdown-fix .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+    height: 38px !important;
+    top: 0 !important;
+}
+
+.school-dropdown-fix > div >div >div +div{
+    padding-bottom: 0 !important;
+    padding-top: 0 !important;
+}

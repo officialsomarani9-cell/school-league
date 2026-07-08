@@ -1,0 +1,196 @@
+<div id="app inner-header">
+  <div class="border-bottom w-100 pb-3">
+  <div class="row align-items-center justify-content-between w-100 pt-3 mx-0">
+    <div class="logo-main col-sm-6 col-12">
+      <button (click)="expandSidebar()" class="d-md-none">
+        <i class="bi bi-list menu-bar"></i>
+      </button>
+    
+      <img src="assets/images/{{sportType}}/ball.svg" alt="" width="20px" height="20px" />
+      <h6 class="mb-0 ml-2 mr-2 text-primary">{{("REGISTER.WELCOME" | translate)}},
+        <!-- ELITE commissioner context (My Activities) -->
+        <span *ngIf="eliteMatchCommissionerContext">{{"REGISTER.MATCH_COMI" | translate}}</span>
+
+        <!-- Default role labels -->
+        <ng-container *ngIf="!eliteMatchCommissionerContext">
+          <span *ngIf="role == 'team_manager'">{{gender == 'boy' ? ("REGISTER.TEAM_MANAGER_B" | translate) : ("REGISTER.TEAM_MANAGER_G" | translate)}}</span>
+          <span *ngIf="role == 'referee' && user?.isExternal == false">{{gender == 'boy' ? ("REGISTER.REFEREE_B" | translate) : ("REGISTER.REFEREE_G" | translate)}}</span>
+          <span *ngIf="role == 'play_ground_co'">{{gender == 'boy' ? ("REGISTER.PLAYGROUND_CO_B" | translate) : ("REGISTER.PLAYGROUND_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'technical_co'">{{gender == 'boy' ? ("REGISTER.TECHNICAL_CO_B" | translate) : ("REGISTER.TECHNICAL_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'worker'">{{gender == 'boy' ? ("REGISTER.WORKER_B" | translate) : ("REGISTER.WORKER_G" | translate)}}</span>
+          <span *ngIf="role == 'keeper'">{{gender == 'boy' ? ("REGISTER.KEEPER_B" | translate) : ("REGISTER.KEEPER_G" | translate)}}</span>
+          <span *ngIf="role == 'sela_co'">{{gender == 'boy' ? ("REGISTER.SELA_CO_B" | translate) : ("REGISTER.SELA_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'sela_media_co'">{{gender == 'boy' ? ("REGISTER.MEDIA_CO_B" | translate) : ("REGISTER.MEDIA_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'sela_reg_tech_co'">{{gender == 'boy' ? ("REGISTER.SELA_REG_TECH_CO_B" | translate) : ("REGISTER.SELA_REG_TECH_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'sela_reg_co'">{{gender == 'boy' ? ("REGISTER.SELA_REG_CO_B" | translate) : ("REGISTER.SELA_REG_CO_G" | translate)}}</span>
+          <span *ngIf="role == 'scouter'">{{gender == 'boy' ? ("REGISTER.SCOUTER_B" | translate) : ("REGISTER.SCOUTER_G" | translate)}}</span>
+          <!-- Match Commissioner (external referee) -->
+          <span *ngIf="role == 'referee' && user?.isExternal == true">{{"REGISTER.MATCH_COMI" | translate}}</span>
+        </ng-container>
+      </h6>
+    </div>
+    
+    <div class="notifications col-sm-6 col-12 justify-content-end">
+    
+      <div class="dash-pod-lng">
+        <nav class="navbar navbar-expand navbar-dark bg-dark">
+          <div class="lang-input">
+            <div class="row pull-right t-dirctions">
+              <div class="left-radius-1 px-2">
+                <a (click)="switchLang('en')" [ngClass]="{'active': api.currentLanguage === 'en'}">
+                  <span class="d-md-none">{{ "SCHOOL.EN" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ENGLISH" | translate }}</span>
+                </a>
+              </div>
+              <div class="left-radius-1 px-2 lang-color-selected-1">
+                <a (click)="switchLang('ar')" [ngClass]="{'active': api.currentLanguage === 'ar'}">
+                  <span class="d-md-none">{{ "SCHOOL.AR" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ARABIC" | translate }}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    
+      <ul>
+        <li>
+          <a (click)="openNotificationDialog(notifications)">
+            <span>
+              <img src="assets/images/notification.svg" alt="" />
+            </span>
+            <span class="noti-icon" *ngIf="totalNotfications > 0">{{
+              totalNotfications
+              }}</span>
+            <!-- <span class="noti-icon">3</span> -->
+          </a>
+        </li>
+        <li>
+          <a class="log-out">
+            <span (click)="logout()">
+              <img src="assets/images/logout.svg" alt="" />
+              <!-- <span class="d-none d-md-inline">{{'COMMON.LOGOUT' | translate}}</span> -->
+            </span>
+          </a>
+        </li>
+      </ul>
+    
+    
+    </div>
+  </div>
+<div class="logo-main pt-3">
+  <div class="row align-items-center mx-0 w-100 no-gutters">
+    <div class="col-sm-6 col-12 d-flex">
+      <i class="topicon">
+        <img *ngIf="role == 'team_manager'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Manger.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'referee'"  src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Referee.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'play_ground_co'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_playground_Coordinator.svg"alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'technical_co'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Technical.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'worker'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Worker.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'keeper'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Keeper.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'sela_co' || role == 'scouter'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_Sela_Coordinator.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'sela_media_co'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_media_cordinator.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'sela_reg_tech_co'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_regional_tech.svg" alt="" width="32px" height="40px" />
+        <img *ngIf="role == 'sela_reg_co'" src="assets/images/{{sportType}}/{{gender == 'boy' ? 'boy' : 'girl'}}_regional_cordinator.svg" alt="" width="32px" height="40px" />
+        </i>
+      <span>
+        <h6 *ngIf="api.currentLanguage=='en'" class="mb-0 ml-2 mr-2 text-primary">{{user?.firstName ? user?.firstName : ''}} {{user?.middleName ? user?.middleName : ''}} {{user?.lastName ? user?.lastName : ''}} </h6>
+        <h6  *ngIf="api.currentLanguage!='en'"class="mb-0 ml-2 mr-2 text-primary">{{user?.firstNameArabic ? user?.firstNameArabic : ''}} {{user?.middleNameArabic ? user?.middleNameArabic : ''}} {{user?.lastNameArabic ? user?.lastNameArabic : ''}} </h6>
+
+        <p class="mb-0 ml-2 mr-2 text-primary text-14" *ngIf="!user?.addedBy && !api.constants.footballOnlyMode">
+          {{api.currentLanguage == 'en' ? user?.educationAdminId?.en : user?.educationAdminId?.ar}}.
+          <!--{{api.currentLanguage == 'en' ? user?.officeId?.en : user?.officeId?.ar}}.-->
+          {{api.currentLanguage == 'en' ? user?.schoolId?.en : user?.schoolId?.ar}}
+        </p>
+        <p class="mb-0 ml-2 mr-2 text-primary text-14" *ngIf="user?.addedBy && !api.constants.footballOnlyMode">
+          {{api.currentLanguage == 'en' ? user?.addedBy?.educationAdminId?.en : user?.addedBy?.educationAdminId?.ar}}.
+          <!--{{api.currentLanguage == 'en' ? user?.addedBy?.officeId?.en : user?.addedBy?.officeId?.ar}}.-->
+          {{api.currentLanguage == 'en' ? user?.addedBy?.schoolId?.en : user?.addedBy?.schoolId?.ar}}
+        </p>
+        <p class="mb-0 ml-2 mr-2 text-primary text-14" *ngIf="api.constants.footballOnlyMode">
+          {{api.currentLanguage == 'en' ? user?.subEducationAdminId?.en : user?.subEducationAdminId?.ar}}
+        </p>
+      </span>
+    </div> 
+   
+    <div class="col-sm-6 col-12 d-flex align-items-end gap-15 justify-content-end mt-lg-0 mt-3">
+      <span>{{sportTypeName | translate}}</span>
+      <ul class="list-style-none mb-0 d-flex pl-0 gap-15 football-for">
+        <li [ngClass]="gender == 'boy' ? 'active' : ''" *ngIf="gender === 'boy'">
+          <span><img src="assets/images/{{sportType}}/placeholder_boy.svg" alt="" class="" width="16" height="16"></span> 
+          {{'COMMON.BOYS' | translate}}
+        </li>
+        <li [ngClass]="gender == 'girl' ? 'active' : ''" *ngIf="gender === 'girl'">
+          <span><img src="assets/images/{{sportType}}/placeholder_girl.svg" alt="" class="" width="16" height="16"></span> 
+          {{'COMMON.GIRLS' | translate}}
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+</div>
+<ng-template #notifications>
+  <div class="report">
+    <div class="not-head d-flex justify-content-between align-items-center">
+      <h3 class="mb-0">{{ "COMMON.NOTIFICATIONS" | translate }}</h3>
+      <small class="shut" aria-label="Close" (click)="api.hideModal()">
+        <img src="assets/images/close.svg" alt="" />
+      </small>
+    </div>
+
+    <div class="notfi-btn">
+      <!-- <a (click)="getList('all')" [ngClass]="(notiType === 'all') ? 'active' : ''">All</a>
+  <a (click)="getList('unread')" [ngClass]="(notiType === 'unread') ? 'active' : ''">Unread</a> -->
+
+      <div class="rightButtons">
+        <button
+          class="btn btn-secondary"
+          (click)="getList('all')"
+          [ngClass]="notiType === 'all' ? 'active' : ''"
+        >
+          {{ "COMMON.ALL" | translate }}
+        </button>
+        <button
+          class="btn btn-secondary"
+          (click)="getList('unread')"
+          [ngClass]="notiType === 'unread' ? 'active' : ''"
+        >
+          {{ "COMMON.UNREAD" | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="notice">
+        <ul *ngIf="myModel?.allData.length > 0">
+          <li *ngFor="let data of myModel?.allData; let i = index" (click)="onNotificationClick(data)" style="cursor: pointer;">
+            <div class="dot-not">
+              <span class="red_dot" *ngIf="data?.isRead == 0"></span>
+              <span class="title">{{ api.currentLanguage == 'en' ? data?.title?.en : data?.title?.ar }}</span>
+            </div>
+            <p>
+              {{ api.currentLanguage == 'en' ? data?.body?.en : data?.body?.ar }}
+            </p>
+            <small
+              >{{ api.currentLanguage == 'ar' && timeDiff(data?.createdAt).duration ? ("LEAGUE.AGO" | translate) : ''}} {{ timeDiff(data?.createdAt).duration ? timeDiff(data?.createdAt).duration : ("LEAGUE.NOW" | translate) }}
+              {{ timeDiff(data?.createdAt).type }} {{ api.currentLanguage == 'en' && timeDiff(data?.createdAt).duration ? ("LEAGUE.AGO" | translate) : ''}}</small
+            >
+          </li>
+        </ul>
+        <ul *ngIf="myModel?.allData.length == 0">
+          <li class="text-center pt-2">{{ "COMMON.NO_RECORD_FOUND" | translate }}</li>
+        </ul>
+        <div class="notifications-pagination" *ngIf="myModel?.allData.length > 0">
+          <pagination
+            [totalItems]="myModel?.totalItems"
+            (pageChanged)="pageChanged($event)"
+            [boundaryLinks]="true"
+            [maxSize]="5"
+            [rotate]="true"
+            [itemsPerPage]="5"
+          >
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>

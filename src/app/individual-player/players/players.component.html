@@ -1,0 +1,451 @@
+<div class="dashb-main dashb-players create_myteam player_teams">
+  <div class="container-fluid">
+    <div class="bck-top mb-3" style="margin-bottom: 40px">
+      <a routerLink="/home" class="dashb-btn">
+        <i aria-hidden="true"><img src="assets/images/arrow-left.svg" alt="" width="15" height="15" /></i>
+        <span>{{ "LOGIN.BACK" | translate }}</span>
+      </a>
+    </div>
+
+    <div class="bck-top headerNav">
+      <nav aria-label="breadcrumb" class="bg-transparent">
+        <ol class="breadcrumb bg-transparent px-0 pb-2 mb-0">
+          <li class="breadcrumb-item">
+            <a routerLink="/home" class="text-primary">{{ "COMMON.HOME" | translate }}</a>
+          </li>
+          <li aria-current="page" class="breadcrumb-item active text-secondary">
+            {{ "LEAGUE.MY_PLAYERS" | translate }}
+          </li>
+        </ol>
+      </nav>
+      <div class="player_titleleagues mb-0">
+        <!-- && ((componentPlayerLimit?.isPlayerCanAdd && myModel.totalItems < componentPlayerLimit?.playerLimit?.max) || (myModel.totalItems == 0)) -->
+        <button
+          *ngIf="(user?.role === 'team_manager' || user?.role === 'individual_player')"
+          (click)="openAddNewTeamPopup()"
+          class="font-CircularStd font-weight-normal text-14 bg-gradient border-0 bg-light px-3 text-primary add-player-btn">
+          <i class="mr-2"><img src="assets/images/{{sportType}}/add_new_player.svg" alt="" width="18" height="18"
+              class="add-player-icon" /></i>
+          {{'REGISTER.ADD_NEW_PLAYER' | translate}}
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter + Sport type row (aligned with individual home page design) -->
+    <div class="col-12 px-0 d-flex mb-3" style="gap: 10px">
+      <!-- Filter button: opens the filter box like individual home page -->
+      <div class="userInfo mb-2 playerInfo filter_selection"
+        [ngStyle]="{ display: isFilterOpen == true ? 'none' : 'block' }">
+        <div class="btn_style">
+          <button class="btn" type="button" (click)="filterBtnClicked()">
+            <i class="mr-2">
+              <img [src]="getFilterIconPath()" [attr.onerror]="'this.src=\'' + fallbackFilterIconPath + '\''" alt="" />
+            </i>
+            {{ "LEAGUE.FILTER" | translate }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Sport type filter button + dropdown (same visual style as individual home page) -->
+      <div class="userInfo mb-2 playerInfo filter_selection myteamfilter position-relative"
+        style="z-index: 9999"
+        [ngStyle]="{ display: isFilterOpen == true ? 'none' : 'block' }">
+        <div class="btn_style">
+          <button class="btn" type="button" (click)="openSportTypeDropdown()">
+            <i class="mr-2">
+              <img [src]="getFilterIconPath()" [attr.onerror]="'this.src=\'' + fallbackFilterIconPath + '\''" alt="" />
+            </i>
+            {{ "LEAGUE.SPORT_TYPE" | translate }}
+          </button>
+        </div>
+
+        <mat-select #sportTypeSelect placeholder="{{ 'REGISTER.SELECT_EDU_LEVEL' | translate }}"
+          [(ngModel)]="sportTypes" (ngModelChange)="onChangeSportTYpe($event)">
+          <mat-option *ngFor="let sport of sporttypeArr" [value]="sport._id">
+            {{
+            api.currentLanguage == "en" ? sport.en : sport.ar
+            }}</mat-option>
+        </mat-select>
+      </div>
+    </div>
+
+    <!-- Filter box (client-side filters for Age group, Weight, Belt – similar behaviour to home page) -->
+    <div class="filterBox" [ngClass]="{ filterBoxOpen: isFilterOpen == true }">
+      <form (ngSubmit)="applyFilters()">
+        <div class="filter-set">
+          <div class="row align-items-center">
+            <div class="col-4" style="z-index: 9999">
+              <div class="userInfo mb-2 playerInfo filter_selection position-relative">
+                <div class="btn_style">
+                  <button type="button" class="btn" (click)="filterBtnClicked()">
+                    <img class="mr-2 ml-2" [src]="getFilterIconPath()"
+                      [attr.onerror]="'this.src=\'' + fallbackFilterIconPath + '\''" alt="" />
+                    {{ "LEAGUE.Close" | translate }}
+                  </button>
+                  <i class="bi bi-caret-down-fill" *ngIf="isFilterOpen == true"></i>
+                </div>
+              </div>
+            </div>
+            <div class="col-8"></div>
+          </div>
+        </div>
+
+        <div class="filterOuter filterTryout">
+          <div class="filterInside">
+            <div class="filterClose d-md-none" (click)="filterBtnClicked()">
+              <i class="bi bi-x"></i>
+            </div>
+
+            <div class="row reset-apply">
+              <div class="col-12 ml-auto">
+                <div class="rightButtons">
+                  <button class="btn-outline-primary mr-1 mr-sm-2" type="button" (click)="resetFilters()">
+                    {{ "LEAGUE.RESET" | translate }}
+                  </button>
+                  <button class="btn-outline-primary m-0" type="submit">
+                    {{ "LEAGUE.APPLY_FILTER" | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filterList">
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="row myactivityform">
+                    <!-- Education level (multi-select style like home filter; single selection logically) -->
+                    <div class="col-md-12 col-lg-4 form-group">
+                      <label>{{ "REGISTER.EDU_LEVEL" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{ 'REGISTER.SELECT_EDUCATION_LEVEL' | translate }}"
+                        [data]="availableEducationLevels"
+                        [settings]="educationLevelDropdownSettings"
+                        [(ngModel)]="selectedEducationLevels"
+                        name="educationLevelMs"
+                        (onSelect)="onEducationLevelDropdownChange()"
+                        (onDeSelect)="onEducationLevelDropdownChange()"
+                        (onSelectAll)="onEducationLevelDropdownChange()"
+                        (onDeSelectAll)="onEducationLevelDropdownChange()">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Athletic only: Sport name (Running / Long jump / Shot put) -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'athletic'">
+                      <label>
+                        {{
+                          sportType === 'athletic'
+                            ? ('REGISTER.ATHLETIC_CATEGORY' | translate)
+                            : ('REGISTER.SPORT_NAME' | translate)
+                        }}
+                      </label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{ 'REGISTER.SELECT_SPORT_NAME' | translate }}"
+                        [data]="availableSportNames"
+                        [settings]="sportNameDropdownSettings"
+                        [(ngModel)]="selectedSportName"
+                        name="sportNameFilterMs"
+                        (onSelect)="onSportNameDropdownChange()"
+                        (onDeSelect)="onSportNameDropdownChange()"
+                        (onSelectAll)="onSportNameDropdownChange()"
+                        (onDeSelectAll)="onSportNameDropdownChange()">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Athletic only: Track category (60 M, 120 M, 600 M, ...) – in DOM when athletic so [data] binds; hidden until Running selected -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'athletic'" [hidden]="!runningSportEnable">
+                      <label>{{ "REGISTER.TRACK_CATEGORY" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{ 'REGISTER.SELECT_TRACK_CATEGORY' | translate }}"
+                        [data]="availableTrackCategories"
+                        [settings]="trackCategoryDropdownSettings"
+                        [(ngModel)]="selectedTrackCategory"
+                        name="trackCategoryFilterMs"
+                        (onSelect)="onTrackCategoryDropdownChange()"
+                        (onDeSelect)="onTrackCategoryDropdownChange()"
+                        (onSelectAll)="onTrackCategoryDropdownChange()"
+                        (onDeSelectAll)="onTrackCategoryDropdownChange()">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Taekwondo only – Weight, multi-select component (single logical selection) -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'taekwondo'">
+                      <label>{{ "REGISTER.WEIGHT" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{ 'REGISTER.WEIGHT' | translate }}"
+                        [data]="availableWeights"
+                        [settings]="weightDropdownSettings"
+                        [(ngModel)]="selectedWeight"
+                        name="weightFilterMs"
+                        (onSelect)="onWeightDropdownChange()"
+                        (onDeSelect)="onWeightDropdownChange()"
+                        (onSelectAll)="onWeightDropdownChange()"
+                        (onDeSelectAll)="onWeightDropdownChange()">
+                      </ng-multiselect-dropdown>
+                    </div>
+
+                    <!-- Taekwondo only – Belt based on current data (multi-select visual, single logical selection).
+                         Value sent to API is belt ID (e.g. 'green'), while label is localized name. -->
+                    <div class="col-md-12 col-lg-4 form-group" *ngIf="sportType === 'taekwondo'">
+                      <label>{{ "COMPETITION.BELT_LEVEL" | translate }}</label>
+                      <ng-multiselect-dropdown
+                        class="input-sm"
+                        placeholder="{{ 'COMPETITION.SELECT_BELT_LEVEL' | translate }}"
+                        [data]="availableBelts"
+                        [settings]="beltDropdownSettings"
+                        [(ngModel)]="selectedBelt"
+                        name="beltFilterMs"
+                        (onSelect)="onBeltDropdownChange()"
+                        (onDeSelect)="onBeltDropdownChange()"
+                        (onSelectAll)="onBeltDropdownChange()"
+                        (onDeSelectAll)="onBeltDropdownChange()">
+                      </ng-multiselect-dropdown>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="profileview my-profile my-edit">
+      <div class="row align-items-center">
+        <div class="col-md-12 col-12">
+          <ul class="nav nav-tabs border-0 mb-4" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="all-players" data-toggle="tab" data-target="#all"
+                (click)="selectTab('all')" type="button" role="tab" aria-controls="all" aria-selected="true">
+                {{ "COMMON.ALL" | translate }}
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="general-league-players" data-toggle="tab" data-target="#general-league"
+                (click)="selectTab('generalLeague')" type="button" role="tab" aria-controls="general-league"
+                aria-selected="false">
+                {{ "LEAGUE.GENERAL" | translate }}
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="elite-league-players" data-toggle="tab" data-target="#elite-league"
+                (click)="selectTab('elite')" type="button" role="tab" aria-controls="elite-league"
+                aria-selected="false">
+                {{ "LEAGUE.ELITE" | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Players table (simplified like football My Team) -->
+    <div class="container-fluid btm-line my-team">
+      <div class="table-responsive">
+        <table class="table">
+          <thead class="bg-gradient" *ngIf="myModel.allData?.length > 0">
+            <tr>
+              <th class="text-center">#</th>
+              <th class="text-center">{{ "LEAGUE.PLAYER_NAME" | translate }}</th>
+              <!-- <th class="text-center"> {{ "LEAGUE.MY_PLAYERS" | translate }}</th> -->
+              <!-- <th class="text-center">{{ "REGISTER.PLAYER_SPORT_TYPE" | translate }}</th> -->
+              <th class="text-center" *ngIf="showAthleticsColumns()">{{ "REGISTER.ATHLETICS_CATEGORY" | translate }}</th>
+              <th class="text-center" *ngIf="showAthleticsColumns()">{{ "REGISTER.TRACK_CATEGORY" | translate }}</th>
+              <th class="text-center" *ngIf="showWeightBeltColumns()">{{ "REGISTER.WEIGHT" | translate }}</th>
+              <th class="text-center" *ngIf="showWeightBeltColumns()">{{ "COMPETITION.BELT_LEVEL" | translate }}</th>
+              <th>{{ "LEAGUE.JOIN_DATE" | translate }}</th>
+              <th>{{ "LEAGUE.AGE_GROUP" | translate }}</th>
+              <th>{{ "LEAGUE.ACTION" | translate }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let player of myModel.allData; let i = index">
+              <td class="text-center">
+                {{ (myModel.currentPage - 1) * 10 + i + 1 }}.
+              </td>
+              <td class="text-black opacity-100 player-name-cell text-center">
+                <div class="d-flex align-items-center justify-content-center">
+                  <!-- <i class="mr-2"><img
+                      [src]="player?.profileImage?.thumbnail ? player?.profileImage?.thumbnail : ((player?.gender || player?.teamInfo?.[0]?.gender) == 'boy' ? api.malePlaceholder : api.femalePlaceholder)"
+                      alt="" class="object-fit-contain rounded-circle" width="20px" height="20px" /></i> -->
+                  <a class="player-name-link mb-0 text-primary cursor-pointer text-decoration-underline"
+                    style="text-decoration: underline;"
+                    (click)="openPlayerDetail(player)" title="{{ getPlayerDisplayName(player) }}">
+                    {{ getPlayerDisplayName(player) }}
+                  </a>
+                </div>
+              </td>
+              <!-- <td class="text-primary text-center" (click)="openPlayerDetail(player)">
+                <p class="text-secondary border-bottom d-inline-block font-weight-bold cursor-pointer">
+                  {{ player?.noOfPlayers }}
+                  {{
+                    player?.noOfPlayers === 0 || player?.noOfPlayers === 1
+                      ? ("REGISTER.PLAYER" | translate)
+                      : ("REGISTER.PLAYERS" | translate)
+                  }}
+                </p>
+                
+              </td> -->
+              <!-- <td class="text-center">
+                <span *ngIf="player?.playerSportType?.length">
+                  <span *ngFor="let sportType of player?.playerSportType; let isLast = last">
+                    {{ getSportTypeName(sportType) }}{{ !isLast ? ', ' : '' }}
+                  </span>
+                </span>
+                <span *ngIf="!player?.playerSportType?.length">--</span>
+              </td> -->
+              <td class="text-center" *ngIf="showAthleticsColumns()">
+                <span *ngIf="shouldShowSportName(player) && player?.sportName?.length">
+                  <span *ngFor="let sportName of player?.sportName; let isLast = last">
+                    {{ getSportNameText(sportName) }}{{ !isLast ? ', ' : '' }}
+                  </span>
+                </span>
+                <span *ngIf="shouldShowSportName(player) && !player?.sportName?.length">--</span>
+                <span *ngIf="!shouldShowSportName(player)">--</span>
+              </td>
+              <td class="text-center" *ngIf="showAthleticsColumns()">
+                <span *ngIf="shouldShowTrackCategory(player) && player?.trackCategory?.length">
+                  <span *ngFor="let category of player?.trackCategory; let isLast = last">
+                    {{ category }} M{{ !isLast ? ', ' : '' }}
+                  </span>
+                </span>
+                <span *ngIf="shouldShowTrackCategory(player) && !player?.trackCategory?.length">--</span>
+                <span *ngIf="!shouldShowTrackCategory(player)">--</span>
+              </td>
+              <td class="text-center" *ngIf="showWeightBeltColumns()">
+                <span *ngIf="shouldShowWeight(player) && player?.weight">{{ formatWeight(player?.weight) }}</span>
+                <span *ngIf="shouldShowWeight(player) && !player?.weight">--</span>
+                <span *ngIf="!shouldShowWeight(player)">--</span>
+              </td>
+              <td class="text-center" *ngIf="showWeightBeltColumns()">
+                <span *ngIf="shouldShowBelt(player) && player?.belt">{{ getBeltText(player?.belt) }}</span>
+                <span *ngIf="shouldShowBelt(player) && !player?.belt">--</span>
+                <span *ngIf="!shouldShowBelt(player)">--</span>
+              </td>
+              <td>
+                {{ player?.updatedAt ? (player?.updatedAt | date) : (player?.createdAt ? (player?.createdAt | date) :
+                '-') }}
+              </td>
+              <td>
+                <span class="d-flex align-items-center" *ngIf="player?.educationLevelDetail; else noEduLevel">
+                  <i class="mr-1" *ngIf="player?.educationLevelDetail?.icon">
+                    <img [src]="player?.educationLevelDetail?.icon" alt="" width="15" height="15" />
+                  </i>
+                  <span>
+                    {{ api.currentLanguage == "en"
+                      ? (player?.educationLevelDetail?.admin_en || '--')
+                      : (player?.educationLevelDetail?.admin_ar || '--') }}
+                  </span>
+                </span>
+                <ng-template #noEduLevel>
+                  <span>--</span>
+                </ng-template>
+              </td>
+              <td>
+                <div class="btn-group" dropdown>
+                  <button id="button-animated" dropdownToggle type="button" class="btn btn-blue dropdown-toggle"
+                    aria-controls="dropdown-animated">
+                    {{ "LEAGUE.ACTION" | translate }} <span class="caret"></span>
+                  </button>
+                  <ng-container
+                    *ngIf="(player.isPlayerCanEdit && player.isPlayerCanDelete) || player.isPlayerCanDelete || player.isPlayerCanEdit">
+                    <ul id="dropdown-animated" *dropdownMenu class="dropdown-menu py-0" role="menu"
+                      aria-labelledby="button-animated">
+                      <li role="menuitem">
+                        <a class="dropdown-item" *ngIf="(player?.isPlayerCanEdit)"
+                          (click)="onEditPlayer(player)">
+                          {{ "COMMON.EDIT" | translate }}
+                        </a>
+                      </li>
+                      <li role="menuitem">
+                        <a class="dropdown-item" *ngIf="player?.isPlayerCanDelete"
+                          (click)="confirmToDelete(player, 'player', confirmation)">
+                          {{ "COMMON.DELETE" | translate }}
+                        </a>
+                      </li>
+                    </ul>
+                  </ng-container>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="!myModel?.allData?.length">
+              <td [attr.colspan]="10" class="text-center">{{ 'COMMON.NO_DATA_FOUND' | translate }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row pagi-position report" *ngIf="myModel?.allData?.length">
+        <div class="col-lg-4 showing-text">
+          {{ "LEAGUE.SHOWING" | translate }} {{ (myModel.currentPage - 1) * 10 + 1
+          }} {{ "LEAGUE.TO" | translate }}
+          {{ (myModel.currentPage - 1) * 10 + myModel.allData.length }} {{
+          "LEAGUE.OF" | translate }}
+          {{ myModel.totalItems }} {{ "LEAGUE.RECORDS" | translate }}
+        </div>
+        <div class="col-lg-8">
+          <pagination [totalItems]="myModel?.totalItems" (pageChanged)="pageChanged($event)" [boundaryLinks]="true"
+            [maxSize]="5" [rotate]="true" [itemsPerPage]="10">
+          </pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Individual player only: combined team + player registration popup (single mat-stepper) -->
+  <ng-template #teamPlayerStepper>
+    <app-individual-player-team-player-stepper
+      [role]="role"
+      [recievedPlayerId]="playerId"
+      (playerAddedOrEdited)="refreshPlayerListing($event)"
+      (finalSubmit)="getResponse($event)">
+    </app-individual-player-team-player-stepper>
+  </ng-template>
+
+  <ng-template #confirmation>
+    <div class="option-modal">
+      <div class="modal-header 12 my-4">
+        <h5 class="modal-title mb-0" *ngIf="itemToDelete == 'player'">{{ "REGISTER.ARE_YOU_SURE_DELETE_PLAYER" |
+          translate }}</h5>
+      </div>
+      <div class="modal-body d-flex align-items-center justify-content-center"
+        style="padding-bottom: 20px !important; gap:12px;">
+        <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+          {{ "REGISTER.NO" | translate }}
+        </button>
+        <button type="button" class="btn btn-primary w-50" (click)="confirmYes()">
+          {{ "REGISTER.YES" | translate }}
+        </button>
+      </div>
+      <div class="modal-footer">
+
+      </div>
+    </div>
+  </ng-template>
+
+
+  <ng-template #details>
+    <div class="medical-edit">
+      <button type="button" class="close pull-right" aria-label="Close" (click)="api.hideModal()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="modal-header">
+        <h4 class="modal-title">{{ label }}</h4>
+      </div>
+
+      <div class="modal-body">
+        <p>{{ text }}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" (click)="api.modalRef.hide()">
+          {{'LEAGUE.Close' | translate}}
+        </button>
+      </div>
+    </div>
+  </ng-template>
+
+</div>

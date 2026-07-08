@@ -1,0 +1,84 @@
+<div class="medical-edit vh-100 field-reg-mobile">
+
+  <div class="modal-header profile_header_pop field-reg-header">
+    <h4>
+      <i (click)="api.hideModal()"><img src="../../../assets/images/arrow_left.svg" alt="" width="16px"
+          height="16px" /></i> {{ 'REGISTER.FIELD_SELECTION' | translate }}
+    </h4>
+    <button class="d-flex align-items-center field-reg-edit-btn"
+      *ngIf="(userRole == 'technical_co' || userRole == 'sela_co' || userRole == 'sela_reg_co') && !isEditable && hideShowIcon"
+      (click)="enableFieldDetail()">
+      <i class="mr-2">
+        <img src="assets/images/edit_white.svg" alt="" class="img-fluid">
+      </i>
+      {{ 'COMMON.EDIT' | translate }}
+    </button>
+  </div>
+
+  <div class="modal-body bg-white">
+
+    <form [formGroup]="fieldInformation">
+      <div class="register_steptwo">
+        <div class="col-lg-11 col-12 mx-auto ">
+          <div class="select_role field-reg-instruction">
+            <img class="field-reg-icon" src="assets/images/{{sportType}}/field_regis.svg" alt="" />
+            <div>
+              <h6 class="field-reg-title">{{ "REGISTER.SELECT_YOUR_FIELD" | translate }}</h6>
+              <p class="field-reg-subtitle">{{ "REGISTER.PLEASE_SELECT_FIELD_TO_CONTINUE" | translate }}</p>
+            </div>
+          </div>
+
+          <div class="form-group field-reg-dropdown-wrap">
+            <mat-select class="field-reg-select" [formControlName]="'fieldName'" [disabled]="isFieldDisabled()" placeholder="{{
+                    'REGISTER.SELECT_FIELD_PH' | translate
+                  }}">
+              <!-- <mat-option>
+                <ngx-mat-select-search
+                  [formControl]="fieldNameSearch"
+                  placeholderLabel="{{
+                    'REGISTER.SELECT_FIELD_PH' | translate
+                  }}"
+                  noEntriesFoundLabel="{{
+                    'COMMON.NO_RECORD_FOUND' | translate
+                  }}"
+                >
+                </ngx-mat-select-search>
+              </mat-option> -->
+              <mat-option *ngFor="let field of fieldsArray" [value]="field._id">
+                {{
+                api.currentLanguage == "en" ? field.en : field.ar
+                }}</mat-option>
+              <mat-option *ngIf="!fieldsArray">
+                {{ "COMMON.NO_RECORD_FOUND" | translate }}
+              </mat-option>
+            </mat-select>
+
+            <div class="text-danger field-reg-error" *ngIf="
+              fieldInformation.controls['fieldName'].hasError('required') &&
+              fieldInformation.controls['fieldName'].touched
+            ">
+              {{ "REGISTER.SELECT_FIELD_PH" | translate }}
+            </div>
+          </div>
+
+          <div class="form-group field-reg-map-section">
+            <label class="field-reg-section-label">{{ "REGISTER.FIELD_LOC" | translate }}</label>
+            <div class="field-reg-map-wrap">
+            <agm-map [latitude]="fieldLatitude" [longitude]="fieldLongitude" [zoom]="zoom">
+              <agm-marker (markerClick)="api.openLocation(fieldLatitude, fieldLongitude)" [latitude]="fieldLatitude"
+                [longitude]="fieldLongitude" [iconUrl]="mapMarkerIcon ?? getMapMarkerIconUrl()"></agm-marker>
+            </agm-map>
+            </div>
+          </div>
+          <button *ngIf="isEditable" class="field-reg-update-btn" (click)="submitFieldInformation()"
+            [disabled]="btnDisable">
+            {{ 'COMMON.UPDATE' | translate }}
+          </button>
+
+        </div>
+      </div>
+    </form>
+
+  </div>
+
+</div>

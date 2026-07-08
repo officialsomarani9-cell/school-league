@@ -1,0 +1,197 @@
+<div class="home-top trial">
+  <div class="row">
+    <div class="col-lg-7 col-xl-7 p-0">
+      <div class="home-left">
+        <figure class="mb-0"><img src="assets/images/{{sportType}}/home-bk.jpg" alt="" /></figure>
+        <div class="overlay-text">
+          <div class="overlay-text-logo"><i><img class="white-logo" src="assets/images/{{sportType}}/logo.svg" alt=""
+                height="130" width="130px" /></i></div>
+          <h3>{{ "SCHOOL.SCHOOL_TOURNAMENT" | translate }}</h3>
+          <p>{{ "SCHOOL.SCHOOL_TOURNAMENT_INFO" | translate }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5 col-xl-5 p-0">
+      <div class="home-right login-right">
+        <a class="back-icon" (click)="goBack()"><i class="fa fa-chevron-left" aria-hidden="true"></i>
+          <span>{{ "LOGIN.BACK" | translate }}</span></a>
+
+        <div class="login-from">
+          <span class="login-ball">
+            <img class="tag-image" src="assets/images/{{sportType}}/logo.svg" alt="" height="60" />
+          </span>
+
+          <h4>
+            {{ "LOGIN.LOGIN" | translate }}
+          </h4>
+
+          <form *ngIf="!isLoggedIn" name="form" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
+            <!-- Tab li nks -->
+            <div class="tab">
+              <a class="tablinks" [ngClass]="{'active': selectedTab == 'phoneNo' }"
+                (click)="selectTab('phoneNo')">{{'REGISTER.MOBILE_NO' | translate }}</a>
+              <a class="tablinks" [ngClass]="{'active': selectedTab == 'iqamaId' }"
+                (click)="selectTab('iqamaId')">{{'REGISTER.NATIONAL_ID' | translate }}/{{'REGISTER.IQAMA_ID' | translate
+                }}</a>
+            </div>
+            <div class="row">
+              <div class="col-md-12 form-group" *ngIf="selectedTab == 'phoneNo'">
+                <!-- <label>{{ "LOGIN.PHONE_NO" | translate }}
+                  <span
+                    [ngClass]="{
+                      'text-danger':
+                        form.controls['phone'].hasError('required') &&
+                        form.controls['phone'].touched
+                    }"
+                    >*</span></label> -->
+
+                <ngx-intl-tel-input [cssClass]="'custom'" customPlaceholder="{{ 'COMMON.LOGIN_PHN' | translate }}"
+                  [preferredCountries]="preferredCountries" [enableAutoCountrySelect]="true" [enablePlaceholder]="true"
+                  [searchCountryFlag]="true" searchCountryPlaceholder="{{
+                      'COMMON.SEARCH_COUNTRY_CODE' | translate
+                    }}" [searchCountryField]="[
+                      SearchCountryField.Iso2,
+                      SearchCountryField.Name
+                    ]" [selectFirstCountry]="false" [selectedCountryISO]="CountryISO.SaudiArabia" [maxLength]="15"
+                  [phoneValidation]="true" [separateDialCode]="separateDialCode"
+                  [numberFormat]="PhoneNumberFormat.National" name="phone" formControlName="phone">
+                </ngx-intl-tel-input>
+                <div class="text-danger" *ngIf="
+                      form.controls['phone'].hasError('required') &&
+                      form.controls['phone'].touched
+                    ">
+                  {{ "LOGIN.PHONE_NO_REQUIRED" | translate }}
+                </div>
+                <div class="text-danger" *ngIf="
+                      !form.controls['phone'].hasError('required') &&
+                      form.controls['phone'].invalid
+                    ">
+                  {{ "LOGIN.VALID_NO" | translate }}
+                </div>
+              </div>
+              <div class="col-md-12 form-group" *ngIf="selectedTab == 'iqamaId'">
+                <!-- <label>{{ "REGISTER.iqamaId" | translate }}
+                  <span
+                    [ngClass]="{
+                      'text-danger':
+                        form.controls['iqamaId'].hasError('required') &&
+                        form.controls['iqamaId'].touched
+                    }"
+                    >*</span></label> -->
+
+                <div class="fr-grop position-relative">
+                  <!-- <span _ngcontent-sxm-c132="" _ngcontent-edf-c64="" class="lc-img password_lock"><img _ngcontent-sxm-c132="" _ngcontent-edf-c64="" src="assets/images/mail_icon.svg" alt="" style="top: 3px; position: relative;"></span> -->
+                  <input maxlength="10" placeholder="{{ 'COMMON.LOGIN_IQAMA_PH' | translate }}" type="text"
+                    class="form-control w-100 required custom_txtbox px-3" formControlName="iqamaId"
+                    autocomplete="off" />
+                  <div class="text-danger" *ngIf="
+                      form.controls['iqamaId'].hasError('required') &&
+                      form.controls['iqamaId'].touched &&
+                      !(form.controls['iqamaId'].hasError('minlength') || form.controls['iqamaId'].hasError('maxlength'))
+                    ">
+                    {{ "REGISTER.IQAMA_REQUIRED" | translate }}
+                  </div>
+                  <div class="text-danger"
+                    *ngIf="(form.controls['iqamaId'].hasError('minlength') || form.controls['iqamaId'].hasError('maxlength'))">
+                    {{ "REGISTER.ID_NO_LEN" | translate }}
+                  </div>
+
+
+                  <div class="text-danger" *ngIf="form.controls['iqamaId'].hasError('pattern') &&
+                      !(form.controls['iqamaId'].hasError('minlength') || form.controls['iqamaId'].hasError('maxlength'))
+                  
+                  ">
+                    {{ "LOGIN.VALID_LOGIN_ID" | translate }}
+                  </div>
+                  <!-- <div class="text-danger" *ngIf="isIdAlreadyExist &&  
+                  form.controls['iqamaId'].touched && 
+                  !form.controls['iqamaId'].hasError('pattern') && 
+                  !form.controls['iqamaId'].hasError('minlength') && 
+                  !form.controls['iqamaId'].hasError('maxlength')">
+                    {{ "REGISTER.ID_NO_EXIST" | translate }}
+                  </div> -->
+                </div>
+              </div>
+              <div class="col-md-12 form-group">
+                <!-- <label>{{ "LOGIN.PASS" | translate }}
+                  <span
+                    [ngClass]="{
+                      'text-danger':
+                        form.controls['password'].hasError('required') &&
+                        form.controls['password'].touched
+                    }"
+                    >*</span></label> -->
+                <div class="fr-grop position-relative" id="login_pass">
+                  <span class="lc-img password_lock"><img src="assets/images/password.svg" alt="" /></span>
+
+                  <div id="password_icon" class="fr-grop">
+
+                    <div class="account_infor_pass">
+
+                      <input formControlName="password" id="password" type="{{passwordType}}" class="form-control"
+                        placeholder="{{ 'COMMON.LOGIN_PASS_PH' | translate }}" />
+                      <span class="lc-img" (click)="viewIconClick('password')"
+                        *ngIf="form.get('password')?.value.length>0">
+                        <img *ngIf="passwordType == 'text'" src="assets/images/eye.svg" alt="">
+                        <img *ngIf="passwordType == 'password'" src="assets/images/eye_cross.svg" alt="">
+                      </span>
+
+                    </div>
+
+                  </div>
+
+                  <div class="text-danger" *ngIf="
+                      form.controls['password'].hasError('required') &&
+                      form.controls['password'].touched
+                    ">
+                    {{ "LOGIN.PASS_REQUIRED" | translate }}
+                  </div>
+                  <!-- <div class="text-danger" *ngIf="form.controls['password'].hasError('minlength')">
+                    {{ "LOGIN.PASS_REQUIRED_LEN" | translate }}
+                  </div> -->
+                  <!-- <div class="text-danger"
+                    *ngIf="!form.controls['password'].hasError('minlength') && form.controls['password'].hasError('pattern')">
+                    Please enter a Password in a Alpha-numeric format.
+                </div> -->
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-12 text-right">
+                <a class="d-inline-block" routerLink="/forgotPassword">
+                  <span class="forget-pass text-right font-weight-bold">{{ "LOGIN.FORGET_PASS" | translate }}</span>
+                </a>
+              </div>
+              <div class="col-md-12">
+                <button class="btn btn-primary btn-block w-100  mt-5 border-0" [disabled]="btnDisabled">
+                  {{ "LOGIN.LOGIN" | translate }}
+                </button>
+                <span class="sin-hee mt-4">{{ "LOGIN.DONT_ACC" | translate }}
+                  <a routerLink="/welcome">
+                    {{ "REGISTER.SIGNUP" | translate }}
+                  </a></span>
+              <!-- <span class="guest">
+                  <a (click)="goToSportType()" href="javascript:void(0)" style="cursor: pointer;">
+                    {{ "REGISTER.CONTINUE_GUEST" | translate }}
+                  </a></span> -->
+                  <span class="guest">
+                    <a [routerLink]="['/welcome']" [queryParams]="{ openModal: 'guestActivation', type: sportType }">
+                      {{ "REGISTER.CONTINUE_GUEST" | translate }}
+                    </a></span>
+              </div>
+            </div>
+            <!-- <div class="form-group">
+                <div *ngIf="f.submitted && isLoginFailed" class="alert alert-danger" role="alert">
+                  Login failed: {{ errorMessage }}
+                </div>
+              </div> -->
+          </form>
+
+        </div>
+
+        <app-top-nav></app-top-nav>
+      </div>
+    </div>
+  </div>
+</div>

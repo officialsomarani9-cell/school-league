@@ -1,0 +1,12 @@
+
+<div class="d-flex flex-row bg-surface-secondary">
+       <app-sidebar class="page-side-bar"></app-sidebar>
+       <div class="right-sidebar">
+              <app-top-nav ></app-top-nav>
+              <router-outlet class="page-routs"></router-outlet>
+              <ngx-loading [show]="loading" style="z-index: 99999999999999"></ngx-loading>
+       </div>
+</div>
+
+
+

@@ -1,0 +1,81 @@
+<div id="app">
+
+  <div class="border-bottom w-100 pb-3">
+
+    <div class="row align-items-center justify-content-between w-100 pt-3 mx-0">
+
+      <div class="logo-main col-sm-6 col-12">
+        <button (click)="expandSidebar()" class="d-md-none">
+          <i class="bi bi-list menu-bar"></i>
+        </button>
+      
+        <div class="d-flex flex-column">
+          <div class="d-flex align-items-center">
+            <img src="assets/images/{{sportType}}/ball.svg" alt="" width="20px" height="20px" />
+            <h6 class="mb-0 ml-2 mr-2 text-primary">{{("REGISTER.WELCOME" | translate)}}, 
+            <span>{{ (username && username !== 'guest') ? username : ('REGISTER.GUEST' | translate) }}</span>
+            </h6>
+          </div>
+          <p *ngIf="isGuestRegistrationPage" class="mb-0 ml-4 text-primary" style="font-size: 12px; color: #6c7393 !important;">
+            {{ "GUEST_REGISTRATION.ID" | translate }} : {{ displayIdValue || displayId || userId || '' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="notifications col-sm-6 col-12 justify-content-end">
+        <div class="dash-pod-lng">
+          <nav class="navbar navbar-expand navbar-dark bg-dark">
+            <div class="lang-input">
+              <div class="row pt-0 pull-right t-dirctions">
+                <div class="left-radius-1 px-2">
+                  <a (click)="switchLang('en')" [ngClass]="{'active': api.currentLanguage === 'en'}"><span class="d-md-none">{{ "SCHOOL.EN" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ENGLISH" | translate }}</span></a>
+                </div>
+                <div class="left-radius-1 px-2 lang-color-selected-1">
+                  <a (click)="switchLang('ar')" [ngClass]="{'active': api.currentLanguage === 'ar'}"><span class="d-md-none">{{ "SCHOOL.AR" | translate }}</span> <span class="d-none d-md-block">{{ "SCHOOL.ARABIC" | translate }}</span></a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <ul>
+          <li>
+            <a class="log-out">
+              <span (click)="logout()">
+                <img src="assets/images/logout.svg" alt="" />
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+  
+
+    </div>
+
+
+    <div class="logo-main pt-3">
+      <div class="row align-items-center mx-0 w-100 no-gutters">
+    
+        <div class="col-sm-6">
+
+        </div>
+      
+        <!-- <div class="col-sm-6 col-12 d-flex align-items-end gap-15 justify-content-end mt-lg-0 mt-3">
+          <span>{{'COMMON.FOOTBALL_FOR' | translate}} </span>
+          <ul class="list-style-none mb-0 d-flex pl-0 gap-15 football-for">
+            <li [ngClass]="gender == 'boy' ? 'active' : ''">
+              <span><img src="assets/images/{{sportType}}/placeholder_boy.svg" alt="" class="" width="16" height="16"></span> 
+              {{'COMMON.BOYS' | translate}}
+            </li>
+            <li [ngClass]="gender == 'girl' ? 'active' : ''">
+              <span><img src="assets/images/{{sportType}}/placeholder_girl.svg" alt="" class="" width="16" height="16"></span> 
+              {{'COMMON.GIRLS' | translate}}
+            </li>
+          </ul>
+        </div> -->
+    
+      </div>
+    </div>
+
+  </div>
+</div>

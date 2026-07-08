@@ -1,0 +1,38 @@
+<div class="option-modal  bg-white">
+  <div class="modal-header 12 my-2">
+    <h5 class="modal-title mb-0 text-center" *ngIf="role == 'editPlayer'">{{
+      "REGISTER.ARE_YOU_SURE_CONFIRM_UPDATE_PLAYER" | translate }}</h5>
+    <h5 class="modal-title mb-0 text-center" *ngIf="role == 'edit'">{{ "REGISTER.ARE_YOU_SURE_CONFIRM_UPDATE_TEAM" |
+      translate }}</h5>
+    <h5 class="modal-title mb-0 text-center" *ngIf="role == 'editTeamEdu'">{{ btnClicked == 'next' ?
+      ("REGISTER.AGE_GROUP_CONFLICT" | translate) : ("REGISTER.ARE_YOU_SURE_CONFIRM" | translate)}}</h5>
+    <h5 class="modal-title mb-0 text-center"
+      *ngIf="(role != 'edit' && role != 'editPlayer' && role != 'editTeamEdu' && role != 'approveResult')">
+      {{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</h5>
+
+    <h5 class="modal-title mb-0 text-center" *ngIf="role == 'approveResult'">
+      {{
+      "ADMIN_SETTINGS.ARE_YOU_SURE_TO_PROCEED" | translate }}
+    </h5>
+    <button type="button" class="border-0 cross_icon_img" (click)="closeModal()">
+      <i><img src="assets/images/cross_icon_img.svg" alt="" /></i>
+    </button>
+
+  </div>
+  <div class="modal-body">
+    <p class="text-center mb-0" style="font-size: 12px; color: #fa0202; background-color: rgba(250, 2, 2,0.2);padding:10px;border-radius: 4px;"
+    *ngIf="role == 'approveResult'">
+     {{ "ADMIN_SETTINGS.APPROVE_CONFIRMATION_RESULT_CONFIRMATION" | translate }}
+     </p>
+
+  </div>
+  <div class="modal-footer d-flex justify-content-center" style="padding: 10px !important; gap: 12px;">
+    <!-- <p>{{ "REGISTER.ARE_YOU_SURE_CONFIRM" | translate }}</p>  -->
+    <button type="button" class="btn btn-outline-primary w-50" (click)="api.hideModal()">
+      {{ "REGISTER.NO" | translate }}
+    </button>
+    <button type="button" class="btn btn-primary w-50" (click)="confirmYes(role)" [disabled]="btnDisabled">
+      {{ "REGISTER.YES" | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="calendar calenderEvents">
+  <div class="header">
+    <button type="button" class="btn btn-link calendar-nav-btn" (click)="prevMonth()">&#8249;</button>
+    {{ currentMonthYear }}
+    <button type="button" class="btn btn-link calendar-nav-btn" (click)="nextMonth()">&#8250;</button>
+  </div>
+  <div class="scroll-container">
+    <div class="days">
+      <div
+        (click)="selectDay(i)"
+        *ngFor="let day of days; let i = index"
+        class="day {{ isCurrentDay(i) ? 'current-day' : '' }} {{ isDaySelected(i) ? 'selected-day' : '' }}"
+      >
+        <span [attr.id]="'day_' + i">{{ day.number }}</span>
+        <span>{{ day.dayOfWeek }}</span>
+        <p>{{ getDayOfWeekName(day.dayOfWeek) }}</p>
+        <li
+          class="two_list {{ day.className }}"
+          *ngFor="let event of day.events"
+          (click)="$event.stopPropagation(); dateClick.emit(event)"
+        >
+          <span>{{ event.title }}</span>
+          <img
+            alt=""
+            width="20px"
+            height="20px"
+            src="/assets/images/calender_ball_icon.svg"
+            class="rounded-circle"
+          />
+        </li>
+      </div>
+    </div>
+  </div>
+</div>

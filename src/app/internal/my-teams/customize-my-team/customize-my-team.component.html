@@ -1,0 +1,223 @@
+<div class="dashb-main">
+    <div class="container-fluid container-xxl">
+        <!-- Header -->
+        <!-- <header class="page-top-images">
+            <div class="userInfo mb-5 playerInfo">
+
+            </div>
+        </header> -->
+        <!-- Main -->
+
+        <main class="surface-secondary dashboard-outer">
+            <div class="container-fluid">
+                <div>
+                    <div class="bck-top mb-3" style="justify-content: unset;">
+                        <a class="dashb-btn" (click)="api.goBack()" style="width: 40%;">
+                            <i aria-hidden="true" class=""><img src="assets/images/arrow-left.svg" alt="" width="15"
+                                    height="15" /></i>
+                            <span>{{'LOGIN.BACK' | translate}}</span></a>
+                        <div *ngIf="updatedPlayerCount == 0" class="p-2" style="
+                border-radius: 8px;
+                border: 2px solid #ff3d00;
+                color: #ff3d00;
+                background: #fff5f2;
+              ">
+                            <p class="mb-0">
+                                <strong><img src="assets/images/alert_max.svg" alt="" width="15" height="15" />
+                                    {{'LEAGUE.UPDATE_LIMIT' | translate}}</strong>
+                            </p>
+                        </div>
+                    </div>
+                    <nav aria-label="breadcrumb" class="transparent">
+                        <ol class="breadcrumb px-0 pb-4 bg-transparent">
+                            <li class="breadcrumb-item"><a class="text-primary" routerLink="/home">{{'COMMON.HOME' |
+                                    translate}}</a></li>
+                            <li class="breadcrumb-item"><a class="text-primary">{{'LEAGUE.SCHOOL_LEAGUE' |
+                                    translate}}</a></li>
+                            <li class="breadcrumb-item" *ngIf="leaguetype == 'regional'"><a
+                                    class="text-primary">{{'LEAGUE.CITY' | translate}}</a></li>
+                            <li class="breadcrumb-item" *ngIf="leaguetype == 'elite'"><a
+                                    class="text-primary">{{'LEAGUE.ELITE' | translate}}</a></li>
+                            <li class="breadcrumb-item"><a class="text-primary">{{'LEAGUE.MY_TEAM' | translate}}</a>
+                            </li>
+                            <li class="breadcrumb-item active text-secondary" aria-current="page">
+                                {{'LEAGUE.CUSTOMIZE_TEAM' | translate}}
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="homebox">
+                    <div class="row justify-content-center gap-5 no-gutters">
+                        <div class="py-4 px-4 d-flex align-items-center col-12 justify-content-between lightdanger"
+                            style="
+                          border-radius: 8px;
+                          border: 2px solid #ff3d00;
+                          background: #fff5f2;
+                        "
+                            class="py-4 px-4 d-flex align-items-center col-12 justify-content-between lightdanger rounded-3">
+                            <p class="text-16 font-weight-normal mb-0" style="color: #c07b2a">
+                                {{'LEAGUE.NOT_ALLOW_CHANGE' | translate}}</p>
+                            <p class="text-18 font-weight-bold mb-0" style="color: #df5b11">{{updatedPlayerCount}}
+                                {{'LEAGUE.UPDATE_LEFT' | translate}}</p>
+                        </div>
+                        <div class="col-lg-12 col-12 px-0">
+                            <div class="homeedu_tabs pt-3 mt-4 gap-0">
+                                <div class="row align-items-center justify-content-between ">
+                                    <div class="col-lg-3 col-6">
+                                        <div class="text-center">
+                                            <h4 class="text-22">{{'LEAGUE.SUGGESTED_PLAYER' | translate}}</h4>
+                                        </div>
+                                        <div class="player_list" style="
+                                        border-radius: 8px;
+                                        position: relative;
+                                        border: 1px solid #222c89;
+                                      ">
+                                            <form>
+
+                                                <div class="input-group mb-3 px-3">
+                                                    <div class="search_block">
+                                                        <div class="input-group-prepend">
+                                                            <button class="btn btn-outline-secondary" type="button"
+                                                                id="button-addon1"><img
+                                                                    src="assets/images/ic_search.svg" alt="" /></button>
+                                                        </div>
+                                                        <input type="text" class="form-control"
+                                                            (input)="searchSuggestedPlayer($event)"
+                                                            placeholder="{{'LEAGUE.SEARCH_SCHOOL' | translate}}"
+                                                            aria-label="Example text with button addon"
+                                                            aria-describedby="button-addon1">
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                            <ul class="list-style-none px-3" style="height: 400px; overflow-y: auto;">
+                                                <li [class.theme_alert]="player?._id==selectedSugestedPlayerId"
+                                                    *ngFor="let player of suggestedList;let i=index"
+                                                    (click)="selectedSuggestedPlayer(player?._id)">
+                                                    <div class="d-flex align-items-center profile_thumb"><i
+                                                            class="px-2"><img alt=""
+                                                                [src]="player?.profileImage?.thumbnail ? player?.profileImage?.thumbnail : (player?.gender == 'boy' ? api.malePlaceholder : api.femalePlaceholder)"></i>
+
+
+                                                        <span>
+                                                            <h5 class="mb-0 text-14 clamp clamp1"
+                                                                title='{{api.currentLanguage == "en" ? player?.fullName : player?.arabicFullName}}'>
+                                                                {{api.currentLanguage == "en" ? player?.fullName :
+                                                                player?.arabicFullName}} <span
+                                                                    class="position-relative">
+                                                                    <img src="../../../../assets/images/{{sportType}}/info_icon.svg"
+                                                                        alt="" width="15px" height="15px" (click)="
+                                                                            showHideTopRankPlayerInfo(
+                                                                              player,
+                                                                              i
+                                                                            )
+                                                                          " />
+                                                                </span></h5>
+
+                                                            <p class="mb-0 clamp clamp1 text-secondary" title="{{api.currentLanguage=='en' ?
+                                                            player?.schoolId?.en :
+                                                            player?.schoolId?.ar}}">
+                                                                {{api.currentLanguage=='en' ?
+                                                                player?.schoolId?.en :
+                                                                player?.schoolId?.ar}}
+                                                            </p>
+                                                            <p class="mb-0 clamp clamp1 text-secondary" title="{{api.currentLanguage=='en' ?
+                                                            player?.position?.en :
+                                                            player?.position?.ar}}">
+                                                                {{api.currentLanguage=='en' ?
+                                                                player?.position?.en :
+                                                                player?.position?.ar}}
+                                                            </p>
+                                                        </span>
+
+                                                    </div>
+                                                    <app-top-ranking-player-info-popup [type]="type"
+                                                        [infoData]="player?.scores"
+                                                        (onClosePopup)="showHideTopRankPlayerInfo(player,i)"
+                                                        *ngIf="player?.showMatchDetails == true">
+                                                    </app-top-ranking-player-info-popup>
+                                                </li>
+
+                                            </ul>
+                                            <pagination [totalItems]="totalSuggestedPlayers" [boundaryLinks]="true"
+                                                (pageChanged)="pageChanged($event)" [maxSize]="5" [rotate]="true"
+                                                [itemsPerPage]="10" class="customisePagination">
+                                            </pagination>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-2">
+                                        <div class=" row align-items-center justify-content-center flex-column "
+                                            style="gap: 35px">
+                                            <i (click)="toggleSwapButton ? fromSuggestedToMyteam() : ''"
+                                                [class.disableSwapButton]="toggleSwapButton && updatedPlayerCount!=0 ?false:true">
+                                                <img src="assets/images/rightarrow_green.svg" alt=""
+                                                    class="img-fluid" />
+                                            </i>
+                                            <i (click)="!toggleSwapButton? fromMyTeamToSuggested() :'' "
+                                                [class.disableSwapButton]="!toggleSwapButton && updatedPlayerCount!=0 ?false:true">
+                                                <img src="assets/images/rightarrow_blue.svg" alt="" class="img-fluid" />
+                                            </i>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-lg-7 col-6">
+                                        <div class="text-center">
+                                            <h4 class="text-22"> {{'LEAGUE.MY_TEAM' | translate}}</h4>
+                                        </div>
+
+                                        <div class="player_list p-3" style="
+                                        border-radius: 8px;
+                                        height: 506px;
+                                        overflow-y: auto;
+                                        border: 1px solid rgba(var(--textsecondary)) !important;
+                                      ">
+                                            <ul class="list-style-none column-2">
+                                                <li [class.theme_alert]="player._id==selectedMyTeamPlayerId"
+                                                    *ngFor="let player of myTeam"
+                                                    (click)="selectedMyTeamPlayer(player._id)">
+                                                    <div class="d-flex align-items-center profile_thumb"><i
+                                                            class="px-2"><img alt=""
+                                                                [src]="player?.profileImage?.thumbnail ? player?.profileImage?.thumbnail : (player?.gender == 'boy' ? api.malePlaceholder : api.femalePlaceholder)"></i>
+
+                                                        <span>
+                                                            <h5 class="mb-0 text-14 clamp clamp1"
+                                                                title='{{api.currentLanguage == "en" ? player?.fullName : player?.arabicFullName}}'>
+                                                                {{api.currentLanguage == "en" ? player?.fullName :
+                                                                player?.arabicFullName}}
+                                                            </h5>
+                                                            <p class="mb-0 clamp clamp1 text-secondary " title="{{api.currentLanguage=='en' ?
+                                                                teamSchoolDetail
+                                                                ?.en : teamSchoolDetail
+                                                                ?.ar}}">{{api.currentLanguage=='en' ?
+                                                                teamSchoolDetail
+                                                                ?.en : teamSchoolDetail
+                                                                ?.ar}}
+                                                            </p>
+                                                            <p class="mb-0 clamp clamp1 text-secondary " title="{{api.currentLanguage=='en' ?
+                                                                player?.positionInfo?.en : player?.positionInfo?.ar}}">
+                                                                {{api.currentLanguage=='en' ?
+                                                                player?.positionInfo?.en : player?.positionInfo?.ar}}
+                                                            </p>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="footer w-100" style="margin-top: -10px;">
+                                            <button type="button" class=" btn btn-primary py-2 w-100"
+                                                (click)="selectedSuggestedPlayerArray.length==myTeamSelectedPlayerArray.length ? confirmMyTeam() :''"
+                                                [class.disableConfirmMyTeam]="selectedSuggestedPlayerArray.length==myTeamSelectedPlayerArray.length ?false:true">
+                                                {{'LEAGUE.CONFIRM_TEAM' | translate}}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>

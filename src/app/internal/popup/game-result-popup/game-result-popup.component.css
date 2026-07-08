@@ -1,0 +1,325 @@
+.text-14 {
+    font-size: 14px !important;
+}
+
+.border-radius-12 {
+    border-radius: 12px !important;
+}
+
+.location_field.viewDetail_profile li {
+    background: #fff;
+}
+
+.viewDetail_profile.location_field .modal-header {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    font-family: CircularStd !important;
+}
+
+.modal-header.game_schedule_info {
+    padding-top: 5px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
+
+.location_field.viewDetail_profile {
+    border-radius: 8px;
+}
+
+
+.viewDetail_profile {
+    background: url(../../../../assets/images/player_bg.png) no-repeat center;
+    background-size: cover;
+    border: 2px solid #a0a0a0;
+}
+
+.viewDetail_profile .Goal_maker {
+    max-height: 490px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.view_directions_btn img {
+    height: 16px;
+    display: inline-flex;
+}
+
+.number_zero p {
+    height: 40px;
+    color: #fff;
+    padding: 0;
+    text-align: center;
+    font-size: 25px !important;
+    display: flex;
+    align-items: center;
+}
+
+.number_zero {
+    background: #26378F;
+    border-radius: 8px;
+    padding: 0;
+}
+
+.field_header_name p span {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 250px;
+    display: block;
+}
+
+.team_details .team-info {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 16px !important;
+    line-height: 25px;
+}
+
+.game_schedule_info .team_details p,
+.game_schedule_info .team_details h6 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.location_field .team_details .teamdetails p {
+    color: rgba(var(255, 255, 255), .5);
+}
+
+.viewDetail_profile .game_schedule_info li:last-child {
+    margin-bottom: 0;
+}
+
+.viewDetail_profile .game_schedule_info li {
+    border: 0 !important;
+    border-radius: 8px !important;
+    padding: 10px;
+    background: #fff !important;
+    /* width: 98%; */
+    margin-bottom: 20px;
+}
+
+.game_schedule_info .team_details p {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.borderright {
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.player_list li:last-child {
+    margin-bottom: 0 !important;
+}
+
+.viewDetail_profile .game_schedule_info li span h5 {
+    color: #1C1C1C !important;
+    font-size: 14px !important;
+}
+
+.viewDetail_profile .game_schedule_info li span p {
+    color: #808080 !important;
+    font-size: 12px !important;
+}
+
+.view_directions_btn {
+    background: #6F7AB7;
+    padding: 4px 6px;
+    gap: 6px;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+}
+
+.field_header_name {
+    margin-top: -10px;
+}
+
+.game_schedule_info .field_header_name {
+    margin-top: 10px;
+}
+
+
+.timeline {
+    position: relative;
+    width: 100%;
+    padding: 30px 0;
+}
+
+.timeline .timeline-container {
+    position: relative;
+    width: 100%;
+}
+
+.timeline .timeline-year {
+    margin: 30px 0;
+}
+
+.timeline-date, .timeline-manOfMatch, .timeline-topPlayer, .timeline-goalKeeper, .timeline-bestSetter, .timeline-bestSetter-left {
+    color: #fff;
+    font-family: "CircularStd" !important;
+    font-weight: 400 !important;
+}
+
+.timeline-date {
+    color: #fff;
+    font-family: "CircularStd" !important;
+    font-weight: 400 !important;
+}
+
+.timeline .timeline-continue::after {
+    position: absolute;
+    content: "";
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    margin-left: -1px;
+    border: 1px solid rgb(1 171 157 / 69%);
+}
+
+.team_details h6 {
+    position: relative;
+    font-size: 16px;
+    margin-bottom: 0;
+    line-height: 25px;
+    color: #fff;
+    display: inline-block;
+    cursor: pointer;
+    width: 100%;
+  }
+.timeline .timeline-date, .timeline .timeline-manOfMatch, .timeline .timeline-topPlayer, .timeline .timeline-goalKeeper, .timeline .timeline-bestSetter,
+.timeline .timeline-bestSetter-left {
+    margin: 44px 0 0 0;
+    font-size: 14px !important;
+}
+
+.timeline .timeline-date p, .timeline .timeline-manOfMatch p, .timeline .timeline-topPlayer p, .timeline .timeline-goalKeeper p, .timeline .timeline-bestSetter p,
+.timeline .timeline-bestSetter-left p {
+    font-size: 14px !important;
+    font-weight: 400;
+    line-height: 17.71px;
+
+}
+
+
+.timeline .timeline-date::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+.football::after {
+    background: url(/assets/images/football/ball_icon.svg) no-repeat center;
+}
+.basketball::after {
+    background: url(/assets/images/basketball/ball_icon.svg) no-repeat center;
+}
+.handball::after {
+    background: url(/assets/images/handball/ball_icon.svg) no-repeat center;
+}
+.volleyball::after {
+    background: url(/assets/images/volleyball/ball_icon.svg) no-repeat center;
+}
+.timeline .timeline-manOfMatch::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/trofy.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+.timeline .timeline-topPlayer::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/crown_white.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+.timeline .timeline-goalKeeper::after, .timeline .timeline-bestSetter::after, .timeline .timeline-bestSetter-left::after {
+    content: '';
+    display: block;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 45px;
+    background: url(/assets/images/Goal_keeper.svg) no-repeat center;
+    z-index: 1;
+    background-color: transparent;
+    border-radius: 15px;
+    border: 1px solid #00ACC1;
+}
+
+.timeline .row .timeline-date.timeline-red p,
+.timeline .row .timeline-date.timeline-yellow p {
+    color: #fff;
+}
+
+.timeline .row .timeline-date.timeline-yellow::after {
+    background: #FDD63C;
+    border: 2px solid #fff;
+    background-image: none;
+    width: 20px;
+    height: 23px;
+    border-radius: 0;
+}
+
+.timeline .row .timeline-date.timeline-red::after {
+    background: #FF0020;
+    border: 2px solid #fff;
+    background-image: none;
+    width: 20px;
+    height: 23px;
+    border-radius: 0;
+}
+
+.timeline .row.timeline-left .timeline-date::after, .timeline .row.timeline-left .timeline-manOfMatch::after, .timeline .row.timeline-left .timeline-topPlayer::after, .timeline .row.timeline-left .timeline-goalKeeper::after, .timeline .row.timeline-left .timeline-bestSetter::after,
+.timeline .row.timeline-left .timeline-bestSetter-left::after {
+    right: -10px;
+}
+
+.timeline .row.timeline-right .timeline-date::after, .timeline .row.timeline-right .timeline-manOfMatch::after, .timeline .row.timeline-right .timeline-topPlayer::after, .timeline .row.timeline-right .timeline-goalKeeper::after, .timeline .row.timeline-right .timeline-bestSetter::after  {
+    left: -10px;
+}
+
+
+.timeline .timeline-icon i {
+    font-size: 25px;
+    color: #fff;
+}
+
+
+.timeline .timeline-text p {
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+    .field_header_name {
+        margin-top: 20px;
+    }
+
+}
